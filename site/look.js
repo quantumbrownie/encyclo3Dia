@@ -12,7 +12,7 @@ const LOOK=(()=>{
     const low=menu.hidden?p.top:Math.min(p.top,menu.getBoundingClientRect().top+48);
     return[0,el('top').getBoundingClientRect().bottom+4,low-58];
   };
-  own.zoom=()=>1.08; // how much larger things are drawn than the frame they are measured by
+  own.zoom=()=>reading?1:1.08; // how much larger things are drawn than the frame they are measured by
   own.place=v=>{ // called with the view's {W,H,cx,cy,V} each time it changes
     view=v;const y=wide()?14:v.H-panel.getBoundingClientRect().top+8;
     el('tools').style.bottom=el('nav').style.bottom=y+'px';beside();line();
@@ -46,7 +46,8 @@ const LOOK=(()=>{
   /* ---------- short or full article ---------- */
   function read(on){
     reading=on;document.body.classList.toggle('reading',on);
-    more.textContent=on?'Show less':'Read more';more.setAttribute('aria-expanded',on);
+    const parts=[...document.querySelectorAll('#parts h2')].map(h=>h.textContent.toLowerCase());
+    more.textContent=on?'Show less':'Read more'+(parts.length?': '+new Intl.ListFormat('en-AU').format(parts):'');more.setAttribute('aria-expanded',on);
     if(!on){panel.scrollTop=0;el('cred').open=false}own.refit();
   }
   more.onclick=()=>read(!reading);
