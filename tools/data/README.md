@@ -15,6 +15,7 @@ They are working notes, not a finished tool. They were written one at a time, ex
 | `streets` | City street maps |
 | `outlines` | Outlines of places |
 | `buildings` | Famous buildings and the plain ones around them |
+| `constellations` | `constellations.json` |
 | `s-stars` | Stars around Sagittarius A* |
 | `trips` | Spacecraft and comet paths |
 | `satellite` | Sentinel-2 photos of the mapped cities (not in the site yet) |
