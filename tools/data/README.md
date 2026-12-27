@@ -8,6 +8,7 @@ They are working notes, not a finished tool. They were written one at a time, ex
 |---|---|
 | `space` | Milky Way and sky pictures, `gaia.json`, `exoplanets.json`, `stars.json`, places and countries |
 | `planets` | Planet and moon maps, shading maps and Saturn's rings |
+| `mars` | Ground of Olympus Mons, Valles Marineris and the Face of Mars |
 | `atoms` | `elements.json`, from a density calculation for each element |
 | `earth` | Jet streams, winds, plates, earthquakes, volcanoes, ice age |
 | `ancient-earth` | `past.json` and `past/` |
