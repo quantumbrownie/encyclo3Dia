@@ -1,0 +1,13 @@
+---
+name: Apple
+kind: Fruit
+parent: earth
+facts:
+  Across: About 8 cm
+scene:
+  size: 0.08
+  exhibit: [0.04,-0.06,0]
+  model: "apple"
+  at: [0.04,-0.06,0]
+---
+Enlarge an apple to the size of Earth and each of its atoms would be a couple of centimetres wide.

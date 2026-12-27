@@ -1,0 +1,97 @@
+# Sources and licences
+
+<!-- Made from sources.json by tools/build.mjs. Edit that file instead. -->
+
+The code is under the [MIT licence](LICENSE), and the words in `pages/` are under [CC BY-SA 4.0](LICENSE-TEXT.md). The data, pictures and models below came from other people and keep their own licences. Paths are inside `site/`.
+
+If you reuse something from this list, follow its licence and credit its makers. ODbL and CC BY-SA also ask you to share your changes under the same licence.
+
+## Planets and moons
+
+- **[Mars, Moon, Mercury and Neptune maps, Saturn’s rings](https://www.solarsystemscope.com/textures/).** Solar System Scope, from NASA data. Licence: CC BY 4.0. Changed here: colours, contrast and size. Files: `img/mars.jpg`, `img/moon.jpg`, `img/mercury.jpg`, `img/neptune.jpg`, `img/rings.png`.
+- **[Shape of the ground on the Moon](https://pds-geosciences.wustl.edu/missions/lro/lola.htm).** NASA, LRO LOLA elevation model. Licence: Public domain. Changed here: turned into a shading map. Files: `img/moon_n.jpg`.
+- **[Shape of the ground on Mars](https://pds-geosciences.wustl.edu/missions/mgs/mola.html).** NASA, MGS MOLA elevation model. Licence: Public domain. Changed here: turned into a shading map. Files: `img/mars_n.jpg`.
+- **[Ceres, Venus, Europa and Uranus maps](https://github.com/Stellarium/stellarium/tree/master/textures).** Oleg Pluton (Helleformer), via Stellarium. Licence: CC BY 4.0. Changed here: size and brightness. Files: `img/ceres.jpg`, `img/venus.jpg`, `img/europa.jpg`, `img/uranus.jpg`.
+- **[Pluto map](https://github.com/Stellarium/stellarium/tree/master/textures).** Kexitt, processed by Oleg Pluton, via Stellarium. Licence: CC BY 4.0. Changed here: size and brightness. Files: `img/pluto.jpg`.
+- **[Callisto map](https://github.com/Stellarium/stellarium/tree/master/textures).** John van Vliet, modified by RVS, via Stellarium. Licence: CC BY-SA. Changed here: size and brightness. Files: `img/callisto.jpg`.
+- **[Jupiter map](https://github.com/CelestiaProject/CelestiaContent).** © 2018 Askaniy Anpilogov, with NASA/JPL-Caltech/SSI/SwRI/MSSS/ASI/INAF/JIRAM/Björn Jónsson, via Celestia. Licence: CC BY 3.0. Changed here: size and brightness. Files: `img/jupiter.jpg`.
+- **[Saturn map](https://github.com/CelestiaProject/CelestiaContent).** © 2019 Askaniy Anpilogov, with NASA/JPL-Caltech/Björn Jónsson, via Celestia. Licence: CC BY 3.0. Changed here: size and brightness. Files: `img/saturn.jpg`.
+- **[Ganymede map](https://github.com/CelestiaProject/CelestiaContent).** © 2019 Askaniy Anpilogov, with NASA/JPL-Caltech/ASI/USGS, Björn Jónsson and SwRI/MSSS/Brian Swift, via Celestia. Licence: CC BY 3.0. Changed here: size and brightness. Files: `img/ganymede.jpg`.
+- **[Io map](https://github.com/CelestiaProject/CelestiaContent).** ItzImcool (2024–2025) and AstroChara (2026), with NASA/JPL-Caltech/ASI/USGS, Gerald Eichstädt, Jason Perry and John Rogers, via Celestia. Licence: CC BY 4.0. Changed here: size and brightness. Files: `img/io.jpg`.
+- **[Titan map](https://github.com/CelestiaProject/CelestiaContent).** Gordan Ugarković, Kevin M. Gill, ShadowDragon777 and AstroChara, via Celestia. Licence: CC BY 4.0. Changed here: size and brightness. Files: `img/titan.jpg`.
+
+## Earth
+
+- **[Satellite colours](https://visibleearth.nasa.gov/collection/1484/blue-marble).** NASA Blue Marble. Licence: Public domain. Files: `img/earth.jpg`.
+- **[Relief and sea depth](https://www.ncei.noaa.gov/products/etopo-global-relief-model).** NOAA ETOPO1, with Natural Earth ice and lakes. Styled after Ehmel & Müller’s Butterfly World Map, for the Butterfly Travel Map. Licence: Public domain. Files: `img/earth/relief.jpg`, `img/earth_bump.jpg`, `img/earth/land.png`.
+- **[City lights](https://earthdata.nasa.gov/gibs).** NASA Black Marble (VIIRS), via NASA GIBS. Licence: Public domain. Files: `img/earth/lights.jpg`.
+- **[Clouds, 16 to 19 December 2026](https://registry.opendata.aws/noaa-gmgsi/).** NOAA GMGSI infrared mosaics. Licence: Public domain. Files: `img/earth/c*.webp`.
+- **[Sea temperature and sea ice, 19 December 2026](https://www.ncei.noaa.gov/products/optimum-interpolation-sst).** NOAA OISST. Licence: Public domain. Files: `img/earth/sst.png`, `img/earth/ice.png`.
+- **[Jet streams and surface winds](https://registry.opendata.aws/noaa-gfs-bdp-pds/).** NOAA GFS wind analyses, 2026. Licence: Public domain. Files: `img/earth/jet.png`, `img/earth/wind_*.png`.
+- **[Ocean currents, 19 December 2026](https://registry.opendata.aws/noaa-rtofs/).** Worked out from NOAA RTOFS sea-surface height. Licence: Public domain. Files: `img/earth/currents.png`.
+- **[Plate motion](https://doi.org/10.1029/2011GC003751).** Worked out here from the NNR-MORVEL56 rotation poles (Argus and others, 2011). Licence: Made for this project. Files: `img/earth/drift.png`.
+- **[Aurora strength (a number in the code)](https://kp.gfz.de/).** Kp index, GFZ Potsdam. Licence: CC BY 4.0.
+- **[Plate edges](https://github.com/fraxen/tectonicplates).** Bird (2003), PB2002, digitised by Hugo Ahlenius. Licence: ODC-BY 1.0. Files: `data/plates.json`.
+- **[Earthquakes of magnitude 6.3 and up, 1976 to 26 December 2026](https://earthquake.usgs.gov/earthquakes/search/).** USGS. Licence: Public domain. Files: `data/plates.json`.
+- **[Volcano positions](https://volcano.si.edu/gvp_termsofuse.cfm).** Global Volcanism Program, Volcanoes of the World, Smithsonian Institution. Licence: Smithsonian terms of use. **Note:** The Smithsonian’s general terms invite personal, educational and non-commercial use. Only positions are used here. Ask them before using this part commercially. Files: `data/plates.json`.
+- **[Ancient Earth: maps, coastlines and plate positions](https://zenodo.org/records/5460860).** PALEOMAP PaleoDEMs (Scotese and Wright, 2018) and plate model (Scotese, 2016). Licence: CC BY 4.0. Changed here: recoloured. Files: `data/past.json`, `data/past/*.json`.
+- **[Ice sheets, ground movement and sea level](https://doi.org/10.1038/s41467-021-21469-w).** PaleoMIST 1.0, Gowan and others, 2021. Licence: CC BY 4.0. Changed here: packed into pictures. Files: `img/earth/ice_thick.png`, `img/earth/ground_shift.png`.
+- **[Sea floor for the ice age page](https://github.com/tilezen/joerd/blob/master/docs/attribution.md).** Terrain Tiles on AWS, from ETOPO1 and other public data. Licence: Public domain, with credit. Files: `img/earth/depth.png`.
+
+## Places
+
+- **[Close-up map: coastlines, borders, rivers, lakes and urban areas](https://www.naturalearthdata.com/).** Natural Earth. Licence: Public domain. Files: `data/map.json`.
+- **[Towns and populations](https://www.geonames.org/).** GeoNames. Licence: CC BY 4.0. Changed here: shortened. Files: `data/places.json`.
+- **[Country facts](https://github.com/mledoze/countries).** mledoze/countries. Licence: ODbL 1.0. Changed here: shortened, joined with Natural Earth outlines. Files: `data/countries.json`.
+- **[City street maps](https://www.openstreetmap.org/copyright).** © OpenStreetMap contributors, through Protomaps. Licence: ODbL 1.0. Changed here: simplified. Files: `data/streets/*.json`.
+- **[Outlines of states, regions, seas and lakes](https://www.naturalearthdata.com/).** Natural Earth. Licence: Public domain. Files: `data/areas/*.json`.
+- **[Outlines of cities, boroughs and suburbs](https://docs.overturemaps.org/attribution/).** © OpenStreetMap contributors, Overture Maps Foundation. Licence: ODbL 1.0. Changed here: simplified. Files: `data/areas/*.json`.
+
+## Buildings
+
+- **[Models of famous buildings](https://3dmr.eu/).** ysimonx, from the 3D Model Repository. The Eiffel Tower and Statue of Liberty were made for this project. Licence: CC0 1.0. Changed here: smaller textures. Files: `data/buildings/*.json`.
+- **[Plain buildings around them](https://www.openstreetmap.org/copyright).** © OpenStreetMap contributors, through Protomaps. Licence: ODbL 1.0. Changed here: simplified, some heights estimated. Files: `data/buildings/*.json`.
+
+## Space
+
+- **[Milky Way map](https://www.esa.int/ESA_Multimedia/Images/2025/01/The_best_Milky_Way_map_by_Gaia).** ESA/Gaia/DPAC, Stefan Payne-Wardenaar. Licence: CC BY-SA 3.0 IGO. Changed here: brightened, sharpened, Sagittarius dwarf removed. Files: `img/galaxy.jpg`.
+- **[Sky background](https://www.cosmos.esa.int/web/gaia).** ESA/Gaia/DPAC, Sandro Moreira and André Moitinho, Gaia DR4. Licence: CC BY-SA 3.0 IGO. Changed here: contrast raised. Files: `img/gaiasky.jpg`.
+- **[Hot stars, Cepheids and black holes](https://www.cosmos.esa.int/web/gaia-users/license).** ESA/Gaia/DPAC, Gaia DR4. Cepheid distances worked out here from their periods. Licence: CC BY-SA 3.0 IGO. Files: `data/gaia.json`.
+- **[Bright stars](https://www.astronexus.com/hyg).** HYG database, David Nash. Licence: CC BY-SA 4.0. Changed here: shortened. Files: `data/stars.json`.
+- **[Exoplanets, 26 December 2026](https://exoplanetarchive.ipac.caltech.edu/).** NASA Exoplanet Archive. Licence: Free to use with credit. Files: `data/exoplanets.json`.
+- **[Artist’s impressions of exoplanets and black holes](https://commons.wikimedia.org/).** NASA, ESA, ESO and others. Each picture’s maker, licence and page are listed in data/art.json and shown under it. Licence: Public domain, CC BY 4.0 or free to use with credit. Changed here: smaller. Files: `img/art/*`, `data/art.json`.
+- **[Stars around Sagittarius A*](https://doi.org/10.3847/1538-4357/aa5c41).** Orbits published by Gillessen and others 2017 (ApJ 837, 30), GRAVITY Collaboration 2022 (A&A 657, L12) and Abd El Dayem and others 2026 (arXiv 2607.12664, first of two possible orientations). Licence: Published measurements, credited. Files: `data/sstars.json`.
+- **[Paths of Voyager, Halley’s Comet, Webb and Artemis II, and planet positions](https://ssd.jpl.nasa.gov/horizons/).** JPL Horizons. Licence: Public domain. Files: `data/voyager-1.json`, `data/voyager-2.json`, `data/halley.json`, `data/webb.json`, `data/artemis.json`.
+- **Path of Apollo 11.** Worked out here from NASA’s recorded departure from Earth orbit. It is not tracking data. Licence: Made for this project. Files: `data/apollo.json`.
+- **[Space station and Hubble orbits (numbers in their page files)](https://celestrak.org/).** CelesTrak, 27 December 2026. Licence: Free to use with credit.
+- **Electron clouds.** Calculated for this project (local density approximation, non-relativistic). Licence: Made for this project. Files: `data/elements.json`.
+
+## Life
+
+- **[Human anatomy](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html).** BodyParts3D, © The Database Center for Life Science. Licence: CC BY 4.0. Changed here: simplified and recoloured; the lung outlines and spinal cord were added. Files: `data/body/*.json`.
+- **[The cell and its parts](https://openorganelle.janelia.org/).** HeLa cell jrc_hela-2, OpenOrganelle, Janelia Research Campus (Heinrich and others 2021, Xu and others 2021). Licence: CC BY 4.0. Changed here: simplified and recoloured; ribosomes, pores and inner folds drawn in. Files: `data/cell/*.json`.
+- **[Molecules](https://www.rcsb.org/).** Protein Data Bank entries 6QZP, 1KX5, 8H9S, 7R5J and 1A3N. Licence: CC0 1.0. Changed here: simplified and recoloured. Files: `data/cell/*.json`.
+- **[Neuron](https://neuromorpho.org/).** Tamás lab, through NeuroMorpho.Org. Licence: CC BY 4.0. Changed here: turned into a surface. Files: `data/cell/neuron.json`.
+- **[Tree of life](https://tree.opentreeoflife.org/about/licenses).** Open Tree of Life, synthesis 16.1. Dates are rounded from published estimates. Licence: CC0 1.0. Files: `data/life.json`.
+- **[Dinosaur finds](https://paleobiodb.org/).** Paleobiology Database, moved back in time with the PALEOMAP plate model. Licence: CC BY 4.0. Files: `data/dinos.json`.
+
+## History
+
+- **[Roman Empire to AD 200](https://github.com/AWMC/geodata).** Ancient World Mapping Center, by way of siriusbontea/roman-empire. Later borders were drawn for this project. Licence: ODbL 1.0. Changed here: packed into a picture, dates added. Files: `img/earth/rome.png`.
+- **[Roman roads](https://itiner-e.org/).** Itiner-e, de Soto, Pažout, Brughmans, Vahlstrup and others 2025. Licence: CC BY 4.0. Changed here: simplified. Files: `data/rome-roads.json`.
+- **[Borders on the Silk Road page](https://doi.org/10.1038/s41597-025-04516-9).** Cliopatria, Bennett and others 2025, Scientific Data 12, 247. Licence: CC BY 4.0. Changed here: chosen dates, packed into a picture. Files: `img/earth/silk.png`.
+- **World war maps.** Made for this project from dated captures and liberations, on province outlines from Natural Earth. Licence: Made for this project. Files: `data/ww1.json`, `data/ww2.json`.
+
+## Software
+
+- **[three.js r128](https://threejs.org/).** three.js authors. Licence: MIT. Files: `vendor/three.min.js`, `vendor/three-LICENSE.txt`.
+- **[Archivo typeface](https://github.com/Omnibus-Type/Archivo).** The Archivo Project Authors. Licence: SIL Open Font License 1.1. Files: `vendor/archivo*`.
+## Good to know
+
+- The Orion, dinosaur, spacecraft, Eiffel Tower and Statue of Liberty models were made for this project and are simplified. Dinosaur colours are guesses.
+- Planets are placed for today’s date. Moons other than ours are not.
+- Orbits round other stars have real sizes and shapes, but their tilt and where each planet sits on them are not known here.
+- Nebulae and other galaxies are illustrations. The warp of the Milky Way is approximate.
+- Clouds are thin near the poles, and low cloud is mostly missing.
+- Satellites slowly drift from their true places as their orbital numbers age.
+- Some town populations are several years old.

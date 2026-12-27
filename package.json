@@ -1,0 +1,17 @@
+{
+  "name": "encyclo3dia",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A 3D encyclopedia of everything, from an atom to the observable universe",
+  "license": "SEE LICENSE IN README.md",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node tools/build.mjs && node tools/serve.mjs",
+    "build": "node tools/build.mjs",
+    "check": "node tools/check.mjs",
+    "missing": "node tools/check.mjs --missing",
+    "test": "node tools/build.mjs && node tests/pages.mjs"
+  },
+  "devDependencies": { "playwright": "^1.50.0" }
+}

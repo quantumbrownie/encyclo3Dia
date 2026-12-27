@@ -1,0 +1,13 @@
+---
+name: Triangulum Galaxy
+kind: Spiral galaxy
+parent: local-group
+also: m33, messier 33
+facts:
+  Distance: About 2.7 million light-years
+scene:
+  size: 5.7e+20
+  model: "tri"
+  sky: [1.564,30.66,2730000]
+---
+The third-largest member of the Local Group, after Andromeda and the Milky Way.

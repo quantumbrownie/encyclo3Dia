@@ -1,0 +1,121 @@
+# How it works
+
+For the format of a page file, see [CONTRIBUTING.md](../CONTRIBUTING.md). Paths here are inside `site/`.
+
+The site is plain JavaScript with no framework. `index.html` loads the scripts in order, and each adds to the ones before it:
+
+- `models.js`: 3D shapes. Each is built 1 unit across and scaled to real size. Then `trips`, `globes`, `empires`, `life`, `body`, `cell`, `buildings`, `sstars` and `areas` add their own subjects.
+- `engine.js`: positions, camera flights and drawing. Knows nothing about particular subjects.
+- `streets.js`: city maps.
+- `app.js`: search, the article panel and buttons.
+
+Data files:
+
+- `data/entries.json`: all of `pages/`, put together by `tools/build.mjs`.
+- `data/countries.json`, `data/places.json`, `data/map.json`: countries, towns and the close-up map of Earth.
+- `data/stars.json`, `data/gaia.json`, `data/exoplanets.json`: bright stars, Gaia DR4 stars and the NASA exoplanet table. Systems become pages when searched for.
+
+`config.js` holds the address of the project on GitHub, which turns on "Suggest an edit".
+
+When the site runs as an artifact on claude.ai, `self.claude` exists and readers can ask Claude to write a missing page. Anywhere else, that feature and two links to other claude.ai pages stay hidden.
+
+## Scene settings
+
+These go under `scene:` in a page file. Required: `size` (metres) and `model`. Optional: `view` (frame width as a multiple of size). In the code, a page is called an entry.
+
+Give one kind of position:
+
+| Field | Meaning |
+|---|---|
+| `on: [body, lat, lon]` | On the surface of any round body |
+| `sky: [ra hours, dec degrees, light-years]` | Anything beyond the solar system |
+| `el: [...]` | Orbital elements around the Sun |
+| `orbit: [radius m, angle, inclination, eccentricity]` | Around its parent |
+| `gal: [x, y, z]` | Parsecs from the Sun: towards the galactic centre, longitude 90, north |
+| `exhibit: [x, y, z]` | Small things, in metres, set down wherever the reader is (Greenwich by default) |
+
+Use `model: "none"` for a pin with no shape, or `"body"` with `img` for a planet or moon.
+
+Black holes: use `model: "hole"`, with `size` as the horizon diameter, and `disc: 1` if gas is falling in. `inc` is the disc's angle to our line of sight in degrees (0 is face-on), `pa` its direction on the sky, and `jet` draws a jet. `eht: {beam, gain, spin, knots}` swaps the disc for the radio glow seen by the Event Horizon Telescope: blur in horizon radii, exposure, direction of flow, and position angles of bright knots. Elliptical galaxies use `model: "ellip"`.
+
+## Elements and orbitals
+
+`data/elements.json` holds all 118 elements. Each subshell has its occupancy, 75 radial quantiles in ångströms, its energy in eV and its radial nodes, from a self-consistent local-density calculation without relativity. `D.atom` in `models.js` scatters dots from those and the real spherical harmonics.
+
+## Exoplanet pictures
+
+`data/art.json` maps a NASA planet name to `[image, credit, licence, source page]`. The pictures are in `img/art/`. Always keep the credit.
+
+## Earth
+
+`HOME` in `models.js` shades the globe from plain longitude/latitude images in `img/earth/`: relief, city lights, sea temperature, sea ice and 24 cloud frames three hours apart. They are the Butterfly Travel Map's own files. To refresh the clouds, replace `c00.webp` to `c23.webp`, `HOME.KP` and the dates in `app.js`. Night is worked out live. Clouds and night fade away as you zoom in, where the drawn map in `drawPatch` takes over.
+
+Satellites use `craft: [epoch ms, inclination, node, eccentricity, perigee, mean anomaly, revs per day, drag term]` in place of a position. Copy fresh numbers from a two-line element set every few weeks.
+
+## Patterns that move
+
+`FLOWS` in `models.js` draws streamlines through a longitude/latitude field (red = eastward, green = northward, 128 = still, blue under 128 = land). An entry turns one on with `set: {jet: 1}`, and `set` can switch any other Earth layer on or off for that page. `note` is the small print. The same method would suit trade winds, monsoons or other currents.
+
+`data/plates.json` holds plate edges (`lines`: type, then longitude/latitude pairs), earthquakes (longitude, latitude, magnitude, depth in km), volcanoes and plate labels. `GEO` in `models.js` draws them. An ocean-current page can give its own `box` ([south, north, west, east]) and `marks` for a detailed close-up.
+
+## Earth long ago
+
+An entry with `time` (millions of years ago) shows the time slider and swaps the globe for a picture from `data/past/<n>.json` (nine ages to a file, as base64 WebP), one every 5 million years from 0 to 400. `data/past.json` has today's coastlines split by plate (`coast`), each plate's rotation every 10 million years (`q`, as x, y, z, w) and labels. `PAST` in `models.js` draws them.
+
+## Dinosaurs
+
+`data/dinos.json`: `dots` are Paleobiology Database body fossils identified to genus (no birds, age span up to 25 million years) as `[plate, lon, lat, oldest, youngest, group]`, with group 0 theropods, 1 sauropodomorphs, 2 ornithischians. `plate` indexes `q` in `data/past.json`, so rebuild both together. `genera` lists the sites of each animal that has its own entry. `D.dino` in `models.js` builds every animal from the entry's `dino` field.
+
+## Artemis II
+
+`data/artemis.json` comes from JPL Horizons (spacecraft -1024): hours after launch, position in km and velocity in km/s from Earth's centre, already turned to this scene's axes, thinned to 132 points and joined with Hermite curves (within about 5 km of the original). `MISSION` in `models.js` moves Orion, and while the page is open it also turns Earth and places the Moon and Sun for the chosen moment. `sync` puts them back on leaving.
+
+## World War II
+
+`data/ww2.json`: `rle` is a 1800 by 900 grid (0.2 degrees, from 90 N, 180 W) of 1939 territories, run-length coded against `ids`. `base` gives each territory's whole-country changes as `[days after 1 September 1939, side]`; sides are N neutral, A Allied, X Axis, S Soviet Union before June 1941, V Vichy France. `phases` are advances: `[territories, new side, only from this side, [lat, lon, day, ...]]`, with day -1 for places not reached. `WAR` in `models.js` blends those dates across the grid when the page opens. Entries with `battle: [first day, last day]` appear on the map while they happen.
+
+## Trips and sliders
+
+An entry with `ctl` uses the shared slider: `CTL[name]` in `trips.js` gives the range, the text for a moment, the Play speed and the view buttons. `CTL.trip` follows a spacecraft or comet from `data/<file>.json` (`craft`, `bodies` and `moons`: days since `epoch`, km and km/s, in this scene's axes). Earth stays at the centre of the scene; `TRIP.place` moves the Sun and planets around it and `TRIP.sync` puts them back. Entries with `mission` and `flight` are Earth-Moon flights drawn by `MISSION`. Apollo 11's path is integrated from NASA's recorded translunar injection state, not tracked.
+
+World War I (`data/ww1.json`) works the same way, counted in days after 28 June 1914.
+
+`globes.js` holds the ice age and human migration pages. `img/earth/ice_thick.png` and `ground_shift.png` are 6 by 6 sheets of frames, newest first, one every 2,500 years: ice thickness in metres is 4500 times the square of the value, and ground movement relative to the sea is (value x 255 - 110) x 3 m. `depth.png` is height + 170 m. `SITES`, `EARLY` and `ROUTES` hold the migration dates in thousands of years ago.
+
+## Small extras an entry can have
+
+`lift` aims the view above the ground by that share of the entry's size. `tip` turns the model without turning the camera. `deep: [r, g, b]` gives an underwater background and hides the map. `beast` builds a prehistoric animal from the same generator as the dinosaurs. A `CTL` entry whose `range()` is null has view buttons but no slider. After building, `merge` flattens meshes that share a material, so move whole models with `tip` and `o`, not their parts.
+
+## City street maps
+
+`streets.js` draws OpenStreetMap detail (ODbL; the credit in `sources.json` must stay) over the plain close-up map. `data/streets/index.json` lists each city as `[file, name, lat, lon, centres]`. `<file>.json` holds three nested squares, 160, 52 and 16 km across, plus names (`n`) and the building-level centres (`c`). Each square is `{y, x, h, q}` (middle, half-width in degrees of latitude, unit in metres) and packed outlines by kind: `w` water, `g` green, `u` homes, `k` other built-up land, `e` paved, `s` sand, `b` buildings, `H` `t` `m` `n` `p` roads from motorway to path, `r` rail, `a` runways, `~` rivers. The packing is described at the top of `streets.js`.
+
+## Empires and trade routes
+
+`empires.js` draws the Roman Empire, Silk Road and ocean trade pages. An entry with `realm` names a layer in `REALM`. `img/earth/rome.png` (640 by 400 squares of 0.1 degrees from 58 N, 12 W) and `silk.png` (648 by 288 squares of 0.25 degrees from 60 N, 12 W) are tall stacks of layers, one for each time a square changed hands: red holds the owner x 16 plus the high bits of (year + 600), green the low bits. An owner of 0 means outside the empires shown. `data/rome-roads.json` holds main and then secondary roads, as differences in hundredths of a degree, longitude first. `SILK` and `SHIP` list routes as `[from, to, kind, points, width]`. `cities`, `rivals` and `fights` are the labels, with their years.
+
+## Evolution of life
+
+`life.js` draws the dome from `data/life.json`; the row format is described at the top of `life.js`. Relationships come from the Open Tree of Life, with complex cells moved inside the Archaea. Dates are rounded from published estimates, or spaced evenly between dated branch points.
+
+## Random button
+
+`random` in `app.js` goes through every page in `data/entries.json` in a shuffled order before any page comes up again.
+
+## Human anatomy
+
+`body.js` draws `data/body/*.json`, simplified and recoloured from BodyParts3D, © The Database Center for Life Science, CC BY 4.0 (the credit in `sources.json` must stay). The file format is described at the top of `body.js`. `skin`, `muscle`, `blood`, `heartin`, `organ`, `lung`, `nerve` and `bone` share one frame and make up the Human page. The rest are single organs. The lung outlines and the spinal cord aren't in the source: the first is estimated from the airways and vessels, the second drawn to fit the spine.
+
+## Inside the cell
+`cell.js` draws every page marked `micro:1`. `within` names the page it sits inside, `layers` lists packs in `data/cell/` (same format as `data/body/`), and `at` is its real offset in metres. `CELL.scene` fades a sharper copy in as you close in, then fades its surroundings out. `ctl:'cell'` gives buttons that pick out one part; `ctl:'open'` gives a slice slider (`cut:[from,range,start]`, `cuty:1` slices from the top).
+Real data: the cell and its parts (HeLa cell jrc_hela-2, OpenOrganelle, Janelia, CC BY 4.0); molecules (Protein Data Bank 6QZP, 1KX5, 8H9S, 7R5J, 1A3N, CC0); neuron (Tamas lab, NeuroMorpho.Org). Drawn in: the folds inside the mitochondrion, the air sacs, pores as simple rings, ribosomes as balls, all colours. Facts in the text are not yet checked against sources.
+
+## Famous buildings
+`buildings.js` draws entries with `model:'build'` from `data/buildings/<id>.json` (format described at the top of the file). `blocks:1` adds the plain buildings around it (`b` in the same file), which rise as you come close. `turn` picks the side you first see it from (degrees; 0 looks north, 90 looks west). Each entry's position must match the model's own origin.
+Models: 3dmr.eu, user ysimonx, CC0. Surrounding outlines and heights: OpenStreetMap through Protomaps (ODbL). Missing heights use the local middle value, or less for small buildings. Ground is flat, so hills are missing. The Millau Viaduct stands on its deepest valley point. Six small street maps were added for landmarks outside the covered cities.
+
+## Stars around Sagittarius A*
+`sstars.js` draws every page with `ss` (`'all'`, or the star to follow) from `data/sstars.json`; the row format is at the top of the file. Orbits are fixed ellipses at 8,277 parsecs around 4.297 million Suns, so the slow turning that relativity adds (about 0.2 degrees a lap for S2, 2 degrees for S301) isn't drawn. `tools/data/s-stars/make.py` reads the published tables. Left out as disputed or unbound: S62, S4711, S4714, S4716, S111.
+
+## Outlines
+`areas.js` draws the edge of the chosen place from `data/areas/`; the format is at the top of the file. `tools/data/outlines/make.py` builds it: states, regions, ranges, seas and lakes from Natural Earth (public domain); cities, boroughs and suburbs from Overture Maps (ODbL), chosen by name and by a believable number of people per km². Inside the mapped cities, water is cut away so shores show. Where no city boundary fits, the built-up area is drawn and labelled as such. Suburbs are listed only around the mapped cities. Natural Earth's edges for deserts and ranges are approximate, and its state borders follow who controls the land; Crimea and Sevastopol are described as disputed.

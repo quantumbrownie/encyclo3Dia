@@ -1,0 +1,14 @@
+---
+name: Amazon rainforest
+kind: Rainforest, South America
+parent: earth
+also: amazon, amazon river
+facts:
+  Area: About 5.5 million km²
+scene:
+  size: 3400000
+  on: ["earth",-4.5,-62]
+  model: "none"
+  view: 1.4
+---
+The largest tropical rainforest, home to around a tenth of known species.

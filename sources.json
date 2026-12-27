@@ -1,0 +1,78 @@
+{
+ "about": "Everything in site/data, site/img and site/vendor, and where it came from. tools/build.mjs turns this into SOURCES.md and the credits on the site. tools/check.mjs fails if a file is missing from it.",
+ "sources": [
+  {"group":"Planets and moons","what":"Mars, Moon, Mercury and Neptune maps, Saturn’s rings","files":["img/mars.jpg","img/moon.jpg","img/mercury.jpg","img/neptune.jpg","img/rings.png"],"by":"Solar System Scope, from NASA data","licence":"CC BY 4.0","url":"https://www.solarsystemscope.com/textures/","changed":"colours, contrast and size"},
+  {"group":"Planets and moons","what":"Shape of the ground on the Moon","files":["img/moon_n.jpg"],"by":"NASA, LRO LOLA elevation model","licence":"Public domain","url":"https://pds-geosciences.wustl.edu/missions/lro/lola.htm","changed":"turned into a shading map"},
+  {"group":"Planets and moons","what":"Shape of the ground on Mars","files":["img/mars_n.jpg"],"by":"NASA, MGS MOLA elevation model","licence":"Public domain","url":"https://pds-geosciences.wustl.edu/missions/mgs/mola.html","changed":"turned into a shading map"},
+  {"group":"Planets and moons","what":"Ceres, Venus, Europa and Uranus maps","files":["img/ceres.jpg","img/venus.jpg","img/europa.jpg","img/uranus.jpg"],"by":"Oleg Pluton (Helleformer), via Stellarium","licence":"CC BY 4.0","url":"https://github.com/Stellarium/stellarium/tree/master/textures","changed":"size and brightness"},
+  {"group":"Planets and moons","what":"Pluto map","files":["img/pluto.jpg"],"by":"Kexitt, processed by Oleg Pluton, via Stellarium","licence":"CC BY 4.0","url":"https://github.com/Stellarium/stellarium/tree/master/textures","changed":"size and brightness"},
+  {"group":"Planets and moons","what":"Callisto map","files":["img/callisto.jpg"],"by":"John van Vliet, modified by RVS, via Stellarium","licence":"CC BY-SA","url":"https://github.com/Stellarium/stellarium/tree/master/textures","changed":"size and brightness"},
+  {"group":"Planets and moons","what":"Jupiter map","files":["img/jupiter.jpg"],"by":"© 2018 Askaniy Anpilogov, with NASA/JPL-Caltech/SSI/SwRI/MSSS/ASI/INAF/JIRAM/Björn Jónsson, via Celestia","licence":"CC BY 3.0","url":"https://github.com/CelestiaProject/CelestiaContent","changed":"size and brightness"},
+  {"group":"Planets and moons","what":"Saturn map","files":["img/saturn.jpg"],"by":"© 2019 Askaniy Anpilogov, with NASA/JPL-Caltech/Björn Jónsson, via Celestia","licence":"CC BY 3.0","url":"https://github.com/CelestiaProject/CelestiaContent","changed":"size and brightness"},
+  {"group":"Planets and moons","what":"Ganymede map","files":["img/ganymede.jpg"],"by":"© 2019 Askaniy Anpilogov, with NASA/JPL-Caltech/ASI/USGS, Björn Jónsson and SwRI/MSSS/Brian Swift, via Celestia","licence":"CC BY 3.0","url":"https://github.com/CelestiaProject/CelestiaContent","changed":"size and brightness"},
+  {"group":"Planets and moons","what":"Io map","files":["img/io.jpg"],"by":"ItzImcool (2024–2025) and AstroChara (2026), with NASA/JPL-Caltech/ASI/USGS, Gerald Eichstädt, Jason Perry and John Rogers, via Celestia","licence":"CC BY 4.0","url":"https://github.com/CelestiaProject/CelestiaContent","changed":"size and brightness"},
+  {"group":"Planets and moons","what":"Titan map","files":["img/titan.jpg"],"by":"Gordan Ugarković, Kevin M. Gill, ShadowDragon777 and AstroChara, via Celestia","licence":"CC BY 4.0","url":"https://github.com/CelestiaProject/CelestiaContent","changed":"size and brightness"},
+
+  {"group":"Earth","what":"Satellite colours","files":["img/earth.jpg"],"by":"NASA Blue Marble","licence":"Public domain","url":"https://visibleearth.nasa.gov/collection/1484/blue-marble"},
+  {"group":"Earth","what":"Relief and sea depth","files":["img/earth/relief.jpg","img/earth_bump.jpg","img/earth/land.png"],"by":"NOAA ETOPO1, with Natural Earth ice and lakes. Styled after Ehmel & Müller’s Butterfly World Map, for the Butterfly Travel Map","licence":"Public domain","url":"https://www.ncei.noaa.gov/products/etopo-global-relief-model"},
+  {"group":"Earth","what":"City lights","files":["img/earth/lights.jpg"],"by":"NASA Black Marble (VIIRS), via NASA GIBS","licence":"Public domain","url":"https://earthdata.nasa.gov/gibs"},
+  {"group":"Earth","what":"Clouds, 16 to 19 December 2026","files":["img/earth/c*.webp"],"by":"NOAA GMGSI infrared mosaics","licence":"Public domain","url":"https://registry.opendata.aws/noaa-gmgsi/"},
+  {"group":"Earth","what":"Sea temperature and sea ice, 19 December 2026","files":["img/earth/sst.png","img/earth/ice.png"],"by":"NOAA OISST","licence":"Public domain","url":"https://www.ncei.noaa.gov/products/optimum-interpolation-sst"},
+  {"group":"Earth","what":"Jet streams and surface winds","files":["img/earth/jet.png","img/earth/wind_*.png"],"by":"NOAA GFS wind analyses, 2026","licence":"Public domain","url":"https://registry.opendata.aws/noaa-gfs-bdp-pds/"},
+  {"group":"Earth","what":"Ocean currents, 19 December 2026","files":["img/earth/currents.png"],"by":"Worked out from NOAA RTOFS sea-surface height","licence":"Public domain","url":"https://registry.opendata.aws/noaa-rtofs/"},
+  {"group":"Earth","what":"Plate motion","files":["img/earth/drift.png"],"by":"Worked out here from the NNR-MORVEL56 rotation poles (Argus and others, 2011)","licence":"Made for this project","url":"https://doi.org/10.1029/2011GC003751"},
+  {"group":"Earth","what":"Aurora strength (a number in the code)","files":[],"by":"Kp index, GFZ Potsdam","licence":"CC BY 4.0","url":"https://kp.gfz.de/"},
+  {"group":"Earth","what":"Plate edges","files":["data/plates.json"],"by":"Bird (2003), PB2002, digitised by Hugo Ahlenius","licence":"ODC-BY 1.0","url":"https://github.com/fraxen/tectonicplates"},
+  {"group":"Earth","what":"Earthquakes of magnitude 6.3 and up, 1976 to 26 December 2026","files":["data/plates.json"],"by":"USGS","licence":"Public domain","url":"https://earthquake.usgs.gov/earthquakes/search/"},
+  {"group":"Earth","what":"Volcano positions","files":["data/plates.json"],"by":"Global Volcanism Program, Volcanoes of the World, Smithsonian Institution","licence":"Smithsonian terms of use","url":"https://volcano.si.edu/gvp_termsofuse.cfm","caution":"The Smithsonian’s general terms invite personal, educational and non-commercial use. Only positions are used here. Ask them before using this part commercially."},
+  {"group":"Earth","what":"Ancient Earth: maps, coastlines and plate positions","files":["data/past.json","data/past/*.json"],"by":"PALEOMAP PaleoDEMs (Scotese and Wright, 2018) and plate model (Scotese, 2016)","licence":"CC BY 4.0","url":"https://zenodo.org/records/5460860","changed":"recoloured"},
+  {"group":"Earth","what":"Ice sheets, ground movement and sea level","files":["img/earth/ice_thick.png","img/earth/ground_shift.png"],"by":"PaleoMIST 1.0, Gowan and others, 2021","licence":"CC BY 4.0","url":"https://doi.org/10.1038/s41467-021-21469-w","changed":"packed into pictures"},
+  {"group":"Earth","what":"Sea floor for the ice age page","files":["img/earth/depth.png"],"by":"Terrain Tiles on AWS, from ETOPO1 and other public data","licence":"Public domain, with credit","url":"https://github.com/tilezen/joerd/blob/master/docs/attribution.md"},
+
+  {"group":"Places","what":"Close-up map: coastlines, borders, rivers, lakes and urban areas","files":["data/map.json"],"by":"Natural Earth","licence":"Public domain","url":"https://www.naturalearthdata.com/"},
+  {"group":"Places","what":"Towns and populations","files":["data/places.json"],"by":"GeoNames","licence":"CC BY 4.0","url":"https://www.geonames.org/","changed":"shortened"},
+  {"group":"Places","what":"Country facts","files":["data/countries.json"],"by":"mledoze/countries","licence":"ODbL 1.0","url":"https://github.com/mledoze/countries","changed":"shortened, joined with Natural Earth outlines"},
+  {"group":"Places","what":"City street maps","files":["data/streets/*.json"],"by":"© OpenStreetMap contributors, through Protomaps","licence":"ODbL 1.0","url":"https://www.openstreetmap.org/copyright","changed":"simplified"},
+  {"group":"Places","what":"Outlines of states, regions, seas and lakes","files":["data/areas/*.json"],"by":"Natural Earth","licence":"Public domain","url":"https://www.naturalearthdata.com/"},
+  {"group":"Places","what":"Outlines of cities, boroughs and suburbs","files":["data/areas/*.json"],"by":"© OpenStreetMap contributors, Overture Maps Foundation","licence":"ODbL 1.0","url":"https://docs.overturemaps.org/attribution/","changed":"simplified"},
+
+  {"group":"Buildings","what":"Models of famous buildings","files":["data/buildings/*.json"],"by":"ysimonx, from the 3D Model Repository. The Eiffel Tower and Statue of Liberty were made for this project","licence":"CC0 1.0","url":"https://3dmr.eu/","changed":"smaller textures"},
+  {"group":"Buildings","what":"Plain buildings around them","files":["data/buildings/*.json"],"by":"© OpenStreetMap contributors, through Protomaps","licence":"ODbL 1.0","url":"https://www.openstreetmap.org/copyright","changed":"simplified, some heights estimated"},
+
+  {"group":"Space","what":"Milky Way map","files":["img/galaxy.jpg"],"by":"ESA/Gaia/DPAC, Stefan Payne-Wardenaar","licence":"CC BY-SA 3.0 IGO","url":"https://www.esa.int/ESA_Multimedia/Images/2025/01/The_best_Milky_Way_map_by_Gaia","changed":"brightened, sharpened, Sagittarius dwarf removed"},
+  {"group":"Space","what":"Sky background","files":["img/gaiasky.jpg"],"by":"ESA/Gaia/DPAC, Sandro Moreira and André Moitinho, Gaia DR4","licence":"CC BY-SA 3.0 IGO","url":"https://www.cosmos.esa.int/web/gaia","changed":"contrast raised"},
+  {"group":"Space","what":"Hot stars, Cepheids and black holes","files":["data/gaia.json"],"by":"ESA/Gaia/DPAC, Gaia DR4. Cepheid distances worked out here from their periods","licence":"CC BY-SA 3.0 IGO","url":"https://www.cosmos.esa.int/web/gaia-users/license"},
+  {"group":"Space","what":"Bright stars","files":["data/stars.json"],"by":"HYG database, David Nash","licence":"CC BY-SA 4.0","url":"https://www.astronexus.com/hyg","changed":"shortened"},
+  {"group":"Space","what":"Exoplanets, 26 December 2026","files":["data/exoplanets.json"],"by":"NASA Exoplanet Archive","licence":"Free to use with credit","url":"https://exoplanetarchive.ipac.caltech.edu/"},
+  {"group":"Space","what":"Artist’s impressions of exoplanets and black holes","files":["img/art/*","data/art.json"],"by":"NASA, ESA, ESO and others. Each picture’s maker, licence and page are listed in data/art.json and shown under it","licence":"Public domain, CC BY 4.0 or free to use with credit","url":"https://commons.wikimedia.org/","changed":"smaller"},
+  {"group":"Space","what":"Stars around Sagittarius A*","files":["data/sstars.json"],"by":"Orbits published by Gillessen and others 2017 (ApJ 837, 30), GRAVITY Collaboration 2022 (A&A 657, L12) and Abd El Dayem and others 2026 (arXiv 2607.12664, first of two possible orientations)","licence":"Published measurements, credited","url":"https://doi.org/10.3847/1538-4357/aa5c41"},
+  {"group":"Space","what":"Paths of Voyager, Halley’s Comet, Webb and Artemis II, and planet positions","files":["data/voyager-1.json","data/voyager-2.json","data/halley.json","data/webb.json","data/artemis.json"],"by":"JPL Horizons","licence":"Public domain","url":"https://ssd.jpl.nasa.gov/horizons/"},
+  {"group":"Space","what":"Path of Apollo 11","files":["data/apollo.json"],"by":"Worked out here from NASA’s recorded departure from Earth orbit. It is not tracking data","licence":"Made for this project"},
+  {"group":"Space","what":"Space station and Hubble orbits (numbers in their page files)","files":[],"by":"CelesTrak, 27 December 2026","licence":"Free to use with credit","url":"https://celestrak.org/"},
+  {"group":"Space","what":"Electron clouds","files":["data/elements.json"],"by":"Calculated for this project (local density approximation, non-relativistic)","licence":"Made for this project"},
+
+  {"group":"Life","what":"Human anatomy","files":["data/body/*.json"],"by":"BodyParts3D, © The Database Center for Life Science","licence":"CC BY 4.0","url":"https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html","changed":"simplified and recoloured; the lung outlines and spinal cord were added"},
+  {"group":"Life","what":"The cell and its parts","files":["data/cell/*.json"],"by":"HeLa cell jrc_hela-2, OpenOrganelle, Janelia Research Campus (Heinrich and others 2021, Xu and others 2021)","licence":"CC BY 4.0","url":"https://openorganelle.janelia.org/","changed":"simplified and recoloured; ribosomes, pores and inner folds drawn in"},
+  {"group":"Life","what":"Molecules","files":["data/cell/*.json"],"by":"Protein Data Bank entries 6QZP, 1KX5, 8H9S, 7R5J and 1A3N","licence":"CC0 1.0","url":"https://www.rcsb.org/","changed":"simplified and recoloured"},
+  {"group":"Life","what":"Neuron","files":["data/cell/neuron.json"],"by":"Tamás lab, through NeuroMorpho.Org","licence":"CC BY 4.0","url":"https://neuromorpho.org/","changed":"turned into a surface"},
+  {"group":"Life","what":"Tree of life","files":["data/life.json"],"by":"Open Tree of Life, synthesis 16.1. Dates are rounded from published estimates","licence":"CC0 1.0","url":"https://tree.opentreeoflife.org/about/licenses"},
+  {"group":"Life","what":"Dinosaur finds","files":["data/dinos.json"],"by":"Paleobiology Database, moved back in time with the PALEOMAP plate model","licence":"CC BY 4.0","url":"https://paleobiodb.org/"},
+
+  {"group":"History","what":"Roman Empire to AD 200","files":["img/earth/rome.png"],"by":"Ancient World Mapping Center, by way of siriusbontea/roman-empire. Later borders were drawn for this project","licence":"ODbL 1.0","url":"https://github.com/AWMC/geodata","changed":"packed into a picture, dates added"},
+  {"group":"History","what":"Roman roads","files":["data/rome-roads.json"],"by":"Itiner-e, de Soto, Pažout, Brughmans, Vahlstrup and others 2025","licence":"CC BY 4.0","url":"https://itiner-e.org/","changed":"simplified"},
+  {"group":"History","what":"Borders on the Silk Road page","files":["img/earth/silk.png"],"by":"Cliopatria, Bennett and others 2025, Scientific Data 12, 247","licence":"CC BY 4.0","url":"https://doi.org/10.1038/s41597-025-04516-9","changed":"chosen dates, packed into a picture"},
+  {"group":"History","what":"World war maps","files":["data/ww1.json","data/ww2.json"],"by":"Made for this project from dated captures and liberations, on province outlines from Natural Earth","licence":"Made for this project"},
+
+  {"group":"Software","what":"three.js r128","files":["vendor/three.min.js","vendor/three-LICENSE.txt"],"by":"three.js authors","licence":"MIT","url":"https://threejs.org/"},
+  {"group":"Software","what":"Archivo typeface","files":["vendor/archivo*"],"by":"The Archivo Project Authors","licence":"SIL Open Font License 1.1","url":"https://github.com/Omnibus-Type/Archivo"}
+ ],
+ "notes": [
+  "The Orion, dinosaur, spacecraft, Eiffel Tower and Statue of Liberty models were made for this project and are simplified. Dinosaur colours are guesses.",
+  "Planets are placed for today’s date. Moons other than ours are not.",
+  "Orbits round other stars have real sizes and shapes, but their tilt and where each planet sits on them are not known here.",
+  "Nebulae and other galaxies are illustrations. The warp of the Milky Way is approximate.",
+  "Clouds are thin near the poles, and low cloud is mostly missing.",
+  "Satellites slowly drift from their true places as their orbital numbers age.",
+  "Some town populations are several years old."
+ ]
+}

@@ -1,0 +1,22 @@
+# Scripts that made the data files
+
+These are the scripts that turned downloaded data into the files in `site/data` and `site/img`. You don't need them to run or edit the encyclopedia. They're here so anyone can see how the data was made, and rebuild it.
+
+They are working notes, not a finished tool. They were written one at a time, expect their downloads in the folder they run from, and have not been re-run since they were moved here. Paths starting with `work/` mean "wherever you keep the downloads". `sources.json` says where each download came from.
+
+| Folder | Makes |
+|---|---|
+| `space` | Milky Way and sky pictures, `gaia.json`, `exoplanets.json`, `stars.json`, places and countries |
+| `planets` | Planet and moon maps, shading maps and Saturn's rings |
+| `atoms` | `elements.json`, from a density calculation for each element |
+| `earth` | Jet streams, winds, plates, earthquakes, volcanoes, ice age |
+| `ancient-earth` | `past.json` and `past/` |
+| `streets` | City street maps |
+| `outlines` | Outlines of places |
+| `buildings` | Famous buildings and the plain ones around them |
+| `s-stars` | Stars around Sagittarius A* |
+| `trips` | Spacecraft and comet paths |
+| `rome`, `silk-road`, `world-wars` | History maps |
+| `tree-of-life`, `body`, `cell` | Life |
+
+Most need Python 3 with numpy, scipy, Pillow, OpenCV and shapely. A few also use netCDF4, scikit-image, h5py or pyarrow.

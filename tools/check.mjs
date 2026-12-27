@@ -1,0 +1,47 @@
+// Checks every page and source before a change goes in. Run: node tools/check.mjs
+import fs from 'fs';
+import path from 'path';
+import { at, parse } from './pages.mjs';
+
+const bad = [], say = (f, why) => bad.push(`${f}: ${why}`);
+const pages = [];
+for (const f of fs.readdirSync(at('pages')).sort()) {
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*\.md$/.test(f)) { say('pages/' + f, 'use lowercase letters, digits and single dashes, ending in .md'); continue; }
+  try { pages.push(parse(fs.readFileSync(at('pages', f), 'utf8'), f)); } catch (x) { bad.push(x.message); }
+}
+const by = new Map(pages.map(e => [e.id, e]));
+const num = (v, a, b) => typeof v === 'number' && Number.isFinite(v) && v >= a && v <= b;
+const code = ['models', 'trips', 'globes', 'empires', 'life', 'body', 'cell', 'buildings', 'sstars', 'engine'].map(f => fs.readFileSync(at(`site/${f}.js`), 'utf8')).join('\n');
+const drawn = m => new RegExp(`\\bD\\.${m}\\s*=|[{,\\n]\\s*${m}\\s*[(:]`).test(code);
+const names = new Map();
+for (const e of pages) {
+  const f = `pages/${e.id}.md`;
+  for (const k of ['name', 'kind', 'text', 'model']) if (typeof e[k] !== 'string' || !e[k]) say(f, `"${k}" is missing`);
+  if (/^\w+$/.test(e.model || '') && !drawn(e.model)) say(f, `there is no 3D model called "${e.model}"`);
+  if (!num(e.size, 1e-20, 1e28)) say(f, '"size" must be a number of metres');
+  if (e.id !== 'universe') {
+    if (!by.has(e.parent)) say(f, `its parent "${e.parent}" has no page`);
+    else for (let p = e, n = 0; p && p.parent; p = by.get(p.parent)) if (++n > 40) { say(f, 'its parents go round in a circle'); break; }
+  }
+  if (e.on && (!by.has(e.on[0]) || !num(e.on[1], -90, 90) || !num(e.on[2], -180, 180))) say(f, '"on" must be ["world", latitude, longitude]');
+  if (e.sky && (!num(e.sky[0], 0, 24) || !num(e.sky[1], -90, 90) || !num(e.sky[2], 0, 1e11))) say(f, '"sky" must be [hours 0 to 24, degrees -90 to 90, light-years]');
+  if (/<|&[a-z]+;/i.test(e.text + (e.note || '') + Object.values(e.facts).join())) say(f, 'write plain words, without HTML');
+  if ((e.text || '').length > 900) say(f, `the text is ${e.text.length} characters long; keep it under 900`);
+  if (!e.noindex) { const k = e.name.toLowerCase(); if (names.has(k)) say(f, `pages/${names.get(k)}.md has the same name`); names.set(k, e.id); }
+  if (e.model === 'build' && !fs.existsSync(at(`site/data/buildings/${e.id}.json`))) say(f, `site/data/buildings/${e.id}.json is missing`);
+  if (e.img && !fs.existsSync(at(`site/img/${e.img}.jpg`))) say(f, `site/img/${e.img}.jpg is missing`);
+}
+
+// every data file needs a source
+const S = JSON.parse(fs.readFileSync(at('sources.json'), 'utf8'));
+const made = ['data/entries.json', 'data/credits.json'];
+const files = ['data', 'img', 'vendor'].flatMap(d => fs.readdirSync(at('site', d), { recursive: true }).map(f => path.join(d, String(f)).split(path.sep).join('/'))).filter(f => fs.statSync(at('site', f)).isFile() && !made.includes(f));
+const pats = S.sources.flatMap(s => s.files).map(p => [p, new RegExp('^' + p.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*') + '$')]);
+for (const f of files) if (!pats.some(([, r]) => r.test(f)) && f !== 'vendor/archivo.css') say('site/' + f, 'no source or licence is listed in sources.json');
+for (const [p, r] of pats) if (!files.some(f => r.test(f))) say('sources.json', `"${p}" matches no file`);
+for (const s of S.sources) for (const k of ['group', 'what', 'by', 'licence']) if (!s[k]) say('sources.json', `"${s.what || '?'}" has no ${k}`);
+
+const without = pages.filter(e => !e.sources).length;
+if (bad.length) { console.error(bad.join('\n') + `\n\n${bad.length} problem${bad.length > 1 ? 's' : ''} found.`); process.exit(1); }
+console.log(`${pages.length} pages and ${files.length} data files are fine. ${without} pages still need sources.`);
+if (process.argv.includes('--missing')) console.log(pages.filter(e => !e.sources).map(e => '  ' + e.id).join('\n'));

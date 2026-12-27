@@ -1,0 +1,14 @@
+---
+name: Coronavirus
+kind: Virus
+parent: earth
+also: virus, covid, sars-cov-2
+facts:
+  Across: About 100 nm
+scene:
+  size: 1e-7
+  exhibit: [5e-8,6.3e-8,0]
+  model: "virus"
+  at: [5e-8,6.3e-8,0]
+---
+Smaller than a wavelength of visible light, so ordinary light microscopes cannot resolve it.
