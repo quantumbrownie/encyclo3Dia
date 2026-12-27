@@ -23,6 +23,7 @@ If you reuse something from this list, follow its licence and credit its makers.
 ## Earth
 
 - **[Satellite colours](https://visibleearth.nasa.gov/collection/1484/blue-marble).** NASA Blue Marble. Licence: Public domain. Files: `img/earth.jpg`.
+- **[Colours of the land, 2021](https://registry.opendata.aws/esa-worldcover-vito-composites/).** © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Licence: CC BY 4.0. Changed here: size and brightness, and coasts filled outwards. Files: `img/earth/land_colour.jpg`.
 - **[Relief and sea depth](https://www.ncei.noaa.gov/products/etopo-global-relief-model).** NOAA ETOPO1, with Natural Earth ice and lakes. Styled after Ehmel & Müller’s Butterfly World Map, for the Butterfly Travel Map. Licence: Public domain. Files: `img/earth/relief.jpg`, `img/earth_bump.jpg`, `img/earth/land.png`.
 - **[City lights](https://earthdata.nasa.gov/gibs).** NASA Black Marble (VIIRS), via NASA GIBS. Licence: Public domain. Files: `img/earth/lights.jpg`.
 - **[Clouds, 16 to 19 December 2026](https://registry.opendata.aws/noaa-gmgsi/).** NOAA GMGSI infrared mosaics. Licence: Public domain. Files: `img/earth/c*.webp`.
