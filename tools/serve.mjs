@@ -4,7 +4,7 @@ import fs from 'fs';
 import path from 'path';
 import { at } from './pages.mjs';
 
-const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript', css: 'text/css', json: 'application/json', jpg: 'image/jpeg', png: 'image/png', webp: 'image/webp', woff2: 'font/woff2', txt: 'text/plain' };
+const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript', css: 'text/css', json: 'application/json', jpg: 'image/jpeg', png: 'image/png', webp: 'image/webp', woff2: 'font/woff2', svg: 'image/svg+xml', txt: 'text/plain' };
 const root = at('site');
 export const serve = (port, base = '/') => new Promise(ok => {
   const s = http.createServer((q, r) => {

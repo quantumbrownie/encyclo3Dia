@@ -84,6 +84,7 @@ If you reuse something from this list, follow its licence and credit its makers.
 
 ## Software
 
+- **Logo and icon.** Drawn for this project, with letters from the Archivo typeface. Licence: Made for this project. Files: `img/logo.svg`, `img/icon.svg`, `img/icon-180.png`.
 - **[three.js r128](https://threejs.org/).** three.js authors. Licence: MIT. Files: `vendor/three.min.js`, `vendor/three-LICENSE.txt`.
 - **[Archivo typeface](https://github.com/Omnibus-Type/Archivo).** The Archivo Project Authors. Licence: SIL Open Font License 1.1. Files: `vendor/archivo*`.
 ## Good to know
