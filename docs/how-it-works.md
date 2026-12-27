@@ -4,7 +4,8 @@ For the format of a page file, see [CONTRIBUTING.md](../CONTRIBUTING.md). Paths 
 
 The site is plain JavaScript with no framework. `index.html` loads the scripts in order, and each adds to the ones before it:
 
-- `models.js`: 3D shapes. Each is built 1 unit across and scaled to real size. Then `trips`, `globes`, `empires`, `life`, `body`, `cell`, `buildings`, `sstars`, `constellations` and `areas` add their own subjects.
+- `models.js`: 3D shapes. Each is built 1 unit across and scaled to real size. Then `trips`, `globes`, `empires`, `life`, `body`, `cell`, `plant`, `buildings`, `sstars`, `fusion`, `constellations` and `areas` add their own subjects.
+- `sections.js`: the parts of a page that change the view as you read.
 - `engine.js`: positions, camera flights and drawing. Knows nothing about particular subjects.
 - `streets.js`: city maps.
 - `app.js`: search, the article panel and buttons.
@@ -50,7 +51,19 @@ Black holes: use `model: "hole"`, with `size` as the horizon diameter, and `disc
 
 `HOME` in `models.js` shades the globe from plain longitude/latitude images in `img/earth/`: relief, city lights, sea temperature, sea ice and 24 cloud frames three hours apart. They are the Butterfly Travel Map's own files. To refresh the clouds, replace `c00.webp` to `c23.webp`, `HOME.KP` and the dates in `app.js`. Night is worked out live. Clouds and night fade away as you zoom in, where the drawn map in `drawPatch` takes over.
 
+`land_colour.jpg` gives the land its real colours: the middle value of a year of Sentinel-2 satellite pictures (2021), so clouds and passing snow mostly drop out. Every place is brightened by the same amount, so deserts and forests can be compared. Thin haze left over rainforest is estimated from how blue the leaves look, and taken off. The colours run on past the coasts, and the shader uses them only where `relief.jpg` isn't sea or lake blue. Antarctica keeps the relief colours, because the satellite pictures stop at 60° S. `drawPatch` tints the close-up map with the same picture, fading out near the ground. Pages that colour in the land themselves (wars, empires, ice age and migration) keep the plain dark relief: see `plain` in `engine.js`. `tools/data/land-colour/` makes the picture.
+
 Satellites use `craft: [epoch ms, inclination, node, eccentricity, perigee, mean anomaly, revs per day, drag term]` in place of a position. Copy fresh numbers from a two-line element set every few weeks.
+
+## Sections
+
+`sections.js` draws the `## Title | show` parts of a page, and works for any page with `model: "body"`. Reading down to a section, or pressing its heading, turns on what it shows:
+
+- `inside` cuts the world open. It needs `inside: [["Inner core", 1221, "#ffe9a6"], ...]` in the scene settings: each layer's name, outer radius in km and colour, from the centre out. The layer with the same name as the section is lit up.
+- `gases` draws a pie chart, and marks 100 km above the ground in the view. It needs `gases: [["Nitrogen", 78.08], ...]`, adding up to 100. `GAS` in `sections.js` gives each gas the same colour on every page.
+- Any key of `LAYERS` in `app.js`, such as `ocean`, turns that layer on for as long as the section is being read.
+
+The slice is taken out with clipping planes, so a planet's own shader has to include three.js's clipping code, as `homeMat` does. `rim` doesn't yet, so check the glow around Mars or Titan before giving them an `inside`.
 
 ## Patterns that move
 
@@ -110,12 +123,17 @@ World War I (`data/ww1.json`) works the same way, counted in days after 28 June 
 `cell.js` draws every page marked `micro:1`. `within` names the page it sits inside, `layers` lists packs in `data/cell/` (same format as `data/body/`), and `at` is its real offset in metres. `CELL.scene` fades a sharper copy in as you close in, then fades its surroundings out. `ctl:'cell'` gives buttons that pick out one part; `ctl:'open'` gives a slice slider (`cut:[from,range,start]`, `cuty:1` slices from the top).
 Real data: the cell and its parts (HeLa cell jrc_hela-2, OpenOrganelle, Janelia, CC BY 4.0); molecules (Protein Data Bank 6QZP, 1KX5, 8H9S, 7R5J, 1A3N, CC0); neuron (Tamas lab, NeuroMorpho.Org). Drawn in: the folds inside the mitochondrion, the air sacs, pores as simple rings, ribosomes as balls, all colours. Facts in the text are not yet checked against sources.
 
+`plant.js` draws the plant cell. It has no data files: `MADE['plant/<layer>']` builds each layer in code, in micrometres, and `BODY.need` uses it in place of a download. `PLANT.plan` puts every part in place the same way each time, and `PLANT.PARTS` holds the buttons and what they say. The size (a capsule about 60 by 47 µm), about 100 chloroplasts and their volume (93 µm³) come from the sources on the page. The vacuole fills about 73% of the model, against 79% measured in spinach. The wall is drawn 1 µm thick (really about 0.15 µm), with about 220 mitochondria; positions, colours and the shapes of the small parts are illustrative.
+
 ## Famous buildings
 `buildings.js` draws entries with `model:'build'` from `data/buildings/<id>.json` (format described at the top of the file). `blocks:1` adds the plain buildings around it (`b` in the same file), which rise as you come close. `turn` picks the side you first see it from (degrees; 0 looks north, 90 looks west). Each entry's position must match the model's own origin.
 Models: 3dmr.eu, user ysimonx, CC0. Surrounding outlines and heights: OpenStreetMap through Protomaps (ODbL). Missing heights use the local middle value, or less for small buildings. Ground is flat, so hills are missing. The Millau Viaduct stands on its deepest valley point. Six small street maps were added for landmarks outside the covered cities.
 
 ## Stars around Sagittarius A*
 `sstars.js` draws every page with `ss` (`'all'`, or the star to follow) from `data/sstars.json`; the row format is at the top of the file. Orbits are fixed ellipses at 8,277 parsecs around 4.297 million Suns, so the slow turning that relativity adds (about 0.2 degrees a lap for S2, 2 degrees for S301) isn't drawn. `tools/data/s-stars/make.py` reads the published tables. Left out as disputed or unbound: S62, S4711, S4714, S4716, S111.
+
+## Nuclear fusion
+`fusion.js` draws the page with `fuse`: the Sun cut open, and one reaction at its centre at true scale. `FUSE.nucleons` gives the place of each proton and neutron for a slider position from 0 to 3. Moving the slider flies down to the reaction, and the view buttons change the page's own `L`, so "Reset" returns to the view last chosen. While the page is open the ordinary Sun is hidden. The zones end at 25% and 70% of the way to the surface. Colours, paths and timing are illustrative. The specks between the two scales are only there to show movement, but the crowd of nuclei near 10 pm has the real average spacing for 150 g/cm³.
 
 ## Constellations
 `constellations.js` draws `data/constellations.json`; the row format is at the top of `tools/data/constellations/make.py`. An entry with `con` is one constellation (its three-letter code) or the whole sky (`"all"`). `sky` is the middle of the figure at half the distance of its farthest star, and `wide` its half-width in degrees. All 88 have a page: those without a file in `pages/` are written from the star data by `FIG.entry`.

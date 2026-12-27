@@ -11,6 +11,7 @@ They are working notes, not a finished tool. They were written one at a time, ex
 | `atoms` | `elements.json`, from a density calculation for each element |
 | `earth` | Jet streams, winds, plates, earthquakes, volcanoes, ice age |
 | `ancient-earth` | `past.json` and `past/` |
+| `land-colour` | Colours of the land on the globe |
 | `streets` | City street maps |
 | `outlines` | Outlines of places |
 | `buildings` | Famous buildings and the plain ones around them |

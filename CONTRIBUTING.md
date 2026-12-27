@@ -42,6 +42,18 @@ A wedge-shaped tower on a triangular block, named after the clothes irons of its
 
 The article goes after the second line of dashes. `scene` values are JSON, so words there need double quotes.
 
+## Add a section
+
+A longer page can have sections after its first few sentences. Each starts with `## Title`:
+
+```
+## Mantle | inside
+
+Two or three sentences about the mantle.
+```
+
+The part after the bar is optional. It changes the 3D view while someone is reading that section. [docs/how-it-works.md](docs/how-it-works.md#sections) lists the choices.
+
 ## Add a page
 
 Copy a similar page, and name the new file after its subject: `lake-baikal.md`. Lowercase letters, digits and dashes only. A place on Earth needs `parent: earth`, a `size`, `on: ["earth", latitude, longitude]` and `model: "none"`.
