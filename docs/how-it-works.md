@@ -4,7 +4,7 @@ For the format of a page file, see [CONTRIBUTING.md](../CONTRIBUTING.md). Paths 
 
 The site is plain JavaScript with no framework. `index.html` loads the scripts in order, and each adds to the ones before it:
 
-- `models.js`: 3D shapes. Each is built 1 unit across and scaled to real size. Then `trips`, `globes`, `empires`, `life`, `body`, `cell`, `buildings`, `sstars` and `areas` add their own subjects.
+- `models.js`: 3D shapes. Each is built 1 unit across and scaled to real size. Then `trips`, `globes`, `empires`, `life`, `body`, `cell`, `plant`, `buildings`, `sstars` and `areas` add their own subjects.
 - `engine.js`: positions, camera flights and drawing. Knows nothing about particular subjects.
 - `streets.js`: city maps.
 - `app.js`: search, the article panel and buttons.
@@ -109,6 +109,8 @@ World War I (`data/ww1.json`) works the same way, counted in days after 28 June 
 ## Inside the cell
 `cell.js` draws every page marked `micro:1`. `within` names the page it sits inside, `layers` lists packs in `data/cell/` (same format as `data/body/`), and `at` is its real offset in metres. `CELL.scene` fades a sharper copy in as you close in, then fades its surroundings out. `ctl:'cell'` gives buttons that pick out one part; `ctl:'open'` gives a slice slider (`cut:[from,range,start]`, `cuty:1` slices from the top).
 Real data: the cell and its parts (HeLa cell jrc_hela-2, OpenOrganelle, Janelia, CC BY 4.0); molecules (Protein Data Bank 6QZP, 1KX5, 8H9S, 7R5J, 1A3N, CC0); neuron (Tamas lab, NeuroMorpho.Org). Drawn in: the folds inside the mitochondrion, the air sacs, pores as simple rings, ribosomes as balls, all colours. Facts in the text are not yet checked against sources.
+
+`plant.js` draws the plant cell. It has no data files: `MADE['plant/<layer>']` builds each layer in code, in micrometres, and `BODY.need` uses it in place of a download. `PLANT.plan` puts every part in place the same way each time, and `PLANT.PARTS` holds the buttons and what they say. The size (a capsule about 60 by 47 µm), about 100 chloroplasts and their volume (93 µm³) come from the sources on the page. The vacuole fills about 73% of the model, against 79% measured in spinach. The wall is drawn 1 µm thick (really about 0.15 µm), with about 220 mitochondria; positions, colours and the shapes of the small parts are illustrative.
 
 ## Famous buildings
 `buildings.js` draws entries with `model:'build'` from `data/buildings/<id>.json` (format described at the top of the file). `blocks:1` adds the plain buildings around it (`b` in the same file), which rise as you come close. `turn` picks the side you first see it from (degrees; 0 looks north, 90 looks west). Each entry's position must match the model's own origin.
