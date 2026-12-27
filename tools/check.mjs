@@ -11,8 +11,9 @@ for (const f of fs.readdirSync(at('pages')).sort()) {
 }
 const by = new Map(pages.map(e => [e.id, e]));
 const num = (v, a, b) => typeof v === 'number' && Number.isFinite(v) && v >= a && v <= b;
-const code = ['models', 'trips', 'globes', 'empires', 'life', 'body', 'cell', 'buildings', 'sstars', 'fusion', 'engine'].map(f => fs.readFileSync(at(`site/${f}.js`), 'utf8')).join('\n');
+const code = ['models', 'trips', 'globes', 'empires', 'life', 'body', 'cell', 'buildings', 'sstars', 'fusion', 'sections', 'engine'].map(f => fs.readFileSync(at(`site/${f}.js`), 'utf8')).join('\n');
 const drawn = m => new RegExp(`\\bD\\.${m}\\s*=|[{,\\n]\\s*${m}\\s*[(:]`).test(code);
+const layers = Object.keys(new Function('return ' + /const LAYERS=(\{.*?\});/.exec(fs.readFileSync(at('site/app.js'), 'utf8'))[1])());
 const names = new Map();
 for (const e of pages) {
   const f = `pages/${e.id}.md`;
@@ -27,6 +28,16 @@ for (const e of pages) {
   if (e.sky && (!num(e.sky[0], 0, 24) || !num(e.sky[1], -90, 90) || !num(e.sky[2], 0, 1e11))) say(f, '"sky" must be [hours 0 to 24, degrees -90 to 90, light-years]');
   if (/<|&[a-z]+;/i.test(e.text + (e.note || '') + Object.values(e.facts).join())) say(f, 'write plain words, without HTML');
   if ((e.text || '').length > 900) say(f, `the text is ${e.text.length} characters long; keep it under 900`);
+  for (const s of e.sections || []) {
+    const t = `the section "${s.name}"`;
+    if (!s.text) say(f, `${t} has no text`);
+    if (s.text.length > 900) say(f, `${t} is ${s.text.length} characters long; keep it under 900`);
+    if (/<|&[a-z]+;/i.test(s.name + s.text)) say(f, `${t}: write plain words, without HTML`);
+    if (s.show && !['inside', 'gases', ...layers].includes(s.show)) say(f, `${t} can't show "${s.show}"`);
+    if (['inside', 'gases'].includes(s.show) && !e[s.show]) say(f, `${t} needs "${s.show}" under scene`);
+  }
+  if (e.inside && !(Array.isArray(e.inside) && e.inside.length && e.inside.every((s, i) => typeof s[0] === 'string' && num(s[1], i ? e.inside[i - 1][1] : 0, 1e6) && /^#[0-9a-f]{6}$/i.test(s[2])))) say(f, '"inside" must be [[name, outer radius in km, "#colour"], ...] from the centre out');
+  if (e.gases && !(Array.isArray(e.gases) && e.gases.every(g => typeof g[0] === 'string' && num(g[1], 0, 100)) && Math.abs(e.gases.reduce((n, g) => n + g[1], 0) - 100) < 0.5)) say(f, '"gases" must be [[name, percent], ...] adding up to 100');
   if (!e.noindex) { const k = e.name.toLowerCase(); if (names.has(k)) say(f, `pages/${names.get(k)}.md has the same name`); names.set(k, e.id); }
   if (e.model === 'build' && !fs.existsSync(at(`site/data/buildings/${e.id}.json`))) say(f, `site/data/buildings/${e.id}.json is missing`);
   if (e.img && !fs.existsSync(at(`site/img/${e.img}.jpg`))) say(f, `site/img/${e.img}.jpg is missing`);

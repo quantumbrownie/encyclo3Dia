@@ -340,9 +340,13 @@ const HOME={U:{a:{value:1},relief:{value:null},ground:{value:null},tint:{value:0
     const[lo,la]=this.subsolar(Date.now()),s=MISSION.active?MISSION.sun.clone().applyQuaternion(BY.earth.q.clone().invert()):onBall(la,lo);f(s,'sun');f(lay.night&&this.need('lights','earth/lights.jpg',t=>f(t,'lights'))?ss(L,6.1,6.75):0,'night');
     const mp=onBall(80.8,-72.6),e1=v3(0,1,0).cross(mp).normalize(),e2=mp.clone().cross(e1);f(Math.atan2(s.dot(e2),s.dot(e1)),'ms');f(lay.night&&lay.aurora?1:0,'aur');
     let c=0;if(lay.clouds&&near>0){const n=24,p=(clock/1.1)%n,i=Math.floor(p),j=(i+1)%n,nm=q=>'earth/c'+String(q).padStart(2,'0')+'.webp',g=q=>this.need('c'+q,nm(q),t=>{this.C[q]=t});g((i+2)%n);const A=g(i),B=g(j);if(A){f(this.C[i],'c0');f(B?this.C[j]:this.C[i],'c1');f(B?p-i:0,'mix2');this.got=1}c=this.got?near:0;f(this.KP[i]+(this.KP[j]-this.KP[i])*(p-i),'kp')}f(c*(lay.flow?.4:1),'cloud')}};
-const homeMat=()=>new THREE.ShaderMaterial({uniforms:HOME.U,transparent:true,vertexShader:'varying vec2 u;varying vec3 n;void main(){u=uv;n=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`precision highp float;uniform sampler2D p0,p1;uniform float pmix,past;uniform sampler2D relief,ground,photo,lights,c0,c1,sst,ice;uniform vec3 sun,eye;uniform float a,tint,mix2,cloud,night,aur,hot,frost,real,kp,ms;varying vec2 u;varying vec3 n;
+const homeMat=()=>new THREE.ShaderMaterial({uniforms:HOME.U,transparent:true,clipping:true,vertexShader:'#include <clipping_planes_pars_vertex>\nvarying vec2 u;varying vec3 n;void main(){u=uv;n=normalize(position);vec4 mvPosition=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mvPosition;\n#include <clipping_planes_vertex>\n}',fragmentShader:`precision highp float;
+#include <clipping_planes_pars_fragment>
+uniform sampler2D p0,p1;uniform float pmix,past;uniform sampler2D relief,ground,photo,lights,c0,c1,sst,ice;uniform vec3 sun,eye;uniform float a,tint,mix2,cloud,night,aur,hot,frost,real,kp,ms;varying vec2 u;varying vec3 n;
   float cl2(vec2 p){float c=mix(texture2D(c0,p).r,texture2D(c1,p).r,mix2);return smoothstep(.05,.95,c)*.92;}
-  void main(){vec3 N=normalize(n),V=normalize(eye-N*.5);float mu=max(dot(N,V),0.),cz=dot(N,sun);vec3 c=texture2D(relief,u).rgb;if(tint>.5)c=mix(c,texture2D(ground,u).rgb,(1.-smoothstep(.14,.21,c.b-c.r))*smoothstep(.16,.17,u.y));if(real>.5)c=texture2D(photo,u).rgb*1.12;
+  void main(){
+#include <clipping_planes_fragment>
+   vec3 N=normalize(n),V=normalize(eye-N*.5);float mu=max(dot(N,V),0.),cz=dot(N,sun);vec3 c=texture2D(relief,u).rgb;if(tint>.5)c=mix(c,texture2D(ground,u).rgb,(1.-smoothstep(.14,.21,c.b-c.r))*smoothstep(.16,.17,u.y));if(real>.5)c=texture2D(photo,u).rgb*1.12;
    if(past>.5)c=mix(texture2D(p0,u).rgb,texture2D(p1,u).rgb,pmix)*1.12;
    if(hot>.5){vec4 q=texture2D(sst,u);c=mix(c,q.rgb*(.55+.6*dot(c,vec3(.33))),q.a*.85);}if(frost>.5){vec4 q=texture2D(ice,u);c=mix(c,vec3(.93,.96,1.),q.a);}
    float k=0.;if(cloud>0.){k=cl2(u)*cloud;float sh=cl2(u+vec2(-.0016,.0016))*cloud;c*=1.-.35*sh*(1.-k);c=mix(c,vec3(.96,.97,.99),k);}
