@@ -4,7 +4,7 @@ For the format of a page file, see [CONTRIBUTING.md](../CONTRIBUTING.md). Paths 
 
 The site is plain JavaScript with no framework. `index.html` loads the scripts in order, and each adds to the ones before it:
 
-- `models.js`: 3D shapes. Each is built 1 unit across and scaled to real size. Then `trips`, `globes`, `empires`, `life`, `body`, `cell`, `buildings`, `sstars` and `areas` add their own subjects.
+- `models.js`: 3D shapes. Each is built 1 unit across and scaled to real size. Then `trips`, `globes`, `empires`, `life`, `body`, `cell`, `buildings`, `sstars`, `fusion` and `areas` add their own subjects.
 - `engine.js`: positions, camera flights and drawing. Knows nothing about particular subjects.
 - `streets.js`: city maps.
 - `app.js`: search, the article panel and buttons.
@@ -116,6 +116,9 @@ Models: 3dmr.eu, user ysimonx, CC0. Surrounding outlines and heights: OpenStreet
 
 ## Stars around Sagittarius A*
 `sstars.js` draws every page with `ss` (`'all'`, or the star to follow) from `data/sstars.json`; the row format is at the top of the file. Orbits are fixed ellipses at 8,277 parsecs around 4.297 million Suns, so the slow turning that relativity adds (about 0.2 degrees a lap for S2, 2 degrees for S301) isn't drawn. `tools/data/s-stars/make.py` reads the published tables. Left out as disputed or unbound: S62, S4711, S4714, S4716, S111.
+
+## Nuclear fusion
+`fusion.js` draws the page with `fuse`: the Sun cut open, and one reaction at its centre at true scale. `FUSE.nucleons` gives the place of each proton and neutron for a slider position from 0 to 3. Moving the slider flies down to the reaction, and the view buttons change the page's own `L`, so "Reset" returns to the view last chosen. While the page is open the ordinary Sun is hidden. The zones end at 25% and 70% of the way to the surface. Colours, paths and timing are illustrative. The specks between the two scales are only there to show movement, but the crowd of nuclei near 10 pm has the real average spacing for 150 g/cm³.
 
 ## Outlines
 `areas.js` draws the edge of the chosen place from `data/areas/`; the format is at the top of the file. `tools/data/outlines/make.py` builds it: states, regions, ranges, seas and lakes from Natural Earth (public domain); cities, boroughs and suburbs from Overture Maps (ODbL), chosen by name and by a believable number of people per km². Inside the mapped cities, water is cut away so shores show. Where no city boundary fits, the built-up area is drawn and labelled as such. Suburbs are listed only around the mapped cities. Natural Earth's edges for deserts and ranges are approximate, and its state borders follow who controls the land; Crimea and Sevastopol are described as disputed.

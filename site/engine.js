@@ -42,7 +42,7 @@ function locate(e){
     if(e.id==='moon'){const t=e.b.clone().negate().applyQuaternion(e.q.clone().invert());e.q.multiply(new THREE.Quaternion().setFromAxisAngle(UP,Math.atan2(-t.z,t.x)))}}
   if(e.model==='hole'){const d=e.b.clone().normalize().negate();const i=(e.inc||83)*rad;e.side=perpAt(e,d);e.axis=e.side.clone().multiplyScalar(Math.sin(i)).addScaledVector(d,Math.cos(i)).normalize();e.q.setFromUnitVectors(UP,e.axis)}
   if(e.model==='exo'){const P0=BY[e.parent],s=P0.b.clone().sub(e.b).normalize();e.axis=UP.clone().applyQuaternion(P0.tiltQ);e.q.setFromUnitVectors(UP,e.axis);e.face=s.applyAxisAngle(e.axis,.85).addScaledVector(e.axis,.22).normalize()}
-  e.L=lg(e.size*(e.view||(e.on&&e.model==='none'?2:1.6)));e.min=e.on?e.on[0]==='earth'?e.model!=='none'?e.L-.8:Math.max(e.L-.7,2.3):.9:/^(body|exo|star)$/.test(e.model)?lg(e.size*.42):e.model==='hole'?lg(e.size*1.9):e.L-1.3;if(e.ss)e.min=10.7;if(e.mission){e.L=8.69;e.min=.95}if(e.globe)e.min=6.05;if(e.trip){e.L=e.trip.L;e.min=lg(e.size)-.35}return e}
+  e.L=lg(e.size*(e.view||(e.on&&e.model==='none'?2:1.6)));e.min=e.on?e.on[0]==='earth'?e.model!=='none'?e.L-.8:Math.max(e.L-.7,2.3):.9:/^(body|exo|star)$/.test(e.model)?lg(e.size*.42):e.model==='hole'?lg(e.size*1.9):e.L-1.3;if(e.ss)e.min=10.7;if(e.mission){e.L=8.69;e.min=.95}if(e.globe)e.min=6.05;if(e.fuse)e.min=-14.3;if(e.trip){e.L=e.trip.L;e.min=lg(e.size)-.35}return e}
 const add=e=>{ENT.push(e);BY[e.id]=e;return e};
 
 /* ---------- which way to look, by scale ---------- */
@@ -99,7 +99,7 @@ const isHome=e=>e.id==='earth'||e.body===BY.earth;
 /* air colour seen from the ground, where a world has air */
 const AIR={mars:[172,122,86],venus:[196,144,78],titan:[178,122,48],lava:[92,36,20],rock:[60,44,38],mild:[92,140,168],ice:[96,118,136],sun:[150,72,14]},airOf=e=>{const b=e.body||e;return AIR[b.id]||AIR[b.look]||(b.model==='star'?AIR.sun:b.look?hex(EXO[b.look][1]).map(v=>v*150):null)};
 const dayOf=(e,L)=>!inOrbit(e)&&(e.n||e.model==='body'||e.model==='exo')&&airOf(e)?1-ss(L,3.6,Math.min(6,lg((e.body||e).size)-.9)):0,tiny=(e,L)=>e.exhibit?1-ss(L,-2.6,-1):0,mix3=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
-const bgOf=(e,L)=>e.deep?mix3(e.deep,col(L),ss(L,3.4,5)):e.trip?mix3([3,5,11],col(L),e.trip.frame==='l2'?ss(L,9.8,11):ss(L,14.4,15.4)):e.mission?mix3([3,5,11],col(L),ss(L,9,10)):inOrbit(e)&&L<7?[3,5,11]:isHome(e)?col(L):mix3(mix3(col(Math.max(L,13)),airOf(e)||[0,0,0],dayOf(e,L)),col(L),tiny(e,L)),spaceOf=(e,L)=>inOrbit(e)||e.mission||e.trip?1:isHome(e)?ss(L,7,9):(1-dayOf(e,L))*(1-tiny(e,L));
+const bgOf=(e,L)=>e.fuse?FUSE.bg(L):e.deep?mix3(e.deep,col(L),ss(L,3.4,5)):e.trip?mix3([3,5,11],col(L),e.trip.frame==='l2'?ss(L,9.8,11):ss(L,14.4,15.4)):e.mission?mix3([3,5,11],col(L),ss(L,9,10)):inOrbit(e)&&L<7?[3,5,11]:isHome(e)?col(L):mix3(mix3(col(Math.max(L,13)),airOf(e)||[0,0,0],dayOf(e,L)),col(L),tiny(e,L)),spaceOf=(e,L)=>e.fuse?ss(L,8,8.75):inOrbit(e)||e.mission||e.trip?1:isHome(e)?ss(L,7,9):(1-dayOf(e,L))*(1-tiny(e,L));
 
 /* ---------- close-up map of Earth, drawn from vector outlines around the current spot ---------- */
 let MAP=null,mapWait=null;
@@ -238,7 +238,7 @@ function draw(){
   if(mis||TRIP.active&&L<lg(cur.size)+3)hemi.intensity=1.05;
   const micro=cur.micro||fl&&fl.from.micro,anat=cur.anat||fl&&fl.from.anat,organ=cur.parts?cur:fl&&fl.from.parts?fl.from:null;
   BLD.f=0;
-  for(const e of list){if(e.ss||e.micro||micro&&(e.anat||e.exhibit&&e!==cur&&!(fl&&fl.from===e))||anat&&(e.anat||e.exhibit&&organ&&L<organ.L+.3)||mis&&mis.includes(e)||e.gone||e.deep&&e!==cur&&!(fl&&fl.from===e))continue;if(TRIP.active&&e.trip&&e!==cur)continue;const d=e.size*s,px=d*V;if(L<3.3&&!(e===BY.earth&&inOrbit(cur))&&near.includes(e)&&/^(body|exo|star)$/.test(e.model)&&d>9){e===BY.earth?ground():soil(e,relB);continue}if(e.on||e.model==='none')if(e.model==='none'||px<3)continue;
+  for(const e of list){if(e.ss||e.fuse||e.id==='sun'&&FUSE.hidesSun()||e.micro||micro&&(e.anat||e.exhibit&&e!==cur&&!(fl&&fl.from===e))||anat&&(e.anat||e.exhibit&&organ&&L<organ.L+.3)||mis&&mis.includes(e)||e.gone||e.deep&&e!==cur&&!(fl&&fl.from===e))continue;if(TRIP.active&&e.trip&&e!==cur)continue;const d=e.size*s,px=d*V;if(L<3.3&&!(e===BY.earth&&inOrbit(cur))&&near.includes(e)&&/^(body|exo|star)$/.test(e.model)&&d>9){e===BY.earth?ground():soil(e,relB);continue}if(e.on||e.model==='none')if(e.model==='none'||px<3)continue;
     const host=near.includes(e)&&/^(body|exo|star)$/.test(e.model)&&(foc().n||fl);if((cur.atom||cur.table)&&e.exhibit&&!e.atom&&e.id!=='proton'&&L<-7.6)continue;if(d>8&&!host||d<1e-9&&!e.sky&&!e.orbit)continue;const p=rel(e),len=p.length();if(len>14+d)continue;
     const P=e.id==='sun'?null:e.sky||e.gal?BY.sun:BY[e.parent],sep=P?P.b.distanceTo(e.b)*s:0,twin=e.sky&&!BY[e.parent].group&&BY[e.parent].b.distanceTo(e.b)<BY[e.parent].size*.4,mk=e.id==='sun'?L>9.5&&L<20.3:e.reach&&e.reach*s*V>24&&d<.12?true:(e.sky||e.el||e.orbit)&&!twin&&e.model!=='galaxy'&&sep>.035&&sep<9&&!(e.size>1e23)&&(!e.quiet||e===cur||e.quiet===1&&e.model==='hole'&&layerOn('bh')&&L<22||cur.parent===e.id||fl&&fl.from===e);
     let a=(mk?e.id==='sun'?1-ss(L,19.8,20.3):sep*V<24&&e.reach&&d<.12?ss(e.reach*s*V,24,50):ss(sep*V,10,24):ss(px,3,11))*(host?1:1-ss(lg(d),e.model==='web'?.5:.28,e.model==='web'||e.model==='atom'?.9:.75))*(e.model==='basin'?1-ss(L,25.7,26.4):e.model==='belt'?ss(px,50,130):1);if(a<=.01)continue;
@@ -262,7 +262,7 @@ function draw(){
   g.setTransform(PR,0,0,PR,0,0);g.clearRect(0,0,W,H);const far=Math.hypot(W,H);
   for(let n=Math.floor(L-2);n<=L+1;n++){const r=10**n/2*s*V;if(r<V*.05||r>far)continue;g.globalAlpha=.24*ss(r,V*.05,V*.14);g.strokeStyle='#fff';g.lineWidth=1;g.beginPath();g.arc(cx,cy,r,0,T);g.stroke();labs.push({ring:n,x:cx-r*.707,y:cy-r*.707,p:-1})}g.globalAlpha=1;
   const pin=(p,r,c,ring)=>{const q=scr(p);if(!q.ok||q.x<0||q.x>W||q.y<top0||q.y>bot)return 0;g.beginPath();g.arc(q.x,q.y,r,0,T);if(ring){g.strokeStyle=c;g.lineWidth=2.5;g.stroke()}else{g.fillStyle=c;g.fill();g.strokeStyle='#04070d';g.lineWidth=1.2;g.stroke()}return 1},faces=(p,n)=>{const v=cam.position.clone().sub(p);return n.dot(v)>.12*v.length()};
-  AREA.draw(relB,s);SS.draw(relB,s,scr,pin,lab);
+  AREA.draw(relB,s);SS.draw(relB,s,scr,pin,lab);FUSE.draw(rel,s,scr,lab);
   if(cur.time&&PAST.d&&L<7.9){const E=BY.earth,go=(v,t,c,pr,dot)=>{const n=v.clone().applyQuaternion(E.q),p=relB(E.b.clone().addScaledVector(n,E.size*.503));if(!faces(p,n))return;if(dot)pin(p,3.5,'#9fe6ff');lab(t,p,dot?14:0,pr,0,c)};
     if(cur.fossils&&DINOS.f)for(const e of ENT)if(e.dino&&PAST.t<=e.lived[0]&&PAST.t>=e.lived[1]){const hot=DINOS.want===e.id,F=DINOS.f[e.genus];F.forEach(([k,v],i)=>{if(i&&!hot)return;const q=PAST.turn(k);if(!q)return;const n=v.clone().applyQuaternion(q).applyQuaternion(E.q),p=relB(E.b.clone().addScaledVector(n,E.size*.5035));if(!faces(p,n))return;if(hot)pin(p,6.5,'#ffd84a',1);if(!i)lab(e.name,p,16,hot?1e6:7e4,e,hot?'#ffd84a':'#fff')})}
     for(const[big,t,la,lo,k]of PAST.d.labels){if(cur.fossils&&!big)continue;const q=PAST.turn(k);if(q)go(onBall(la,lo).applyQuaternion(q),t,big?'#ffe08a':'#9fe6ff',big?9e4:5e4,!big)}
