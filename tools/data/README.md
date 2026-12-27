@@ -16,7 +16,7 @@ They are working notes, not a finished tool. They were written one at a time, ex
 | `buildings` | Famous buildings and the plain ones around them |
 | `s-stars` | Stars around Sagittarius A* |
 | `trips` | Spacecraft and comet paths |
-| `satellite` | Sentinel-2 photos of the mapped cities (not in the site yet) |
+| `satellite` | Sentinel-2 photos of the mapped cities |
 | `rome`, `silk-road`, `world-wars` | History maps |
 | `tree-of-life`, `body`, `cell` | Life |
 

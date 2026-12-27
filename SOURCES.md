@@ -44,6 +44,7 @@ If you reuse something from this list, follow its licence and credit its makers.
 - **[Towns and populations](https://www.geonames.org/).** GeoNames. Licence: CC BY 4.0. Changed here: shortened. Files: `data/places.json`.
 - **[Country facts](https://github.com/mledoze/countries).** mledoze/countries. Licence: ODbL 1.0. Changed here: shortened, joined with Natural Earth outlines. Files: `data/countries.json`.
 - **[City street maps](https://www.openstreetmap.org/copyright).** © OpenStreetMap contributors, through Protomaps. Licence: ODbL 1.0. Changed here: simplified. Files: `data/streets/*.json`.
+- **[Satellite photos of cities](https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice).** Contains modified Copernicus Sentinel data 2023 to 2026 (Sentinel-2, European Space Agency), through Element 84 Earth Search. Licence: Free to reuse with this credit (Copernicus Sentinel data terms). Changed here: several clear days blended, colours evened out and brightened, cropped. Files: `img/photos/*.webp`, `data/photos.json`.
 - **[Outlines of states, regions, seas and lakes](https://www.naturalearthdata.com/).** Natural Earth. Licence: Public domain. Files: `data/areas/*.json`.
 - **[Outlines of cities, boroughs and suburbs](https://docs.overturemaps.org/attribution/).** © OpenStreetMap contributors, Overture Maps Foundation. Licence: ODbL 1.0. Changed here: simplified. Files: `data/areas/*.json`.
 

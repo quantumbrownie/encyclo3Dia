@@ -1,5 +1,5 @@
 # Run from the project folder: python3 tools/data/satellite/photo.py sydney london   (no names = every city; finished ones are skipped)
-# Sentinel-2 photos for the mapped cities: clear scenes from the last few summers, middle value of several, on a latitude/longitude grid
+# Sentinel-2 photos for the mapped cities: clear days from the last few summers, evened out and blended, on a latitude/longitude grid
 import os,sys,json,math,time,numpy as np,cv2,requests,datetime as dt
 os.environ.update(GDAL_DISABLE_READDIR_ON_OPEN='EMPTY_DIR',GDAL_HTTP_MULTIPLEX='YES',GDAL_HTTP_MAX_RETRY='4',GDAL_HTTP_RETRY_DELAY='2',VSI_CACHE='TRUE',GDAL_CACHEMAX='256')
 import rasterio
@@ -53,8 +53,8 @@ def find(la,lo,h,cloud,season=True):
         else:a,b=f'{y-1}-11-01',f'{y}-03-20'
         for k in range(5):
             try:
-                r=requests.post(API,json={'collections':['sentinel-2-l2a'],'bbox':bb,'datetime':f'{a}T00:00:00Z/{b}T23:59:59Z','query':{'eo:cloud_cover':{'lt':cloud}},'limit':200,'fields':{'include':['properties.eo:cloud_cover','properties.datetime','properties.s2:nodata_pixel_percentage','properties.grid:code','assets.visual.href','bbox']}},timeout=60)
-                if r.ok:o+=r.json()['features'];break
+                r=requests.post(API,json={'collections':['sentinel-2-l2a'],'bbox':bb,'datetime':f'{a}T00:00:00Z/{b}T23:59:59Z','query':{'eo:cloud_cover':{'lt':cloud}},'limit':200,'fields':{'include':['properties.eo:cloud_cover','properties.datetime','properties.s2:nodata_pixel_percentage','properties.grid:code','assets.visual.href','geometry']}},timeout=60)
+                if r.ok:o+=[f for f in r.json()['features'] if f['assets'].get('visual',{}).get('href','').startswith('https')];break
             except Exception:pass
             time.sleep(3*(k+1))
     return o
@@ -65,44 +65,76 @@ def read(f,la,lo,h,n):
             with rasterio.open(f['assets']['visual']['href'].replace('https://','web/'),opener=OP,**({'overview_level':1} if h>.2 else {})) as d,WarpedVRT(d,crs='EPSG:4326',transform=from_bounds(lo-h/c,la-h,lo+h/c,la+h,n,n),width=n,height=n,resampling=Resampling.bilinear if h<.2 else Resampling.average,src_nodata=0,nodata=0) as v:return v.read().transpose(1,2,0)
         except Exception as e:err=e;time.sleep(2)
     print('   read failed',str(err)[:120]);return None
-def make(la,lo,h,n,want):
-    for cloud,season in((3,1),(12,1),(12,0),(35,0),(80,0)):
-        need=want if cloud<=3 else want+2;F=find(la,lo,h,cloud,season);T={}
-        for f in F:T.setdefault(f['properties'].get('grid:code'),[]).append(f)
-        pick=[]
-        for t,L in T.items():
-            L.sort(key=lambda f:f['properties']['eo:cloud_cover']+.25*(f['properties'].get('s2:nodata_pixel_percentage') or 0));seen=[]
-            for f in L:
-                day=f['properties']['datetime'][:10]
-                if day not in seen:seen.append(day);pick.append((len(seen),f))
-                if len(seen)>=need+3:break
-        pick.sort(key=lambda p:p[0]);S=[];cnt=np.zeros((n,n),np.uint8);used=[]
-        t0=time.time()
-        for i in range(0,len(pick),6):
-            with ThreadPoolExecutor(6) as X:A=list(X.map(lambda p:read(p[1],la,lo,h,n),pick[i:i+6]))
-            for a,p in zip(A,pick[i:i+6]):
-                if a is None:continue
-                ok=a.any(2);
-                if ok.mean()<.02 or (cnt[ok]>=need).mean()>.97:continue
-                S.append(a);cnt+=ok;used.append(p[1]['properties']['datetime'][:10])
-            if (cnt>=need).mean()>.985:break
-        if (cnt>=min(want,2)).mean()>.985:break
-    if VERB:print('  ',h,'scenes',len(F),'tiles',len(T),'used',len(S),'cloud<',cloud,'cover',round(float((cnt>=want).mean()),3),round(time.time()-t0,1),'s')
-    out=np.zeros((n,n,3),np.uint8);A=np.stack(S[:10])
-    for r in range(0,n,256):
-        # sort by brightness and take the middle scene, or the one just below it: thin cloud is brighter than the ground
-        q=A[:,r:r+256];l=q.sum(3,dtype=np.int32);l[l==0]=9999;o=np.argsort(l,axis=0);k=(l<9999).sum(0);i=np.clip((k-1)//2,0,None)
-        t=np.take_along_axis(o,i[None],0)[0];out[r:r+256]=np.take_along_axis(q,t[None,:,:,None],0)[0]
-    return out,used,float(cnt.astype(bool).mean())
+def grid(f,la,lo,h,k=96):
+    # where a scene has data, on a coarse grid over the picture
+    c=math.cos(math.radians(la));m=np.zeros((k,k),np.uint8);g=f['geometry'];R=[g['coordinates']] if g['type']=='Polygon' else g['coordinates']
+    for r in R:cv2.fillPoly(m,[np.array([[(((x-lo+540)%360-180)*c+h)/(2*h)*k,(la+h-y)/(2*h)*k] for x,y,*_ in r[0]]).round().astype(np.int32)],1)
+    return m.astype(bool)
+def plan(F,have,need,la,lo,h):
+    # clearest scenes first, keeping only those that add a new day where there are too few. have: day -> area already read
+    P={d:cv2.resize(m.astype(np.uint8),(96,96),interpolation=cv2.INTER_AREA).astype(bool) for d,m in have.items()};o=[]
+    for f in sorted(F,key=lambda f:f['properties']['eo:cloud_cover']):
+        d=f['properties']['datetime'][:10];m=grid(f,la,lo,h);cnt=sum(P.values(),np.zeros((96,96),int));p=P.get(d,np.zeros((96,96),bool));gain=(m&~p&(cnt<need)).sum()
+        if gain<max(12,.12*m.sum()) and not(gain and (m&(cnt==0)).any()):continue
+        P[d]=p|m;o.append(f)
+        if len(o)>=60:break
+    return o
+def even(A,V):
+    # match each day's brightness and haze to the others, using only textured ground (not water or cloud) that they share
+    k=len(A);n=A[0].shape[0];s=max(1,n//512);B=[a[::s,::s].astype(np.float32) for a in A];l=[b.mean(2) for b in B];T=[]
+    for q,v in zip(l,V):m=cv2.blur(q,(9,9));T.append(v[::s,::s]&(cv2.blur(q*q,(9,9))-m*m>16)&(q<215)&(q>12))
+    out=[]
+    for c in range(3):
+        M=[];y=[]
+        for i in range(k):
+            for j in range(i):
+                t=T[i]&T[j];w=t.mean()
+                if w<.01:continue
+                w=min(1,w*4);p=(20,50,80)
+                for a,b in zip(np.percentile(B[i][:,:,c][t],p),np.percentile(B[j][:,:,c][t],p)):r=np.zeros(2*k);r[2*i]=a/100*w;r[2*i+1]=w;r[2*j]=-b/100*w;r[2*j+1]=-w;M.append(r);y.append(0)
+            r=np.zeros(2*k);r[2*i]=.35;M.append(r);y.append(.35);r=np.zeros(2*k);r[2*i+1]=.35;M.append(r);y.append(0)
+        out.append(np.linalg.lstsq(np.array(M),np.array(y),rcond=None)[0].reshape(k,2))
+    return[np.stack([np.clip(np.arange(256)*np.clip(out[c][i,0],.6,1.6)+out[c][i,1]*100,1,255) for c in range(3)],1).astype(np.uint8) for i in range(k)]
+def blend(A,V,h,q):
+    # middle value of all days at each spot. Each day counts for less towards the edge of its pass, so passes melt together
+    n=A[0].shape[0];wide=n*(.07 if h>.2 else .22);W=[]
+    for v in V:d=np.clip(cv2.distanceTransform(np.pad(v,0).astype(np.uint8),cv2.DIST_L2,5)/wide,0,1);W.append((d*d*(3-2*d)+1e-4).astype(np.float32)*v)
+    T=even(A,V);A=[np.dstack([t[:,c][a[:,:,c]] for c in range(3)]) for a,t in zip(A,T)];out=np.zeros((n,n,3),np.uint8)
+    for r in range(0,n,128):
+        X=np.stack([a[r:r+128] for a in A]).astype(np.float32);w=np.stack([x[r:r+128] for x in W]);l=X.sum(3);l[w<=0]=9999;o=np.argsort(l,0);w=np.take_along_axis(w,o,0);c=(np.cumsum(w,0)-w/2)/np.maximum(w.sum(0),1e-9)
+        ok=w>0;last=ok.sum(0)-1;i=np.clip((ok&(c<=q)).sum(0)-1,0,None);j=np.minimum(i+1,np.maximum(last,0));g=lambda a,i:np.take_along_axis(a,i[None],0)[0];ci,cj=g(c,i),g(c,j);t=np.where(cj>ci,np.clip((q-ci)/np.maximum(cj-ci,1e-9),0,1),0)[...,None]
+        P=lambda i:np.take_along_axis(X,g(o,i)[None,:,:,None],0)[0]
+        out[r:r+128]=(P(i)*(1-t)+P(j)*t)*(last>=0)[...,None]
+    return out
+def make(la,lo,h,n,want,skip=(),months=None,extra=0):
+    want+=extra
+    D={};done=set();t0=time.time()
+    for cloud,season,need in((3,1,want),(12,1,want),(12,0,want),(35,0,want+3),(80,0,want+5)):
+        F=[f for f in find(la,lo,h,cloud,season and not months) if f['properties']['datetime'][:10] not in skip and (not months or int(f['properties']['datetime'][5:7]) in months)]
+        for turn in range(3):
+            pick=plan([f for f in F if f['id'] not in done],{d:a.any(2) for d,a in D.items()},need,la,lo,h)
+            if not pick:break
+            with ThreadPoolExecutor(6) as X:R=list(X.map(lambda f:read(f,la,lo,h,n),pick))
+            for f,a in zip(pick,R):
+                done.add(f['id'])
+                if a is None or not a.any():continue
+                d=f['properties']['datetime'][:10];b=D.get(d);D[d]=a if b is None else np.where(b.any(2)[...,None],b,a)
+        cnt=sum((a.any(2).astype(np.uint8) for a in D.values()),np.zeros((n,n),np.uint8))
+        if (cnt>=want).mean()>.99 or (cloud<80 and cloud>3 and (cnt>=max(3,want-1)).mean()>.995):break
+    days=sorted(D);A=[D[d] for d in days];V=[cv2.erode(a.any(2).astype(np.uint8),np.ones((5,5),np.uint8),borderValue=1).astype(bool) for a in A]
+    if VERB:print('  ',h,'days',len(days),'cloud<',cloud,'fewest',int(cnt.min()),'gap',round(float((cnt==0).mean()),4),round(time.time()-t0,1),'s')
+    return blend(A,V,h,.42 if cloud<=12 and not extra else .3),days,float((cnt>0).mean())
 def tone(a):
     # gentle lift of the shadows, a touch more colour
     x=np.clip(a/255,0,1);l=x.mean(2,keepdims=True);v=l[l>0];hi=max(.42,np.quantile(v,.985));x=x/hi*.86;x=np.where(x<1,x,1)**.86;l=x.mean(2,keepdims=True);x=l+(x-l)*1.12;return(np.clip(x,0,1)*255).astype(np.uint8)
+# places where the clearest days are dusty or smoky: use only these months, or skip these days. extra: blend this many more days where cloud lingers
+FIX={'bogota':{'extra':7},'luanda':{'months':(2,3,4,5,10,11,12)},'lagos':{'months':(3,4,5,6,9,10,11)}}
 def city(f,la,lo):
     os.makedirs(OUT,exist_ok=True);p=f'{OUT}/{f}'
     if os.path.exists(p+'.json'):return
     t=time.time();info={}
-    for k,h,n,w in(('a',.45,1280,3),('b',.0925,2048,3)):
-        o,u,cov=make(la,lo,h,n,w);np.save(p+f'-{k}.npy',o);cv2.imwrite(p+f'-{k}.png',tone(o)[:,:,::-1],[cv2.IMWRITE_PNG_COMPRESSION,1]);info[k]=[round(float(cov),3),sorted(set(u))]
+    for k,h,n,w in(('a',.45,1280,4),('b',.0925,2048,5)):
+        o,u,cov=make(la,lo,h,n,w,**FIX.get(f,{}));np.save(p+f'-{k}.npy',o);cv2.imwrite(p+f'-{k}.png',tone(o)[:,:,::-1],[cv2.IMWRITE_PNG_COMPRESSION,1]);info[k]=[round(float(cov),3),sorted(set(u))]
     json.dump(info,open(p+'.json','w'));print(f,round(time.time()-t),'s',info['a'][0],info['b'],flush=True)
 if __name__=='__main__':
     L=json.load(open('site/data/streets/index.json'));w=sys.argv[1:]

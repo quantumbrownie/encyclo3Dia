@@ -33,6 +33,7 @@
   {"group":"Places","what":"Towns and populations","files":["data/places.json"],"by":"GeoNames","licence":"CC BY 4.0","url":"https://www.geonames.org/","changed":"shortened"},
   {"group":"Places","what":"Country facts","files":["data/countries.json"],"by":"mledoze/countries","licence":"ODbL 1.0","url":"https://github.com/mledoze/countries","changed":"shortened, joined with Natural Earth outlines"},
   {"group":"Places","what":"City street maps","files":["data/streets/*.json"],"by":"© OpenStreetMap contributors, through Protomaps","licence":"ODbL 1.0","url":"https://www.openstreetmap.org/copyright","changed":"simplified"},
+  {"group":"Places","what":"Satellite photos of cities","files":["img/photos/*.webp","data/photos.json"],"by":"Contains modified Copernicus Sentinel data 2023 to 2026 (Sentinel-2, European Space Agency), through Element 84 Earth Search","licence":"Free to reuse with this credit (Copernicus Sentinel data terms)","url":"https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice","changed":"several clear days blended, colours evened out and brightened, cropped"},
   {"group":"Places","what":"Outlines of states, regions, seas and lakes","files":["data/areas/*.json"],"by":"Natural Earth","licence":"Public domain","url":"https://www.naturalearthdata.com/"},
   {"group":"Places","what":"Outlines of cities, boroughs and suburbs","files":["data/areas/*.json"],"by":"© OpenStreetMap contributors, Overture Maps Foundation","licence":"ODbL 1.0","url":"https://docs.overturemaps.org/attribution/","changed":"simplified"},
 
