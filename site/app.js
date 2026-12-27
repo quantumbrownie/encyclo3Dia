@@ -171,6 +171,7 @@ async function request(q){if(!ask||!q)return;shut();$('q').blur();$('note').text
 
 /* ---------- start ---------- */
 (async()=>{
+  if(no3D)throw Error('No WebGL');
   const rows=await fetch('data/entries.json').then(r=>r.json());random.all=rows.map(e=>{e.written=1;return e.id});const e0=rows.find(e=>e.id==='earth');SUN=helio(e0.el).negate();
   /* parents first, so each entry can be placed relative to them */
   const left=new Map(rows.map(r=>[r.id,r])),place=r=>{if(BY[r.id])return;if(r.parent&&left.has(r.parent))place(left.get(r.parent));locate(add(r))};['universe','laniakea','local-group','milky-way','solar-system','earth'].forEach(i=>place(left.get(i)));rows.forEach(place);
@@ -188,4 +189,4 @@ async function request(q){if(!ask||!q)return;shut();$('q').blur();$('note').text
   COUNTRIES=cs.map(c=>locate({id:'c-'+c.c.toLowerCase(),name:c.n,code:c.c,country:c.c,kind:'Country or territory'+(c.r&&c.c!=='AQ'?', '+c.r:''),alias:[c.o,...c.al],parent:'earth',on:['earth',c.lat,c.lon],model:'none',size:Math.max(c.s,2e4),view:c.s>4e6?1.25:1.5,g:c.g,text:`${c.n}${c.o&&c.o!==c.n?`, officially ${c.o},`:''} is in ${c.r||'the world'}.`,facts:{...(c.cap?{Capital:c.cap}:{}),...(c.a>0?{Area:Math.round(c.a).toLocaleString('en')+' km²'}:{}),Position:pos(c.lat,c.lon)}}));
   {const q=COUNTRIES.find(c=>c.code==='AQ');if(q)Object.assign(q,{kind:'Continent',text:'The coldest, driest and windiest continent, almost all of it under ice that averages about 2 km thick. Nobody lives here permanently, and a treaty signed in 1959 sets it aside for peace and science.',facts:{Area:'About 14 million km²','Coldest reading':'−89.2 °C, at Vostok in 1983',Position:'Around the South Pole'}})}
   COUNTRIES.forEach(c=>{c.L=Math.min(c.L,7.28);BY[c.id]=c;indexEntry(c,24)});PLACES=ps;AREA.init();WORDS=null;cityKey='';if(cur)article(cur);dirty=true;const h=BY[location.hash.slice(1)];if(h&&h!==cur)visit(h);if(!$('list').hidden)suggest();
-})().catch(e=>{console.error(e);$('text').textContent='The encyclopedia could not load its entries. Reload the page to try again.'});
+})().catch(e=>{console.error(e);$('text').textContent=no3D?'This browser can’t show 3D graphics, which the encyclopedia needs. Turn on hardware acceleration in the browser’s settings, or try another browser or device.':'The encyclopedia could not load its entries. Reload the page to try again.'});

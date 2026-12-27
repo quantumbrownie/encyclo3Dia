@@ -30,5 +30,4 @@ Tested on Sydney, London, Singapore and Hobart, which look good. The wide pictur
 
 ## 3. Small things
 
-- Without 3D graphics, the page says "could not load its entries". It should say that the browser can't show 3D (the error comes from `WebGLRenderer` in `engine.js`).
 - Volcano positions come from the Smithsonian, whose general terms are non-commercial. Look for an openly licensed list.

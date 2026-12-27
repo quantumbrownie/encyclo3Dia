@@ -69,7 +69,8 @@ const line=e=>{const c=[];if(e.exhibit)return[e.host,...line(e.host)];let p=e.bo
 function aim(e,L){const o=e.o.clone(),at=v3();let from=e.L+.25;if(e.lift&&e.n)at.copy(e.n).multiplyScalar(e.lift*e.size*(1-ss(L,e.L+.5,e.L+1.6)));if(e.pan)at.add(e.pan);if(e.trip){const l=e.trip.frame==='l2',S=l?v3():BY.sun.b;at.copy(S).sub(e.b).multiplyScalar(l?.45*ss(L,8.6,9.4):ss(L,10.5,12)*(1-.5*(e.trip.mid?ss(L,13,13.6):0)));from=l?10.2:14.4}if(e.mission){at.copy(MISSION.C).sub(e.b).multiplyScalar(ss(L,7.7,8.6));from=9.2}for(const p of e.up||(e.up=line(e))){const d=p.b.clone().sub(e.b).add(p.o).sub(e.o),gap=d.distanceTo(at);if(gap<1e-18)continue;const s=Math.max(from,lg(gap*3)),t=ss(L,s,s+.8);if(!t)break;at.lerp(d,t);from=s+.8;if(t<1)break}return{b:e.b,o:o.add(at)}}
 
 /* ---------- stage ---------- */
-const R=new THREE.WebGLRenderer({canvas:$('gl'),antialias:true});R.autoClear=false;
+/* without WebGL the rest of this file can't run, so app.js says why */
+let no3D=false;const R=(()=>{try{return new THREE.WebGLRenderer({canvas:$('gl'),antialias:true})}catch(e){no3D=true;throw e}})();R.autoClear=false;
 const scene=new THREE.Scene(),root=new THREE.Group(),FOV=36,cam=new THREE.PerspectiveCamera(FOV,1,.02,900);scene.add(root);
 const sunL=new THREE.DirectionalLight('#fff',.88);const hemi=new THREE.HemisphereLight('#dfeaff','#6a6e80',.42);scene.add(sunL,sunL.target,hemi);
 const alpha=(G,a,d)=>{for(const[m,[b,tr]]of G.userData.m){if(m.uniforms){const big=m.userData.big;m.uniforms.a.value=m.uniforms.k?a*(big===1&&!G.userData.sky?cl(d*1.7,.06,1):big<1?cl(d*1.15,.05,1):1):a;if(m.uniforms.k){m.uniforms.k.value=PR*(big===1?1:cl(.75+d*.45,.8,1.7));m.uniforms.f.value=DIST}}else{m.opacity=b*a;m.transparent=tr||a<.995}}};
