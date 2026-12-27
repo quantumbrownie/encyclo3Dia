@@ -6,8 +6,7 @@ also: face on mars, cydonia, mars face
 facts:
   Across: About 1.5 km
   First seen: 25 July 1976, by Viking 1
-data: Heights from NASA's Mars Reconnaissance Orbiter, worked out by the US Geological Survey. 2007 photo by NASA, JPL-Caltech and the University of Arizona.
-note: Heights are not stretched. No height data covers a small part of the north-west edge, so it is filled in smoothly. The 1976 view is worked out from the height model, not the original photo. The Sun's direction then is our own calculation.
+data: Heights, not stretched, from NASA's Mars Reconnaissance Orbiter, worked out by the US Geological Survey. A small part of the north-west edge has no height data, so it is filled in smoothly. 2007 photo by NASA, JPL-Caltech and the University of Arizona. The 1976 view is worked out from the heights and our own estimate of the Sun's direction. It is not the original photo.
 sources:
   - NASA JPL, the 1976 picture | https://www.jpl.nasa.gov/images/geologic-face-on-mars-formation
   - NASA JPL, the 2001 picture | https://www.jpl.nasa.gov/images/pia03225-highest-resolution-view-of-face-on-mars/

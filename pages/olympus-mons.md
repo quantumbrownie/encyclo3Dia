@@ -7,8 +7,7 @@ facts:
   Height: About 22 km above the plains
   Across: About 600 km
   Cliffs at its edge: Up to 9 km high
-data: Heights measured by laser from NASA's Mars Global Surveyor. Colours from NASA's Viking orbiters.
-note: The view opens with heights stretched 3 times. Slide to 1 for the true shape, which is much flatter.
+data: Heights measured by laser from NASA's Mars Global Surveyor, and stretched 3 times when the page opens. Slide to the left for the true shape, which is much flatter. Fine detail from NASA's Viking orbiters.
 sources:
   - ESA, At the foot of the Red Planet's giant volcano | https://www.esa.int/Our_Activities/Space_Science/Mars_Express/At_the_foot_of_the_Red_Planet_s_giant_volcano
   - NASA JPL, Olympus Mons | https://www.jpl.nasa.gov/images/pia00300-olympus-mons/

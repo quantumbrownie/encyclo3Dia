@@ -7,8 +7,7 @@ facts:
   Length: About 4,000 km
   Width: About 200 km
   Depth: Up to 7 km
-data: Heights measured by laser from NASA's Mars Global Surveyor. Colours from NASA's Viking orbiters.
-note: The view opens with heights stretched 4 times. Slide to 1 for the true shape.
+data: Heights measured by laser from NASA's Mars Global Surveyor, and stretched 4 times when the page opens. Slide to the left for the true shape. Fine detail from NASA's Viking orbiters.
 sources:
   - ESA, Mars Express peers into Mars' Grand Canyon | https://www.esa.int/Science_Exploration/Space_Science/Mars_Express/Mars_Express_peers_into_Mars_Grand_Canyon
   - NASA, The Grand Canyon of Mars | https://science.nasa.gov/resource/the-grand-canyon-of-mars-valles-marineris/
