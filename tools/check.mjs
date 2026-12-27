@@ -11,7 +11,7 @@ for (const f of fs.readdirSync(at('pages')).sort()) {
 }
 const by = new Map(pages.map(e => [e.id, e]));
 const num = (v, a, b) => typeof v === 'number' && Number.isFinite(v) && v >= a && v <= b;
-const code = ['models', 'trips', 'globes', 'empires', 'life', 'body', 'cell', 'buildings', 'sstars', 'engine'].map(f => fs.readFileSync(at(`site/${f}.js`), 'utf8')).join('\n');
+const code = ['models', 'trips', 'globes', 'empires', 'life', 'body', 'cell', 'buildings', 'sstars', 'constellations', 'engine'].map(f => fs.readFileSync(at(`site/${f}.js`), 'utf8')).join('\n');
 const drawn = m => new RegExp(`\\bD\\.${m}\\s*=|[{,\\n]\\s*${m}\\s*[(:]`).test(code);
 const names = new Map();
 for (const e of pages) {

@@ -4,7 +4,7 @@ For the format of a page file, see [CONTRIBUTING.md](../CONTRIBUTING.md). Paths 
 
 The site is plain JavaScript with no framework. `index.html` loads the scripts in order, and each adds to the ones before it:
 
-- `models.js`: 3D shapes. Each is built 1 unit across and scaled to real size. Then `trips`, `globes`, `empires`, `life`, `body`, `cell`, `buildings`, `sstars` and `areas` add their own subjects.
+- `models.js`: 3D shapes. Each is built 1 unit across and scaled to real size. Then `trips`, `globes`, `empires`, `life`, `body`, `cell`, `buildings`, `sstars`, `constellations` and `areas` add their own subjects.
 - `engine.js`: positions, camera flights and drawing. Knows nothing about particular subjects.
 - `streets.js`: city maps.
 - `app.js`: search, the article panel and buttons.
@@ -116,6 +116,10 @@ Models: 3dmr.eu, user ysimonx, CC0. Surrounding outlines and heights: OpenStreet
 
 ## Stars around Sagittarius A*
 `sstars.js` draws every page with `ss` (`'all'`, or the star to follow) from `data/sstars.json`; the row format is at the top of the file. Orbits are fixed ellipses at 8,277 parsecs around 4.297 million Suns, so the slow turning that relativity adds (about 0.2 degrees a lap for S2, 2 degrees for S301) isn't drawn. `tools/data/s-stars/make.py` reads the published tables. Left out as disputed or unbound: S62, S4711, S4714, S4716, S111.
+
+## Constellations
+`constellations.js` draws `data/constellations.json`; the row format is at the top of `tools/data/constellations/make.py`. An entry with `con` is one constellation (its three-letter code) or the whole sky (`"all"`). `sky` is the middle of the figure at half the distance of its farthest star, and `wide` its half-width in degrees. All 88 have a page: those without a file in `pages/` are written from the star data by `FIG.entry`.
+From Earth the camera sits exactly at the Sun, and `FIG.lensAt` changes the lens (`DIST` in `engine.js`) so that wide figures fit. Turning moves the camera out round the middle of the figure and back to the normal lens. Seven stars have no reliable distance: they are drawn level with the middle star of their figure and ringed.
 
 ## Outlines
 `areas.js` draws the edge of the chosen place from `data/areas/`; the format is at the top of the file. `tools/data/outlines/make.py` builds it: states, regions, ranges, seas and lakes from Natural Earth (public domain); cities, boroughs and suburbs from Overture Maps (ODbL), chosen by name and by a believable number of people per km². Inside the mapped cities, water is cut away so shores show. Where no city boundary fits, the built-up area is drawn and labelled as such. Suburbs are listed only around the mapped cities. Natural Earth's edges for deserts and ranges are approximate, and its state borders follow who controls the land; Crimea and Sevastopol are described as disputed.
