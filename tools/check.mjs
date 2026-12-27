@@ -11,7 +11,7 @@ for (const f of fs.readdirSync(at('pages')).sort()) {
 }
 const by = new Map(pages.map(e => [e.id, e]));
 const num = (v, a, b) => typeof v === 'number' && Number.isFinite(v) && v >= a && v <= b;
-const code = ['models', 'trips', 'globes', 'empires', 'life', 'body', 'cell', 'buildings', 'sstars', 'engine'].map(f => fs.readFileSync(at(`site/${f}.js`), 'utf8')).join('\n');
+const code = ['models', 'trips', 'globes', 'empires', 'life', 'body', 'cell', 'buildings', 'land', 'sstars', 'engine'].map(f => fs.readFileSync(at(`site/${f}.js`), 'utf8')).join('\n');
 const drawn = m => new RegExp(`\\bD\\.${m}\\s*=|[{,\\n]\\s*${m}\\s*[(:]`).test(code);
 const names = new Map();
 for (const e of pages) {
@@ -29,6 +29,7 @@ for (const e of pages) {
   if ((e.text || '').length > 900) say(f, `the text is ${e.text.length} characters long; keep it under 900`);
   if (!e.noindex) { const k = e.name.toLowerCase(); if (names.has(k)) say(f, `pages/${names.get(k)}.md has the same name`); names.set(k, e.id); }
   if (e.model === 'build' && !fs.existsSync(at(`site/data/buildings/${e.id}.json`))) say(f, `site/data/buildings/${e.id}.json is missing`);
+  if (e.model === 'land' && !fs.existsSync(at(`site/data/land/${e.id}.json`))) say(f, `site/data/land/${e.id}.json is missing`);
   if (e.img && !fs.existsSync(at(`site/img/${e.img}.jpg`))) say(f, `site/img/${e.img}.jpg is missing`);
 }
 

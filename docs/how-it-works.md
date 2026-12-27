@@ -119,3 +119,7 @@ Models: 3dmr.eu, user ysimonx, CC0. Surrounding outlines and heights: OpenStreet
 
 ## Outlines
 `areas.js` draws the edge of the chosen place from `data/areas/`; the format is at the top of the file. `tools/data/outlines/make.py` builds it: states, regions, ranges, seas and lakes from Natural Earth (public domain); cities, boroughs and suburbs from Overture Maps (ODbL), chosen by name and by a believable number of people per km². Inside the mapped cities, water is cut away so shores show. Where no city boundary fits, the built-up area is drawn and labelled as such. Suburbs are listed only around the mapped cities. Natural Earth's edges for deserts and ranges are approximate, and its state borders follow who controls the land; Crimea and Sevastopol are described as disputed.
+
+## Ground on other worlds
+`land.js` draws entries with `model:'land'` from `data/land/<id>.json` (format described at the top of the file). `tall` stretches the heights at first and `ctl:'relief'` gives the slider for it; far out, heights go back to true. `spots` are the view buttons. `light:1` with `ctl:'sunlight'` lights the bare shape from a Sun at any height, with real shadows, coming from the compass direction `sunfrom`. `sun1976` is its height in the Viking picture; the direction, 286 degrees, was worked out from the date, the latitude and that height.
+`tools/data/mars/get.py` cuts the pieces it needs out of the USGS files, and `make.py` packs them. Another place on Mars needs a box in each. The Face has no height data at its north-west edge, so `make.py` fills it in.
