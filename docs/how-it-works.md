@@ -4,7 +4,7 @@ For the format of a page file, see [CONTRIBUTING.md](../CONTRIBUTING.md). Paths 
 
 The site is plain JavaScript with no framework. `index.html` loads the scripts in order, and each adds to the ones before it:
 
-- `models.js`: 3D shapes. Each is built 1 unit across and scaled to real size. Then `trips`, `globes`, `empires`, `life`, `body`, `cell`, `buildings`, `sstars` and `areas` add their own subjects.
+- `models.js`: 3D shapes. Each is built 1 unit across and scaled to real size. Then `trips`, `globes`, `empires`, `life`, `body`, `cell`, `buildings`, `sstars`, `fusion` and `areas` add their own subjects.
 - `sections.js`: the parts of a page that change the view as you read.
 - `engine.js`: positions, camera flights and drawing. Knows nothing about particular subjects.
 - `streets.js`: city maps.
@@ -50,6 +50,8 @@ Black holes: use `model: "hole"`, with `size` as the horizon diameter, and `disc
 ## Earth
 
 `HOME` in `models.js` shades the globe from plain longitude/latitude images in `img/earth/`: relief, city lights, sea temperature, sea ice and 24 cloud frames three hours apart. They are the Butterfly Travel Map's own files. To refresh the clouds, replace `c00.webp` to `c23.webp`, `HOME.KP` and the dates in `app.js`. Night is worked out live. Clouds and night fade away as you zoom in, where the drawn map in `drawPatch` takes over.
+
+`land_colour.jpg` gives the land its real colours: the middle value of a year of Sentinel-2 satellite pictures (2021), so clouds and passing snow mostly drop out. Every place is brightened by the same amount, so deserts and forests can be compared. Thin haze left over rainforest is estimated from how blue the leaves look, and taken off. The colours run on past the coasts, and the shader uses them only where `relief.jpg` isn't sea or lake blue. Antarctica keeps the relief colours, because the satellite pictures stop at 60° S. `drawPatch` tints the close-up map with the same picture, fading out near the ground. Pages that colour in the land themselves (wars, empires, ice age and migration) keep the plain dark relief: see `plain` in `engine.js`. `tools/data/land-colour/` makes the picture.
 
 Satellites use `craft: [epoch ms, inclination, node, eccentricity, perigee, mean anomaly, revs per day, drag term]` in place of a position. Copy fresh numbers from a two-line element set every few weeks.
 
@@ -127,6 +129,9 @@ Models: 3dmr.eu, user ysimonx, CC0. Surrounding outlines and heights: OpenStreet
 
 ## Stars around Sagittarius A*
 `sstars.js` draws every page with `ss` (`'all'`, or the star to follow) from `data/sstars.json`; the row format is at the top of the file. Orbits are fixed ellipses at 8,277 parsecs around 4.297 million Suns, so the slow turning that relativity adds (about 0.2 degrees a lap for S2, 2 degrees for S301) isn't drawn. `tools/data/s-stars/make.py` reads the published tables. Left out as disputed or unbound: S62, S4711, S4714, S4716, S111.
+
+## Nuclear fusion
+`fusion.js` draws the page with `fuse`: the Sun cut open, and one reaction at its centre at true scale. `FUSE.nucleons` gives the place of each proton and neutron for a slider position from 0 to 3. Moving the slider flies down to the reaction, and the view buttons change the page's own `L`, so "Reset" returns to the view last chosen. While the page is open the ordinary Sun is hidden. The zones end at 25% and 70% of the way to the surface. Colours, paths and timing are illustrative. The specks between the two scales are only there to show movement, but the crowd of nuclei near 10 pm has the real average spacing for 150 g/cm³.
 
 ## Outlines
 `areas.js` draws the edge of the chosen place from `data/areas/`; the format is at the top of the file. `tools/data/outlines/make.py` builds it: states, regions, ranges, seas and lakes from Natural Earth (public domain); cities, boroughs and suburbs from Overture Maps (ODbL), chosen by name and by a believable number of people per km². Inside the mapped cities, water is cut away so shores show. Where no city boundary fits, the built-up area is drawn and labelled as such. Suburbs are listed only around the mapped cities. Natural Earth's edges for deserts and ranges are approximate, and its state borders follow who controls the land; Crimea and Sevastopol are described as disputed.
