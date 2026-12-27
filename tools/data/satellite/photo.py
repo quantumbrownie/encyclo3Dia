@@ -1,6 +1,6 @@
 # Run from the project folder: python3 tools/data/satellite/photo.py sydney london   (no names = every city; finished ones are skipped)
 # Sentinel-2 photos for the mapped cities: clear days from the last few summers, evened out and blended, on a latitude/longitude grid
-import os,sys,json,math,time,numpy as np,cv2,requests,datetime as dt
+import os,re,sys,json,math,time,numpy as np,cv2,requests,mgrs
 os.environ.update(GDAL_DISABLE_READDIR_ON_OPEN='EMPTY_DIR',GDAL_HTTP_MULTIPLEX='YES',GDAL_HTTP_MAX_RETRY='4',GDAL_HTTP_RETRY_DELAY='2',VSI_CACHE='TRUE',GDAL_CACHEMAX='256')
 import rasterio
 from rasterio.vrt import WarpedVRT
@@ -44,20 +44,40 @@ def OP(path,mode='rb',**k):
     return Web('https://'+path.split('web/',1)[1])
 VERB=os.environ.get('V')
 OUT='work/satellite'
-API='https://earth-search.aws.element84.com/v1/search'
+BUCKET='https://sentinel-cogs.s3.us-west-2.amazonaws.com/'
+def fetch(u):
+    for k in range(5):
+        try:
+            S=getattr(LOC,'S',None) or requests.Session();LOC.S=S;r=S.get(u,timeout=60)
+            if r.ok:return r
+            if r.status_code==404:return None
+        except requests.RequestException:pass
+        time.sleep(1+2*k)
+    raise OSError('cannot read '+u)
+def month(t,y,m):
+    # every scene of one map square in one month, from the list kept beside the pictures. Finished months are remembered in work/satellite/list
+    p=f'{OUT}/list/{t}-{y}-{m}.json'
+    if os.path.exists(p):return json.load(open(p))
+    z,b,q=t[:-3],t[-3],t[-2:];r=fetch(f'{BUCKET}?list-type=2&prefix=sentinel-s2-l2a-cogs/{int(z)}/{b}/{q}/{y}/{m}/&delimiter=/');o=[]
+    for d in re.findall('<Prefix>([^<]+_L2A)/</Prefix>',r.text):
+        j=fetch(f"{BUCKET}{d}/{d.split('/')[-1]}.json")
+        if j is None:continue
+        j=j.json();v=j['assets'].get('visual',{}).get('href','')
+        if v.startswith('https'):o.append({'id':j['id'],'geometry':j['geometry'],'properties':{k:j['properties'][k] for k in('eo:cloud_cover','datetime')},'assets':{'visual':{'href':v}}})
+    os.makedirs(OUT+'/list',exist_ok=True);q=f'{p}.{os.getpid()}.{threading.get_ident()}';json.dump(o,open(q,'w'));os.replace(q,p);return o
 def find(la,lo,h,cloud,season=True):
-    c=math.cos(math.radians(la));bb=[lo-h/c,la-h,lo+h/c,la+h];o=[];y1=2026
+    c=math.cos(math.radians(la));y1=2026;M=set()
     for y in(y1,y1-1,y1-2):
-        if abs(la)<23 or not season:a,b=f'{y}-01-01',f'{y}-12-20'
-        elif la>0:a,b=f'{y}-05-01',f'{y}-09-20'
-        else:a,b=f'{y-1}-11-01',f'{y}-03-20'
-        for k in range(5):
-            try:
-                r=requests.post(API,json={'collections':['sentinel-2-l2a'],'bbox':bb,'datetime':f'{a}T00:00:00Z/{b}T23:59:59Z','query':{'eo:cloud_cover':{'lt':cloud}},'limit':200,'fields':{'include':['properties.eo:cloud_cover','properties.datetime','properties.s2:nodata_pixel_percentage','properties.grid:code','assets.visual.href','geometry']}},timeout=60)
-                if r.ok:o+=[f for f in r.json()['features'] if f['assets'].get('visual',{}).get('href','').startswith('https')];break
-            except Exception:pass
-            time.sleep(3*(k+1))
-    return o
+        if abs(la)<23 or not season:M|={(y,m) for m in range(1,13)}
+        elif la>0:M|={(y,m) for m in range(5,10)}
+        else:M|={(y-1,11),(y-1,12),(y,1),(y,2),(y,3)}
+    g=np.linspace(-h,h,12);T={mgrs.MGRS().toMGRS(la+i,(lo+j/c+540)%360-180,MGRSPrecision=0) for i in g for j in g}
+    with ThreadPoolExecutor(24) as X:R=list(X.map(lambda a:month(a[0],*a[1]),[(t,m) for t in sorted(T) for m in sorted(M)]))
+    def ok(f):
+        d=f['properties']['datetime'][5:10]
+        if season and abs(la)>=23 and('09-20'<d<'11-01' if la>0 else '03-20'<d<'11-01'):return False
+        return f['properties']['eo:cloud_cover']<cloud and grid(f,la,lo,h).any()
+    return[f for r in R for f in r if ok(f)]
 def read(f,la,lo,h,n):
     c=math.cos(math.radians(la))
     for k in range(3):
