@@ -6,7 +6,7 @@ const CELL={
   /* what the buttons on the cell page pick out */
   /* [strength, glass]: glass parts only show their edges and never hide what is behind them */
   LOOK:{nucleus:[1,0],mito:[1,0],golgi:[1,0],sacs:[.55,1],threads:[.3,1],er:[.6,1],membrane:[.8,1]},
-  look(e,k){const n=k.slice(5),p=e.pick,y=this.LOOK[n];if(e.id!=='cell')return[1,0];if(!p||n==='membrane')return y;return k===p?[1,0]:[n==='nucleus'?.4:.07,1]},
+  look(e,k){const n=k.slice(5),p=e.pick,y=this.LOOK[n];if(e.ctl==='plant')return PLANT.look(e,k);if(e.id!=='cell')return[1,0];if(!p||n==='membrane')return y;return k===p?[1,0]:[n==='nucleus'?.4:.07,1]},
   draw(e,rel,s,a){const p=rel(e),d=e.size*s;if(d<.004||p.length()>14+d)return 0;if(!e.layers){put(MODEL(e),p,d,a,0,e.q);return 1}
     let any=0;const l=e.layers.map(k=>[k,this.look(e,k)]).sort((x,y)=>x[1][1]-y[1][1]);for(const[k,[o,glass]]of l){const P=BODY.need(k);if(!P.G)continue;P.U.g.value=glass;P.m.depthWrite=!glass;P.U.ax.value.set(0,e.cuty?1:0,e.cuty?0:1);any+=BODY.put(k,p,d,a*o,e.q,e.cut?e.cut[0]-(e.s0??e.cut[2])*e.cut[1]:9)}return any},
   scene(rel,s){this.ready();const A=new Map(),from=fl&&fl.from!==cur?fl.from:null;for(const x of[cur,from]){if(!x||!x.micro)continue;const c=this.chain(x);let hold=0;for(let i=c.length-1;i>=0;i--){const e=c[i],ch=c[i+1],pa=c[i-1];let a=1;if(ch){const g=cl(e.L-ch.L,.25,.9);a*=ss(L,ch.L+.06*g,ch.L+.5*g);if(hold)a=1}
@@ -14,7 +14,7 @@ const CELL={
     let n=0;for(const[e,a]of[...A].sort((x,y)=>y[0].size-x[0].size)){if(a<.015)continue;if(n)R.clearDepth();n+=this.draw(e,rel,s,a)}
     /* fetch the next ones down while you look at this one */
     if(!fl&&cur.micro)for(const e of ENT)if(e.within===cur.id&&e.layers)e.layers.forEach(k=>BODY.need(k))},
-  marks(rel,s,scr,pin,lab){if(L>cur.L+.5)return;const p0=rel(cur),d=cur.size*s,cut=cur.cut?cur.cut[0]-(cur.s0??cur.cut[2])*cur.cut[1]:9;for(const k of cur.layers||[]){const P=BODY.P[k];if(!P||!P.G)continue;for(const[n,x,y,z,page]of P.l){if((cur.cuty?y:z)>cut+.03||page&&BY[page]&&BY[page].within===cur.id)continue;const p=v3(x,y,z).multiplyScalar(d).applyQuaternion(cur.q).add(p0);pin(p,3,page?'#ffd84a':'#fff');lab(n,p,14,page?2e5:9e4,BY[page]||0,page?'#ffe48a':'#fff')}}
+  marks(rel,s,scr,pin,lab){if(L>cur.L+.5)return;const p0=rel(cur),d=cur.size*s,cut=cur.cut?cur.cut[0]-(cur.s0??cur.cut[2])*cur.cut[1]:9;for(const k of cur.layers||[]){const P=BODY.P[k];if(!P||!P.G||cur.ctl==='plant'&&cur.pick&&!cur.pick[1].includes(k.slice(6)))continue;for(const[n,x,y,z,page]of P.l){if((cur.cuty?y:z)>cut+.03||page&&BY[page]&&BY[page].within===cur.id)continue;const p=v3(x,y,z).multiplyScalar(d).applyQuaternion(cur.q).add(p0);pin(p,3,page?'#ffd84a':'#fff');lab(n,p,14,page?2e5:9e4,BY[page]||0,page?'#ffe48a':'#fff')}}
     for(const e of ENT)if(e.within===cur.id&&(!cur.pick||e.show===cur.pick)){const p=rel(e);pin(p,4,'#ffd84a');lab(e.name,p,15,3e5,e,'#ffe48a')}}};
 D.speck=()=>{};
 CTL.cell={still:1,views:()=>[['Everything',''],['Nucleus','nucleus'],['Mitochondria','mito'],['ER','er'],['Golgi','golgi'],['Microtubules','threads'],['Transport sacs','sacs']],view(v){cur.pick=v[1]&&'cell/'+v[1];dirty=true}};
