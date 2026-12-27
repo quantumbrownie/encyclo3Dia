@@ -75,7 +75,7 @@ function article(e){const place=article.was===e.id+e.name?$('panel').scrollTop:0
   if(e.con){kids=FIG.D?e.con==='all'?FIG.D.map(f=>f.e):FIG.BY[e.con].S.filter(q=>q.n).sort((a,b)=>a.mag-b.mag).map(q=>FIG.star(q.row)).filter(Boolean):[];head=e.con==='all'?'All 88':'Named stars in it'}
   if(e.fossils||e.globe)kids=[];picksOf=kids.slice(0,e.con?88:16);upOf=up;
   $('crumb').innerHTML=up.slice(-3).map(u=>`<button data-u="${up.indexOf(u)}">${esc(u.name)}</button>`).join('');
-  $('name').textContent=e.name;$('name').style.fontSize=Math.max(...e.name.split(' ').map(w=>w.length))>12?'clamp(25px,4vw,31px)':'';$('kind').textContent=e.place?'City or town, '+kindOf(e):e.kind;$('text').innerHTML=linked(e.text,e,used);
+  $('name').textContent=e.name;$('kind').textContent=e.place?'City or town, '+kindOf(e):e.kind;$('text').innerHTML=linked(e.text,e,used);
   $('facts').innerHTML=Object.entries(e.facts||{}).map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${k==='Capital'&&PLACES&&capital(e,v)||(k==='Electron shells'||k==='Ground state'?sup(esc(v)):linked(String(v),e,used))}</dd></div>`).join('');
   $('table').hidden=!(e.table&&ELS.length);if(e.table&&ELS.length)$('table').innerHTML=periodic();
   $('big').hidden=true;$('art').hidden=!e.art;if(e.art){$('artpic').src='img/art/'+e.art[0]+'.jpg';$('artpic').alt=(e.eht?'Real image of ':'Artist’s impression of ')+e.name;$('artby').innerHTML=`${e.eht?'The real image':'Artist’s impression'}: <a href="${esc(e.art[3])}" target="_blank" rel="noopener">${esc(e.art[1])}</a>, ${esc(e.art[2])}`}
