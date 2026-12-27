@@ -50,6 +50,8 @@ Black holes: use `model: "hole"`, with `size` as the horizon diameter, and `disc
 
 `HOME` in `models.js` shades the globe from plain longitude/latitude images in `img/earth/`: relief, city lights, sea temperature, sea ice and 24 cloud frames three hours apart. They are the Butterfly Travel Map's own files. To refresh the clouds, replace `c00.webp` to `c23.webp`, `HOME.KP` and the dates in `app.js`. Night is worked out live. Clouds and night fade away as you zoom in, where the drawn map in `drawPatch` takes over.
 
+`land_colour.jpg` gives the land its real colours: the middle value of a year of Sentinel-2 satellite pictures (2021), so clouds and passing snow mostly drop out. Every place is brightened by the same amount, so deserts and forests can be compared. Thin haze left over rainforest is estimated from how blue the leaves look, and taken off. The colours run on past the coasts, and the shader uses them only where `relief.jpg` isn't sea or lake blue. Antarctica keeps the relief colours, because the satellite pictures stop at 60° S. `drawPatch` tints the close-up map with the same picture, fading out near the ground. Pages that colour in the land themselves (wars, empires, ice age and migration) keep the plain dark relief: see `plain` in `engine.js`. `tools/data/land-colour/` makes the picture.
+
 Satellites use `craft: [epoch ms, inclination, node, eccentricity, perigee, mean anomaly, revs per day, drag term]` in place of a position. Copy fresh numbers from a two-line element set every few weeks.
 
 ## Patterns that move
