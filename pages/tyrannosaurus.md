@@ -5,9 +5,14 @@ parent: dinosaurs
 also: tyrannosaurus, t. rex, t rex, t-rex, trex, tyrannosaur
 facts:
   Length: About 12 m
-  Weight: About 8 tonnes
+  Weight: About 5 to 7 tonnes, and over 8 for the largest found
   Lived: About 68 to 66 million years ago
   Shown at: A place its fossils were found
+sources:
+  - Tyrannosaurus, Natural History Museum | https://www.nhm.ac.uk/discover/dino-directory/tyrannosaurus.html
+  - How did Tyrannosaurus use its arms?, Natural History Museum | https://www.nhm.ac.uk/discover/how-did-tyrannosaurus-use-its-arms.html
+  - How an asteroid caused the extinction of the dinosaurs, Natural History Museum | https://www.nhm.ac.uk/discover/how-an-asteroid-caused-extinction-of-dinosaurs.html
+  - Tyrannosaurus rex, Smithsonian Institution | https://si.edu/es/newsdesk/factsheets/tyrannosaurus-rex
 scene:
   on: ["earth",46,-103.8]
   size: 12.3
@@ -22,4 +27,4 @@ scene:
   short: "T. rex"
   lift: 0.17
 ---
-One of the largest meat-eaters ever to walk the land, with the strongest bite known for any land animal. Its arms were tiny, only about a metre long. It was among the last dinosaurs alive when the asteroid struck.
+One of the largest meat-eaters ever to live on land, with the strongest bite known for any land animal. Its arms were tiny, only about a metre long. It was among the last of the dinosaurs, apart from birds, before they died out 66 million years ago.

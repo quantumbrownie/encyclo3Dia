@@ -4,9 +4,12 @@ kind: Landmark, Paris
 parent: earth
 also: eiffel, tour eiffel
 facts:
-  Height: 330 m
+  Height: 330 m to the tip
   Opened: 1889
 note: The buildings around it are plain shapes from OpenStreetMap. Some of their heights are estimates.
+sources:
+  - Eiffel Tower, The Skyscraper Center | https://www.skyscrapercenter.com/paris/eiffel-tower/9410
+  - Eiffel Tower, History.com | https://www.history.com/articles/eiffel-tower
 scene:
   size: 330
   on: ["earth",48.8584,2.2945]
