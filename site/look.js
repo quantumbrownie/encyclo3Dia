@@ -8,7 +8,8 @@ const LOOK=(()=>{
   /* ---------- the space left for the 3D view: left edge, top, bottom ---------- */
   own.free=(W,H)=>{
     fit();const p=panel.getBoundingClientRect();
-    if(wide())return[reading||p.height>H*.55?Math.min(560,W*.45):Math.round(W*.2),66,H-84];
+    const tall=reading||p.height>H*.55;document.body.classList.toggle('tall',tall); // a long article gets a side of its own, and a darker ground
+    if(wide())return[tall?Math.min(560,W*.45):Math.round(W*.2),66,H-84];
     const low=menu.hidden?p.top:Math.min(p.top,menu.getBoundingClientRect().top+48);
     return[0,el('top').getBoundingClientRect().bottom+4,low-58];
   };
@@ -48,7 +49,7 @@ const LOOK=(()=>{
     reading=on;document.body.classList.toggle('reading',on);
     const parts=[...document.querySelectorAll('#parts h2')].map(h=>h.textContent.toLowerCase());
     more.textContent=on?'Show less':'Read more'+(parts.length?': '+new Intl.ListFormat('en-AU').format(parts):'');more.setAttribute('aria-expanded',on);
-    if(!on){panel.scrollTop=0;el('cred').open=false}own.refit();
+    if(!on){panel.scrollTop=0;el('cred').open=false;panel.dispatchEvent(new Event('scroll'))/* so an open section closes */}own.refit();
   }
   more.onclick=()=>read(!reading);
   el('cred').addEventListener('toggle',()=>{if(el('cred').open&&!reading)read(true)});
