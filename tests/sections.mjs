@@ -7,7 +7,7 @@ const BASE = '/encyclo3dia/', PORT = 8126;
 const server = await serve(PORT, BASE);
 const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', ...(process.env.CI || process.getuid?.() === 0 ? ['--no-sandbox'] : [])] });
 const errors = [];
-await Promise.all([[390, 780], [1280, 800], [1600, 3000]].map(async ([width, height]) => {
+await Promise.all([[390, 780], [395, 780], [1280, 800], [1600, 3000]].map(async ([width, height]) => {
   const page = await (await browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce' })).newPage();
   const say = why => errors.push(`${width} wide: ${why}`);
   const until = (what, f) => page.waitForFunction(f, null, { timeout: 30000 }).catch(() => say(what));
@@ -17,7 +17,7 @@ await Promise.all([[390, 780], [1280, 800], [1600, 3000]].map(async ([width, hei
   await page.waitForFunction(() => ELS.length && cur && PLACES, null, { timeout: 60000 });
   const scrolls = await page.evaluate(() => $('panel').scrollHeight > $('panel').clientHeight + 5);
   if (scrolls) {
-    // every section has its turn, in order
+    // every section has its turn, in order, without jumping back and forth
     const seen = await page.evaluate(() => { const P = $('panel'), o = []; for (let y = 0; y <= P.scrollHeight - P.clientHeight; y += 8) { P.scrollTop = y; SECTION.read(); if (o.at(-1) !== SECTION.at) o.push(SECTION.at); } return o.join(); });
     if (!/^-1,0,1,2(,-1)?$/.test(seen)) say(`sections were read in the order ${seen}`);
     await page.evaluate(() => { const P = $('panel'); for (P.scrollTop = 0; SECTION.at !== 2; P.scrollTop += 8) SECTION.read(); });
