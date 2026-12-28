@@ -49,7 +49,7 @@ Plants stay in one place and make their own food out of air, water and light. Ne
 
 ## Food from light | leafcut
 
-A leaf is a thin kitchen. Water comes up from the roots through its veins, and carbon dioxide comes in from the air. Its green cells use the energy in sunlight to join them into sugar, and give off oxygen. The plant burns the sugar for energy and builds itself from it, so most of a tree is made from air. To go inside one of these cells, open the page about the plant cell.
+A leaf is a thin kitchen. Water comes up from the roots through its veins, and carbon dioxide comes in from the air. Its green cells use the energy in sunlight to join them into sugar, and give off oxygen. The plant burns the sugar for energy and builds itself from it, so the wood of a tree is made from air and water. To go inside one of these cells, open the page about the plant cell.
 
 ## Doors that open and shut | doors
 
@@ -97,7 +97,7 @@ If you could weigh the carbon in everything alive, about 80% of it would be in p
 
 ## The land breathes | greenwave
 
-From space you can watch the leaves come and go. Most of the land is in the north, so when it turns green there from April to August, plants take in so much carbon dioxide that the amount in the whole world's air falls. In autumn the leaves drop and rot, and it rises again.
+From space you can watch the leaves come and go. Most of the land is in the north, so when it turns green there in spring and summer, plants take in so much carbon dioxide that the amount in the whole world's air falls. In autumn the leaves drop and rot, and it rises again.
 
 ## What feeds us | crops
 
