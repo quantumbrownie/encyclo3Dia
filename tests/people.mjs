@@ -7,10 +7,10 @@ const BASE = '/encyclo3dia/', PORT = 8128;
 const server = await serve(PORT, BASE);
 const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', ...(process.env.CI || process.getuid?.() === 0 ? ['--no-sandbox'] : [])] });
 const errors = [];
-await Promise.all([[390, 780, 'reduce'], [1280, 800, 'reduce'], [1280, 800, 'no-preference']].map(async ([width, height, reducedMotion]) => {
+const read = async ([width, height, reducedMotion]) => {
   const page = await (await browser.newContext({ viewport: { width, height }, reducedMotion })).newPage();
   const say = why => errors.push(`${width} wide${reducedMotion === 'reduce' ? '' : ', moving'}: ${why}`);
-  const until = (what, f, arg) => page.waitForFunction(f, arg, { timeout: 30000 }).catch(() => say(what));
+  const until = (what, f, arg) => page.waitForFunction(f, arg, { timeout: 60000 }).catch(async () => say(`${what} (${await page.evaluate(() => JSON.stringify({ reading: LIVES.k, shown: LIVES.now, flown: fl && fl.t, L, top: $('panel').scrollTop }))})`));
   page.on('pageerror', e => say(e.message));
   page.on('console', m => /THREE.*(error|warn)/i.test(m.text()) && say(m.text()));
   await page.goto(`http://localhost:${PORT}${BASE}`);
@@ -65,7 +65,10 @@ await Promise.all([[390, 780, 'reduce'], [1280, 800, 'reduce'], [1280, 800, 'no-
       if (id === 'einstein') await page.click('[data-pic]').then(() => page.click('#close'));
     }
   }
-}));
+  await page.close();
+};
+// one after the other: they share one drawing process, and without a graphics card a flight in one page holds up the others for half a minute
+for (const how of [[390, 780, 'reduce'], [1280, 800, 'reduce'], [1280, 800, 'no-preference']]) await read(how);
 await browser.close();
 server.close();
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
