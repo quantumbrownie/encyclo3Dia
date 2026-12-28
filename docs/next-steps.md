@@ -2,7 +2,7 @@
 
 ## 1. Sources and fact-checking
 
-218 of the 425 pages list no sources, and most of their text hasn’t been checked. `npm run missing` lists them. All the world war pages are done, and ten other popular subjects. Reliable sources often disagree on death tolls and dates, so give the range.
+218 of the 429 pages list no sources, and most of their text hasn’t been checked. `npm run missing` lists them. All the world war pages are done, and ten other popular subjects. Reliable sources often disagree on death tolls and dates, so give the range.
 
 ## 2. More pages with sections
 
