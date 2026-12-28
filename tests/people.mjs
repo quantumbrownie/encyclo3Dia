@@ -6,6 +6,8 @@ import { serve } from '../tools/serve.mjs';
 const BASE = '/encyclo3dia/', PORT = 8128;
 const server = await serve(PORT, BASE);
 const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', ...(process.env.CI || process.getuid?.() === 0 ? ['--no-sandbox'] : [])] });
+// PART=2/3 runs the second third of the checks, so that several computers can share them. Without it, everything runs
+const [part, parts] = (process.env.PART || '1/1').split('/').map(Number), mine = i => i % parts === part - 1;
 const errors = [];
 const read = async ([width, height, reducedMotion]) => {
   const page = await (await browser.newContext({ viewport: { width, height }, reducedMotion })).newPage();
@@ -73,7 +75,7 @@ const read = async ([width, height, reducedMotion]) => {
   await page.close();
 };
 // one after the other: they share one drawing process, and without a graphics card a flight in one page holds up the others for half a minute
-for (const how of [[390, 780, 'reduce'], [1280, 800, 'reduce'], [1280, 800, 'no-preference']]) await read(how);
+for (const how of [[390, 780, 'reduce'], [1280, 800, 'reduce'], [1280, 800, 'no-preference']].filter((_, i) => mine(i))) await read(how);
 await browser.close();
 server.close();
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
