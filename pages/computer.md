@@ -32,7 +32,7 @@ sources:
   - Electricity used by data centres, Our World in Data | https://ourworldindata.org/how-much-energy-do-data-centers-and-artificial-intelligence-use
 scene:
   size: 0.65
-  on: ["earth",37.387,-122.058]
+  on: ["earth",52.2,0.117]
   model: "none"
   open: "laptop"
   see: ["electricity","silicon-crystal","neuron","brain","ww2"]

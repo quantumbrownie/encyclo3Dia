@@ -29,7 +29,7 @@ sources:
   - People without electricity, International Energy Agency, 2026 | https://www.iea.org/news/655-million-people-still-living-without-electricity-underscore-urgent-need-to-deliver-on-universal-energy-access-target
 scene:
   size: 0.95
-  on: ["earth",51.5099,-0.1425]
+  on: ["earth",37.53,27.278]
   model: "none"
   open: "plasma"
   see: ["computer","neuron","brain","sun","proton","einstein"]
