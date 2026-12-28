@@ -38,6 +38,7 @@
   {"group":"Earth","what":"Ancient Earth: maps, coastlines and plate positions","files":["data/past.json","data/past/*.json"],"by":"PALEOMAP PaleoDEMs (Scotese and Wright, 2018) and plate model (Scotese, 2016)","licence":"CC BY 4.0","url":"https://zenodo.org/records/5460860","changed":"recoloured"},
   {"group":"Earth","what":"Ice sheets, ground movement and sea level","files":["img/earth/ice_thick.png","img/earth/ground_shift.png"],"by":"PaleoMIST 1.0, Gowan and others, 2021","licence":"CC BY 4.0","url":"https://doi.org/10.1038/s41467-021-21469-w","changed":"packed into pictures"},
   {"group":"Earth","what":"Sea floor for the ice age page","files":["img/earth/depth.png"],"by":"Terrain Tiles on AWS, from ETOPO1 and other public data","licence":"Public domain, with credit","url":"https://github.com/tilezen/joerd/blob/master/docs/attribution.md"},
+  {"group":"Earth","what":"Fires on the 15th of each month of 2026","files":["img/earth/fires.png"],"by":"NOAA, VIIRS active fires from the NOAA-20 satellite","licence":"Public domain","url":"https://registry.opendata.aws/noaa-jpss/","changed":"counted on a map of quarter degrees, with gas flares, volcanoes and other steady heat left out"},
 
   {"group":"Places","what":"Close-up map: coastlines, borders, rivers, lakes and urban areas","files":["data/map.json"],"by":"Natural Earth","licence":"Public domain","url":"https://www.naturalearthdata.com/"},
   {"group":"Places","what":"Towns and populations","files":["data/places.json"],"by":"GeoNames","licence":"CC BY 4.0","url":"https://www.geonames.org/","changed":"shortened"},
@@ -67,6 +68,7 @@
   {"group":"Space","what":"Path of Apollo 11","files":["data/apollo.json"],"by":"Worked out here from NASA’s recorded departure from Earth orbit. It is not tracking data","licence":"Made for this project"},
   {"group":"Space","what":"Space station and Hubble orbits (numbers in their page files)","files":[],"by":"CelesTrak, 27 December 2026","licence":"Free to use with credit","url":"https://celestrak.org/"},
   {"group":"Space","what":"Electron clouds","files":["data/elements.json"],"by":"Calculated for this project (local density approximation, non-relativistic)","licence":"Made for this project"},
+  {"group":"Space","what":"Moving molecules of water and ice","files":["data/water/liquid.bin","data/water/ice.bin"],"by":"Simulated for this project with OpenMM and the TIP4P/2005 model of water. The ice crystal was laid out with GenIce","licence":"Made for this project"},
 
   {"group":"Life","what":"Human anatomy","files":["data/body/*.json"],"by":"BodyParts3D, © The Database Center for Life Science","licence":"CC BY 4.0","url":"https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html","changed":"simplified and recoloured; the lung outlines and spinal cord were added"},
   {"group":"Life","what":"The cell and its parts","files":["data/cell/*.json"],"by":"HeLa cell jrc_hela-2, OpenOrganelle, Janelia Research Campus (Heinrich and others 2021, Xu and others 2021)","licence":"CC BY 4.0","url":"https://openorganelle.janelia.org/","changed":"simplified and recoloured; ribosomes, pores and inner folds drawn in"},
