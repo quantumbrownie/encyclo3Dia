@@ -88,8 +88,42 @@ const GPU=(()=>{
     m.colorNode=T.Fn(()=>{const now={...has,q_wet:wet,q_fog:fog,q_glow:glow,gl_FragColor:col};own(now,'vMapUv','vec2',T.uv());own(now,'q_base','vec4',T.vec4(T.materialColor.rgb,1));run(F,now)();return col})();
     m.roughnessNode=T.mix(T.materialRoughness,.34,wet);m.normalNode=T.normalize(T.mix(T.materialNormal,T.normalView,T.max(wet,fog)));m.emissiveNode=T.materialEmissive.add(glow);m.customProgramCacheKey=()=>'coat'+m.id};
   THREE.ShaderMaterial=ShaderMaterial;THREE.RawShaderMaterial=ShaderMaterial;THREE.Points=Points;THREE.WebGLRenderTarget=THREE.RenderTarget;
+  /* The page draws a frame in parts: the sky, then far things, then near things. three.js sends each part to the graphics chip as a job of its own,
+     and every job loads and stores the whole picture. This joins the parts of a frame into one job, by standing between three.js and the device.
+     Values are sent straight away but a job is drawn later, so when something a waiting job uses is about to change, that job goes first */
+  const join=dev=>{const Q=dev.queue,make=dev.createCommandEncoder.bind(dev),send=Q.submit.bind(Q),parts=new WeakMap(),fmt=new WeakMap(),wipes=new Map();let job=null;
+    const state=()=>({pipe:null,groups:[],vb:[],ib:null,view:null,cut:null,ref:null,mix:null});
+    const start=d=>{job.enc=make();job.pass=job.enc.beginRenderPass(d);job.used=new Set();join.jobs++};
+    const flush=()=>{if(!job)return;const j=job;job=null;j.pass.end();send([j.enc.finish()])};
+    /* there's no way to clear the depth in the middle of a job, so a triangle over the whole picture sets it to "far away" */
+    const wipe=()=>{const c=job.d.colorAttachments[0].view,z=job.d.depthStencilAttachment.view,[f,n]=fmt.get(c),[df]=fmt.get(z),k=f+n+df;let w=wipes.get(k);
+      if(!w){const module=dev.createShaderModule({code:'@vertex fn v(@builtin(vertex_index) i:u32)->@builtin(position) vec4f{return vec4f(f32(i&1u)*4.-1.,f32(i>>1u)*4.-1.,1.,1.);}@fragment fn f()->@location(0) vec4f{return vec4f(0.);}'});
+        wipes.set(k,w=dev.createRenderPipeline({layout:'auto',vertex:{module},fragment:{module,targets:[{format:f,writeMask:0}]},primitive:{topology:'triangle-list'},depthStencil:{format:df,depthWriteEnabled:true,depthCompare:'always'},multisample:{count:n}}))}
+      job.pass.setPipeline(w);job.pass.draw(3)};
+    /* what three.js draws into. If its job has gone already, it goes on in a new one that starts from the same picture */
+    const pass=()=>{const s=state(),mine=job,use=b=>job.used.add(b),load=o=>{for(const k in o)if(/oadOp$/.test(k)&&o[k])o[k]='load'};
+      const P=()=>{if(job===mine)return job.pass;flush();job=mine;load(job.d.colorAttachments[0]);load(job.d.depthStencilAttachment);start(job.d);queueMicrotask(flush);const p=job.pass;
+        if(s.view)p.setViewport(...s.view);if(s.cut)p.setScissorRect(...s.cut);if(s.ref!=null)p.setStencilReference(s.ref);if(s.mix)p.setBlendConstant(s.mix);if(s.pipe)p.setPipeline(s.pipe);s.groups.forEach((g,i)=>{if(g){p.setBindGroup(i,...g);(parts.get(g[0])||[]).forEach(use)}});s.vb.forEach((v,i)=>{if(v){p.setVertexBuffer(i,...v);use(v[0])}});if(s.ib){p.setIndexBuffer(...s.ib);use(s.ib[0])}return p};
+      return{
+      setPipeline(x){s.pipe=x;P().setPipeline(x)},setBindGroup(i,...g){s.groups[i]=g;P().setBindGroup(i,...g);(parts.get(g[0])||[]).forEach(use)},setVertexBuffer(i,...v){s.vb[i]=v;P().setVertexBuffer(i,...v);use(v[0])},setIndexBuffer(...v){s.ib=v;P().setIndexBuffer(...v);use(v[0])},
+      setViewport(...v){s.view=v;P().setViewport(...v)},setScissorRect(...v){s.cut=v;P().setScissorRect(...v)},setStencilReference(v){s.ref=v;P().setStencilReference(v)},setBlendConstant(v){s.mix=v;P().setBlendConstant(v)},
+      draw(...a){P().draw(...a)},drawIndexed(...a){P().drawIndexed(...a)},drawIndirect(...a){P().drawIndirect(...a)},drawIndexedIndirect(...a){P().drawIndexedIndirect(...a)},executeBundles(b){P().executeBundles(b)},pushDebugGroup(){},popDebugGroup(){},insertDebugMarker(){},end(){}}};
+    dev.createCommandEncoder=o=>{let real=null,own=false;const R=()=>{if(!real){flush();real=make(o);own=true}return real};
+      return new Proxy({},{get:(_,k)=>k==='beginRenderPass'?d=>{const c=d.colorAttachments[0],z=d.depthStencilAttachment;
+          /* only parts of the main picture are joined. Everything else is a job of its own, in its place in the order */
+          if(!c||!z||d.colorAttachments.length>1||d.timestampWrites||d.occlusionQuerySet||!fmt.has(c.view)||!fmt.has(z.view)||z.stencilLoadOp)return (join.jobs++,R().beginRenderPass(d));
+          if(job&&job.c===c.view&&job.z===z.view&&c.loadOp==='load'){const[,,w,h]=fmt.get(c.view);job.pass.setViewport(0,0,w,h,0,1);job.pass.setScissorRect(0,0,w,h);if(z.depthLoadOp==='clear')wipe();return pass()}
+          flush();job={d:{...d,colorAttachments:[{...c}],depthStencilAttachment:{...z}},c:c.view,z:z.view};start(job.d);queueMicrotask(flush);return pass()}
+        :k==='finish'?()=>own?real.finish():null:(...a)=>R()[k](...a)})};
+    Q.submit=l=>{const real=l.filter(Boolean);if(real.length){flush();send(real)}};
+    const before=(o,k,f)=>{const g=o[k].bind(o);o[k]=(...a)=>{f(...a);return g(...a)}};
+    before(Q,'writeBuffer',b=>{if(job&&job.used.has(b))flush()});before(Q,'writeTexture',flush);before(Q,'copyExternalImageToTexture',flush);before(Q,'onSubmittedWorkDone',flush);
+    const group=dev.createBindGroup.bind(dev);dev.createBindGroup=d=>{const g=group(d);parts.set(g,d.entries.map(e=>e.resource&&e.resource.buffer).filter(Boolean));return g};
+    const tex=dev.createTexture.bind(dev);dev.createTexture=d=>{const t=tex(d),view=t.createView.bind(t);if(d.usage&GPUTextureUsage.RENDER_ATTACHMENT)t.createView=v=>{const x=view(v);fmt.set(x,[t.format,t.sampleCount,t.width,t.height]);return x};before(t,'destroy',flush);return t};
+    const buf=dev.createBuffer.bind(dev);dev.createBuffer=d=>{const b=buf(d);before(b,'destroy',flush);return b}};
+  join.jobs=0;
   /* the renderer needs a moment to get hold of the graphics chip. Until then nothing is drawn */
-  const renderer=canvas=>{const R=new THREE.WebGPURenderer({canvas,antialias:true,alpha:false,forceWebGL:/gpu=webgl/.test(location.search)});R.extensions={has:()=>false};R.on=false;R.init().then(()=>{R.on=true;self.dispatchEvent(new Event('redraw'))},e=>{console.error(e)});
+  const renderer=canvas=>{const R=new THREE.WebGPURenderer({canvas,antialias:true,alpha:false,forceWebGL:/gpu=webgl/.test(location.search)});R.extensions={has:()=>false};R.on=false;R.init().then(()=>{if(R.backend.isWebGPUBackend&&!/gpu=parts/.test(location.search))join(R.backend.device);R.on=true;self.dispatchEvent(new Event('redraw'))},e=>{console.error(e)});
     const draw=R.render.bind(R),wipe=R.clearDepth.bind(R),clear=R.clear.bind(R);let fresh=false;
     /* a test browser without a graphics chip can't show a WebGPU canvas, so tests set GPU_SHOT and read the picture from memory */
     if(self.GPU_SHOT){const aim=R.setRenderTarget.bind(R),size=R.setSize.bind(R),rt=new THREE.RenderTarget(4,4,{samples:4});R.setRenderTarget=t=>aim(t||rt);R.setSize=(w,h,q)=>{size(w,h,q);rt.setSize(w,h)};aim(rt);R.shot=async()=>({w:rt.width,h:rt.height,d:await R.readRenderTargetPixelsAsync(rt,0,0,rt.width,rt.height)})}
@@ -97,4 +131,4 @@ const GPU=(()=>{
     /* WebGPU cuts whole groups, not single materials */
     const knife=new THREE.ClippingGroup();R.clippingPlanes=[];
     R.clearDepth=()=>{fresh=true};R.render=(s,c)=>{if(!R.on)return;const all=R.clippingPlanes,G=s===scene?root.children[0]:null,one=G&&G.userData.m?.[0]?.[0].clippingPlanes,cut=G&&(all.length||one);if(cut){knife.clippingPlanes=all.length?all:one;knife.clipIntersection=!all.length;knife.children=[G];knife.parent=root;root.children[0]=knife}R.autoClearDepth=fresh;R.autoClearColor=false;R.autoClearStencil=false;R.autoClear=fresh;fresh=false;draw(s,c);if(cut)root.children[0]=G};R.clear=(...a)=>{if(R.on){fresh=false;clear(...a)}};return R};
-  return{renderer,read,run,coat}})();
+  return{renderer,read,run,coat,join}})();
