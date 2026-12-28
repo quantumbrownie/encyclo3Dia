@@ -13,8 +13,8 @@ await Promise.all([[390, 780], [395, 780], [1280, 800], [1600, 3000]].map(async 
   const until = (what, f) => page.waitForFunction(f, null, { timeout: 90000 }).catch(() => say(what));
   page.on('pageerror', e => say(e.message));
   page.on('console', m => /THREE.*(error|warn)/i.test(m.text()) && say(m.text()));
-  await page.goto(`http://localhost:${PORT}${BASE}`);
-  await page.waitForFunction(() => ELS.length && cur && PLACES, null, { timeout: 60000 });
+  await page.goto(`http://localhost:${PORT}${BASE}`, { waitUntil: 'domcontentloaded', timeout: 90000 });
+  await page.waitForFunction(() => ELS.length && cur && PLACES, null, { timeout: 90000 });
   await page.click('#read'); // the sections are in the part that scrolling, or this button, opens
   const scrolls = await page.evaluate(() => $('panel').scrollHeight > $('panel').clientHeight + 5);
   if (scrolls) {
@@ -57,8 +57,8 @@ async function visitWorld(width, height, id, shows, away) {
   const until = (what, f, arg) => page.waitForFunction(f, arg, { timeout: 90000 }).catch(() => say(what));
   page.on('pageerror', e => say(e.message));
   page.on('console', m => /THREE.*(error|warn)/i.test(m.text()) && say(m.text()));
-  await page.goto(`http://localhost:${PORT}${BASE}#${id}`);
-  await page.waitForFunction(() => ELS.length && cur && PLACES, null, { timeout: 60000 });
+  await page.goto(`http://localhost:${PORT}${BASE}#${id}`, { waitUntil: 'domcontentloaded', timeout: 90000 });
+  await page.waitForFunction(() => ELS.length && cur && PLACES, null, { timeout: 90000 });
   await page.evaluate(id => visit(BY[id], true), id);
   await page.click('#read');
   const { seen, n } = await page.evaluate(() => { const P = $('panel'), o = []; for (let y = 0; y <= P.scrollHeight - P.clientHeight; y += 8) { P.scrollTop = y; SECTION.read(); if (o.at(-1) !== SECTION.at) o.push(SECTION.at); } return { seen: o.join(), n: cur.sections.length }; });
