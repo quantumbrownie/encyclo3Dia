@@ -6,6 +6,7 @@ The site is plain JavaScript with no framework. `index.html` loads the scripts i
 
 - `models.js`: 3D shapes. Each is built 1 unit across and scaled to real size. Then `trips`, `globes`, `empires`, `life`, `body`, `cell`, `plant`, `buildings`, `skyline`, `sstars`, `fusion`, `constellations` and `areas` add their own subjects.
 - `giant.js`: what sections can show on a giant planet.
+- `rocky.js`: what sections can show on a small, solid world.
 - `sections.js`: the parts of a page that change the view as you read.
 - `ideas.js` and `lives.js`: pages about people, and the 3D scenes for their ideas.
 - `electricity.js` and `computer.js`: the 3D scenes for those two subjects.
@@ -135,6 +136,20 @@ Bright rings like Saturn's are part of the planet, in every view: `rings: ["ring
 Longitudes on Jupiter are System III, counted towards the east, so 26 west is -26. The clouds drift, so the Great Red Spot is where the picture has it, not where it is now. Jupiter's latitudes here are planetographic, as in most tables of its winds. The layers inside are rounded from models: the edge of the metallic hydrogen from the depth where the magnetic field starts (about 0.81 of the way out), and the edge of the core from models that put it at 50 to 60%. The auroras are drawn where field lines from 15 radii out come down in Juno's model, without the sheet of gas that stretches the real field, which is close to where they are seen.
 
 Saturn's rings, hexagon and field, and the maps of its moons, are made by `tools/data/saturn/make.py`. Its winds are Read and others' (2009), in planetographic latitudes and System III, read from the file that comes with NASA's EPIC model. The edge of its blurry core is from the 2021 study on the page, and the top of the metallic hydrogen is a round number between published models.
+
+### Small, solid worlds
+
+`rocky.js` draws these. `pages/moon.md` and `pages/mercury.md` use most of them.
+
+- `heat` colours the ground by temperature while the Sun moves over it. It needs `heat: [127, -173]`: °C with the Sun straight overhead, and at night. It's worked out from the height of the Sun alone, so the same number twice gives a world as hot everywhere, like Venus. The colours mean the same on every page.
+- `day` sends the Sun round once in 30 seconds. It needs `day: {"days": 29.53}`, the Earth days from one sunrise to the next. `"phases": 1` names the phase of the Moon, `"back": 1` makes the Sun rise in the west, and `"from"` is the longitude it starts over. `"stretch"` is how stretched the path round the Sun is, for Mercury's odd Sun, and `"year"` the days in a year.
+- `umbra` moves the Moon through Earth's shadow. It needs `umbra: 1`. The size, speed and place of the shadow are set in `rocky.js` for our Moon.
+- `tail` blows gas away from the Sun, which stands to the left. It needs `tail`, a colour, and a wide `look`.
+- `crash` hides the world and plays a simulated crash. It needs `crash: "moon/crash.bin"`, a file in `data/` made by `tools/data/rocky/crash.py` and `pack.py`. The view is measured in widths of the page's own world, so the Moon's is about 16 wide.
+
+`"scale": 0.45` inside `heights` squeezes the colours into a smaller range, for worlds flatter than Mars. A page about a place can set `bare: 1` to show its world's `under` map while you're there. Pages with real ground on a world with clouds do so by themselves.
+
+Mercury's and the Moon's `clear` and `cap` maps come from `tools/data/rocky`. Never-sunlit ground on the Moon is worked out from the height map, looking 90 ways round from every point; it finds about 13,700 square km within 8 degrees of the south pole.
 
 ### Making a page like this
 
