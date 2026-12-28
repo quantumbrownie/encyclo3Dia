@@ -6,6 +6,7 @@ The site is plain JavaScript with no framework. `index.html` loads the scripts i
 
 - `models.js`: 3D shapes. Each is built 1 unit across and scaled to real size. Then `trips`, `globes`, `empires`, `life`, `body`, `cell`, `plant`, `buildings`, `skyline`, `sstars`, `fusion`, `constellations` and `areas` add their own subjects.
 - `giant.js`: what sections can show on a giant planet.
+- `moons.js`: what sections can show on a big moon.
 - `paths.js`: seasons, and a moon's way round its planet.
 - `rocky.js`: what sections can show on a small, solid world.
 - `sections.js`: the parts of a page that change the view as you read.
@@ -163,6 +164,25 @@ Uranus and Neptune are made by `tools/data/ice-giants/make.py`. Their winds are 
 `"scale": 0.45` inside `heights` squeezes the colours into a smaller range, for worlds flatter than Mars. A page about a place can set `bare: 1` to show its world's `under` map while you're there. Pages with real ground on a world with clouds do so by themselves.
 
 Mercury's and the Moon's `clear` and `cap` maps come from `tools/data/rocky`. Never-sunlit ground on the Moon is worked out from the height map, looking 90 ways round from every point; it finds about 13,700 square km within 8 degrees of the south pole.
+
+### Big moons
+
+`moons.js` draws these. `pages/io.md` and `pages/europa.md` use most of them. A moon that always turns the same side to its planet needs `locked: 1`, which puts longitude 0 on that side.
+
+- `lava` turns out the light, so that lava glows. It needs `hot: [[13, 51, 3], ...]`: latitude, longitude, and size if it isn't 1.
+- `tide` stretches the moon towards its planet and lets it go, once each lap, with a small plan of the orbit. It needs `tide: 0.09`, how far it stretches in the drawing.
+- `home` puts the planet in the sky behind the moon, at its real size and distance. `look` gives the height and width of the view. Its longitude isn't used, because the view turns by itself until the planet looks out from behind the moon.
+- `race` steps back to the planet and runs its moons round together, counting. It needs `race: [["io", 4], ["europa", 2], ...]`: laps in the same time. The moons start from the angle in their `orbit`, so Io, Europa and Ganymede begin in the real pattern, where they never all line up.
+- `echo` swings the planet's magnetic field to and fro, with the field that a salty ocean makes in answer.
+- `beside` stands other worlds next to this one, to the same scale. It needs `beside: [["mercury", 1.2], ...]`: the page, and how far to the right in widths of this world.
+
+`jets` can have `"arch": 1` for tall plumes that spread and fall back like a fountain. Each place is then `[latitude, longitude, height in km, distance in km where it lands]`.
+
+Two settings are for one section each, by its title. `close: {title: ["loki.webp", 12, 51, 15]}` lays a sharper picture from `img/close/` over one place: its latitude and longitude, and the degrees from its middle to its edge. `zones: {title: [["Ridges end", 16.5, -56.5, 950], ...]}` draws dashed circles, with their distance from the middle in km.
+
+A field file with `own` has that many lines first that come back down to the moon, in orange. The rest are blue.
+
+The maps, the sharper pictures and Ganymede's field are made by `tools/data/galilean/make.py`, from maps by the USGS. Europa, Ganymede and Callisto are grey in those maps, and are tinted here. Where two spacecraft's pictures meet, one side is sharper than the other. Io's hot spots are from Lopes and others.
 
 ### Making a page like this
 
