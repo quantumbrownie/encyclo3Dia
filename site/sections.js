@@ -66,7 +66,7 @@ const SECTION={e:null,at:-1,layer:null,show:null,t:0,open:0,air:0,C:null,K:null,
     else if(was&&!this.cutting){this.aim=0;if(this.e===cur&&!roam&&!fl){if(Math.abs(L-this.near())<.03)ZT={L:cur.L};if(cur.slice&&this.turn===null&&Math.abs(yaw-this.away(cur.slice[0]))<.02||this.turn!==null)this.turn=0}}dirty=true},
   away:lon=>{const a=(lon-(FACE[cur.id]||[8,0])[1])*rad;return Math.atan2(Math.sin(a),Math.cos(a))},
   /* how far out to stand to see this many world widths, also where the view is narrow */
-  across(n){const k=V/Math.max(1,W-LX);/* from close by, the ground fills the view, and should stay as big whatever the shape of the screen. The camera touches the ground at half a width over its distance, about a quarter on a computer */if(n<.5)return lg(cur.size*(.5/DIST+(n-.25)*cl(k/.8,.4,1.2)));return lg(cur.size*n*(this.show==='moons'?cl(k,.5,2)/* orbits seen from the side are wide and low */:Math.max(1,k)))},
+  across(n){const k=V/Math.max(1,W-LX);/* from close by, unless a scene looks at a spot of its own, the ground fills the view, and should stay as big whatever the shape of the screen. The camera touches the ground at half a width over its distance, about a quarter on a computer */if(n<.5&&!(this.show in VIEWS))return lg(cur.size*(.5/DIST+(n-.25)*cl(k/.8,.4,1.2)));return lg(cur.size*n*(this.show==='moons'?cl(k,.5,2)/* orbits seen from the side are wide and low */:Math.max(1,k)))},
   /* how far out to stand so that the labels fit beside the world */
   near(){const w=W-LX,want=Math.min(V*.46,w/2-(w>560?cur.size>2e8?185:150:104));return cl(lg(cur.size/2*V/want),cur.L-.25,cur.L+.05)},
   /* opening and closing, before each frame */
