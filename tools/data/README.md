@@ -10,6 +10,7 @@ They are working notes, not a finished tool. They were written one at a time, ex
 | `galaxies` | Pictures of Andromeda, Triangulum and the Magellanic Clouds |
 | `planets` | Planet and moon maps and shading maps |
 | `jupiter`, `saturn` | Magnetic field lines, polar pictures, Saturn’s rings and maps of its moons |
+| `ice-giants` | Uranus and Neptune: maps, rings and magnetic field lines, and maps of Triton and seven other moons |
 | `mars` | Ground of Olympus Mons, Valles Marineris and the Face of Mars |
 | `rocky` | Maps of Mercury, Venus and the Moon, their poles, the ground of Tycho and Maat Mons, Mercury’s magnetic field, and the crash that made the Moon |
 | `earth-ground` | 3D ground of the Grand Canyon |
