@@ -13,6 +13,7 @@
                aged    their age, in words
                layers  ["night", "clouds", "aurora"], any of these to show on the globe. "night" has the first two without asking
                elev    how high the view looks down from, in radians: 0 is level with the ground, 1.57 straight down. In the scene settings it is for the opening view
+               lift    how far above the ground to look, as a share of wide
                spin    1 turns the globe slowly, so that places on every side come past
      pins    {section title: [[name, latitude, longitude, page], ...], ...} other places in a section. With a page's file name at the end, pressing it opens that page
      photo   [file in img/people, what it shows, who by, licence, address], and photos {section title: the same}
@@ -31,7 +32,7 @@ const LIVES={e:null,k:'',now:'',due:0,t:0,dt:0,
     /* a page with a model of its own, such as DNA in its place inside the cell: the model makes way for the scenes, and comes back at the top or where a scene is built on it */
     const own=F.model&&(!S&&!I||I&&I.model);for(const k of this.OWN)e[k]=own?F[k]:undefined;e.model=own?F.model:'none';e.view=own?F.view:1;if(own)e.size=F.size;if(F.exhibit&&!(S&&S.at))e.exhibit=F.exhibit;
     if(!S||own)e.on=F.on;else if(!S.at)e.on=undefined;else if(S.at==='night'){const[lo,la]=HOME.subsolar(Date.now());e.on=['earth',-la,((lo%360+720)%360)-180]}else if(S.at==='sun'){e.sunpos=1;e.parent='sun'}else if(S.at.sky){e.sky=S.at.sky;e.parent='universe'}else e.on=['earth',...S.at];
-    if(I&&I.solo&&!e.exhibit){e.solo=I.solo;e.elev=.2}else if(own)e.elev=F.elev;else if(S&&e.on)e.elev=S.wide>4e6?1.45:1.2;const up=S?S.elev:F.elev;if(up)e.elev=up;
+    if(I&&I.solo&&!e.exhibit){e.solo=I.solo;e.elev=I.elev||.2}else if(own)e.elev=F.elev;else if(S&&e.on)e.elev=S.wide>4e6?1.45:1.2;const up=S?S.elev:F.elev;if(up)e.elev=up;if(S&&S.lift)e.lift=S.lift;
     locate(e);if(e.exhibit){anchor();if(I)e.min=e.L-.6}if(e.solo)e.b.addScaledVector(e.n,I.solo>1?e.size*100:.85);if(e.solo||!e.on)e.min=e.L-.6},
   /* the reader has reached another section (s), or gone back above the first */
   go(s){if(cur!==this.e||!cur)return;const k=s?s.name:'';if(this.k===k)return;this.k=k;this.years();/* wait a moment, so that scrolling past several sections makes one flight */this.due=calm?1:240},
@@ -48,7 +49,7 @@ const LIVES={e:null,k:'',now:'',due:0,t:0,dt:0,
     dirty=true},
 
   /* stopped by hand on the way, nearer to where it set off (was): the page goes back there */
-  back(was){const e=this.e;for(const k of['on','sunpos','sky','body','n','elev','solo','idea'])delete e[k];const{key,ran,...at}=was;Object.assign(e,at);this.k=this.now=key;this.t=ran;this.years()},
+  back(was){const e=this.e;for(const k of['on','sunpos','sky','body','n','elev','lift','solo','idea'])delete e[k];const{key,ran,...at}=was;Object.assign(e,at);this.k=this.now=key;this.t=ran;this.years()},
 
   /* ---------- drawing ---------- */
   draw(rel,relB,s,scr,pin,lab,faces){const P=cur.stops?cur:fl&&fl.from.stops?fl.from:null;if(!P)return;const dt=this.dt;this.dt=0;
