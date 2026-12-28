@@ -5,7 +5,9 @@ parent: ww2
 also: bagration
 facts:
   When: 22 June to 19 August 1944
-  German losses: Around 400,000 (estimate)
+  German losses: About 450,000 killed, wounded or captured (estimate)
+sources:
+  - Operation Bagration, Imperial War Museums | https://www.iwm.org.uk/history/operation-bagration-the-greatest-military-defeat-of-all-time
 scene:
   on: ["earth",54.2,29.5]
   size: 250000
