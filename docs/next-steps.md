@@ -26,7 +26,7 @@ Tested on Sydney, London, Singapore and Hobart, which look good. The wide pictur
 
 ## 2. Sources and fact-checking
 
-302 of the 385 pages list no sources, and most of their text hasn't been checked. `npm run missing` lists them. The first 20 are done: the two world war pages, eight of their main events, and ten other popular subjects. Next, the other 64 world war pages, whose death tolls and dates need particular care. Reliable sources often disagree on these, so give the range.
+238 of the 385 pages list no sources, and most of their text hasn’t been checked. `npm run missing` lists them. All the world war pages are done, and ten other popular subjects. Reliable sources often disagree on death tolls and dates, so give the range.
 
 ## 3. Small things
 

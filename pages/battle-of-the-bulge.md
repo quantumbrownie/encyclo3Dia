@@ -6,6 +6,10 @@ also: ardennes offensive
 facts:
   When: 16 December 1944 to 25 January 1945
   American dead: About 19,000
+sources:
+  - The Battle of the Bulge, National WWII Museum | https://www.nationalww2museum.org/war/articles/battle-of-the-bulge
+  - Battle of the Bulge, History.com | https://www.history.com/articles/battle-of-the-bulge
+  - Battle of the Bulge, Wikipedia | https://en.wikipedia.org/wiki/Battle_of_the_Bulge
 scene:
   on: ["earth",50.1,5.75]
   size: 250000
