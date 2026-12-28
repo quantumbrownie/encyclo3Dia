@@ -51,7 +51,7 @@ const LOOK=(()=>{
   function read(on){
     reading=on;document.body.classList.toggle('reading',on);
     const parts=[...document.querySelectorAll('#parts h2')].map(h=>h.textContent.toLowerCase());
-    more.textContent=on?'Show less':'Scroll for more'+(parts.length?': '+new Intl.ListFormat('en-AU').format(parts.length>6?[...parts.slice(0,3),`${parts.length-3} more`]:parts):'');more.setAttribute('aria-expanded',on);
+    more.textContent=on?'Show less':'Scroll for more'+(parts.length&&el('years').hidden/* a life has too many parts to list */?': '+new Intl.ListFormat('en-AU').format(parts.length>6?[...parts.slice(0,3),`${parts.length-3} more`]:parts):'');more.setAttribute('aria-expanded',on);
     if(!on){panel.scrollTop=0;el('cred').open=false;panel.dispatchEvent(new Event('scroll'))/* so an open section closes */}own.refit();
   }
   /* the same, with the name carried from its old place to its new one and the view moving over to make room */

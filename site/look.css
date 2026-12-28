@@ -21,7 +21,7 @@ h1{font-weight:300;font-stretch:125%;line-height:1;letter-spacing:-.02em}
 body:not(.reading) #read::after{content:"";display:inline-block;width:8px;height:8px;margin:0 3px 3px 12px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg)}
 body:not(.reading) #panel{touch-action:pan-x pinch-zoom}/* the first swipe only opens it; look.js */
 html,body,#panel{overscroll-behavior:none}/* pulling down closes the article, not reloads the page */
-body:not(.reading) :is(#art,#hn:not(:has(.key)),#parts,#more,#wp,#src,#refs,#edit,#kh,#kids,#hh,#here){display:none}
+body:not(.reading) :is(#art,#photo,#years,#hn:not(:has(.key)),#parts,#more,#wp,#src,#refs,#edit,#kh,#kids,#hh,#here){display:none}
 #layers,#hn.moved{display:none}
 #cred{margin-top:4px}
 :is(#kids,#here,#alive,#views,#trip,#fronts,#orb){gap:4px 20px}
@@ -53,7 +53,7 @@ body:not(.reading) :is(#art,#hn:not(:has(.key)),#parts,#more,#wp,#src,#refs,#edi
 #panel{inset:auto auto 18px 32px;width:min(500px,42vw);padding:0 8px 0 0;max-height:calc(100% - 100px)}
 body::before{inset:auto auto 0 0;width:min(900px,75vw);height:80%;background:radial-gradient(ellipse at 0 100%,#050b1ae6 30%,#050b1a00 70%)}
 .tall::before{height:100%;background:linear-gradient(90deg,#050b1af2 55%,#050b1a00)}
-.tall.cut::before{width:calc(min(560px,45vw) + 40px);background:linear-gradient(90deg,#050b1af2 80%,#050b1a00)}/* clears the names left of a world that's cut open */
+.tall:is(.cut,:has(#years:not([hidden])))::before{width:calc(min(560px,45vw) + 40px);background:linear-gradient(90deg,#050b1af2 80%,#050b1a00)}/* clears the names left of a world that's cut open */
 #tools{right:26px}
 #menu{right:26px;top:66px;width:310px;max-height:calc(100% - 140px)}
 }
@@ -66,3 +66,12 @@ body::before{inset:auto auto 0 0;width:min(900px,75vw);height:80%;background:rad
 #menu{inset:auto 0 0;max-height:52%;background:color-mix(in srgb,var(--sheet) 98%,transparent)/* a solid sheet makes some Chrome versions blank the canvas behind it */;z-index:5}
 }
 @media(max-width:819.9px){body:has(#menu:not([hidden])) :is(#panel,#tools,#nav){visibility:hidden}}
+
+/* pages about people: the strip with the year, pictures, and dates over the headings (lives.js) */
+#years{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:0 12px;margin:18px 0 0;padding:8px 0 10px;background:#050b1a}
+#years b{font-size:22px;font-weight:400;font-stretch:115%;line-height:1.2;font-variant-numeric:tabular-nums}#years span{color:var(--soft);font-size:15px}
+#years .line{grid-column:1/3;position:relative;height:2px;margin-top:8px;background:linear-gradient(90deg,#ffffff52 var(--b),transparent var(--b)) no-repeat,repeating-linear-gradient(90deg,#ffffff40 0 3px,transparent 3px 7px)}
+#years .line i{position:absolute;top:-2px;height:6px;min-width:6px;border-radius:3px;background:#ffd84a;transition:left .5s,width .5s}
+#parts .when{color:var(--soft);font-size:15px;margin:0}
+.shot{margin:12px 0 0;max-width:420px}.shot button{display:block;width:100%;padding:0;border:0;background:none}.shot img{display:block;width:100%;height:auto}#photo .shot{max-width:240px}
+@media(max-width:819.9px){#years{top:-16px;padding-top:12px}}/* over the panel's own padding, so that no words show above it */

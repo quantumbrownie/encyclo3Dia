@@ -6,6 +6,7 @@ The site is plain JavaScript with no framework. `index.html` loads the scripts i
 
 - `models.js`: 3D shapes. Each is built 1 unit across and scaled to real size. Then `trips`, `globes`, `empires`, `life`, `body`, `cell`, `plant`, `buildings`, `skyline`, `sstars`, `fusion`, `constellations` and `areas` add their own subjects.
 - `sections.js`: the parts of a page that change the view as you read.
+- `ideas.js` and `lives.js`: pages about people, and the 3D scenes for their ideas.
 - `engine.js`: positions, camera flights and drawing. Knows nothing about particular subjects.
 - `streets.js`: city maps.
 - `app.js`: search, the article panel and buttons.
@@ -106,6 +107,35 @@ Two more scene settings work with any section, even one with nothing after its t
 Height maps of other worlds are in the same open store as the Mars one: see `tools/data/mars/globe.py`.
 
 The slice is taken out with clipping planes, so a planet's own shader has to include three.js's clipping code, as `homeMat` and `rim` do.
+
+## People
+
+`pages/einstein.md` is the one to copy. A page about a person follows their life: each section names a year, a place and an age, and the view flies to where it happened, or to something they thought of. `site/lives.js` does the moving, the path over the globe and the line of years. `site/ideas.js` has the 3D scenes. There is no 3D model of the person: a photo or painting does that better.
+
+The scene settings are listed at the top of `lives.js`. Every section needs an entry in `stops`. The page itself moves from place to place, so its `on` and `size` are only the view it opens with.
+
+A section can show an idea with `## Title | idea`:
+
+| Idea | What it shows | Where |
+| --- | --- | --- |
+| `packets` | Red and violet light hitting a metal | small, just above the ground |
+| `jostle` | A grain knocked about by molecules, really simulated | small, just above the ground |
+| `clocks` | Two clocks made of light, one standing still and one passing | small, just above the ground |
+| `mass` | The Sun giving off light | at the Sun |
+| `bend` | Space dipping under the Sun, and starlight bending | at the Sun |
+| `eclipse` | The Moon's shadow crossing the Atlantic on 29 May 1919 | on the globe |
+| `ripples` | Two black holes spiralling together | in the sky |
+
+To make another person's page:
+
+1. Ten to fourteen short sections in order of time. Mix places with ideas, inventions or works, so the view keeps changing scale.
+2. Give the whole life, including what they got wrong and how they treated people, with a source for each claim. Say what nobody knows.
+3. Use the last section for what came of it after they died. The line of years runs on past their death for this.
+4. Link it to pages that are already here, in the text and in `see`.
+5. Pictures go in `site/img/people` and must be free to reuse. List each in `sources.json`.
+6. A new idea is one more entry in `ideas.js`. Draw it to scale where you can, and put what isn't in its `note`, which appears as small print. Give it a `still` moment for readers who have asked for less movement.
+
+People aren't listed under Earth or as nearest entries, because they aren't places. Search, links and the Random button find them.
 
 ## Small moons
 

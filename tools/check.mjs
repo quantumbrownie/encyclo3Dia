@@ -11,9 +11,10 @@ for (const f of fs.readdirSync(at('pages')).sort()) {
 }
 const by = new Map(pages.map(e => [e.id, e]));
 const num = (v, a, b) => typeof v === 'number' && Number.isFinite(v) && v >= a && v <= b;
-const code = ['models', 'trips', 'globes', 'empires', 'life', 'body', 'cell', 'plant', 'buildings', 'skyline', 'land', 'sstars', 'fusion', 'sections', 'constellations', 'engine'].map(f => fs.readFileSync(at(`site/${f}.js`), 'utf8')).join('\n');
+const code = ['models', 'trips', 'globes', 'empires', 'life', 'body', 'cell', 'plant', 'buildings', 'skyline', 'land', 'sstars', 'fusion', 'sections', 'ideas', 'lives', 'constellations', 'engine'].map(f => fs.readFileSync(at(`site/${f}.js`), 'utf8')).join('\n');
 const drawn = m => new RegExp(`\\bD\\.${m}\\s*=|[{,\\n]\\s*${m}\\s*[(:]`).test(code);
 const layers = Object.keys(new Function('return ' + /const LAYERS=(\{.*?\});/.exec(fs.readFileSync(at('site/app.js'), 'utf8'))[1])());
+const ideas = [...fs.readFileSync(at('site/ideas.js'), 'utf8').matchAll(/^  (\w+):\{(?:solo|still|build)\b/gm)].map(m => m[1]);
 const names = new Map();
 for (const e of pages) {
   const f = `pages/${e.id}.md`;
@@ -33,7 +34,7 @@ for (const e of pages) {
     if (!s.text) say(f, `${t} has no text`);
     if (s.text.length > 900) say(f, `${t} is ${s.text.length} characters long; keep it under 900`);
     if (/<|&[a-z]+;/i.test(s.name + s.text)) say(f, `${t}: write plain words, without HTML`);
-    if (s.show && !['inside', 'gases', 'flow', 'provinces', 'heights', 'sea', 'dust', 'moons', 'around', ...layers].includes(s.show)) say(f, `${t} can't show "${s.show}"`);
+    if (s.show && !['inside', 'gases', 'flow', 'provinces', 'heights', 'sea', 'dust', 'moons', 'around', ...layers].includes(s.show) && !(e.stops && ideas.includes(s.show))) say(f, `${t} can't show "${s.show}"`);
     for (const k of { inside: ['inside'], gases: ['gases'], flow: ['inside', 'slice', 'plumes', 'slabs'], provinces: ['inside', 'slice', 'provinces'], heights: ['heights'], sea: ['heights', 'sea'], dust: ['dust'], around: ['pins'] }[s.show] || []) if (!e[k]) say(f, `${t} needs "${k}" under scene`);
   }
   if (e.inside && !(Array.isArray(e.inside) && e.inside.length && e.inside.every((s, i) => typeof s[0] === 'string' && num(s[1], i ? e.inside[i - 1][1] : 0, 1e6) && /^#[0-9a-f]{6}$/i.test(s[2])))) say(f, '"inside" must be [[name, outer radius in km, "#colour"], ...] from the centre out');
@@ -47,6 +48,25 @@ for (const e of pages) {
   for (const k of ['look', 'pins']) for (const t of Object.keys(e[k] || {})) if (!titles.has(t)) say(f, `"${k}" names a section that isn't there: "${t}"`);
   for (const [t, v] of Object.entries(e.look || {})) if (!(num(v[0], -89, 89) && num(v[1], -180, 180) && num(v[2], 0.3, 100))) say(f, `"look" for "${t}" must be [latitude, longitude, width of the view in world widths]`);
   for (const [t, L] of Object.entries(e.pins || {})) for (const p of L) { if (!(typeof p[0] === 'string' && num(p[1], -90, 90) && num(p[2], -180, 180))) say(f, `"pins" for "${t}" must be [[name, latitude, longitude], ...]`); if (p[3] && !by.has(p[3])) say(f, `"pins" for "${t}" names a page that isn't there: "${p[3]}"`); }
+  // pages about people
+  if (e.stops) {
+    const where = q => Array.isArray(q) && num(q[0], -90, 90) && num(q[1], -180, 180), pic = q => {
+      if (!(Array.isArray(q) && q.length === 5 && q.every(x => typeof x === 'string' && x))) say(f, 'a picture must be [file, what it shows, who by, licence, address]');
+      else if (!fs.existsSync(at('site/img/people', q[0]))) say(f, `site/img/people/${q[0]} is missing`);
+    };
+    if (!(num(e.born, -5000, 2100) && num(e.died, e.born, 2200))) say(f, 'a page with "stops" needs "born" and "died", as years');
+    if (!(Array.isArray(e.life) && e.life.length && e.life.every((q, i) => typeof q[0] === 'string' && where(q.slice(1)) && num(q[3], i ? e.life[i - 1][3] : -5000, 2200)))) say(f, '"life" must be [[place, latitude, longitude, year], ...] in the order they lived there');
+    for (const t of titles) if (!e.stops[t]) say(f, `"stops" has nothing for the section "${t}"`);
+    for (const [t, v] of Object.entries(e.stops)) {
+      if (!titles.has(t)) say(f, `"stops" names a section that isn't there: "${t}"`);
+      if (!(where(v.at) || v.at === 'sun' || Array.isArray(v.at?.sky))) say(f, `"stops" for "${t}": "at" must be [latitude, longitude], "sun" or {"sky": [hours, degrees, light-years]}`);
+      if (!num(v.wide, 1e-15, 1e27)) say(f, `"stops" for "${t}": "wide" must be a number of metres`);
+      if (!(Array.isArray(v.years) && num(v.years[0], e.born - 1, 2200) && num(v.years[1], v.years[0], 2200))) say(f, `"stops" for "${t}": "years" must be [from, to]`);
+    }
+    for (const t of Object.keys(e.photos || {})) if (!titles.has(t)) say(f, `"photos" names a section that isn't there: "${t}"`);
+    [e.photo, ...Object.values(e.photos || {})].filter(Boolean).forEach(pic);
+    for (const i of e.see || []) if (!by.has(i)) say(f, `"see" names a page that isn't there: "${i}"`);
+  }
   if (e.sections?.some(s => s.show === 'moons') && !pages.some(m => m.parent === e.id && m.orbit)) say(f, 'the section with moons needs pages for them, with "orbit" and this page as their parent');
   if (e.heights) { const K = e.heights.knots; if (!fs.existsSync(at('site/img', String(e.heights.img)))) say(f, `site/img/${e.heights.img} is missing`); if (!(Array.isArray(K) && K.length > 1 && K[0][0] === 0 && K.at(-1)[0] === 255 && K.every((q, i) => !i || q[0] > K[i - 1][0] && q[1] > K[i - 1][1]))) say(f, '"heights" needs knots: [[0, lowest height in metres], ..., [255, highest]]'); }
   if (e.dust && !/^#[0-9a-f]{6}$/i.test(e.dust)) say(f, '"dust" must be a "#colour"');
