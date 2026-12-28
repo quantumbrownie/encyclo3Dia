@@ -2,7 +2,7 @@
 
 ## 1. Sources and fact-checking
 
-218 of the 416 pages list no sources, and most of their text hasn’t been checked. `npm run missing` lists them. All the world war pages are done, and ten other popular subjects. Reliable sources often disagree on death tolls and dates, so give the range.
+218 of the 422 pages list no sources, and most of their text hasn’t been checked. `npm run missing` lists them. All the world war pages are done, and ten other popular subjects. Reliable sources often disagree on death tolls and dates, so give the range.
 
 ## 2. More pages with sections
 
@@ -17,7 +17,7 @@ Einstein is the pattern: see "People" in `how-it-works.md`. Cleopatra, Lincoln a
 Wikipedia keeps a list of about 1,000 subjects every encyclopedia should cover. [vital-articles.md](vital-articles.md) says which have a page here, which kind each missing one should get, and the order: living animals, countries, people and history first. Run `node tools/vital.mjs` after adding pages. A new page counts by itself if its file is named after the subject.
 
 - Next animals: chicken, pig and sheep, then the big groups (bird, fish, insect, animal).
-- Countries need a pattern of their own first, because their pages are made from data and have no file in `pages/`.
+- Next countries: the pattern is in `how-it-works.md`, "Countries". Six are done, one for each continent people live in. India, China, Russia and others with disputed borders need care over what the outline shows. The biggest could later get sections on their history.
 - Shorter pages about people need one too: Einstein's is the full kind.
 
 ## 5. Small things

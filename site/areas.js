@@ -20,7 +20,7 @@ const AREA={ix:null,F:{},
     if(!e.area)return null;const[f,i]=e.area,q=this.F[f];if(!q){this.F[f]=1;fetch('data/areas/'+f+'.json').then(r=>r.json()).then(d=>{this.F[f]=d;dirty=true}).catch(()=>setTimeout(()=>{delete this.F[f];dirty=true},8000));return null}if(q===1)return null;e.rings=this.open(q[i]);return this.ball(e)},
   /* the same points on a ball, worked out once */
   ball(e){e.ballpts=e.rings.map(p=>{const o=new Float64Array(p.length/2*3);for(let i=0,k=0;i<p.length;i+=2,k+=3){const v=onBall(p[i+1],p[i]);o[k]=v.x;o[k+1]=v.y;o[k+2]=v.z}return o});return e.rings},
-  shows(e,s){return!!(e.area||e.g)&&!e.battle&&e.size*s*V>16},
+  shows(e,s){return!!(e.area||e.g)&&!e.land_&&!e.battle&&e.size*s*V>16},
   draw(relB,s){for(const[e,a]of[[cur,fl&&fl.from!==cur?ss(fl.e,.25,.8):1],[fl&&fl.from!==cur?fl.from:null,1-ss(fl?fl.e:0,.1,.55)]]){if(!e||a<.02||e.time||e.globe||!this.shows(e,s)||!this.rings(e))continue;const E=BY.earth;if(E.size*s*V<150)continue;const o=relB(E.b),k=E.size/2*s,M=cam.matrixWorldInverse.elements,C=cam.position.clone().sub(o),D=C.length(),Q=new THREE.Matrix4().makeRotationFromQuaternion(E.q).elements;C.divideScalar(D);
       const lim=k/D,fade=a*(1-ss(L,7.6,8.1)),paths=[];let whole=1;
       for(let r=0;r<e.rings.length;r++){const b=e.ballpts[r],ll=e.rings[r],n=b.length/3;let run=[];const cut=()=>{if(run.length>2)paths.push(run);run=[];whole=0};
