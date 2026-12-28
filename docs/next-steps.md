@@ -21,14 +21,13 @@ Tested on Sydney, London, Singapore and Hobart, which look good. The wide pictur
 2. Save as WebP. At quality 60 a place takes about 0.9 MB, so all of them add roughly 170 MB, about doubling the site.
 3. Draw them in `drawPatch` in `engine.js`, in place of the map's fills when Photo is on. Keep the labels, and probably thin main roads. Fade the outer edge as `CITY.draw` does.
 4. Add the switch, and remember the choice. Load a photo only when it's needed.
-5. Fit them into the claude.ai copy, which has room for 10 more files. One way: bundle several places in a file, and bundle the 82 pictures in `site/img/art`, to free up space.
+5. Fit them into the claude.ai copy (`tools/artifact.mjs`), which has room for 13 more files. One way: bundle several places in a file, and bundle the 82 pictures in `site/img/art`, to free up space.
 6. Credit them in `sources.json` and on screen: "Contains modified Copernicus Sentinel data 2023 to 2026". Licence terms: https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice
 
 ## 2. Sources and fact-checking
 
-304 of the 369 pages list no sources, and most of their text hasn't been checked. `npm run missing` lists them. The first 20 are done: the two world war pages, eight of their main events, and ten other popular subjects. Next, the other 64 world war pages, whose death tolls and dates need particular care. Reliable sources often disagree on these, so give the range.
+302 of the 385 pages list no sources, and most of their text hasn't been checked. `npm run missing` lists them. The first 20 are done: the two world war pages, eight of their main events, and ten other popular subjects. Next, the other 64 world war pages, whose death tolls and dates need particular care. Reliable sources often disagree on these, so give the range.
 
 ## 3. Small things
 
-- Without 3D graphics, the page says "could not load its entries". It should say that the browser can't show 3D (the error comes from `WebGLRenderer` in `engine.js`).
 - Volcano positions come from the Smithsonian, whose general terms are non-commercial. Look for an openly licensed list.

@@ -57,13 +57,24 @@ export function parse(text, file) {
       else e[key] = value.trim();
     } else fail(file, n, `"${key}" is not a field. Use ${[...PLAIN, ...BLOCKS].join(', ')}`);
   }
-  e.text = lines.slice(end + 1).join('\n').trim().replace(/\s*\n\s*/g, ' ');
+  const flat = l => l.join('\n').trim().replace(/\s*\n\s*/g, ' ');
+  let part = [];
+  const parts = [part];
+  for (let i = end + 1; i < lines.length; i++) {
+    if (!/^#/.test(lines[i])) { part.push(lines[i]); continue; }
+    const m = /^## ([^|]+?)(?: \| ([a-z]+))?\s*$/.exec(lines[i]);
+    if (!m) fail(file, i + 1, 'a section starts with "## Title" or "## Title | what to show"');
+    parts.push(part = []);
+    (e.sections ||= []).push({ name: m[1], ...(m[2] ? { show: m[2] } : {}) });
+  }
+  e.text = flat(parts[0]);
+  e.sections?.forEach((s, i) => { s.text = flat(parts[i + 1]); });
   return e;
 }
 
 /** The reverse: write a record as a page file. */
 export function print(e) {
-  const o = ['---'], { id, name, kind, parent, alias, facts, src, note, sources, text, ...scene } = e;
+  const o = ['---'], { id, name, kind, parent, alias, facts, src, note, sources, text, sections, ...scene } = e;
   o.push('name: ' + name, 'kind: ' + kind);
   if (parent) o.push('parent: ' + parent);
   if (alias?.length) o.push('also: ' + alias.join(', '));
@@ -72,7 +83,7 @@ export function print(e) {
   if (note) o.push('note: ' + note);
   if (sources) o.push('sources:', ...sources.map(s => '  - ' + s.join(' | ')));
   o.push('scene:', ...Object.entries(scene).map(([k, v]) => `  ${k}: ${typeof v === 'number' && v >= 1e15 ? v.toExponential() : JSON.stringify(v)}`));
-  return o.join('\n') + '\n---\n' + text + '\n';
+  return o.join('\n') + '\n---\n' + text + '\n' + (sections || []).map(s => `\n## ${s.name}${s.show ? ' | ' + s.show : ''}\n\n${s.text}\n`).join('');
 }
 
 export const readAll = () => fs.readdirSync(at('pages')).filter(f => f.endsWith('.md')).sort().map(f => parse(fs.readFileSync(at('pages', f), 'utf8'), f));

@@ -12,9 +12,10 @@ encyclo3Dia is a 3D encyclopedia in plain JavaScript and three.js r128, with no 
 
 ## The copy on claude.ai
 
-The same `site/` folder is also a public artifact: https://claude.ai/artifact/79iJ1EZhD9rYzjfZnhiAyT
+A public artifact copies the website: https://claude.ai/artifact/79iJ1EZhD9rYzjfZnhiAyT
 
-- Run `node tools/build.mjs` without `REPO` set first, so `config.js` has no project address. Then publish only the files that changed.
-- An artifact holds at most 512 files, and this one has 502. New files have to be bundled together.
+- Keep it up to date: after a change to the site merges, publish it there too.
+- Run `node tools/artifact.mjs`, then publish only the files of `work/artifact/` that changed, and remove the ones that are gone. It builds without the project address.
+- An artifact holds at most 512 files. The script joins the scripts before `engine.js` into one to make room; new data and pictures may need the same.
 - It can't load anything from other websites.
 - `self.claude` exists there, and turns on "Ask Claude" for missing pages.

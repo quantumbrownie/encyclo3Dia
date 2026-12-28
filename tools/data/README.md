@@ -8,12 +8,15 @@ They are working notes, not a finished tool. They were written one at a time, ex
 |---|---|
 | `space` | Milky Way and sky pictures, `gaia.json`, `exoplanets.json`, `stars.json`, places and countries |
 | `planets` | Planet and moon maps, shading maps and Saturn's rings |
+| `mars` | Ground of Olympus Mons, Valles Marineris and the Face of Mars |
 | `atoms` | `elements.json`, from a density calculation for each element |
 | `earth` | Jet streams, winds, plates, earthquakes, volcanoes, ice age |
 | `ancient-earth` | `past.json` and `past/` |
+| `land-colour` | Colours of the land on the globe |
 | `streets` | City street maps |
 | `outlines` | Outlines of places |
 | `buildings` | Famous buildings and the plain ones around them |
+| `constellations` | `constellations.json` |
 | `s-stars` | Stars around Sagittarius A* |
 | `trips` | Spacecraft and comet paths |
 | `satellite` | Sentinel-2 photos of the mapped cities (not in the site yet) |
