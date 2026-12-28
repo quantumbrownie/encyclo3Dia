@@ -13,6 +13,7 @@ scene:
   size: 110.6
   on: ["earth",28.6084,-80.6043]
   model: "saturnv"
+  clear: [57,400]
   lift: 0.42
   view: 1.55
   elev: 0.1
