@@ -8,7 +8,7 @@ const here = import.meta.dirname;
 // A file name with a part, such as 1/3, runs that share of the file's checks.
 const GROUPS = [
   ['messages', 'loading', 'scroll', 'phone', 'sound', 'skyline', 'animals', 'countries'],
-  ['pages', 'memory'],
+  ['pages', 'memory', 'gpu'],
   ['sections 1/3'],
   ['sections 2/3'],
   ['sections 3/3'],
