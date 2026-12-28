@@ -10,7 +10,7 @@ const CELL={
   draw(e,rel,s,a){const p=rel(e),d=e.size*s;if(d<.004||p.length()>14+d)return 0;if(!e.layers){put(MODEL(e),p,d,a,0,e.q);return 1}
     let any=0;const l=e.layers.map(k=>[k,this.look(e,k)]).sort((x,y)=>x[1][1]-y[1][1]);for(const[k,[o,glass]]of l){const P=BODY.need(k);if(!P.G)continue;P.U.g.value=glass;P.m.depthWrite=!glass;P.U.ax.value.set(0,e.cuty?1:0,e.cuty?0:1);any+=BODY.put(k,p,d,a*o,e.q,e.cut?e.cut[0]-(e.s0??e.cut[2])*e.cut[1]:9)}return any},
   scene(rel,s){this.ready();const A=new Map(),from=fl&&fl.from!==cur?fl.from:null;for(const x of[cur,from]){if(!x||!x.micro)continue;const c=this.chain(x);let hold=0;for(let i=c.length-1;i>=0;i--){const e=c[i],ch=c[i+1],pa=c[i-1];let a=1;if(ch){const g=cl(e.L-ch.L,.25,.9);a*=ss(L,ch.L+.06*g,ch.L+.5*g);if(hold)a=1}
-          const loaded=!e.layers||e.layers.every(k=>BODY.need(k).G);if(pa){const g=cl(pa.L-e.L,.25,.9);a*=1-ss(L,e.L+.42*g,e.L+.92*g)}else if(fl&&(!cur.micro||!from.micro))a*=1-ss(L,e.L+.45,e.L+.95);hold=!loaded;A.set(e,Math.max(A.get(e)||0,a))}}
+          const loaded=!e.layers||e.layers.every(k=>BODY.need(k).G);if(pa){const g=cl(pa.L-e.L,.25,.9);a*=1-ss(L,e.L+.42*g,e.L+.92*g)}else if(fl&&(!cur.micro||!from.micro))a*=1-ss(L,e.L+.45,e.L+.95);hold=!loaded;/* the same page has gone from its model to a scene, or back */if(from&&cur.stops&&from.id===cur.id&&!(from.micro&&cur.micro))a*=x===cur?ss(fl.e,.55,.95):1-ss(fl.e,.05,.45);A.set(e,Math.max(A.get(e)||0,a))}}
     let n=0;for(const[e,a]of[...A].sort((x,y)=>y[0].size-x[0].size)){if(a<.015)continue;if(n)R.clearDepth();n+=this.draw(e,rel,s,a)}
     /* fetch the next ones down while you look at this one */
     if(!fl&&cur.micro)for(const e of ENT)if(e.within===cur.id&&e.layers)e.layers.forEach(k=>BODY.need(k))},

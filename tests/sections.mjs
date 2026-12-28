@@ -1,4 +1,4 @@
-// Checks that reading down the pages of Earth, Mars, Jupiter, Saturn, Titan, Enceladus, Uranus, Neptune, Triton, the Sun and the heart changes the view, and that it changes back. Run: node tests/sections.mjs
+// Checks that reading down the pages of Earth, twelve other worlds and the heart changes the view, and that it changes back. Run: node tests/sections.mjs
 // Set CHROME to a browser's path to use that one instead of Playwright's own.
 import { chromium } from 'playwright';
 import { serve } from '../tools/serve.mjs';
@@ -49,7 +49,7 @@ await Promise.all([[390, 780], [395, 780], [1280, 800], [1600, 3000]].map(async 
   }
 }));
 // The other worlds: every section has its turn and its own view, and leaving puts everything back
-const WORLDS = [['mars', ['sea', 'inside'], 'olympus-mons'], ['jupiter', ['winds', 'aurora', 'inside'], 'io'], ['saturn', ['storm', 'cap', 'inside'], 'mimas'], ['titan', ['clear', 'cap'], 'rhea'], ['enceladus', ['jets', 'trail', 'vents'], 'dione'], ['uranus', ['seasons', 'field', 'inside'], 'titania'], ['neptune', ['spot', 'clear', 'rings'], 'proteus'], ['triton', ['laps', 'jets', 'inside'], 'nereid'], ['sun', ['boil', 'corona', 'inside', 'redgiant'], 'mars'], ['heart', ['rooms', 'flaps', 'zoo'], 'human']];
+const WORLDS = [['mars', ['sea', 'inside'], 'olympus-mons'], ['jupiter', ['winds', 'aurora', 'inside'], 'io'], ['saturn', ['storm', 'cap', 'inside'], 'mimas'], ['titan', ['clear', 'cap'], 'rhea'], ['enceladus', ['jets', 'trail', 'vents'], 'dione'], ['uranus', ['seasons', 'field', 'inside'], 'titania'], ['neptune', ['spot', 'clear', 'rings'], 'proteus'], ['triton', ['laps', 'jets', 'inside'], 'nereid'], ['moon', ['heights', 'crash', 'day', 'umbra', 'heat'], 'tycho'], ['mercury', ['clear', 'heat', 'field', 'tail'], 'venus'], ['venus', ['winds', 'heat', 'sea'], 'maat-mons'], ['sun', ['boil', 'corona', 'inside', 'redgiant'], 'mars'], ['heart', ['rooms', 'flaps', 'zoo'], 'human']];
 const queue = WORLDS.flatMap(w => [[390, 780, ...w], [1280, 800, ...w]]);
 async function visitWorld(width, height, id, shows, away) {
   const context = await browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce' }), page = await context.newPage();
@@ -89,4 +89,4 @@ await Promise.all([1, 2, 3, 4].map(async () => { while (queue.length) await visi
 await browser.close();
 server.close();
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
-console.log('The sections of the pages about Earth, Mars, Jupiter, Saturn, Titan, Enceladus, Uranus, Neptune, Triton, the Sun and the heart open and close as they should.');
+console.log('The sections of the pages about Earth and other worlds open and close as they should.');

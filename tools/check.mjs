@@ -11,7 +11,7 @@ for (const f of fs.readdirSync(at('pages')).sort()) {
 }
 const by = new Map(pages.map(e => [e.id, e]));
 const num = (v, a, b) => typeof v === 'number' && Number.isFinite(v) && v >= a && v <= b;
-const code = ['models', 'trips', 'globes', 'empires', 'life', 'body', 'cell', 'plant', 'buildings', 'skyline', 'land', 'sstars', 'fusion', 'giant', 'sections', 'ideas', 'sun', 'heart', 'lives', 'constellations', 'engine'].map(f => fs.readFileSync(at(`site/${f}.js`), 'utf8')).join('\n');
+const code = ['models', 'trips', 'globes', 'empires', 'life', 'body', 'cell', 'plant', 'buildings', 'skyline', 'land', 'sstars', 'fusion', 'giant', 'rocky', 'sections', 'ideas', 'sun', 'heart', 'lives', 'constellations', 'engine'].map(f => fs.readFileSync(at(`site/${f}.js`), 'utf8')).join('\n');
 const drawn = m => new RegExp(`\\bD\\.${m}\\s*=|[{,\\n]\\s*${m}\\s*[(:]`).test(code);
 const layers = Object.keys(new Function('return ' + /const LAYERS=(\{.*?\});/.exec(fs.readFileSync(at('site/app.js'), 'utf8'))[1])());
 // scenes that a page draws for its own sections: the keys given to SECTION.add
@@ -37,8 +37,8 @@ for (const e of pages) {
     if (!s.text) say(f, `${t} has no text`);
     if (s.text.length > 900) say(f, `${t} is ${s.text.length} characters long; keep it under 900`);
     if (/<|&[a-z]+;/i.test(s.name + s.text)) say(f, `${t}: write plain words, without HTML`);
-    if (s.show && !['inside', 'gases', 'flow', 'provinces', 'heights', 'sea', 'dust', 'moons', 'clear', 'vents', 'around', 'winds', 'cap', 'storm', 'scars', 'field', 'aurora', 'rings', 'jets', 'trail', 'spot', 'seasons', 'laps', 'magnetosphere', ...views, ...layers].includes(s.show) && !(e.stops && ideas.includes(s.show))) say(f, `${t} can't show "${s.show}"`);
-    if (!e.stops) for (const k of { inside: ['inside'], gases: ['gases'], flow: ['inside', 'slice', 'plumes', 'slabs'], provinces: ['inside', 'slice', 'provinces'], heights: ['heights'], sea: ['heights', 'sea'], dust: ['dust'], clear: ['under'], vents: ['inside', 'slice', 'vents'], around: ['pins'], winds: ['winds'], cap: ['cap'], storm: ['storm'], scars: ['scars'], field: ['field'], aurora: ['field'], rings: ['faint'], jets: ['jets'], trail: ['trail'], spot: ['oval'], seasons: ['seasons', 'el'], laps: ['laps', 'orbit'], magnetosphere: ['field'] }[s.show] || []) if (!e[k]) say(f, `${t} needs "${k}" under scene`);
+    if (s.show && !['inside', 'gases', 'flow', 'provinces', 'heights', 'sea', 'dust', 'moons', 'clear', 'vents', 'around', 'winds', 'cap', 'storm', 'scars', 'field', 'aurora', 'rings', 'jets', 'trail', 'spot', 'seasons', 'laps', 'magnetosphere', 'heat', 'day', 'umbra', 'tail', 'crash', ...views, ...layers].includes(s.show) && !(e.stops && ideas.includes(s.show))) say(f, `${t} can't show "${s.show}"`);
+    if (!e.stops) for (const k of { inside: ['inside'], gases: ['gases'], flow: ['inside', 'slice', 'plumes', 'slabs'], provinces: ['inside', 'slice', 'provinces'], heights: ['heights'], sea: ['heights', 'sea'], dust: ['dust'], clear: ['under'], vents: ['inside', 'slice', 'vents'], around: ['pins'], winds: ['winds'], cap: ['cap'], storm: ['storm'], scars: ['scars'], field: ['field'], aurora: ['field'], rings: ['faint'], jets: ['jets'], trail: ['trail'], spot: ['oval'], seasons: ['seasons', 'el'], laps: ['laps', 'orbit'], magnetosphere: ['field'], heat: ['heat'], day: ['day'], umbra: ['umbra'], tail: ['tail'], crash: ['crash'] }[s.show] || []) if (!e[k]) say(f, `${t} needs "${k}" under scene`);
   }
   if (e.inside && !(Array.isArray(e.inside) && e.inside.length && e.inside.every((s, i) => typeof s[0] === 'string' && num(s[1], i ? e.inside[i - 1][1] : 0, 1e6) && /^#[0-9a-f]{6}$/i.test(s[2])))) say(f, '"inside" must be [[name, outer radius in km, "#colour"], ...] from the centre out');
   const side = s => s === 'west' || s === 'east', all = (k, ok, how) => e[k] && !(Array.isArray(e[k]) && e[k].every(ok)) && say(f, `"${k}" must be ${how}`);
@@ -74,6 +74,11 @@ for (const e of pages) {
   }
   if (e.sections?.some(s => s.show === 'moons') && !pages.some(m => m.parent === e.id && m.orbit)) say(f, 'the section with moons needs pages for them, with "orbit" and this page as their parent');
   if (e.heights) { const K = e.heights.knots; if (!fs.existsSync(at('site/img', String(e.heights.img)))) say(f, `site/img/${e.heights.img} is missing`); if (!(Array.isArray(K) && K.length > 1 && K[0][0] === 0 && K.at(-1)[0] === 255 && K.every((q, i) => !i || q[0] > K[i - 1][0] && q[1] > K[i - 1][1]))) say(f, '"heights" needs knots: [[0, lowest height in metres], ..., [255, highest]]'); }
+  if (e.heights?.scale && !num(e.heights.scale, 0.1, 10)) say(f, '"scale" in "heights" must be from 0.1 to 10');
+  if (e.heat && !(num(e.heat[0], -180, 480) && num(e.heat[1], -273, e.heat[0]))) say(f, '"heat" must be [°C with the Sun overhead, °C at night], up to 480');
+  if (e.day && !(num(e.day.days, 0.1, 1e4) && (!('stretch' in e.day) || num(e.day.stretch, 0, 0.9)))) say(f, '"day" must be {"days": Earth days from one sunrise to the next, ...}');
+  if (e.tail && !/^#[0-9a-f]{6}$/i.test(e.tail)) say(f, '"tail" must be a "#colour"');
+  if (e.crash && !fs.existsSync(at('site/data', String(e.crash)))) say(f, `site/data/${e.crash} is missing`);
   if (e.flat && !num(e.flat, 0, 0.5)) say(f, '"flat" must be how much shorter the world is from pole to pole, from 0 to 0.5');
   all('winds', q => num(q[0], -85, 85) && num(q[1], -600, 600), '[[latitude, east wind in m/s], ...]');
   all('whirls', q => num(q[0], -90, 90) && num(q[1], -180, 180) && num(q[2], 0.1, 90) && num(q[3], 0.1, 90) && num(q[4], -1000, 1000) && q[4], '[[latitude, longitude, half its width in degrees, half its height, days to turn once], ...]');
