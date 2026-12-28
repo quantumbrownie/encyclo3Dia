@@ -19,7 +19,7 @@ scene:
   model: "animal"
   lift: 0.33
   ctl: "animal"
-  coat: ["fur",3,0.8]
+  coat: ["fur",3.5,0.5,0.6]
   person: [-0.95, -0.1]
   wide: 2.1
   view: 1.3
