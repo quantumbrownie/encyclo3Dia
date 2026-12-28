@@ -7,6 +7,9 @@ facts:
   Across: 3,475 km
   Distance: 384,400 km
   Orbit: 27.3 days
+sources:
+  - Moon facts, NASA | https://science.nasa.gov/moon/facts/
+  - Moon lithograph, NASA | https://science.nasa.gov/wp-content/uploads/2024/01/62217main-moon-lithograph.pdf
 scene:
   size: 3474800
   model: "body"

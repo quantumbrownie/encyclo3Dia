@@ -4,7 +4,7 @@ kind: Planet
 parent: solar-system
 also: world, the earth, planet earth
 facts:
-  Across: 12,742 km
+  Across: 12,756 km at the equator
   Year: 365.25 days
   Moons: 1
 sources:
