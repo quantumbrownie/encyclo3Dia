@@ -8,6 +8,7 @@ The site is plain JavaScript with no framework. `index.html` loads the scripts i
 - `giant.js`: what sections can show on a giant planet.
 - `sections.js`: the parts of a page that change the view as you read.
 - `ideas.js` and `lives.js`: pages about people, and the 3D scenes for their ideas.
+- `water.js` and `fire.js`: the 3D scenes for the pages about water and fire.
 - `engine.js`: positions, camera flights and drawing. Knows nothing about particular subjects.
 - `streets.js`: city maps.
 - `app.js`: search, the article panel and buttons.
@@ -160,6 +161,13 @@ A page about something like electricity works the same way, with a scene for eac
 
 - `## Title | scene` shows a scene. It appears where the page is, unless `stops` gives that section its own `at` and `wide`. `when` and `place` there are shown above the heading.
 - Each subject keeps its scenes in its own file, loaded after `ideas.js`, which says what a scene needs. `IDEA` has the helpers they share.
+- `solo: 2` on a scene is for something from about 100 m to 100 km wide, such as a hillside. It floats in the dark, with no ground behind it. `solo: 1` is for smaller things.
+- `elev` in `stops`, or in the scene settings for the opening view, tilts the view: 0 is level with the ground and 1.57 is straight down.
+
+`pages/water.md` and `pages/fire.md` work like this. Two things they show come from real data:
+
+- `site/data/water/ice.bin` and `liquid.bin` are simulated molecules, made by `tools/data/water/molecules.py`.
+- `site/img/earth/fires.png` holds the fires a satellite saw on the 15th of each month of 2026, made by `tools/data/fire/spots.py`. To bring it up to date, change the year there and in the `spots` scene in `fire.js`.
 - A section without a scene can still go to a place, with `pins` to mark others. `at: "night"` goes to wherever on Earth it is about midnight.
 
 ## Small moons
