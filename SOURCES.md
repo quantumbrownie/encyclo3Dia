@@ -58,6 +58,10 @@ If you reuse something from this list, follow its licence and credit its makers.
 ## Space
 
 - **[Milky Way map](https://www.esa.int/ESA_Multimedia/Images/2025/01/The_best_Milky_Way_map_by_Gaia).** ESA/Gaia/DPAC, Stefan Payne-Wardenaar. Licence: CC BY-SA 3.0 IGO. Changed here: brightened, sharpened, Sagittarius dwarf removed. Files: `img/galaxy.jpg`.
+- **[Andromeda Galaxy](https://noirlab.edu/public/images/noao-m31fsqblock/).** KPNO/NOIRLab/NSF/AURA/Adam Block. Licence: CC BY 4.0. Changed here: turned, cropped, foreground stars, sky glow and the companion galaxy M32 removed, middle drawn separately. Files: `img/m31.jpg`.
+- **[Triangulum Galaxy](https://noirlab.edu/public/images/noao-m33_opt/).** T.A. Rector (NRAO/AUI/NSF and NOIRLab/NSF/AURA) and M. Hanna (NOIRLab/NSF/AURA). Licence: CC BY 4.0. Changed here: turned, cropped, foreground stars and sky glow removed, green cast corrected. Files: `img/m33.jpg`.
+- **[Large and Small Magellanic Clouds](https://noirlab.edu/public/images/noirlab2030a/).** CTIO/NOIRLab/NSF/AURA/SMASH/D. Nidever (Montana State University). Image processing: Travis Rector (University of Alaska Anchorage), Mahdi Zamani and Davide de Martin. Licence: CC BY 4.0. Changed here: turned, cropped, sky glow and a star cluster in front removed. The small cloud is noirlab2030b. Files: `img/lmc.jpg`, `img/smc.jpg`.
+- **[Colours of the M87 galaxy](https://noirlab.edu/public/images/noao-m87block/).** Measured here from a picture by KPNO/NOIRLab/NSF/AURA/Adam Block. Licence: CC BY 4.0.
 - **[Sky background](https://www.cosmos.esa.int/web/gaia).** ESA/Gaia/DPAC, Sandro Moreira and André Moitinho, Gaia DR4. Licence: CC BY-SA 3.0 IGO. Changed here: contrast raised. Files: `img/gaiasky.jpg`.
 - **[Hot stars, Cepheids and black holes](https://www.cosmos.esa.int/web/gaia-users/license).** ESA/Gaia/DPAC, Gaia DR4. Cepheid distances worked out here from their periods. Licence: CC BY-SA 3.0 IGO. Files: `data/gaia.json`.
 - **[Bright stars](https://www.astronexus.com/hyg).** HYG database, David Nash. Licence: CC BY-SA 4.0. Changed here: shortened. Files: `data/stars.json`.

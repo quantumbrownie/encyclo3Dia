@@ -11,4 +11,4 @@ scene:
   model: "andromeda"
   sky: [0.712,41.27,2540000]
 ---
-The nearest large galaxy to our own. Its light left before our species existed, and it can be seen with the naked eye from a dark site.
+The nearest large galaxy to our own. Its light left before our species existed, and it can be seen with the naked eye from a dark site. The view from Earth is a real telescope picture, laid on the galaxy’s tilted disc. Turn it to see the disc from other sides.
