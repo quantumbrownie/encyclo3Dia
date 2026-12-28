@@ -6,6 +6,9 @@ also: fromelles
 facts:
   When: 19 July to 20 July 1916
   Australian losses: 5,533 killed, wounded or missing in one night
+sources:
+  - The worst night in Australian military history: Fromelles, Australian War Memorial | https://www.awm.gov.au/articles/blog/the-worst-night-in-australian-military-history-fromelles
+  - Battle of Fromelles, Anzac Portal | https://anzacportal.dva.gov.au/wars-and-missions/ww1/where-australians-served/western-front/battle-of-fromelles
 scene:
   on: ["earth",50.61,2.85]
   size: 250000

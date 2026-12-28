@@ -5,7 +5,9 @@ parent: ww2
 also: iwo jima
 facts:
   When: 19 February to 26 March 1945
-  Killed: About 6,800 Americans and 18,000 or more Japanese
+  Killed: About 6,800 Americans and 18,000 to 20,000 Japanese
+sources:
+  - The Battle of Iwo Jima, National WWII Museum | https://www.nationalww2museum.org/war/topics/battle-iwo-jima
 scene:
   on: ["earth",24.78,141.32]
   size: 250000
