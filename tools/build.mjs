@@ -11,7 +11,7 @@ writePages(pages);
 const S = JSON.parse(fs.readFileSync(at('sources.json'), 'utf8'));
 write('site/data/credits.json', JSON.stringify({ sources: S.sources.map(({ files, ...s }) => s), notes: S.notes }, null, 1) + '\n');
 
-// Where "Suggest an edit" points. GitHub fills this in when it builds the site.
+// The project on GitHub, which the "About" box links to. GitHub fills this in when it builds the site.
 // To try it on your own computer: REPO=owner/name node tools/build.mjs
 const repo = process.env.REPO || process.env.GITHUB_REPOSITORY || '';
 write('site/config.js', `/* made by tools/build.mjs */\nself.SITE=${JSON.stringify({ repo: repo ? 'https://github.com/' + repo : '', branch: process.env.BRANCH || 'main' })};\n`);

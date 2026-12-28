@@ -14,6 +14,21 @@ await page.waitForFunction(() => ELS.length && cur && PLACES, null, { timeout: 6
 const check = async (what, test, arg) => { if (!await page.evaluate(test, arg)) errors.push(what); };
 const open = id => page.evaluate(id => visit(BY[id], true), id);
 
+// the welcome: on a first visit without an address, with room left for the view, and gone after the first page
+{
+  const share = await page.evaluate(() => $('hello')?.offsetHeight ? ($('panel').offsetTop - $('form').getBoundingClientRect().bottom) / innerHeight : 0);
+  if (share < .55) errors.push(`the welcome is missing, or leaves the 3D view only ${Math.round(share * 100)}% of the height`);
+  await page.click('#hello .about');
+  await check('"About" does not open', () => $('about').open);
+  await page.click('#about form button');
+  for (const a of await page.evaluate(() => [...document.querySelectorAll('#start a')].map(a => a.getAttribute('href')))) await check(`the welcome leads to a page that isn't there: ${a}`, id => !!BY[id], a);
+  await page.click('#start a');
+  await check('the welcome stays after the first page is opened', () => cur.id !== 'earth' && !$('hello'));
+}
+
+// a page without sources says that nobody has checked it, and a page with sources doesn't
+await check('the line about unchecked pages is on the wrong pages', () => ENT.filter(e => e.written).every(e => { refs(e); return $('unsure').hidden === !!e.sources?.length }));
+
 // how much of the screen's height the 3D view gets on a page as it opens, and whether the way to the rest is in sight
 for (const [id, share] of [['horse', .55], ['mars', .6], ['eiffel-tower', .6], ['heart', .4], ['ww2', .36], ['roman-empire', .36]]) {
   await open(id);

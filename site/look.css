@@ -22,7 +22,7 @@ h1{font-weight:300;font-stretch:125%;line-height:1;letter-spacing:-.02em}
 body:not(.reading) #read::after{content:"";display:inline-block;width:8px;height:8px;margin:0 3px 3px 12px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg)}
 body:not(.reading) #panel{touch-action:pan-x pinch-zoom}/* the first swipe only opens it; look.js */
 html,body,#panel{overscroll-behavior:none}/* pulling down closes the article, not reloads the page */
-body:not(.reading) :is(#art,#photo,#years,#hn:not(:has(.key)),#parts,#more,#wp,#src,#refs,#edit,#kh,#kids,#hh,#here){display:none}
+body:not(.reading) :is(#art,#photo,#years,#hn:not(:has(.key)),#parts,#more,#wp,#src,#refs,#unsure,#aboutlink,#kh,#kids,#hh,#here){display:none}
 #layers,#hn.moved{display:none}
 #cred{margin-top:4px}
 :is(#kids,#here,#alive,#views,#trip,#fronts,#orb,.plays){gap:4px 20px}
@@ -30,6 +30,13 @@ body:not(.reading) :is(#art,#photo,#years,#hn:not(:has(.key)),#parts,#more,#wp,#
 :is(#kids,#here,#alive,#views,#trip,#fronts,#orb,.plays) button:is(:hover,[aria-current],[aria-pressed=true]){color:var(--hot);border-color:var(--hot)}
 /* buttons that play a sound: a triangle that becomes a square while it plays */
 .plays{display:flex;flex-wrap:wrap;margin-top:6px}.plays button{border:solid var(--line);border-width:0 0 1px;min-height:44px;font-size:15px;display:flex;align-items:center;gap:9px}.plays button::before{content:"";width:10px;height:12px;background:var(--hot);clip-path:polygon(0 0,100% 50%,0 100%)}.plays button[aria-pressed=true]::before{height:10px;clip-path:none}
+
+/* the welcome takes the place of the first article's words until the article is opened */
+#hello p{margin:10px 0 0;max-width:62ch}#start{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:8px}#panel #start a{color:var(--ink);text-decoration:none;min-height:40px;line-height:40px;font-size:15px;border-bottom:1px solid var(--line)}#panel #start a:hover{color:var(--hot);border-color:var(--hot)}
+.about{border:0;background:none;color:var(--hot);padding:0;min-height:24px;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}#aboutlink{display:block;min-height:44px;margin-top:12px;font-weight:600}
+body:not(.reading):has(#hello) #text,.reading:not(.flat) #hello{display:none!important}
+#about{max-width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;border:0;background:var(--sheet);color:var(--ink);padding:22px 26px}#about::backdrop{background:#04070db8}
+#about h2{margin:0;font-size:24px;font-weight:400;font-stretch:115%}#about p{margin:12px 0 0}#about a{color:var(--hot);text-underline-offset:3px}#about form button{margin-top:16px;min-height:44px;border:0;background:none;color:var(--hot);padding:0;font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
 
 /* controls on the view */
 #tools,#nav{background:#071022b8}
@@ -82,6 +89,7 @@ body::before{inset:auto 0 calc(var(--up,0px) - 28px);height:124px;background:lin
 body:not(.reading) :is(#crumb,#facts,#cred span){display:none}body:not(.reading) #read{float:left}body:not(.reading) #cred{float:right;margin:0}body:not(.reading) #cred summary{padding:0;line-height:44px}
 body:not(.reading) #text{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 body:not(.reading) #world{display:block}/* keeps "Scroll for more" on a line of its own */
+#start{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin-right:-20px;padding-right:20px}#start a{flex:none;white-space:nowrap}
 /* buttons stay on one row, which slides sideways */
 body:not(.reading) #panel>:is(#alive,#views,#trip,#fronts,#orb):not([hidden]){flex-wrap:nowrap;gap:0 20px;overflow-x:auto;scrollbar-width:none;margin-right:-20px;padding-right:20px}body:not(.reading) #panel>:is(#alive,#views,#trip,#fronts,#orb)>*{flex:none;white-space:nowrap}
 /* of the notes on a map, only what the colours mean, on one row */

@@ -4,7 +4,7 @@ You don't need to know how to code to fix a page.
 
 ## Fix or improve a page
 
-1. Open its file in [`pages/`](pages), or press "Suggest an edit" on the site.
+1. Open its file in [`pages/`](pages).
 2. Press the pencil, make your change, and choose "Propose changes".
 3. An automatic check looks for mistakes. Then a person reads your change and adds it.
 
