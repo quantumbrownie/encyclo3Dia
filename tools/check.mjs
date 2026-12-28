@@ -14,7 +14,8 @@ const num = (v, a, b) => typeof v === 'number' && Number.isFinite(v) && v >= a &
 const code = ['models', 'trips', 'globes', 'empires', 'life', 'body', 'cell', 'plant', 'buildings', 'skyline', 'land', 'sstars', 'fusion', 'giant', 'sections', 'ideas', 'lives', 'constellations', 'engine'].map(f => fs.readFileSync(at(`site/${f}.js`), 'utf8')).join('\n');
 const drawn = m => new RegExp(`\\bD\\.${m}\\s*=|[{,\\n]\\s*${m}\\s*[(:]`).test(code);
 const layers = Object.keys(new Function('return ' + /const LAYERS=(\{.*?\});/.exec(fs.readFileSync(at('site/app.js'), 'utf8'))[1])());
-const ideas = [...fs.readFileSync(at('site/ideas.js'), 'utf8').matchAll(/^  (\w+):\{(?:solo|still|build)\b/gm)].map(m => m[1]);
+// scenes are in ideas.js, and in every file that adds to IDEAS
+const ideas = [...fs.readdirSync(at('site')).filter(f => f.endsWith('.js')).map(f => fs.readFileSync(at('site', f), 'utf8')).filter(s => /IDEAS=|Object\.assign\(IDEAS,/.test(s)).join('\n').matchAll(/^  (\w+):\{(?:solo|still|build|wide|note)\b/gm)].map(m => m[1]);
 const names = new Map();
 for (const e of pages) {
   const f = `pages/${e.id}.md`;
@@ -48,20 +49,22 @@ for (const e of pages) {
   for (const k of ['look', 'pins']) for (const t of Object.keys(e[k] || {})) if (!titles.has(t)) say(f, `"${k}" names a section that isn't there: "${t}"`);
   for (const [t, v] of Object.entries(e.look || {})) if (!(num(v[0], -89, 89) && num(v[1], -180, 180) && num(v[2], 0.3, 100))) say(f, `"look" for "${t}" must be [latitude, longitude, width of the view in world widths]`);
   for (const [t, L] of Object.entries(e.pins || {})) for (const p of L) { if (!(typeof p[0] === 'string' && num(p[1], -90, 90) && num(p[2], -180, 180))) say(f, `"pins" for "${t}" must be [[name, latitude, longitude], ...]`); if (p[3] && !by.has(p[3])) say(f, `"pins" for "${t}" names a page that isn't there: "${p[3]}"`); }
-  // pages about people
+  // pages about people, and about subjects that aren't a place
   if (e.stops) {
     const where = q => Array.isArray(q) && num(q[0], -90, 90) && num(q[1], -180, 180), pic = q => {
       if (!(Array.isArray(q) && q.length === 5 && q.every(x => typeof x === 'string' && x))) say(f, 'a picture must be [file, what it shows, who by, licence, address]');
       else if (!fs.existsSync(at('site/img/people', q[0]))) say(f, `site/img/people/${q[0]} is missing`);
     };
-    if (!(num(e.born, -5000, 2100) && num(e.died, e.born, 2200))) say(f, 'a page with "stops" needs "born" and "died", as years');
-    if (!(Array.isArray(e.life) && e.life.length && e.life.every((q, i) => typeof q[0] === 'string' && where(q.slice(1)) && num(q[3], i ? e.life[i - 1][3] : -5000, 2200)))) say(f, '"life" must be [[place, latitude, longitude, year], ...] in the order they lived there');
-    for (const t of titles) if (!e.stops[t]) say(f, `"stops" has nothing for the section "${t}"`);
+    const person = 'born' in e;
+    if (e.open && !ideas.includes(e.open)) say(f, `"open" names a scene that isn't there: "${e.open}"`);
+    if (person && !(num(e.born, -5000, 2100) && num(e.died, e.born, 2200))) say(f, 'a page with "born" needs "died" as well, as years');
+    if (person && !(Array.isArray(e.life) && e.life.length && e.life.every((q, i) => typeof q[0] === 'string' && where(q.slice(1)) && num(q[3], i ? e.life[i - 1][3] : -5000, 2200)))) say(f, '"life" must be [[place, latitude, longitude, year], ...] in the order they lived there');
+    for (const t of titles) if (person && !e.stops[t]) say(f, `"stops" has nothing for the section "${t}"`);
     for (const [t, v] of Object.entries(e.stops)) {
       if (!titles.has(t)) say(f, `"stops" names a section that isn't there: "${t}"`);
-      if (!(where(v.at) || v.at === 'sun' || Array.isArray(v.at?.sky))) say(f, `"stops" for "${t}": "at" must be [latitude, longitude], "sun" or {"sky": [hours, degrees, light-years]}`);
-      if (!num(v.wide, 1e-15, 1e27)) say(f, `"stops" for "${t}": "wide" must be a number of metres`);
-      if (!(Array.isArray(v.years) && num(v.years[0], e.born - 1, 2200) && num(v.years[1], v.years[0], 2200))) say(f, `"stops" for "${t}": "years" must be [from, to]`);
+      if (!(where(v.at) || v.at === 'sun' || v.at === 'night' || !person && !v.at || Array.isArray(v.at?.sky))) say(f, `"stops" for "${t}": "at" must be [latitude, longitude], "sun", "night" or {"sky": [hours, degrees, light-years]}`);
+      if (!num(v.wide, 1e-15, 1e27) && (person || 'wide' in v)) say(f, `"stops" for "${t}": "wide" must be a number of metres`);
+      if (person && !(Array.isArray(v.years) && num(v.years[0], e.born - 1, 2200) && num(v.years[1], v.years[0], 2200))) say(f, `"stops" for "${t}": "years" must be [from, to]`);
     }
     for (const t of Object.keys(e.photos || {})) if (!titles.has(t)) say(f, `"photos" names a section that isn't there: "${t}"`);
     [e.photo, ...Object.values(e.photos || {})].filter(Boolean).forEach(pic);

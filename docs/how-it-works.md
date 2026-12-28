@@ -154,6 +154,14 @@ To make another person's page:
 
 People aren't listed under Earth or as nearest entries, because they aren't places. Search, links and the Random button find them.
 
+## Subjects that aren't a place
+
+A page about something like electricity works the same way, with a scene for each section in place of a life. Add `stops: {}` to its scene settings, a place to stand (`on`), and `open: "scene"` for the view it opens with. Leave out `born`, `died` and `life`, and there is no line of years.
+
+- `## Title | scene` shows a scene. It appears where the page is, unless `stops` gives that section its own `at` and `wide`. `when` and `place` there are shown above the heading.
+- Each subject keeps its scenes in its own file, loaded after `ideas.js`, which says what a scene needs. `IDEA` has the helpers they share.
+- A section without a scene can still go to a place, with `pins` to mark others. `at: "night"` goes to wherever on Earth it is about midnight.
+
 ## Small moons
 
 `model: "moonlet"` is for moons too light to be round. `axes` is the length towards the planet, the height and the width, in metres. `equator: 1` puts the orbit over the planet's equator, and hides it close to the planet. `shape` names a picture of measured heights over a ball of radius `ball`, made for Phobos by `tools/data/mars/globe.py`. Without one, the moon is a smooth shape with made-up craters, so say so in `data`.

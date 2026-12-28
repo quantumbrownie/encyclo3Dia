@@ -1,4 +1,4 @@
-// Checks that a page about a person moves the view from place to place as it is read, and leaves everything tidy. Run: node tests/people.mjs
+// Checks that a page about a person, or a subject such as electricity, moves the view from place to place as it is read, and leaves everything tidy. Run: node tests/people.mjs
 // Set CHROME to a browser's path to use that one instead of Playwright's own.
 import { chromium } from 'playwright';
 import { serve } from '../tools/serve.mjs';
@@ -15,7 +15,7 @@ const read = async ([width, height, reducedMotion]) => {
   page.on('console', m => /THREE.*(error|warn)/i.test(m.text()) && say(m.text()));
   await page.goto(`http://localhost:${PORT}${BASE}`);
   await page.waitForFunction(() => ELS.length && cur && PLACES, null, { timeout: 60000 });
-  const settled = (what, name) => until(what, name => LIVES.now === name && LIVES.k === name && !(LIVES.due > 0) && !fl && Math.abs(L - Math.log10(name ? cur.stops[name].wide : cur.first.size)) < .01, name);
+  const settled = (what, name) => until(what, name => LIVES.now === name && LIVES.k === name && !(LIVES.due > 0) && !fl && Math.abs(L - Math.log10(name ? LIVES.stop(cur, name).wide : cur.first.size)) < .01, name);
   const people = await page.evaluate(() => ENT.filter(e => e.stops).map(e => e.id));
   for (const id of people) {
     await page.evaluate(id => visit(BY[id], true), id);
@@ -29,12 +29,12 @@ const read = async ([width, height, reducedMotion]) => {
       for (const [i, n] of names.entries()) {
         await page.evaluate(n => LIVES.show(n), n);
         await settled(`${id}: the view did not go to "${n}"`, n);
-        const at = await page.evaluate(n => { const s = cur.stops[n].at, b = Array.isArray(s) ? surface(BY.earth, ...s).b : s === 'sun' ? SUN : sky(...s.sky).multiplyScalar(s.sky[2] * LY); return { off: cur.b.distanceTo(b) / 10 ** L, spin: cur.stops[n].spin, year: $('years').textContent, solo: cur.solo }; }, n);
+        const at = await page.evaluate(n => { const S = LIVES.stop(cur, n), s = S.at, b = s === 'night' ? cur.b : Array.isArray(s) ? surface(BY.earth, ...s).b : s === 'sun' ? SUN : sky(...s.sky).multiplyScalar(s.sky[2] * LY); return { off: cur.b.distanceTo(b) / 10 ** L, spin: S.spin, year: cur.born === undefined || $('years').textContent, solo: cur.solo }; }, n);
         if (at.off > .01 && !at.spin && !at.solo) say(`${id}: "${n}" is shown in the wrong place`);
         if (!at.year) say(`${id}: "${n}" has no year`);
         if (i % 5 === 4) { // another page and back again starts from the beginning
           await page.evaluate(() => visit(BY.mars, true));
-          if (await page.evaluate(() => !$('years').hidden || !!$('photo').innerHTML)) say(`${id}: parts of the page stayed on the next one`);
+          if (await page.evaluate(() => !$('years').hidden || !!$('photo').innerHTML || document.body.classList.contains('staged'))) say(`${id}: parts of the page stayed on the next one`);
           await page.evaluate(id => visit(BY[id], true), id);
           await settled(`${id}: opening it again did not start from the first view`, '');
           await page.click('#read');
@@ -44,7 +44,7 @@ const read = async ([width, height, reducedMotion]) => {
       // changing course on the way never makes the picture jump
       const jumps = await page.evaluate(async names => {
         const frame = () => new Promise(r => requestAnimationFrame(r)), out = [];
-        for (const n of [names[0], names[7], names[3]]) {
+        for (const n of [names[0], names.at(-3), names[3]]) {
           SECTION.go(names.indexOf(n));
           while (LIVES.due > 0) await frame();
           const q = cam.quaternion.clone(), l = L; draw();
@@ -59,6 +59,7 @@ const read = async ([width, height, reducedMotion]) => {
       if (await page.evaluate(() => cur !== LIVES.e || cur !== BY[cur.id] || LIVES.k !== LIVES.now)) say(`${id}: stopping a flight by hand mixed up the page`);
       await page.evaluate(n => LIVES.show(n), names[1]);
       await settled(`${id}: the view did not go on after it was stopped`, names[1]);
+      if (await page.evaluate(() => !cur.life)) continue;
       // a place on the path opens its part of the article
       const hit = await page.evaluate(() => { dirty = true; draw(); const h = hits.find(h => h[4].jump); if (h) visit(h[4]); return !!h; });
       if (!hit) say(`${id}: no place on the path can be pressed`);
@@ -72,4 +73,4 @@ for (const how of [[390, 780, 'reduce'], [1280, 800, 'reduce'], [1280, 800, 'no-
 await browser.close();
 server.close();
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
-console.log('Pages about people follow the life as it is read.');
+console.log('Pages that move from place to place follow the article as it is read.');

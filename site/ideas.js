@@ -1,11 +1,14 @@
-/* Ideas shown as small moving 3D scenes, each at a real place and size. A page about a person turns one on with "## Title | idea"; see lives.js.
+/* Ideas shown as small moving 3D scenes, each at a real place and size. A page with stops turns one on with "## Title | idea"; see lives.js.
+   Other subjects keep theirs in a file of their own: Object.assign(IDEAS,(()=>{const{parts,many,set,trace,net}=IDEA;return{...}})()).
    Every scene is built 1 unit across and y up, like the models. In each:
      solo   it is something small, set down just above the ground
      still  the moment to show, in seconds, where the reader has asked for less movement
      note   the small print under the section
+     wide   how much to show, in metres, where the page doesn't say
+     more   more(e) gives HTML to go under the note, such as buttons
      draw   o.p and o.d are the middle and size in the view, o.a how strongly to draw it, o.q its turn, o.t seconds since it opened, o.dt the time since the last frame,
             and o.at(x,y,z) gives a point of the scene in the view */
-const IDEAS=(()=>{
+const IDEA={},IDEAS=(()=>{
   /* like wrap in models.js, but the parts stay separate, so they can move */
   const parts=f=>{const G=new THREE.Group();f(G);const M=new Map();G.traverse(q=>{if(q.material)M.set(q.material,[q.material.opacity,q.material.transparent])});G.userData.m=[...M];return G};
   const many=(G,geo,m,n)=>{const q=new THREE.InstancedMesh(geo,m,n);q.frustumCulled=false;G.add(q);return q},M4=new THREE.Matrix4(),ONE=new THREE.Quaternion();
@@ -18,7 +21,7 @@ const IDEAS=(()=>{
 void main(){q=position.xz;y=h(length(q),q.x,q.y);gl_Position=projectionMatrix*modelViewMatrix*vec4(position.x,y,position.z,1.);}`,
       fragmentShader:`uniform float a;uniform vec3 c;varying vec2 q;varying float y;void main(){float r=length(q)*${(2/size).toFixed(5)};vec2 u=q*${(cells/size).toFixed(5)},w=fwidth(u)+1e-5,k=abs(fract(u-.5)-.5)/w;
  float l=1.-min(min(k.x,k.y)/1.25,1.),e=1.-smoothstep(.72,1.,r);gl_FragColor=vec4(c*(.75+.25*l),a*e*(l*.85+.07));}`}),q=mesh(G,new THREE.PlaneGeometry(size,size,n,n).rotateX(-Math.PI/2),m);q.frustumCulled=false;return m};
-  const own={};let I;
+  Object.assign(IDEA,{parts,many,set,trace,net});const own={};let I;
 
   return I={
   /* ---------- light hits a metal ---------- */
