@@ -13,6 +13,6 @@ scene:
   on: ["earth",28.2,-177.35]
   size: 250000
   model: "none"
-  battle: [1007,1010]
+  battle: [1006,1010]
 ---
 American codebreakers learned where and when Japan would strike next, and a waiting American fleet sank four Japanese aircraft carriers. Japan’s navy never recovered from the loss.

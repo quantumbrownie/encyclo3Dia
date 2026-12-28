@@ -14,6 +14,6 @@ scene:
   on: ["earth",53.5,20.13]
   size: 250000
   model: "none"
-  battle: [59,63]
+  battle: [59,64]
 ---
 Germany surrounded and destroyed a Russian army that had marched into East Prussia. It made the German generals Hindenburg and Ludendorff famous.

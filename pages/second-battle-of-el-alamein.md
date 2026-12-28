@@ -14,7 +14,7 @@ scene:
   on: ["earth",30.83,28.95]
   size: 250000
   model: "none"
-  battle: [1148,1167]
+  battle: [1148,1160]
   short: "El Alamein"
 ---
 British Commonwealth and other Allied forces broke the German and Italian line in Egypt, then drove it back across Libya. The Suez Canal and the oil beyond it were safe.

@@ -14,6 +14,6 @@ scene:
   on: ["earth",22.57,88.36]
   size: 250000
   model: "none"
-  battle: [1308,1582]
+  battle: [1277,1948]
 ---
 War cut off rice from Burma, prices soared, and officials seized boats and stocks to deny them to Japan. Hunger was worst in 1943, and disease killed many more into 1944. How much blame falls on British policy is still argued over.

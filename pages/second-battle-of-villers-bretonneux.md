@@ -15,7 +15,7 @@ scene:
   on: ["earth",49.87,2.52]
   size: 250000
   model: "none"
-  battle: [1396,1399]
+  battle: [1396,1397]
   short: "Villers-Bretonneux"
 ---
 Australian and British troops retook this French town at night, on the third anniversary of the Gallipoli landing. The fight included the first battle between tanks. The town’s school still tells its pupils never to forget Australia.
