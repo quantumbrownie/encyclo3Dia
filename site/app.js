@@ -148,7 +148,7 @@ $('form').onsubmit=e=>{e.preventDefault();if($('list').hidden)suggest();if($('q'
 $('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.ask)request($('q').value.trim());else visit(picks[+b.dataset.i].e)};
 addEventListener('pointerdown',e=>{if(!$('top').contains(e.target))shut()});
 addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==$('q')){e.preventDefault();$('q').focus()}});
-$('in').onclick=()=>zoom(-.35);$('out').onclick=()=>zoom(.35);$('front').onclick=()=>fly(cur);
+$('shots').onclick=e=>{const b=e.target.closest('[data-p]');if(b)CITY.setPhoto(+b.dataset.p)};CITY.startPhotos();$('in').onclick=()=>zoom(-.35);$('out').onclick=()=>zoom(.35);$('front').onclick=()=>fly(cur);
 addEventListener('hashchange',()=>{const e=find(location.hash.slice(1));if(e&&e!==cur)visit(e)});
 
 /* ---------- entries written by Claude ---------- */
