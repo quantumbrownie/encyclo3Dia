@@ -21,7 +21,7 @@ Tested on Sydney, London, Singapore and Hobart, which look good. The wide pictur
 2. Save as WebP. At quality 60 a place takes about 0.9 MB, so all of them add roughly 170 MB, about doubling the site.
 3. Draw them in `drawPatch` in `engine.js`, in place of the map's fills when Photo is on. Keep the labels, and probably thin main roads. Fade the outer edge as `CITY.draw` does.
 4. Add the switch, and remember the choice. Load a photo only when it's needed.
-5. Fit them into the claude.ai copy, which has room for 10 more files. One way: bundle several places in a file, and bundle the 82 pictures in `site/img/art`, to free up space.
+5. Fit them into the claude.ai copy (`tools/artifact.mjs`), which has room for 13 more files. One way: bundle several places in a file, and bundle the 82 pictures in `site/img/art`, to free up space.
 6. Credit them in `sources.json` and on screen: "Contains modified Copernicus Sentinel data 2023 to 2026". Licence terms: https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice
 
 ## 2. Sources and fact-checking
