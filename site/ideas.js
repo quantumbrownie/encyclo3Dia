@@ -5,6 +5,7 @@
      still  the moment to show, in seconds, where the reader has asked for less movement
      note   the small print under the section
      wide   how much to show, in metres, where the page doesn't say
+     elev   for something small: how high to look from, in radians above the horizon, instead of 0.2
      bare   its size means nothing, as in a diagram, so the rings and the width of the view are left out
      more   more(e) gives HTML to go under the note, such as buttons
      draw   o.p and o.d are the middle and size in the view, o.a how strongly to draw it, o.q its turn, o.t seconds since it opened, o.dt the time since the last frame,
