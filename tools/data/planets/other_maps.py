@@ -13,7 +13,7 @@ sv(I('tx/pk/three-globe-2.45.7/package/example/img/earth-topology.png'),'earth_b
 sv(I(c+'hires/mars.jpg'),'mars',4096,82,1.45,1.05);sv(I(c+'hires/moon.jpg'),'moon',4096,80,2.1)
 sv(I(c+'hires/mercury.jpg'),'mercury',2048,82,2.1)
 for n in ['jupiter','saturn','venus','europa','ganymede','callisto','io']:
-    f=c+'hires/'+n+('.png' if n=='io' else '.jpg');sv(I(f),n,2048,82,1.35 if n=='venus' else 1)
+    f=c+'hires/'+n+('.png' if n=='io' else '.jpg');sv(I(f),n,4096 if n=='jupiter' else 2048,80 if n=='jupiter' else 82,1.35 if n=='venus' else 1)
 sv(I(c+'hires/ceres.jpg'),'ceres',2048,82,2.2);sv(I(c+'hires/titan-clouds.jpg'),'titan',1024,85)
 for n in ['uranus','pluto']: sv(I(s+n+'.png'),n,512,90)
 sv(I('tx/raw/c_neptune.jpg'),'neptune',1024,85)

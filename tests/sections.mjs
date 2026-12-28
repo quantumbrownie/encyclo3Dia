@@ -1,4 +1,4 @@
-// Checks that reading down the pages of Earth and Mars changes the view, and that it changes back. Run: node tests/sections.mjs
+// Checks that reading down the pages of Earth, Mars and Jupiter changes the view, and that it changes back. Run: node tests/sections.mjs
 // Set CHROME to a browser's path to use that one instead of Playwright's own.
 import { chromium } from 'playwright';
 import { serve } from '../tools/serve.mjs';
@@ -44,16 +44,17 @@ await Promise.all([[390, 780], [395, 780], [1280, 800], [1600, 3000]].map(async 
     await until(`the globe stayed cut on ${id}`, () => !SECTION.open && !BY.earth.sliced && !SECTION.e);
   }
 }));
-// Mars: every section has its turn and its own view, and leaving puts everything back
-await Promise.all([[390, 780], [1280, 800]].map(async ([width, height]) => {
+// Mars and Jupiter: every section has its turn and its own view, and leaving puts everything back
+const WORLDS = [['mars', ['sea', 'inside'], 'olympus-mons'], ['jupiter', ['winds', 'aurora', 'inside'], 'io']];
+await Promise.all(WORLDS.flatMap(w => [[390, 780, ...w], [1280, 800, ...w]]).map(async ([width, height, id, shows, away]) => {
   const page = await (await browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce' })).newPage();
-  const say = why => errors.push(`Mars, ${width} wide: ${why}`);
+  const say = why => errors.push(`${id}, ${width} wide: ${why}`);
   const until = (what, f, arg) => page.waitForFunction(f, arg, { timeout: 30000 }).catch(() => say(what));
   page.on('pageerror', e => say(e.message));
   page.on('console', m => /THREE.*(error|warn)/i.test(m.text()) && say(m.text()));
-  await page.goto(`http://localhost:${PORT}${BASE}#mars`);
+  await page.goto(`http://localhost:${PORT}${BASE}#${id}`);
   await page.waitForFunction(() => ELS.length && cur && PLACES, null, { timeout: 60000 });
-  await page.evaluate(() => visit(BY.mars, true));
+  await page.evaluate(id => visit(BY[id], true), id);
   await page.click('#read');
   const { seen, n } = await page.evaluate(() => { const P = $('panel'), o = []; for (let y = 0; y <= P.scrollHeight - P.clientHeight; y += 8) { P.scrollTop = y; SECTION.read(); if (o.at(-1) !== SECTION.at) o.push(SECTION.at); } return { seen: o.join(), n: cur.sections.length }; });
   if (seen.replace(/,-1$/, '') !== [-1, ...Array(n).keys()].join()) say(`sections were read in the order ${seen}`);
@@ -63,21 +64,21 @@ await Promise.all([[390, 780], [1280, 800]].map(async ([width, height]) => {
   const open = i => page.evaluate(i => { if (SECTION.at !== i) $('parts').children[i].querySelector('h2 button').click(); }, i);
   for (let i = 0; i < n; i++) {
     await open(i);
-    await until(`section ${i + 1} did not turn the world to its place`, i => { const s = cur.sections[i], v = cur.look[s.name], f = FACE.mars; if (!v || SECTION.turn !== null || SECTION.tip !== null) return !v; const a = (v[1] - f[1]) * rad - yaw; return Math.abs(Math.sin(a / 2)) < .01 && Math.abs((f[0] - v[0]) * rad - tilt) < .01 && Math.abs(L - SECTION.wide) < .01; }, i);
+    await until(`section ${i + 1} did not turn the world to its place`, i => { const s = cur.sections[i], v = cur.look[s.name], f = FACE[cur.id]; if (!v || SECTION.turn !== null || SECTION.tip !== null) return !v; const a = (v[1] - f[1]) * rad - yaw; return Math.abs(Math.sin(a / 2)) < .01 && Math.abs((f[0] - v[0]) * rad - tilt) < .01 && Math.abs(L - SECTION.wide) < .01; }, i);
     await until(`section ${i + 1} did not show what it should`, i => { const s = cur.sections[i].show; return s in SECTION.mix ? SECTION.mix[s] === 1 : Object.values(SECTION.mix).every(v => !v) && (s !== 'inside' || SECTION.open === 1); }, i);
   }
   await page.evaluate(() => { $('panel').scrollTop = 0; SECTION.go(-1); });
   await until('the first view did not come back', () => Math.abs(L - cur.L) < .01 && Math.abs(Math.sin(yaw / 2)) < .01 && Math.abs(tilt) < .01 && !SECTION.open);
-  for (const s of ['sea', 'inside']) {
-    await page.evaluate(() => { visit(BY.mars, true); if (!document.body.classList.contains('reading')) $('read').click(); });
+  for (const s of shows) {
+    await page.evaluate(id => { visit(BY[id], true); if (!document.body.classList.contains('reading')) $('read').click(); }, id);
     await settle();
     await page.evaluate(s => SECTION.go(cur.sections.findIndex(q => q.show === s)), s);
-    await until(`"${s}" did not show again`, s => s === 'sea' ? SECTION.mix.sea === 1 : SECTION.open === 1, s);
-    await page.evaluate(() => visit(BY['olympus-mons'], true));
-    await until(`"${s}" stayed on at Olympus Mons`, () => !SECTION.e && !BY.mars.sliced && !BY.mars.coat.sea.value && SECTION.shows(BY['olympus-mons']) === 1);
+    await until(`"${s}" did not show again`, s => s === 'inside' ? SECTION.open === 1 : SECTION.mix[s] === 1, s);
+    await page.evaluate(id => visit(BY[id], true), away);
+    await until(`"${s}" stayed on at ${away}`, ([id, s, away]) => !SECTION.e && !BY[id].sliced && !BY[id].coat[s]?.value && SECTION.shows(BY[away]) === 1, [id, s, away]);
   }
 }));
 await browser.close();
 server.close();
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
-console.log('The sections of the pages about Earth and Mars open and close as they should.');
+console.log('The sections of the pages about Earth, Mars and Jupiter open and close as they should.');
