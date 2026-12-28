@@ -24,4 +24,4 @@ They are working notes, not a finished tool. They were written one at a time, ex
 | `rome`, `silk-road`, `world-wars` | History maps |
 | `tree-of-life`, `body`, `cell` | Life |
 
-Most need Python 3 with numpy, scipy, Pillow, OpenCV and shapely. A few also use netCDF4, scikit-image, h5py or pyarrow.
+The satellite scripts also need rasterio, mgrs and requests. Most need Python 3 with numpy, scipy, Pillow, OpenCV and shapely. A few also use netCDF4, scikit-image, h5py or pyarrow.
