@@ -6,7 +6,7 @@ also: st basils, saint basils, st basil’s cathedral, red square
 facts:
   Built: 1555 to 1561
   Height: 47.5 to 65 m, depending on the source
-note: The buildings around it are plain shapes from OpenStreetMap. Some of their heights are estimates.
+note: The buildings around it are plain shapes from open maps such as OpenStreetMap. Many of their heights are estimates.
 sources:
   - 3D model: “Saint Basil's Cathedral”, 3D Model Repository (CC0) | https://3dmr.eu/model/132
 scene:
@@ -17,6 +17,6 @@ scene:
   lift: 0.47
   elev: 0.32
   turn: -8
-  blocks: 1
+  blocks: "st-basils-cathedral"
 ---
 Ivan the Terrible built it after capturing Kazan. It’s really nine small churches on one base, with a tenth added later. The bright colours came long after.

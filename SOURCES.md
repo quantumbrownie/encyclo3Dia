@@ -53,7 +53,8 @@ If you reuse something from this list, follow its licence and credit its makers.
 ## Buildings
 
 - **[Models of famous buildings](https://3dmr.eu/).** ysimonx, from the 3D Model Repository. The Eiffel Tower and Statue of Liberty were made for this project. Licence: CC0 1.0. Changed here: smaller textures. Files: `data/buildings/*.json`.
-- **[Plain buildings around them](https://www.openstreetmap.org/copyright).** © OpenStreetMap contributors, through Protomaps. Licence: ODbL 1.0. Changed here: simplified, some heights estimated. Files: `data/buildings/*.json`.
+- **[Plain buildings around them, and in the middle of mapped cities](https://docs.overturemaps.org/attribution/).** © OpenStreetMap contributors, Overture Maps Foundation, with buildings from Microsoft and others. Licence: ODbL 1.0. Changed here: simplified, small ones joined together, some heights estimated. Files: `data/skyline/*.json`, `data/streets/*.json`.
+- **[Heights of many of them in Africa, Asia and Latin America](https://sites.research.google/gr/open-buildings/temporal/).** Google Open Buildings 2.5D Temporal, which uses Copernicus Sentinel-2 data. Licence: CC BY 4.0. Changed here: averaged over each building. Files: `data/skyline/*.json`, `data/streets/*.json`.
 
 ## Space
 

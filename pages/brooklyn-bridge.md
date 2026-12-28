@@ -5,7 +5,7 @@ parent: earth
 facts:
   Opened: 1883
   Main span: 486 m
-note: The buildings around it are plain shapes from OpenStreetMap. Some of their heights are estimates.
+note: The buildings around it are plain shapes from open maps such as OpenStreetMap. Many of their heights are estimates.
 sources:
   - 3D model: “Brooklyn Bridge”, 3D Model Repository (CC0) | https://3dmr.eu/model/118
 scene:
@@ -16,6 +16,6 @@ scene:
   lift: 0.046
   elev: 0.4
   turn: 50
-  blocks: 1
+  blocks: "brooklyn-bridge"
 ---
 The first bridge to hang from steel wire. Emily Roebling ran much of the work after her husband, the chief engineer, fell ill.

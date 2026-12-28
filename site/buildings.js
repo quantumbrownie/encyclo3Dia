@@ -1,6 +1,6 @@
 /* Famous buildings. data/buildings/<id>.json: q = step in metres, m = one part per material (n points, t triangles, c colour, r roughness, m metalness, x = its picture in T, a base64 WebP), v, i, u = points, triangles and texture positions as base64 varints (differences, zigzag; u in 1/128 of a tile).
-   x east, y up, z south, in metres from the entry's position. b: the plain buildings around it, as [height, base, rings, then points per ring and their steps], all in quarter metres. */
-const BLD={T:{},B:{},f:0,
+   x east, y up, z south, in metres from the entry's position. The plain buildings around it are in skyline.js. */
+const BLD={T:{},f:0,
   nums(s,n){const b=BODY.bytes(s),o=new Int32Array(n);let i=0;for(let j=0;j<n;j++){let v=0,m=1,c;do{c=b[i++];v+=(c&127)*m;m*=128}while(c&128);o[j]=v%2?-(v+1)/2:v/2}return o},
   F:{},
   file(id){return this.F[id]||(this.F[id]=fetch('data/buildings/'+id+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete this.F[id];throw e}))},
@@ -10,18 +10,7 @@ const BLD={T:{},B:{},f:0,
   /* the landmark itself: loaded the first time it is big enough to see */
   need(e){if(e.ask||e.bare)return;e.ask=1;const G=MODEL(e);this.file(e.id).then(d=>{const S=new THREE.Group();S.scale.setScalar(1/e.size);for(const m of d.m){const V=this.nums(m.v,m.n*3),I=this.nums(m.i,m.t*3),P=new Float32Array(m.n*3),X=new Uint32Array(m.t*3),at=[0,0,0];for(let j=0;j<V.length;j++){at[j%3]+=V[j];P[j]=at[j%3]*d.q}let k=0;for(let j=0;j<I.length;j++){k+=I[j];X[j]=k}
         const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setIndex(new THREE.BufferAttribute(X,1));g.computeVertexNormals();const o={roughness:Math.max(.35,m.r),metalness:Math.min(.12,m.m),side:THREE.DoubleSide};if(m.x){const U=this.nums(m.u,m.n*2),Q=new Float32Array(m.n*2);let a=0,b=0;for(let j=0;j<U.length;j+=2){a+=U[j];b+=U[j+1];Q[j]=a/128;Q[j+1]=1-b/128}g.setAttribute('uv',new THREE.BufferAttribute(Q,2));o.map=this.tex(m.x,d.T[m.x])}
-        S.add(new THREE.Mesh(g,mat(new THREE.Color(...m.c),o)))}G.add(S);e.full=1;this.arm(G)}).catch(()=>setTimeout(()=>{e.ask=0;dirty=true},8000))},
-  around(e){let b=this.B[e.id];if(b)return b;b=this.B[e.id]={G:null};this.file(e.id).then(({b:d})=>{const a=this.nums(d.v,d.n),P=[],C=[],X=[];let i=0;
-      const vert=(x,y,z,c,k)=>{P.push(x/4,y/4,z/4);C.push(c[0]*k,c[1]*k,c[2]*k);return P.length/3-1};
-      for(let n=0;n<d.k;n++){const h=a[i++],y0=a[i++],R=a[i++],rings=[];let s=h*7+y0;let x=0,z=0;for(let r=0;r<R;r++){const m=a[i++],p=[];for(let j=0;j<m;j++){x+=a[i++];z+=a[i++];p.push(new THREE.Vector2(x,z))}rings.push(p);s+=x*3+z*5+m}
-        const t=Math.abs(Math.sin(s*12.9898)*43758.5453)%1,tall=cl((h-200)/400,0,1),l=.8+.2*t,c=[(.80-.17*tall)*l,(.755-.075*tall)*l,(.685+.045*tall)*l];
-        if(d.p&&h>90){const p=rings[0];let mx=0,mz=0;for(const v of p){mx+=v.x/p.length;mz+=v.y/p.length}const q=[.84,.72,.5];p.forEach((v,j)=>{const w=p[(j+1)%p.length];X.push(vert(v.x,0,v.y,q,.85),vert(w.x,0,w.y,q,.85),vert(mx,h,mz,q,1))});continue}
-        for(const p of rings)p.forEach((v,j)=>{const w=p[(j+1)%p.length],k0=y0?.84:.6,o=vert(v.x,y0,v.y,c,k0);vert(w.x,y0,w.y,c,k0);vert(w.x,h,w.y,c,.93);vert(v.x,h,v.y,c,.93);X.push(o,o+1,o+2,o,o+2,o+3)});
-        const o=P.length/3,F=THREE.ShapeUtils.triangulateShape(rings[0],rings.slice(1));for(const p of rings)for(const v of p)vert(v.x,h,v.y,c,.98);for(const f of F)X.push(o+f[0],o+f[1],o+f[2])}
-      const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));g.setIndex(X);const m=mat('#fff',{vertexColors:true,roughness:.9,flatShading:true,side:THREE.DoubleSide}),G=new THREE.Group();b.S=new THREE.Group();b.S.add(new THREE.Mesh(g,m));G.add(b.S);this.arm(G);b.G=G}).catch(()=>setTimeout(()=>{delete this.B[e.id];dirty=true},8000));return b},
-  /* the streets rise out of the map as you come close */
-  rise(rel,s){let S=[cur,fl&&fl.from!==cur?fl.from:null].filter(e=>e&&e.blocks);if(!S.length&&L<3.6){const n=ENT.filter(e=>e.blocks&&L<e.L+.4).map(e=>[rel(e).length(),e]).filter(q=>q[0]<1.2).sort((a,b)=>a[0]-b[0])[0];if(n)S=[n[1]]}
-    for(const e of S){const k=1-ss(L,e.L+.3,e.L+.75);if(k<.01)continue;const p=rel(e);if(p.length()>14)continue;const b=this.around(e);if(!b.G)continue;b.t??=performance.now();const u=calm?1:cl((performance.now()-b.t)/900,0,1);if(u<1)flowing=1;b.S.scale.set(1,Math.max(.004,k*(1-(1-u)**3)),1);if(!this.f)R.clearDepth();this.f=1;const h=hemi.intensity;hemi.intensity=.5;put(b.G,p,s,1,0,e.q);hemi.intensity=h}}};
+        S.add(new THREE.Mesh(g,mat(new THREE.Color(...m.c),o)))}G.add(S);e.full=1;this.arm(G)}).catch(()=>setTimeout(()=>{e.ask=0;dirty=true},8000))}};
 D.build=()=>{};D.build.base=0;
 
 /* a simplified Statue of Liberty, in metres from the ground: fort, base and pedestal 47 m, then the statue 46 m to the torch. She faces south-east. */

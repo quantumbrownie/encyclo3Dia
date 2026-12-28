@@ -7,7 +7,7 @@ facts:
   Begun: 1163
   Spire: 96 m
   Reopened: 2024
-note: The buildings around it are plain shapes from OpenStreetMap. Some of their heights are estimates.
+note: The buildings around it are plain shapes from open maps such as OpenStreetMap. Many of their heights are estimates.
 sources:
   - 3D model: “Cathédrale Notre-Dame de Paris”, 3D Model Repository (CC0) | https://3dmr.eu/model/85
 scene:
@@ -18,6 +18,6 @@ scene:
   lift: 0.337
   elev: 0.4
   turn: -60
-  blocks: 1
+  blocks: "arc-de-triomphe"
 ---
 Work began in 1163 and lasted almost two centuries. A fire in April 2019 destroyed the roof and spire. It reopened in December 2024 with both rebuilt.

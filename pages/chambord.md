@@ -6,7 +6,7 @@ also: chambord, chateau de chambord
 facts:
   Begun: 1519
   Rooms: More than 400
-note: The buildings around it are plain shapes from OpenStreetMap. Some of their heights are estimates.
+note: The buildings around it are plain shapes from open maps such as OpenStreetMap. Many of their heights are estimates.
 sources:
   - 3D model: “Château de Chambord”, 3D Model Repository (CC0) | https://3dmr.eu/model/101
 scene:
@@ -17,6 +17,6 @@ scene:
   lift: 0.142
   elev: 0.4
   turn: -150
-  blocks: 1
+  blocks: "chambord"
 ---
 Francis I built this enormous hunting lodge and stayed only a few weeks. Two spiral stairs wind round each other at its centre without meeting.

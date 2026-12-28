@@ -17,6 +17,16 @@ drop('.nojekyll');        // only GitHub Pages reads it
 drop('img/earth_bump.jpg'); // nothing loads it
 fs.copyFileSync(at('docs', 'how-it-works.md'), path.join(out, 'README.md'));
 
+// the buildings around landmarks travel inside the file of the landmark they are named after, to save files
+for (const f of fs.readdirSync(path.join(out, 'data', 'skyline'))) {
+  const to = path.join(out, 'data', 'buildings', f), from = path.join('data', 'skyline', f);
+  fs.writeFileSync(to, JSON.stringify({ ...JSON.parse(fs.readFileSync(to, 'utf8')), far: JSON.parse(fs.readFileSync(path.join(out, from), 'utf8')) }));
+  drop(from);
+}
+const code = path.join(out, 'skyline.js'), load = "fetch('data/skyline/'+f+'.json').then(r=>{if(!r.ok)throw 0;return r.json()})", js = fs.readFileSync(code, 'utf8');
+if (!js.includes(load)) throw new Error('skyline.js loads its files in a new way: change it here too');
+fs.writeFileSync(code, js.replace(load, 'BLD.file(f).then(d=>d.far)'));
+
 let html = fs.readFileSync(path.join(out, 'index.html'), 'utf8');
 const tag = /<script src="([^"]+)"><\/script>\n?/g;
 const own = [...html.matchAll(tag)].map(m => m[1]).filter(f => f !== 'config.js' && !f.startsWith('vendor/'));

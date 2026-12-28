@@ -6,7 +6,7 @@ also: seattle space needle
 facts:
   Opened: 1962
   Height: 184 m
-note: The buildings around it are plain shapes from OpenStreetMap. Some of their heights are estimates.
+note: The buildings around it are plain shapes from open maps such as OpenStreetMap. Many of their heights are estimates.
 sources:
   - 3D model: “Space Needle”, 3D Model Repository (CC0) | https://3dmr.eu/model/114
 scene:
@@ -17,6 +17,6 @@ scene:
   lift: 0.47
   elev: 0.32
   turn: 20
-  blocks: 1
+  blocks: "space-needle"
 ---
 Built in just over a year for the 1962 World’s Fair. The top was drawn to look like a flying saucer.

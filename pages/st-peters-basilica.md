@@ -7,7 +7,7 @@ facts:
   Built: 1506 to 1626
   Height: 136.6 m
   Dome: About 42 m wide inside
-note: The buildings around it are plain shapes from OpenStreetMap. Some of their heights are estimates.
+note: The buildings around it are plain shapes from open maps such as OpenStreetMap. Many of their heights are estimates.
 sources:
   - 3D model: “St. Peter's Basilica”, 3D Model Repository (CC0) | https://3dmr.eu/model/137
 scene:
@@ -18,6 +18,6 @@ scene:
   lift: 0.293
   elev: 0.4
   turn: 65
-  blocks: 1
+  blocks: "colosseum"
 ---
 The largest church in the world by area, built where Saint Peter is said to be buried. Michelangelo designed the dome when he was in his seventies.
