@@ -8,6 +8,7 @@ The site is plain JavaScript with no framework. `index.html` loads the scripts i
 - `giant.js`: what sections can show on a giant planet.
 - `sections.js`: the parts of a page that change the view as you read.
 - `ideas.js` and `lives.js`: pages about people, and the 3D scenes for their ideas.
+- `geometry.js` and `music.js`: the scenes for those two pages. `music.js` also makes the sounds.
 - `water.js` and `fire.js`: the 3D scenes for the pages about water and fire.
 - `engine.js`: positions, camera flights and drawing. Knows nothing about particular subjects.
 - `streets.js`: city maps.
@@ -163,12 +164,18 @@ A page about something like electricity works the same way, with a scene for eac
 - Each subject keeps its scenes in its own file, loaded after `ideas.js`, which says what a scene needs. `IDEA` has the helpers they share.
 - `solo: 2` on a scene is for something from about 100 m to 100 km wide, such as a hillside. It floats in the dark, with no ground behind it. `solo: 1` is for smaller things.
 - `elev` in `stops`, or in the scene settings for the opening view, tilts the view: 0 is level with the ground and 1.57 is straight down.
+- A section without a scene can still go to a place, with `pins` to mark others. `at: "night"` goes to wherever on Earth it is about midnight.
+- A diagram with no real size, such as a triangle, takes `bare: 1`. That leaves out the size rings and the width of the view.
+- `pages/geometry.md`, `pages/music.md`, `pages/water.md` and `pages/fire.md` are finished examples.
 
-`pages/water.md` and `pages/fire.md` work like this. Two things they show come from real data:
+Two things on the water and fire pages come from real data:
 
 - `site/data/water/ice.bin` and `liquid.bin` are simulated molecules, made by `tools/data/water/molecules.py`.
 - `site/img/earth/fires.png` holds the fires a satellite saw on the 15th of each month of 2026, made by `tools/data/fire/spots.py`. To bring it up to date, change the year there and in the `spots` scene in `fire.js`.
-- A section without a scene can still go to a place, with `pins` to mark others. `at: "night"` goes to wherever on Earth it is about midnight.
+
+### Sounds
+
+`SOUND` in `music.js` makes every note in code, so there are no recordings to license. A song is one entry in `SONGS`: a length, and notes as [start, frequency, length, kind, loudness]. A scene lists its buttons in `listen`, and asks `SOUND.at('song')` how many seconds in it is (-1 when it isn't playing), so that the picture can follow. Nothing plays until a button is pressed, and it stops when the reader moves on. `tests/sound.mjs` checks this for the Music page.
 
 ## Small moons
 
