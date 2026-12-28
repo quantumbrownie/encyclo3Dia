@@ -15,6 +15,9 @@ fs.cpSync(at('site'), out, { recursive: true });
 const drop = f => fs.rmSync(path.join(out, f));
 drop('.nojekyll');        // only GitHub Pages reads it
 drop('img/earth_bump.jpg'); // nothing loads it
+// two satellite photos for each of 184 places don't fit in 512 files: leave them out, and the Map / Photo switch stays hidden
+fs.rmSync(path.join(out, 'img', 'photos'), { recursive: true, force: true });
+fs.writeFileSync(path.join(out, 'data', 'photos.json'), '{}');
 fs.copyFileSync(at('docs', 'how-it-works.md'), path.join(out, 'README.md'));
 
 // the buildings around landmarks travel inside the file of the landmark they are named after, to save files

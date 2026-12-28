@@ -32,6 +32,7 @@ body:not(.reading) :is(#art,#hn:not(:has(.key)),#parts,#more,#wp,#src,#refs,#edi
 #tools,#nav{background:#071022b8}
 #nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
 #tools button,#nav button,#view{background:none;font-weight:500;padding:0 8px}#tools button:hover,#nav button:hover{color:var(--hot)}
+#shots{background:none;border-radius:0}#nav #shots [aria-pressed=true]{background:none;color:var(--hot);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}#shotby{background:none;border-radius:0;align-self:center;padding:5px 8px}
 #needle path{fill:var(--ink)}#needle path:first-child{fill:var(--hot)}
 #big{left:0;z-index:6}
 
@@ -59,7 +60,7 @@ body::before{inset:auto auto 0 0;width:min(900px,75vw);height:80%;background:rad
 @media(max-width:819.9px){
 #top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:6px 12px 0}
 #form,#list,#note{flex:0 0 100%}#logo{margin:0;min-height:44px;display:flex;align-items:center}#mapbtn{order:1}#form{order:2}#list{order:3}#note{order:4}
-#tools{left:12px;right:auto;gap:4px}#front:not([hidden])~#view{display:none}#nav{max-width:120px}
+#tools{left:12px;right:auto;gap:4px}#front:not([hidden])~#view{display:none}#nav{max-width:120px}#nav:has(#shotby:not([hidden])){max-width:186px}#shots{flex:0 0 100%;justify-content:flex-end}
 #panel{background:linear-gradient(#050b1a00,#050b1ae6 34px);padding:34px 20px 14px;max-height:52%}.reading #panel{height:55%;max-height:none;background:#050b1af2;padding-top:16px}
 #facts{gap:6px 24px}
 #menu{inset:auto 0 0;max-height:52%;background:color-mix(in srgb,var(--sheet) 98%,transparent)/* a solid sheet makes some Chrome versions blank the canvas behind it */;z-index:5}
