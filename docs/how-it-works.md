@@ -133,7 +133,7 @@ Saturn's rings, hexagon and field, and the maps of its moons, are made by `tools
 - `day` sends the Sun round once in 30 seconds. It needs `day: {"days": 29.53}`, the Earth days from one sunrise to the next. `"phases": 1` names the phase of the Moon, `"back": 1` makes the Sun rise in the west, and `"from"` is the longitude it starts over. `"stretch"` is how stretched the path round the Sun is, for Mercury's odd Sun, and `"year"` the days in a year.
 - `umbra` moves the Moon through Earth's shadow. It needs `umbra: 1`. The size, speed and place of the shadow are set in `rocky.js` for our Moon.
 - `tail` blows gas away from the Sun, which stands to the left. It needs `tail`, a colour, and a wide `look`.
-- `crash` hides the world and plays a simulated crash. It needs `crash: "moon/crash.bin"`, a file in `data/` made by `tools/data/rocky/crash.py` and `pack.py`. The view is measured in widths of the page's own world, so the Moon's is about 14 wide.
+- `crash` hides the world and plays a simulated crash. It needs `crash: "moon/crash.bin"`, a file in `data/` made by `tools/data/rocky/crash.py` and `pack.py`. The view is measured in widths of the page's own world, so the Moon's is about 16 wide.
 
 `"scale": 0.45` inside `heights` squeezes the colours into a smaller range, for worlds flatter than Mars. A page about a place can set `bare: 1` to show its world's `under` map while you're there. Pages with real ground on a world with clouds do so by themselves.
 
