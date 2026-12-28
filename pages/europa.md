@@ -41,7 +41,7 @@ scene:
   slice: [20,55]
   vents: [["east",-52],["east",18],["east",66],["west",-70],["west",-14],["west",44]]
   close: {"Cracks across the ice":["cracks.webp",36,142,18],"Broken and frozen again":["conamara.webp",9,86,14],"A young face":["pwyll.webp",-25,89,16]}
-  look: {"Smooth, bright and cold":[8,-60,2.9],"Cracks across the ice":[36,142,0.6],"Broken and frozen again":[9.5,87,0.47],"A young face":[-24,89,0.6],"Stretched on every lap":[6,90,2.1],"A magnetic clue":[12,72,3.6],"Stained by Io":[4,90,1.3],"Salt and carbon from below":[-8,-70,1.15],"A deadly view":[4,166,1.7],"Could anything live there?":[-30,-170,1.5],"On the way":[10,60,1.4]}
+  look: {"Smooth, bright and cold":[8,-60,2.9],"Cracks across the ice":[36,142,0.6],"Broken and frozen again":[9.5,87,0.5],"A young face":[-24,89,0.6],"Stretched on every lap":[6,90,2.1],"A magnetic clue":[12,72,3.6],"Stained by Io":[4,90,1.3],"Salt and carbon from below":[-8,-70,1.15],"A deadly view":[4,166,1.7],"Could anything live there?":[-30,-170,1.5],"On the way":[10,60,1.4]}
   pins: {"Broken and frozen again":[["Conamara Chaos",9.7,87.3]],"A young face":[["Pwyll",-25.2,88.6]],"Salt and carbon from below":[["Tara Regio",-10,-75]],"On the way":[["Conamara Chaos",9.7,87.3],["Pwyll",-25.2,88.6],["Tara Regio",-10,-75],["Tyre",33.6,-146.6]]}
   say: {"Inside Europa":"The ice, water and rock are drawn to scale, with the ice the same thickness everywhere. The size of the core isn’t well known. The colours are not real.","Is the sea floor warm?":"Imagined. Nobody knows whether there are warm springs. If there are, these aren’t their real places, and the water moves far faster here than in life."}
 ---
