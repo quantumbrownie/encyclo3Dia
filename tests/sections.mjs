@@ -20,11 +20,15 @@ await Promise.all([[390, 780], [395, 780], [1280, 800], [1600, 3000]].map(async 
   if (scrolls) {
     // every section has its turn, in order, without jumping back and forth
     const seen = await page.evaluate(() => { const P = $('panel'), o = []; for (let y = 0; y <= P.scrollHeight - P.clientHeight; y += 8) { P.scrollTop = y; SECTION.read(); if (o.at(-1) !== SECTION.at) o.push(SECTION.at); } return o.join(); });
-    if (!/^-1,0,1,2,3,4(,-1)?$/.test(seen)) say(`sections were read in the order ${seen}`);
-    await page.evaluate(() => { const P = $('panel'); P.scrollTop = 0; for (SECTION.read(); SECTION.at !== 2; SECTION.read()) P.scrollTop += 8; });
-    await until('the cross section did not open at the mantle', () => SECTION.open === 1 && BY.earth.sliced);
+    if (!/^-1,0,1,2,3,4,5(,-1)?$/.test(seen)) say(`sections were read in the order ${seen}`);
+    // the magnetosphere is seen from the side, with the Sun on the left
+    await page.evaluate(() => { const P = $('panel'); P.scrollTop = 0; for (SECTION.read(); SECTION.at !== 0; SECTION.read()) P.scrollTop += 8; });
+    await until('the magnetosphere did not show', () => SECTION.mix.magnetosphere === 1 && BY.earth.shell.tilts && SECTION.turn === null && SECTION.tip === null && Math.abs(L - SECTION.wide) < .01);
+    if (!await page.evaluate(() => { const s = MAGNET.now().x.applyQuaternion(BY.earth.q).applyQuaternion(cam.quaternion.clone().invert()); return s.x < -.7 && Math.abs(s.z) < .1; })) say('the magnetosphere is not seen from the side');
+    await page.evaluate(() => { const P = $('panel'); P.scrollTop = 0; for (SECTION.read(); SECTION.at !== 3; SECTION.read()) P.scrollTop += 8; });
+    await until('the cross section did not open at the mantle', () => SECTION.open === 1 && BY.earth.sliced && !SECTION.mix.magnetosphere && L < 7.5);
     // the three sections about the mantle share one cut, which stays open from one to the next
-    if (!await page.evaluate(() => { const P = $('panel'); for (; SECTION.at !== 4 && P.scrollTop < P.scrollHeight - P.clientHeight; SECTION.read()) { P.scrollTop += 8; if (!SECTION.cutting) return false; } return SECTION.at === 4; })) say('the cross section closed between the sections about the mantle');
+    if (!await page.evaluate(() => { const P = $('panel'); for (; SECTION.at !== 5 && P.scrollTop < P.scrollHeight - P.clientHeight; SECTION.read()) { P.scrollTop += 8; if (!SECTION.cutting) return false; } return SECTION.at === 5; })) say('the cross section closed between the sections about the mantle');
   } else await page.click('#parts section:last-child h2 button');
   await until('the cross section did not open', () => SECTION.open === 1 && BY.earth.sliced);
   if (scrolls) await page.evaluate(() => { $('panel').scrollTop = 0; }); else await page.click('#parts section:last-child h2 button');

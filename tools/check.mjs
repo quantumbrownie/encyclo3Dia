@@ -33,8 +33,8 @@ for (const e of pages) {
     if (!s.text) say(f, `${t} has no text`);
     if (s.text.length > 900) say(f, `${t} is ${s.text.length} characters long; keep it under 900`);
     if (/<|&[a-z]+;/i.test(s.name + s.text)) say(f, `${t}: write plain words, without HTML`);
-    if (s.show && !['inside', 'gases', 'flow', 'provinces', 'heights', 'sea', 'dust', 'moons', 'around', 'winds', 'cap', 'scars', 'field', 'aurora', 'rings', ...layers].includes(s.show)) say(f, `${t} can't show "${s.show}"`);
-    for (const k of { inside: ['inside'], gases: ['gases'], flow: ['inside', 'slice', 'plumes', 'slabs'], provinces: ['inside', 'slice', 'provinces'], heights: ['heights'], sea: ['heights', 'sea'], dust: ['dust'], around: ['pins'], winds: ['winds'], cap: ['winds', 'cap'], scars: ['winds', 'scars'], field: ['winds', 'field'], aurora: ['winds', 'field'], rings: ['winds', 'faint'] }[s.show] || []) if (!e[k]) say(f, `${t} needs "${k}" under scene`);
+    if (s.show && !['inside', 'gases', 'flow', 'provinces', 'heights', 'sea', 'dust', 'moons', 'around', 'winds', 'cap', 'scars', 'field', 'aurora', 'rings', 'magnetosphere', ...layers].includes(s.show)) say(f, `${t} can't show "${s.show}"`);
+    for (const k of { inside: ['inside'], gases: ['gases'], flow: ['inside', 'slice', 'plumes', 'slabs'], provinces: ['inside', 'slice', 'provinces'], heights: ['heights'], sea: ['heights', 'sea'], dust: ['dust'], around: ['pins'], winds: ['winds'], cap: ['winds', 'cap'], scars: ['winds', 'scars'], field: ['winds', 'field'], aurora: ['winds', 'field'], rings: ['winds', 'faint'], magnetosphere: ['field'] }[s.show] || []) if (!e[k]) say(f, `${t} needs "${k}" under scene`);
   }
   if (e.inside && !(Array.isArray(e.inside) && e.inside.length && e.inside.every((s, i) => typeof s[0] === 'string' && num(s[1], i ? e.inside[i - 1][1] : 0, 1e6) && /^#[0-9a-f]{6}$/i.test(s[2])))) say(f, '"inside" must be [[name, outer radius in km, "#colour"], ...] from the centre out');
   const side = s => s === 'west' || s === 'east', all = (k, ok, how) => e[k] && !(Array.isArray(e[k]) && e[k].every(ok)) && say(f, `"${k}" must be ${how}`);
