@@ -9,6 +9,8 @@ facts:
   Quakes shown: 3,582
   Volcanoes shown: 1,206
 note: Earthquakes of magnitude 6.3 and above since 1976, with bigger circles for stronger ones, and volcanoes active in the past 12,000 years. The deeper quakes trace the sinking plates. Blue lines mark where one plate slides under another. Of the strong quakes shown, about 70% are within 700 km of the ring’s plate edges.
+sources:
+  - National Geographic: The Ring of Fire | https://education.nationalgeographic.org/resource/plate-tectonics-ring-fire/
 scene:
   size: 11800000
   on: ["earth",14,-172]

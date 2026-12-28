@@ -6,10 +6,14 @@ also: ancient rome, roman republic, byzantine empire, byzantium, eastern roman e
 facts:
   Republic began: 509 BC, by tradition
   Largest: About 5 million km² in AD 117
-  People: Perhaps 55 to 75 million at its height
+  People: Often put at 55 to 60 million; some say 70 million or more
   Mapped roads: About 299,000 km
   Ended: AD 476 in the west, 1453 in the east
 note: Borders up to AD 200 follow maps by the Ancient World Mapping Center (ODbL). Later ones are estimates, put together province by province from the dates each was won or lost, and spread evenly between those dates. Roads are from Itiner-e (de Soto and others, 2025, CC BY 4.0). Most can’t be dated, so all are drawn wherever Rome ruled.
+sources:
+  - Wikipedia: Roman Empire | https://en.wikipedia.org/wiki/Roman_Empire
+  - Live Science: Ancient Rome | https://www.livescience.com/ancient-rome
+  - Sci.News: A new map of Roman roads | https://www.sci.news/archaeology/roman-empire-road-system-map-14337.html
 scene:
   size: 11500000
   on: ["earth",41,18]

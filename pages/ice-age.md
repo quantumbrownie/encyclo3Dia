@@ -10,6 +10,10 @@ facts:
   Colder than today by: About 6 °C, averaged over the world
 data: PaleoMIST 1.0 (Gowan and others, 2021)
 note: From a published reconstruction in steps of 2,500 years, blended in between. The ice before about 30,000 years ago is much less certain. Small glaciers and mountain ice aren’t shown.
+sources:
+  - Clark and others: The Last Glacial Maximum (USGS record) | https://pubs.usgs.gov/publication/70036965
+  - AntarcticGlaciers: The ice sheet over Canada | https://www.antarcticglaciers.org/?p=18347
+  - University of Arizona: How cold was the ice age? | https://news.arizona.edu/story/how-cold-was-ice-age-researchers-now-know
 scene:
   size: 11500000
   on: ["earth",46,-60]

@@ -5,6 +5,8 @@ parent: solar-system
 facts:
   Across: 2,377 km
   Year: 248 Earth years
+sources:
+  - NASA: Pluto facts | https://science.nasa.gov/dwarf-planets/pluto/facts
 scene:
   size: 2377000
   model: "body"
