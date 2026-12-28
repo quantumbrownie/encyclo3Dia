@@ -25,6 +25,9 @@ sources:
   - Fame, American Institute of Physics | https://history.aip.org/exhibits/einstein/public2_text.htm
   - Manifesto to the Europeans, Wikipedia | https://en.wikipedia.org/wiki/Manifesto_to_the_Europeans
   - Travels, honours and distinctions, Donostia International Physics Center | https://dipc.ehu.eus/en/science-society/albert-einstein/the-man/biography/travels-honours-and-distinctions
+  - Einstein's first visit to the United States, Smithsonian Magazine, 2021 | https://www.smithsonianmag.com/history/one-hundred-years-ago-einstein-was-given-heros-welcome-americas-jews-180977386/
+  - Einstein in Japan, Smithsonian Magazine | https://www.smithsonianmag.com/history/albert-einstein-visited-japan-180968737/
+  - Einstein's trip to the Far East and Palestine, Google Arts & Culture | https://artsandculture.google.com/exhibit/QQpRfXM-
   - Einstein in South America, 1925 | https://arxiv.org/pdf/physics/0506052
   - Einstein at Caltech, Caltech Magazine | https://magazine.caltech.edu/post/albert-einstein-caltech
   - Einstein's travel diaries, Smithsonian Magazine, 2018 | https://www.smithsonianmag.com/smart-news/einsteins-travel-diaries-reveal-his-deeply-troubling-views-race-180969387/
