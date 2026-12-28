@@ -14,7 +14,7 @@ sources:
   - How many muscles an elephant’s trunk has, Bernstein Network | https://bernstein-network.de/en/newsroom/news/20230927/
   - 3D model, African Elephant Bull - Rigged & Animated, by Animal Animator | https://sketchfab.com/3d-models/436483857ce84c77bd0f6c76fb3d4d2d
   - The model’s own page, Animal Animator | https://animalanimator.com/the-ultimate-african-elephant-for-animal-animators/
-data: The model is a bull. It was made and animated by Animal Animator (animalanimator.com) and shared for free under CC BY 4.0. It isn’t a scan of a real elephant.
+data: The model is a bull. It was made and animated by Animal Animator (animalanimator.com), who marks it as made with AI, and shared for free under CC BY 4.0. It isn’t a scan of a real elephant.
 scene:
   size: 6.2
   on: ["earth",-2.65,37.26]

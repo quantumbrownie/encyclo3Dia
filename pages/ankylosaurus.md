@@ -7,13 +7,20 @@ facts:
   Weight: About 6 tonnes
   Lived: About 68 to 66 million years ago
   Shown at: A place its fossils were found
+sources:
+  - 3D model, Dino - Ankylosaurus, by pikabobalex | https://sketchfab.com/3d-models/55b9adcbcf7846e8a833bfc77eaf3d3f
+data: The model is an artist’s model by pikabobalex, shared for free under CC BY 4.0. It isn’t a scan, and nobody knows its real colours.
 scene:
   on: ["earth",41.9,-106.9]
   size: 7
   view: 1.12
-  elev: 0.2
-  model: "dino"
-  dino: {"k":"bulk","h":0.165,"sh":0.15,"hy":-0.01,"hs":0.78,"w":1.15,"arch":0,"t":0.115,"armour":1,"leg":0.038,"c":["#6f5d45","#a8946f","#54452f"],"stripe":0.15,"yaw":-0.5}
+  elev: 0.12
+  model: "animal"
+  dino: 1
+  ctl: "animal"
+  glb: [7, 1.571]
+  person: [4.2, 0.3]
+  wide: 1.12
   lived: [68,66]
   genus: "Ankylosaurus"
   t: 67

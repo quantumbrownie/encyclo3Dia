@@ -8,13 +8,20 @@ facts:
   Weight: 6 to 9 tonnes
   Lived: About 68 to 66 million years ago
   Shown at: A place its fossils were found
+sources:
+  - 3D model, Triceratops dinosaur, by wojciechmiedziocha | https://sketchfab.com/3d-models/87527079bad44917ab1b98a456b46c7e
+data: The model is an artist’s model by wojciechmiedziocha, shared for free under CC BY 4.0. It isn’t a scan, and nobody knows its real colours.
 scene:
   on: ["earth",43.2,-104.5]
   size: 8.5
   view: 1.12
-  elev: 0.2
-  model: "dino"
-  dino: {"k":"bulk","h":0.24,"sh":0.21,"hy":0.01,"hs":1.15,"frill":0.125,"horns":1,"leg":0.047,"c":["#6d6a4c","#b7a985","#8c4a34"],"stripe":0.2,"yaw":-0.5}
+  elev: 0.12
+  model: "animal"
+  dino: 1
+  ctl: "animal"
+  glb: [8.5, 1.571]
+  person: [5.25, 0.3]
+  wide: 1.12
   lived: [68,66]
   genus: "Triceratops"
   t: 67

@@ -7,13 +7,20 @@ facts:
   Weight: 30 to 45 tonnes
   Lived: About 154 to 150 million years ago
   Shown at: A place its fossils were found
+sources:
+  - Outline, by Michael P. Taylor | https://www.phylopic.org/images/2431b273-7b21-482e-b971-70377686335d
+data: No good 3D model of this animal is free to share yet, so this is its outline, cut out at life size, beside a person of 1.7 m. The outline was drawn by Michael P. Taylor and given to the public domain.
 scene:
   on: ["earth",38.5,-105.2]
   size: 22
-  view: 1.12
-  elev: 0.2
-  model: "dino"
-  dino: {"k":"long","h":0.2,"sh":0.255,"w":1.02,"leg":0.031,"hs":0.95,"t":0.12,"n":[[0.2,0.33],[0.235,0.42],[0.262,0.51],[0.285,0.575]],"c":["#6b7466","#b7b7a0","#4f5a50"],"yaw":-0.5}
+  view: 1.35
+  elev: 0.06
+  model: "animal"
+  dino: 1
+  ctl: "animal"
+  cut: 19.2
+  yaw: -0.25
+  person: [6.9, 0.6]
   lived: [154,150]
   genus: "Brachiosaurus"
   t: 152

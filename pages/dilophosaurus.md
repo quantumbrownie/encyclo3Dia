@@ -7,13 +7,20 @@ facts:
   Weight: About 400 kg
   Lived: About 193 to 183 million years ago
   Shown at: A place its fossils were found
+sources:
+  - 3D model, Dilophosaurus, by Marcel Schanz | https://sketchfab.com/3d-models/d09b3aa874db4e1cbf29a14797ca351f
+data: The model is an artist’s model by Marcel Schanz, shared for free under CC BY 4.0. It isn’t a scan, and nobody knows its real colours.
 scene:
   on: ["earth",35.7,-111.1]
   size: 7
   view: 1.12
-  elev: 0.2
-  model: "dino"
-  dino: {"k":"rex","h":0.265,"neck":0.025,"head":0.88,"slim":0.8,"arm":0.95,"crest":1,"c":["#5f6b3a","#c9c08d","#c4562f"],"stripe":0.5,"yaw":-0.5}
+  elev: 0.12
+  model: "animal"
+  dino: 1
+  ctl: "animal"
+  glb: [6.9, -1.571]
+  person: [4.15, 0.3]
+  wide: 1.12
   lived: [193,183]
   genus: "Dilophosaurus"
   t: 190

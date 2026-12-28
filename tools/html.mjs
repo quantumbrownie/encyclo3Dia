@@ -1,7 +1,7 @@
 // Makes a web page for every article, so that each has an address, a title and a preview of its own. Used by tools/build.mjs.
 // Every page is a copy of site/index.html with its own article written in, so it can be read before, or without, the 3D view.
 import fs from 'fs';
-import { at } from './pages.mjs';
+import { at, checked } from './pages.mjs';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const put = (html, from, to) => {
@@ -46,7 +46,7 @@ function page(html, e, by, inside) {
   html = put(html, '<dl id="facts"></dl>', `<dl id="facts">${Object.entries(e.facts).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`);
   html = put(html, '<div id="parts"></div>', `<div id="parts">${(e.sections || []).map(s => `<section><h2>${esc(s.name)}</h2><p>${esc(s.text)}</p></section>`).join('')}</div>`);
   if (e.sources) html = put(html, '<div id="refs" class="q" hidden></div>', `<div id="refs" class="q">Sources<ul>${e.sources.map(([t, u]) => `<li>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>` : esc(t)}</li>`).join('')}</ul></div>`);
-  else html = put(html, '<p id="unsure" class="q" hidden>', '<p id="unsure" class="q">');
+  if (!checked(e)) html = put(html, '<p id="unsure" class="q" hidden>', '<p id="unsure" class="q">');
   const next = [...new Set([...(e.see || []).map(i => by.get(i)), ...inside])];
   if (next.length) html = put(html, '<h2 id="kh" hidden>Inside</h2><div id="kids"></div>', `<h2 id="kh">${e.see ? 'See also' : 'Inside'}</h2><div id="kids">${next.map(link).join('')}</div>`);
   return html;
