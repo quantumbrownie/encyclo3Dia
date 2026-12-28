@@ -2,7 +2,7 @@
 
 ## 1. Sources and fact-checking
 
-232 of the 396 pages list no sources, and most of their text hasn’t been checked. `npm run missing` lists them. All the world war pages are done, and ten other popular subjects. Reliable sources often disagree on death tolls and dates, so give the range.
+231 of the 403 pages list no sources, and most of their text hasn’t been checked. `npm run missing` lists them. All the world war pages are done, and ten other popular subjects. Reliable sources often disagree on death tolls and dates, so give the range.
 
 ## 2. More pages with sections
 
@@ -12,6 +12,10 @@ Mars and Jupiter are the pattern: see "Making a page like this" in `how-it-works
 
 Einstein is the pattern: see "People" in `how-it-works.md`. Cleopatra, Lincoln and Shakespeare were suggested next. They need scenes of their own, such as a play on its stage, and the older two need care over what is known and what is legend. Once there are several, give them a list of their own.
 
-## 4. Small things
+## 4. The 1,000 vital articles
+
+Wikipedia keeps a list of about 1,000 subjects every encyclopedia should cover (its level 3 vital articles). Each one missing here gets either a full page with sections or a shorter page: see "Shorter pages" in `how-it-works.md`. Weak areas come first: living animals, countries, people, and history beyond the world wars. Eight animals are done and are the pattern for the shorter kind.
+
+## 5. Small things
 
 - Volcano positions come from the Smithsonian, whose general terms are non-commercial. Look for an openly licensed list.
