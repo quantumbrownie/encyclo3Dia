@@ -40,7 +40,7 @@ class Web(io.RawIOBase):
         return o
 def OP(path,mode='rb',**k):
     path=str(path)
-    if not path.endswith(('TCI.tif','SCL.tif')):raise FileNotFoundError(path)
+    if not path.endswith(('TCI.tif','SCL.tif','B02.tif','B03.tif','B04.tif')):raise FileNotFoundError(path)
     return Web('https://'+path.split('web/',1)[1])
 VERB=os.environ.get('V')
 OUT='work/satellite'
@@ -73,17 +73,23 @@ def find(la,lo,h,cloud,season=True):
         else:M|={(y-1,11),(y-1,12),(y,1),(y,2),(y,3)}
     # look a little outside the picture too: near the edge of a map zone, the square that covers it is named after its neighbour
     g=np.linspace(-h-.3,h+.3,50);T={mgrs.MGRS().toMGRS(la+i,(lo+j/c+540)%360-180,MGRSPrecision=0) for i in g for j in g}
+    T|={t[:-3]+mgrs.MGRS().toMGRS(la+i,(lo+540)%360-180,MGRSPrecision=0)[-3]+t[-2:] for t in T for i in(-1,1)} # squares across a zone's top or bottom edge carry only one of the two letters
     with ThreadPoolExecutor(24) as X:R=list(X.map(lambda a:month(a[0],*a[1]),[(t,m) for t in sorted(T) for m in sorted(M)]))
     def ok(f):
         d=f['properties']['datetime'][5:10]
         if season and abs(la)>=23 and('09-20'<d<'11-01' if la>0 else '03-20'<d<'11-01'):return False
         return f['properties']['eo:cloud_cover']<cloud and grid(f,la,lo,h).any()
     return[f for r in R for f in r if ok(f)]
-def read(f,la,lo,h,n):
+def read(f,la,lo,h,n,href=None,bright=0):
+    # ESA's ready-made colour picture turns pale desert plain white, so for bright places build it from the three colour bands with more room at the top
+    if bright:
+        B=[read(f,la,lo,h,n,f['assets']['visual']['href'].replace('TCI.tif',b+'.tif')) for b in('B04','B03','B02')]
+        if any(b is None for b in B):return None
+        a=np.concatenate(B,2);return np.where(a.all(2)[...,None],np.clip(a/3558*255*.6,1,255),0).astype(np.uint8)
     c=math.cos(math.radians(la))
     for k in range(3):
         try:
-            with rasterio.open(f['assets']['visual']['href'].replace('https://','web/'),opener=OP,**({'overview_level':1} if h>.2 else {})) as d,WarpedVRT(d,crs='EPSG:4326',transform=from_bounds(lo-h/c,la-h,lo+h/c,la+h,n,n),width=n,height=n,resampling=Resampling.bilinear if h<.2 else Resampling.average,src_nodata=0,nodata=0) as v:return v.read().transpose(1,2,0)
+            with rasterio.open((href or f['assets']['visual']['href']).replace('https://','web/'),opener=OP,**({'overview_level':1} if h>.2 else {})) as d,WarpedVRT(d,crs='EPSG:4326',transform=from_bounds(lo-h/c,la-h,lo+h/c,la+h,n,n),width=n,height=n,resampling=Resampling.bilinear if h<.2 else Resampling.average,src_nodata=0,nodata=0) as v:return v.read().transpose(1,2,0)
         except Exception as e:err=e;time.sleep(2)
     print('   read failed',str(err)[:120]);return None
 def kinds(f,la,lo,h,n):
@@ -165,7 +171,7 @@ def calm(o,wet,h):
     w=(d>.5).astype(np.float32);A=o.astype(np.float32)*w[...,None];g=lambda x,s:cv2.GaussianBlur(x,(0,0),s);small=lambda x:cv2.resize(x,(m,m),interpolation=cv2.INTER_AREA)
     near=g(A,2)/np.maximum(g(w,2),1e-3)[...,None];k=km/(n/m)*5;far=g(small(A),k)/np.maximum(g(small(w),k),1e-3)[...,None]
     return np.clip(o+f[...,None]*(cv2.resize(far,(n,n))-near),1,255).astype(np.uint8)*o.any(2)[...,None]
-def make(la,lo,h,n,want,skip=(),months=None,extra=0,dry=0):
+def make(la,lo,h,n,want,skip=(),months=None,extra=0,dry=0,bright=0):
     want+=extra
     D={};E={};done=set();t0=time.time()
     for cloud,season,need in((3,1,want),(12,1,want),(12,0,want),(35,0,want+3),(80,0,want+5)):
@@ -173,7 +179,7 @@ def make(la,lo,h,n,want,skip=(),months=None,extra=0,dry=0):
         for turn in range(3):
             pick=plan([f for f in F if f['id'] not in done],{d:a.any(2) for d,a in D.items()},need,la,lo,h)
             if not pick:break
-            with ThreadPoolExecutor(6) as X:R=list(X.map(lambda f:read(f,la,lo,h,n),pick));C=list(X.map(lambda f:kinds(f,la,lo,h,n),pick))
+            with ThreadPoolExecutor(6) as X:R=list(X.map(lambda f:read(f,la,lo,h,n,bright=bright),pick));C=list(X.map(lambda f:kinds(f,la,lo,h,n),pick))
             for f,a,e in zip(pick,R,C):
                 done.add(f['id'])
                 if a is None or not a.any():continue
@@ -181,13 +187,16 @@ def make(la,lo,h,n,want,skip=(),months=None,extra=0,dry=0):
         cnt=sum((a.any(2).astype(np.uint8) for a in D.values()),np.zeros((n,n),np.uint8))
         if (cnt>=want).mean()>.99 or (cloud<80 and cloud>3 and (cnt>=max(3,want-1)).mean()>.995):break
     days=sorted(D);A=[D[d] for d in days];V=[cv2.erode(a.any(2).astype(np.uint8),np.ones((5,5),np.uint8),borderValue=1).astype(bool) for a in A]
+    if extra:
+        # leave out what ESA's sorting calls cloud or its shadow, wherever a clear day remains
+        U=[v&~cv2.resize(cv2.dilate(np.isin(E[d],(3,8,9)).astype(np.uint8),np.ones((9,9),np.uint8)),(n,n),interpolation=cv2.INTER_NEAREST).astype(bool) for v,d in zip(V,days)];few=sum(u.astype(np.uint8) for u in U)<1;V=[u|(v&few) for u,v in zip(U,V)]
     if VERB:print('  ',h,'days',len(days),'cloud<',cloud,'fewest',int(cnt.min()),'gap',round(float((cnt==0).mean()),4),round(time.time()-t0,1),'s')
     return blend(A,V,h,.42 if cloud<=12 and not extra else .3,None if dry else [E[d] for d in days]),days,float((cnt>0).mean())
 def tone(a):
     # gentle lift of the shadows, a touch more colour
     x=np.clip(a/255,0,1);l=x.mean(2,keepdims=True);v=l[l>0];hi=max(.42,np.quantile(v,.985));x=x/hi*.86;x=np.where(x<1,x,1)**.86;l=x.mean(2,keepdims=True);x=l+(x-l)*1.12;return(np.clip(x,0,1)*255).astype(np.uint8)
-# places where the clearest days are dusty or smoky: use only these months, or skip these days. extra: blend this many more days where cloud lingers. dry: mountains whose shadows are mistaken for water
-FIX={'bogota':{'extra':12},'honolulu':{'extra':12},'kathmandu':{'extra':8,'dry':1},'hong-kong':{'extra':6},'miami':{'extra':6},'panama':{'extra':12},'medellin':{'extra':8},'quito':{'extra':8},'hanoi':{'extra':6},'machu-picchu':{'dry':1},'riyadh':{'months':(1,2,11,12)},'khartoum':{'months':(1,2,10,11,12)},'havana':{'months':(1,2,3,10,11,12)},'luanda':{'months':(2,3,4,5,10,11,12)},'lagos':{'months':(3,4,5,6,9,10,11)}}
+# places where the clearest days are dusty or smoky: use only these months, or skip these days. extra: blend this many more days where cloud lingers. bright: pale desert. dry: mountains whose shadows are mistaken for water
+FIX={'bogota':{'extra':12},'honolulu':{'extra':12},'kathmandu':{'extra':8,'dry':1},'hong-kong':{'extra':6},'miami':{'extra':6},'panama':{'extra':12},'medellin':{'extra':8},'quito':{'extra':8},'hanoi':{'extra':6},'salvador':{'extra':12},'taipei':{'extra':8},'machu-picchu':{'dry':1},'cusco':{'dry':1},**{f:{'months':(1,2,11,12),'bright':1} for f in('riyadh','doha','dubai','abu-dhabi','cairo','mecca','baghdad')},**{f:{'bright':1} for f in('marrakesh','jerusalem','kabul','las-vegas','ankara','athens','alexandria','uluru','tunis')},'khartoum':{'bright':1,'months':(1,2,10,11,12)},'havana':{'months':(1,2,3,10,11,12)},'luanda':{'months':(2,3,4,5,10,11,12)},'lagos':{'months':(3,4,5,6,9,10,11)}}
 def city(f,la,lo):
     os.makedirs(OUT,exist_ok=True);p=f'{OUT}/{f}'
     if os.path.exists(p+'.json'):return
