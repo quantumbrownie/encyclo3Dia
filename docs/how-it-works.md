@@ -68,9 +68,23 @@ When you add to one of three.js's own shaders, the picture's place on a surface 
 
 Test on real devices, plugged in and cool, with Low Power Mode off. A computer without a graphics chip, such as GitHub's, can show that a page works but not how fast it is.
 
+## Loading
+
+What the reader is looking at comes first, and nothing that arrives may stop the picture from moving. `site/loading.js` (`PIC`) looks after both.
+
+- **Pictures.** Every `THREE.TextureLoader` goes through `PIC`. A picture is unpacked away from the page's own thread and handed over one per frame. This matters: a picture 4096 dots wide took 40 to 120 ms of standing still the plain way, and about 10 ms this way.
+- **The dots are upside down, and gone after use.** An unpacked picture comes the way the graphics chip wants it, so code that draws `t.image` on a canvas has to turn it over when `t.flipY` is false, and has to do that in the loader's own callback. Set `loader.keep = true` if the page needs the picture later, as the ground colours do.
+- **Order.** `MODEL(e)` in `engine.js` marks the pictures of everything but the open page as `low`. Those wait until the open page has all of its own, then arrive two at a time. The sky picture waits too.
+- **Other files.** Wrap a download that the open page needs in `PIC.hold(...)`, so that the rest waits for it. The world map and the street maps do this.
+- **Lists.** The lists for search (places, countries, elements, exoplanets, Gaia's stars, outlines) start when the open page has its pictures, when the reader turns to the search box, or after 6 seconds. A page that is made from a list starts them at once.
+- **During a flight.** `visit()` calls `prepare(e)`, which builds the model and has the graphics chip make its drawing programs while the view is still moving: one for fading in, one for standing still. `put()` leaves the model out until they are ready, 1.2 seconds at most. `LENS.warm()` does the same for black holes, and `CITY.ahead(e)` asks for the street map.
+- **Placeholders.** A material that gets a picture later starts with `BLANK`, one white dot. Without it, the drawing program would have to be made twice.
+- **Big outlines.** `Path2D.closePath()` takes longer the more there is in the same path. Paris in one path took 3 seconds, so `CITY.open` makes it in pieces of 200 outlines and joins them with `addPath`.
+- **Taken off the graphics chip.** `texture.dispose()` is safe: `PIC` fetches the picture again, from the browser's own store, the next time that `put()` draws something it belongs to. The same happens to every picture after a lost 3D view.
+
 ## Graphics memory
 
-Every page's model is kept in ordinary memory once it is made. `put` in `engine.js` notes when each was last drawn, and `tidy` takes the longest unseen off the graphics card when it holds too much: `tidy.room`, which is about 250 MB on small screens and 700 MB on others. three.js sends a shape or picture back by itself the next time it is drawn. This works as long as things are drawn with `put` and the shapes and pictures keep their data, so don't empty a geometry's arrays or close a picture after it has been shown.
+Every page's model is kept in ordinary memory once it is made. `put` in `engine.js` notes when each was last drawn, and `tidy` takes the longest unseen off the graphics card when it holds too much: `tidy.room`, which is about 250 MB on small screens and 700 MB on others. three.js sends a shape or picture back by itself the next time it is drawn. This works as long as things are drawn with `put` and the shapes and pictures keep their data, so don't empty a geometry's arrays after it has been shown. Pictures that came through `PIC` are the exception: they're fetched again (see "Loading").
 
 If the browser takes the graphics card away, the page says so after four seconds and offers to reload. If the card comes back first, the view is simply drawn again. `tests/memory.mjs` checks both.
 
