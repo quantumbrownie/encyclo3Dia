@@ -30,7 +30,7 @@ const ORB=(()=>{
 
   /* how strong the wave is at the surface that holds a share p of the electron */
   const level=(F,f,p=.9)=>{const K=200,A=[];let all=0;const dirs=[...Array(240)].map((_,i)=>Math.abs(f(...fib(240,i))));for(let i=1;i<=K;i++){const x=i/K,r=x*x*F.max,R=Math.abs(F.R(r)),v=r*r*x;for(const d of dirs){const q=R*d,m=q*q*v;all+=m;A.push([q,m])}}A.sort((a,b)=>b[0]-a[0]);let s=0;for(const[q,m]of A)if((s+=m)>all*p)return q;return 0};
-  const strip=f=>{const d=new Uint8Array(N*4);for(let i=0;i<N;i++)d.set(f(i/(N-1)),i*4);const t=new THREE.DataTexture(d,N,1,THREE.RGBAFormat);t.magFilter=t.minFilter=THREE.NearestFilter;t.needsUpdate=true;return t};
+  const strip=f=>{const d=new Uint8Array(N*4);for(let i=0;i<N;i++)d.set(f(i/(N-1)),i*4);const t=new THREE.DataTexture(d,N,1,THREE.RGBAFormat);t.magFilter=t.minFilter=THREE.LinearFilter;t.needsUpdate=true;return t};
 
   const vertex=`varying vec3 P,E,S;void main(){mat3 m=mat3(modelMatrix);float s=dot(m[0],m[0]);E=(cameraPosition-modelMatrix[3].xyz)*m/s;S=normalize(normalize(vec3(-.5,.62,.6))*mat3(modelViewMatrix));P=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
   const head=`varying vec3 P,E,S;uniform float a,B,M,px;uniform vec3 n1,n2;uniform sampler2D t;uniform bool cut;

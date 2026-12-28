@@ -68,6 +68,20 @@ When you add to one of three.js's own shaders, the picture's place on a surface 
 
 Test on real devices, plugged in and cool, with Low Power Mode off. A computer without a graphics chip, such as GitHub's, can show that a page works but not how fast it is.
 
+### The WebGPU version
+
+Add `?gpu` to the address to draw with WebGPU instead of WebGL. It's there to try and to compare. Nobody gets it without asking, and a browser without WebGPU gets the usual version. `?gpu=webgl` runs the same code on WebGL, to tell the two apart when something looks wrong.
+
+`site/gpu.js` makes the site's drawing code work with three.js's WebGPU renderer, so no scene is written twice:
+
+- WebGPU doesn't read GLSL. `GPU.read` translates each program when it's first needed, with three.js's own translator. Materials with the same program share the result.
+- Points can only be one pixel wide, so each point becomes a small square.
+- Cutting planes work on a whole group, not on one material. A page's group is cut as a whole.
+- `SECTION.coat` changes a standard material by swapping lines of GLSL. `GPU.coat` puts the same lines in a short program of their own.
+- A picture that was drawn by the renderer has its top row first, so the black hole's later passes read it upside down (`post` in `engine.js`).
+
+A new program should work in both. If it doesn't, look in the browser's console for "THREE.TSL" or "WGSL", and write the GLSL more simply.
+
 ## Loading
 
 What the reader is looking at comes first, and nothing that arrives may stop the picture from moving. `site/loading.js` (`PIC`) looks after both.
