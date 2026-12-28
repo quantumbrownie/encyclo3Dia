@@ -6,7 +6,7 @@ also: freedom tower, world trade center, one wtc, 1 wtc
 facts:
   Opened: 2014
   Height: 541 m to the tip
-note: The buildings around it are plain shapes from OpenStreetMap. Some of their heights are estimates.
+note: The buildings around it are plain shapes from open maps such as OpenStreetMap. Many of their heights are estimates.
 sources:
   - 3D model: “One World Trade Center”, 3D Model Repository (CC0) | https://3dmr.eu/model/109
 scene:
@@ -17,6 +17,6 @@ scene:
   lift: 0.47
   elev: 0.32
   turn: 30
-  blocks: 1
+  blocks: "brooklyn-bridge"
 ---
 The tallest building in the United States, beside the memorial to the twin towers destroyed on 11 September 2001. Its height in feet, 1,776, marks the year of American independence.

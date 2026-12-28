@@ -4,7 +4,7 @@ kind: Landmark, Agra
 parent: earth
 facts:
   Completed: About 1653
-note: The buildings around it are plain shapes from OpenStreetMap. Some of their heights are estimates.
+note: The buildings around it are plain shapes from open maps such as OpenStreetMap. Many of their heights are estimates.
 sources:
   - 3D model: “Taj Mahal”, 3D Model Repository (CC0) | https://3dmr.eu/model/111
 scene:
@@ -15,6 +15,6 @@ scene:
   lift: 0.325
   elev: 0.4
   turn: 12
-  blocks: 1
+  blocks: "taj-mahal"
 ---
 A marble mausoleum built by Shah Jahan in memory of Mumtaz Mahal.

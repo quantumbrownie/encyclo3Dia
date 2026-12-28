@@ -4,7 +4,7 @@ For the format of a page file, see [CONTRIBUTING.md](../CONTRIBUTING.md). Paths 
 
 The site is plain JavaScript with no framework. `index.html` loads the scripts in order, and each adds to the ones before it:
 
-- `models.js`: 3D shapes. Each is built 1 unit across and scaled to real size. Then `trips`, `globes`, `empires`, `life`, `body`, `cell`, `plant`, `buildings`, `sstars`, `fusion`, `constellations` and `areas` add their own subjects.
+- `models.js`: 3D shapes. Each is built 1 unit across and scaled to real size. Then `trips`, `globes`, `empires`, `life`, `body`, `cell`, `plant`, `buildings`, `skyline`, `sstars`, `fusion`, `constellations` and `areas` add their own subjects.
 - `sections.js`: the parts of a page that change the view as you read.
 - `engine.js`: positions, camera flights and drawing. Knows nothing about particular subjects.
 - `streets.js`: city maps.
@@ -176,8 +176,20 @@ Real data: the cell and its parts (HeLa cell jrc_hela-2, OpenOrganelle, Janelia,
 `plant.js` draws the plant cell. It has no data files: `MADE['plant/<layer>']` builds each layer in code, in micrometres, and `BODY.need` uses it in place of a download. `PLANT.plan` puts every part in place the same way each time, and `PLANT.PARTS` holds the buttons and what they say. The size (a capsule about 60 by 47 µm), about 100 chloroplasts and their volume (93 µm³) come from the sources on the page. The vacuole fills about 73% of the model, against 79% measured in spinach. The wall is drawn 1 µm thick (really about 0.15 µm), with about 220 mitochondria; positions, colours and the shapes of the small parts are illustrative.
 
 ## Famous buildings
-`buildings.js` draws entries with `model:'build'` from `data/buildings/<id>.json` (format described at the top of the file). `blocks:1` adds the plain buildings around it (`b` in the same file), which rise as you come close. `turn` picks the side you first see it from (degrees; 0 looks north, 90 looks west). Each entry's position must match the model's own origin.
-Models: 3dmr.eu, user ysimonx, CC0. Surrounding outlines and heights: OpenStreetMap through Protomaps (ODbL). Missing heights use the local middle value, or less for small buildings. Ground is flat, so hills are missing. The Millau Viaduct stands on its deepest valley point. Six small street maps were added for landmarks outside the covered cities.
+`buildings.js` draws entries with `model:'build'` from `data/buildings/<id>.json` (format described at the top of the file). `blocks` names the file with the plain buildings around it (see below). `turn` picks the side you first see it from (degrees; 0 looks north, 90 looks west). Each entry's position must match the model's own origin.
+Models: 3dmr.eu, user ysimonx, CC0. Ground is flat, so hills are missing. The Millau Viaduct stands on its deepest valley point. Six small street maps were added for landmarks outside the covered cities.
+
+## Plain buildings
+`skyline.js` draws the plain buildings, which rise out of the map as the view gets closer than about 10 km across. There are two kinds:
+
+- **Around landmarks**, 5 km out: `data/skyline/<group>.json`. Landmarks within 9 km of each other share a file, named after the first of them in the alphabet, and each page names it: `blocks: "big-ben"`. Within 800 m every building is kept, with towers built up from their parts. Further out, low buildings are joined with neighbours of about the same height, and the smallest are left out. The outermost ones shrink towards the edge.
+- **In the middle of each mapped city**: `z` in `data/streets/<city>.json` holds a height in metres for each outline in `b`.
+
+Pieces about 1 km across are built one at a time, nearest first. Only one group is shown at once.
+
+To make them again (needs numpy, scipy, pandas, shapely, pyarrow, rasterio and requests), from `tools/data/skyline/`: `index.py` once, then `far.py [group]` and `middles.py [city]`. Run `middles.py` after making a street map again. For a new landmark, add `blocks` to its page first; if it joins a group, its name may change the group's.
+
+Heights come from, in this order: OpenStreetMap and the other maps in Overture Maps; the number of floors times 3.2 m; Google's height map, which covers Africa, South and South-East Asia and Latin America; and a guess from similar buildings within 300 m. Where OpenStreetMap heights exist to compare with, Google's were off by 5 m on average in São Paulo and Rio, and 10 m in Singapore, mostly by making tall towers too low.
 
 ## Stars around Sagittarius A*
 `sstars.js` draws every page with `ss` (`'all'`, or the star to follow) from `data/sstars.json`; the row format is at the top of the file. Orbits are fixed ellipses at 8,277 parsecs around 4.297 million Suns, so the slow turning that relativity adds (about 0.2 degrees a lap for S2, 2 degrees for S301) isn't drawn. `tools/data/s-stars/make.py` reads the published tables. Left out as disputed or unbound: S62, S4711, S4714, S4716, S111.

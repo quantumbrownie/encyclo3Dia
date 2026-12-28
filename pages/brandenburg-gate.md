@@ -6,7 +6,7 @@ also: brandenburger tor
 facts:
   Finished: 1791
   Height: 26 m
-note: The buildings around it are plain shapes from OpenStreetMap. Some of their heights are estimates.
+note: The buildings around it are plain shapes from open maps such as OpenStreetMap. Many of their heights are estimates.
 sources:
   - 3D model: “Brandenburg Gate”, 3D Model Repository (CC0) | https://3dmr.eu/model/123
 scene:
@@ -17,6 +17,6 @@ scene:
   lift: 0.349
   elev: 0.4
   turn: 60
-  blocks: 1
+  blocks: "brandenburg-gate"
 ---
 It stood just behind the Berlin Wall, closed off for 28 years. When it reopened in December 1989, it became the symbol of a reunited Germany.

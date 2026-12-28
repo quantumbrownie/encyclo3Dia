@@ -7,7 +7,7 @@ facts:
   Finished: AD 80
   Size: 189 by 156 m
   Height: About 48 m
-note: The buildings around it are plain shapes from OpenStreetMap. Some of their heights are estimates.
+note: The buildings around it are plain shapes from open maps such as OpenStreetMap. Many of their heights are estimates.
 sources:
   - 3D model: “Colosseum”, 3D Model Repository (CC0) | https://3dmr.eu/model/125
 scene:
@@ -18,6 +18,6 @@ scene:
   lift: 0.125
   elev: 0.4
   turn: 160
-  blocks: 1
+  blocks: "colosseum"
 ---
 The largest amphitheatre ever built, finished in AD 80. It held at least 50,000 people for gladiator fights and shows. Earthquakes and stone-robbers took much of the outer ring.

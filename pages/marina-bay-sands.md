@@ -6,7 +6,7 @@ also: marina bay sands hotel
 facts:
   Opened: 2010
   Rooftop: About 340 m long
-note: The buildings around it are plain shapes from OpenStreetMap. Some of their heights are estimates.
+note: The buildings around it are plain shapes from open maps such as OpenStreetMap. Many of their heights are estimates.
 sources:
   - 3D model: “Marina Bay Sands”, 3D Model Repository (CC0) | https://3dmr.eu/model/129
 scene:
@@ -17,6 +17,6 @@ scene:
   lift: 0.304
   elev: 0.4
   turn: -70
-  blocks: 1
+  blocks: "marina-bay-sands"
 ---
 Three towers with a park the shape of a ship across the top. The rooftop pool is about 150 m long.

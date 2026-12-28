@@ -6,7 +6,7 @@ also: mont saint michel, mont st michel, mont saint-michel
 facts:
   Abbey begun: 966
   Tides: Up to about 14 m
-note: The buildings around it are plain shapes from OpenStreetMap. Some of their heights are estimates.
+note: The buildings around it are plain shapes from open maps such as OpenStreetMap. Many of their heights are estimates.
 sources:
   - 3D model: “Abbaye du Mont-Saint-Michel”, 3D Model Repository (CC0) | https://3dmr.eu/model/89
 scene:
@@ -17,6 +17,6 @@ scene:
   lift: 0.462
   elev: 0.4
   turn: 20
-  blocks: 1
+  blocks: "mont-saint-michel"
 ---
 An abbey on a rock in a bay with some of Europe’s biggest tides. Monks have lived here since the 10th century. The model shows the abbey only, without the rock it stands on.

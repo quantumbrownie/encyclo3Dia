@@ -7,7 +7,7 @@ facts:
   Opened: 1989
   Height: 21.6 m
   Base: 35 m each side
-note: The buildings around it are plain shapes from OpenStreetMap. Some of their heights are estimates.
+note: The buildings around it are plain shapes from open maps such as OpenStreetMap. Many of their heights are estimates.
 sources:
   - 3D model: “Pyramide du Louvre”, 3D Model Repository (CC0) | https://3dmr.eu/model/95
 scene:
@@ -18,6 +18,6 @@ scene:
   lift: 0.219
   elev: 0.4
   turn: 30
-  blocks: 1
+  blocks: "arc-de-triomphe"
 ---
 I. M. Pei’s glass pyramid is the way into the world’s most visited art museum. Many people hated the idea at first.

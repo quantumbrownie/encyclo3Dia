@@ -264,7 +264,7 @@ function draw(){
     if(e===BY.earth)ground();else if(host&&L<4.9)soil(e,relB);
     if((px>24||mk&&(sep*V>24||e.id==='sun'||e.reach*s*V>24))&&d<1.4&&a>.5&&!(e.model==='land'&&(SECTION.pins||e===cur&&L<e.L+.3||e.n.dot(cam.position.clone().sub(p))<=0))&&!(e===BY.earth&&foc().n&&L<7.2)&&!(TRIP.active&&e===cur&&L>lg(e.size)+1.9)){const H0=e.model==='whale'?.17:e.model==='ant'?.24:e.model==='wave'?.4:e.model==='uluru'||e.model==='pyramid'?.12:e.model==='opera'?.2:e.model==='cone'?.3:e.model==='build'||e.model==='land'?.04:.53;lab(e.mission?e.flight.craft:e.name,p,(e.model==='hair'||e.model==='dna'?V*.2:Math.max(mk?8:0,Math.min(px*H0,d>.8?px*.44:1e9)))+15,e===cur?1e6:px+(mk?6:0),e,e.kind==='Star'&&e.id==='sun'?'#ffd84a':0)}}
   if(!mapDone)ground();
-  BLD.rise(rel,s);
+  BLOCKS.rise(relB,s);
   if(GAIA){const a=LAY.gaia?thru*ss(L,18.4,19.2)*(1-ss(L,21.9,22.5)):ss(L,18.8,19.6)*(1-ss(L,20.5,20.95))*(cur.group?.35:.8)*thru;layer(GAIA[0],K,a*cl(K*s*6,.14,1));layer(GAIA[1],K,a)}if(layerOn('exo'))layer(HOSTS,K,ss(L,17,17.8)*(1-ss(L,21.9,22.5)));
   for(const e of list)if((e.el||e.orbit)&&!(MISSION.active&&e.id==='moon')){const P=e.el?BY.sun:BY[e.parent],a0=e.el?e.el[0]*AU:e.orbit[0],r=a0*s;if(r*V<14||r>30)continue;const p=rel(P);if(p.length()>r+12)continue;const a=.48*ss(r*V,14,34)*(1-ss(r,9,30))*SECTION.shows(e);if(a>.01)put(orbitOf(e),p,r,a,0)}
 

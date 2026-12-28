@@ -14,6 +14,6 @@ scene:
   lift: 0.034
   elev: 0.3
   turn: 30
-  blocks: 1
+  blocks: "stonehenge"
 ---
 A ring of standing stones raised about 4,500 years ago.
