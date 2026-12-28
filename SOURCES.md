@@ -135,6 +135,8 @@ If you reuse something from this list, follow its licence and credit its makers.
 ## Software
 
 - **Logo and icon.** Drawn for this project, with letters from the Archivo typeface. Licence: Made for this project. Files: `img/logo.svg`, `img/icon.svg`, `img/icon-180.png`.
+- **[GLTFLoader from three.js r128, which reads ready-made 3D models](https://github.com/mrdoob/three.js/blob/r128/examples/js/loaders/GLTFLoader.js).** three.js authors. Licence: MIT. Files: `vendor/gltf-loader.js`.
+- **[meshopt decoder, which unpacks 3D models](https://github.com/zeux/meshoptimizer).** Arseny Kapoulkine. Licence: MIT. Files: `vendor/meshopt-decoder.js`.
 - **[three.js r128](https://threejs.org/).** three.js authors. Licence: MIT. Files: `vendor/three.min.js`, `vendor/three-LICENSE.txt`.
 - **[Archivo typeface](https://github.com/Omnibus-Type/Archivo).** The Archivo Project Authors. Licence: SIL Open Font License 1.1. Files: `vendor/archivo*`.
 ## Good to know

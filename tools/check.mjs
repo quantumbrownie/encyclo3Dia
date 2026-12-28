@@ -127,7 +127,17 @@ for (const e of pages) {
   if (e.clear && !(e.on && num(e.clear[0], 0, 2000) && num(e.clear[1], e.clear[0], 2000))) say(f, '"clear" must be [metres to clear of all buildings, metres to clear of those over 40 m], on a page with "on"');
   if (e.model === 'land' && !fs.existsSync(at(`site/data/land/${e.id}.json`))) say(f, `site/data/land/${e.id}.json is missing`);
   if (e.model === 'country') { const j = `site/data/countries/${e.id}.json`; if (!fs.existsSync(at(j))) say(f, `${j} is missing`); if (!nations.includes(e.nation)) say(f, `"nation" must be a two-letter code from site/data/countries.json, not "${e.nation}"`); if (!num(e.tall, 1, 200)) say(f, '"tall" must say how many times to stretch the heights, from 1 to 200'); }
-  if (e.model === 'animal') { const j = `site/data/animals/${e.id}.json`; if (!fs.existsSync(at(j))) say(f, `${j} is missing`); else for (const why of recipe(j)) say(j, why); if (!(Array.isArray(e.coat) && ['fur', 'wool', 'feather', 'skin', 'wet'].includes(e.coat[0]))) say(f, '"coat" must be ["fur", "wool", "feather", "skin" or "wet", fineness, depth]'); if (e.person && !(Array.isArray(e.person) && e.person.length > 1 && e.person.every(v => num(v, -100, 100)))) say(f, '"person" must be [forwards, sideways, up], in metres from the middle of the animal'); }
+  if (e.model === 'animal' && (e.glb || e.soon)) {
+    if (e.glb && e.soon) say(f, 'an animal has either "glb" or "soon", not both');
+    if (e.glb && !(Array.isArray(e.glb) && num(e.glb[0], 0.001, 100) && (e.glb[1] === undefined || num(e.glb[1], -7, 7)))) say(f, '"glb" must be [length in metres, turn in radians]');
+    if (e.glb) { const j = `site/data/animals/${e.id}.glb`; if (!fs.existsSync(at(j))) say(f, `${j} is missing`); else { const b = fs.readFileSync(at(j)), g = b.toString('latin1', 0, 4) === 'glTF' && JSON.parse(b.toString('utf8', 20, 20 + b.readUInt32LE(12))), has = (g?.animations || []).map(a => a.name);
+      if (!g) say(j, 'this is not a .glb file');
+      if (b.length > 5e6) say(j, `${(b.length / 1e6).toFixed(1)} MB is too big for a phone. Make it smaller, see docs/how-it-works.md, "Living animals"`);
+      if (has.length && !e.moves?.length) say(f, `"moves" must name the model's movements: ${has.join(', ')}`);
+      for (const q of e.moves || []) if (!(Array.isArray(q) && q[0] && has.includes(q[1]))) say(f, `"moves" must be [[words on the button, name in the model], ...]. The model has ${has.join(', ') || 'no movements'}`); } }
+    if (e.soon && !(Array.isArray(e.soon) && e.soon.length === 3 && e.soon.every(v => num(v, 0.001, 100)))) say(f, '"soon" must be [length, height, width] of the animal in metres');
+    if (e.person && !(Array.isArray(e.person) && e.person.length > 1 && e.person.every(v => num(v, -100, 100)))) say(f, '"person" must be [forwards, sideways, up], in metres from the middle of the animal');
+  } else if (e.model === 'animal') { const j = `site/data/animals/${e.id}.json`; if (!fs.existsSync(at(j))) say(f, `${j} is missing`); else for (const why of recipe(j)) say(j, why); if (!(Array.isArray(e.coat) && ['fur', 'wool', 'feather', 'skin', 'wet'].includes(e.coat[0]))) say(f, '"coat" must be ["fur", "wool", "feather", "skin" or "wet", fineness, depth]'); if (e.person && !(Array.isArray(e.person) && e.person.length > 1 && e.person.every(v => num(v, -100, 100)))) say(f, '"person" must be [forwards, sideways, up], in metres from the middle of the animal'); }
   if (e.shape && !fs.existsSync(at(`site/img/${e.shape}`))) say(f, `site/img/${e.shape} is missing`);
   if (e.img && !fs.existsSync(at(`site/img/${e.img}.jpg`))) say(f, `site/img/${e.img}.jpg is missing`);
 }

@@ -320,7 +320,25 @@ Canada needs a coarser zoom level in `get.py`, or a credit for its own height da
 
 ## Living animals
 
-`model: "animal"` draws `data/animals/<id>.json`, a short description of the animal in metres. `sculpt.js` melts its parts together into one smooth skin, in a worker, first roughly and then finely. `animals.js` adds the coat, moves the bones and draws the shadow. x points forwards, y up and z sideways, and the feet stand at y = 0. A `*` in a name means one on each side.
+People judge an animal by whether it looks real, so prefer a ready-made model by a skilled artist, or a scan of a real animal. `model: "animal"` shows one of three things:
+
+| Scene setting | What it shows |
+|---|---|
+| `glb: [length in metres, turn]` | A ready-made model, `data/animals/<id>.glb`. The page sets it to that length and puts its feet on the ground. It must face along x after the turn, in radians. `moves: [["Trotting", "Trot"], ...]` makes a button for each movement that came with the model, and the first one plays at the start |
+| `soon: [length, height, width]` | A placeholder for an animal without a good model yet: a frame of its true size, with the words "3D model still to come" |
+| neither | A drawn animal, described below |
+
+To add a ready-made model, check that its licence allows reuse, also commercially, and that its maker really made it: many uploads are copied from games. Then make it smaller:
+
+```
+npx @gltf-transform/cli optimize big.glb site/data/animals/<id>.glb --compress meshopt --texture-compress webp --texture-size 2048 --simplify-ratio 0.2 --simplify-error 0.0005
+```
+
+Aim for 1 to 3 MB. `tools/check.mjs` refuses more than 5 MB. Credit the maker in `sources.json` and in the page's `data`. The two files in `vendor/` that read models are only fetched when such a page opens.
+
+### Drawn animals
+
+Without `glb` or `soon`, the page draws `data/animals/<id>.json`, a short description of the animal in metres. `sculpt.js` melts its parts together into one smooth skin, in a worker, first roughly and then finely. `animals.js` adds the coat, moves the bones and draws the shadow. x points forwards, y up and z sideways, and the feet stand at y = 0. A `*` in a name means one on each side.
 
 | Field | Meaning |
 |---|---|

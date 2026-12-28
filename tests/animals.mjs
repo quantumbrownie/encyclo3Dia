@@ -1,4 +1,4 @@
-// Checks the living animals: each one gets its skin, moves when its button is pressed, and can have a person beside it. Run: node tests/animals.mjs
+// Checks the living animals: each one gets its skin or its ready-made model, moves when its button is pressed, and can have a person beside it. Run: node tests/animals.mjs
 // Set CHROME to a browser's path to use that one instead of Playwright's own.
 import { chromium } from 'playwright';
 import { serve } from '../tools/serve.mjs';
@@ -21,6 +21,19 @@ for (const id of ids) {
   if (!await page.waitForFunction(() => cur.beast_?.done, null, { timeout: 60000 }).catch(() => errors.push(`${id}: it never got its skin`) && 0)) continue;
   errors.push(...await page.evaluate(() => {
     const e = cur, A = e.beast_, bad = [], say = why => bad.push(`${e.id}: ${why}`), press = k => CTL.animal.view(CTL.animal.views(e).find(v => v[1] === k));
+    if (e.soon) { if (!A.now) say('its placeholder is missing'); if (e.person) press('who'); return bad; }
+    if (e.glb) {
+      if (!A.dots) return [`${e.id}: its model did not load`];
+      const size = k => { let lo = 9, hi = -9; for (let i = k; i < A.dots.length; i += 3) { lo = Math.min(lo, A.dots[i]); hi = Math.max(hi, A.dots[i]); } return [lo, hi]; }, [x0, x1] = size(0), [y0] = size(1);
+      if (A.dots.length < 3000 || A.dots.some(v => !Number.isFinite(v))) say('its model is damaged');
+      if (Math.abs((x1 - x0) * e.size / e.glb[0] - 1) > .02) say(`it is ${((x1 - x0) * e.size).toFixed(2)} m long, not ${e.glb[0]} m`);
+      if (!e.deep && Math.abs(y0) > .02) say('its feet are not on the ground');
+      const pose = () => { const o = []; A.G.traverse(q => q.isBone && o.push(q.quaternion.x + q.position.y, q.quaternion.z)); return o.map(v => v.toFixed(4)).join(); };
+      const seen = new Set((e.moves || []).map(([, k]) => { press(k); ANIMAL.step(600); return pose(); }));
+      if (e.moves && seen.size < e.moves.length) say('two of its movements look the same');
+      if (e.person) press('who');
+      return bad;
+    }
     let skin; A.G.traverse(o => { if (o.isSkinnedMesh && !skin) skin = o; });
     const p = skin.geometry.attributes.position.array;
     if (p.length < 3000 || p.some(v => !Number.isFinite(v))) say('its skin is damaged');
