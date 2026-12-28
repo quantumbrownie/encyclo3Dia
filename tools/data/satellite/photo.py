@@ -122,7 +122,12 @@ def even(A,V):
                 w=min(1,w*4);p=(20,50,80)
                 for a,b in zip(np.percentile(B[i][:,:,c][t],p),np.percentile(B[j][:,:,c][t],p)):r=np.zeros(2*k);r[2*i]=a/100*w;r[2*i+1]=w;r[2*j]=-b/100*w;r[2*j+1]=-w;M.append(r);y.append(0)
             r=np.zeros(2*k);r[2*i]=.35;M.append(r);y.append(.35);r=np.zeros(2*k);r[2*i+1]=.35;M.append(r);y.append(0)
-        out.append(np.linalg.lstsq(np.array(M),np.array(y),rcond=None)[0].reshape(k,2))
+        G=np.linalg.lstsq(np.array(M),np.array(y),rcond=None)[0].reshape(k,2)
+        # the fit alone would dull each colour by a different amount and leave a tint, so bring back the average brightness and contrast
+        use=[i for i in range(k) if T[i].mean()>=.01]
+        if use:
+            r=np.array([np.percentile(B[i][:,:,c][T[i]],(20,80)) for i in use]);m=(r*G[use,:1]+G[use,1:]*100).mean(0);r=r.mean(0);g=np.clip((r[1]-r[0])/max(m[1]-m[0],1),.5,2);G[:,1]=(G[:,1]*100*g+r.mean()-g*m.mean())/100;G[:,0]*=g
+        out.append(G)
     return[np.stack([np.clip(np.arange(256)*np.clip(out[c][i,0],.6,1.6)+out[c][i,1]*100,1,255) for c in range(3)],1).astype(np.uint8) for i in range(k)]
 def sea(A,K):
     # match the days again over water alone, where glint and haze differ most. Returns a shift for each day and how watery each spot is
@@ -143,7 +148,7 @@ def blend(A,V,h,q,K):
     # middle value of all days at each spot. Each day counts for less towards the edge of its pass, so passes melt together
     n=A[0].shape[0];wide=n*(.07 if h>.2 else .22);W=[]
     for v in V:d=np.clip(cv2.distanceTransform(np.pad(v,0).astype(np.uint8),cv2.DIST_L2,5)/wide,0,1);W.append((d*d*(3-2*d)+1e-4).astype(np.float32)*v)
-    T=even(A,V);A=[np.dstack([t[:,c][a[:,:,c]] for c in range(3)]) for a,t in zip(A,T)];S,wet=sea(A,K)
+    T=even(A,V);A=[np.dstack([t[:,c][a[:,:,c]] for c in range(3)]) for a,t in zip(A,T)];S,wet=sea(A,K) if K else(None,None)
     if S is not None:A=[shift(a,wet,x)*v[:,:,None] for a,x,v in zip(A,S,V)]
     out=np.zeros((n,n,3),np.uint8)
     for r in range(0,n,128):
@@ -160,7 +165,7 @@ def calm(o,wet,h):
     w=(d>.5).astype(np.float32);A=o.astype(np.float32)*w[...,None];g=lambda x,s:cv2.GaussianBlur(x,(0,0),s);small=lambda x:cv2.resize(x,(m,m),interpolation=cv2.INTER_AREA)
     near=g(A,2)/np.maximum(g(w,2),1e-3)[...,None];k=km/(n/m)*5;far=g(small(A),k)/np.maximum(g(small(w),k),1e-3)[...,None]
     return np.clip(o+f[...,None]*(cv2.resize(far,(n,n))-near),1,255).astype(np.uint8)*o.any(2)[...,None]
-def make(la,lo,h,n,want,skip=(),months=None,extra=0):
+def make(la,lo,h,n,want,skip=(),months=None,extra=0,dry=0):
     want+=extra
     D={};E={};done=set();t0=time.time()
     for cloud,season,need in((3,1,want),(12,1,want),(12,0,want),(35,0,want+3),(80,0,want+5)):
@@ -177,12 +182,12 @@ def make(la,lo,h,n,want,skip=(),months=None,extra=0):
         if (cnt>=want).mean()>.99 or (cloud<80 and cloud>3 and (cnt>=max(3,want-1)).mean()>.995):break
     days=sorted(D);A=[D[d] for d in days];V=[cv2.erode(a.any(2).astype(np.uint8),np.ones((5,5),np.uint8),borderValue=1).astype(bool) for a in A]
     if VERB:print('  ',h,'days',len(days),'cloud<',cloud,'fewest',int(cnt.min()),'gap',round(float((cnt==0).mean()),4),round(time.time()-t0,1),'s')
-    return blend(A,V,h,.42 if cloud<=12 and not extra else .3,[E[d] for d in days]),days,float((cnt>0).mean())
+    return blend(A,V,h,.42 if cloud<=12 and not extra else .3,None if dry else [E[d] for d in days]),days,float((cnt>0).mean())
 def tone(a):
     # gentle lift of the shadows, a touch more colour
     x=np.clip(a/255,0,1);l=x.mean(2,keepdims=True);v=l[l>0];hi=max(.42,np.quantile(v,.985));x=x/hi*.86;x=np.where(x<1,x,1)**.86;l=x.mean(2,keepdims=True);x=l+(x-l)*1.12;return(np.clip(x,0,1)*255).astype(np.uint8)
-# places where the clearest days are dusty or smoky: use only these months, or skip these days. extra: blend this many more days where cloud lingers
-FIX={'bogota':{'extra':7},'luanda':{'months':(2,3,4,5,10,11,12)},'lagos':{'months':(3,4,5,6,9,10,11)}}
+# places where the clearest days are dusty or smoky: use only these months, or skip these days. extra: blend this many more days where cloud lingers. dry: mountains whose shadows are mistaken for water
+FIX={'bogota':{'extra':12},'honolulu':{'extra':12},'kathmandu':{'extra':8,'dry':1},'hong-kong':{'extra':6},'miami':{'extra':6},'panama':{'extra':12},'medellin':{'extra':8},'quito':{'extra':8},'hanoi':{'extra':6},'machu-picchu':{'dry':1},'riyadh':{'months':(1,2,11,12)},'khartoum':{'months':(1,2,10,11,12)},'havana':{'months':(1,2,3,10,11,12)},'luanda':{'months':(2,3,4,5,10,11,12)},'lagos':{'months':(3,4,5,6,9,10,11)}}
 def city(f,la,lo):
     os.makedirs(OUT,exist_ok=True);p=f'{OUT}/{f}'
     if os.path.exists(p+'.json'):return
