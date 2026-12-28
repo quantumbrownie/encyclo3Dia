@@ -137,7 +137,7 @@ void main(){vec2 u=q*zoom;vec3 S=vec3(0.,sin(el),-cos(el)),d=normalize(vec3(u.x,
     draw(o){const S=get('dusk',()=>this.build()),all=18,u=o.t%all,el=1.05-.83*ss(u,1.2,7)-.262*ss(u,5.4,13.4)-.03*cl((u-13)/4);S.m.uniforms.el.value=el;S.m.uniforms.t.value=o.t;S.m.uniforms.zoom.value=W-LX>520?1.45:1.5;put(S.G,o.p,o.d,o.a*Math.min(ss(u,0,.6),1-ss(u,all-.6,all)),1,cam.quaternion);const d=Math.round(el/T*360);under(fit(o,1,1),el>.12?'High Sun: blue comes at us from all over the sky':d>=0?'Low Sun: most of the blue is lost on the way':'The Sun has set, and the air above is still lit','#fff')}},
 
   /* ---------- three coloured lamps on a white wall. The wall works out which lamps reach each point ---------- */
-  mixing:{solo:1,bare:1,still:0,note:'Each point of the wall adds up the lamps that reach it. The ball blocks each lamp from a different place, so its three shadows show the mixtures two at a time.',
+  lampcolours:{solo:1,bare:1,still:0,note:'Each point of the wall adds up the lamps that reach it. The ball blocks each lamp from a different place, so its three shadows show the mixtures two at a time.',
     P:[[-.34,-.36,.42],[0,-.38,.5],[.34,-.36,.42]],C:['#ff2a2a','#25e04a','#3a5cff'],
     build(){const s={};s.m=new THREE.ShaderMaterial({uniforms:{a:{value:1},c:{value:[0,1,2].map(()=>new THREE.Vector2())},l:{value:this.P.map(p=>v3(...p))},b:{value:v3()}},transparent:true,vertexShader:PLAIN,fragmentShader:`uniform float a;uniform vec2 c[3];uniform vec3 l[3],b;varying vec2 q;
 float lamp(vec2 k,vec3 L){vec3 p=vec3(q,-.2),d=normalize(p-L),o=b-L;float t=dot(o,d),r=length(o-d*t),s=smoothstep(.066,.074,r);return smoothstep(.25,.235,length(q-k))*s;}

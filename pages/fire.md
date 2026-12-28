@@ -68,7 +68,7 @@ A fire heats and dries the plants ahead of it until they catch too. Uphill the f
 
 Burned bone and plant ash deep in Wonderwerk Cave, South Africa, show fire there about one million years ago. Whether those people could light one is unknown. At Barnham in England, someone struck sparks from a mineral called pyrite about 400,000 years ago. That is the oldest known sign of people making fire. They were probably early Neanderthals.
 
-## Fire that turns wheels | engine
+## Fire that turns wheels | fourstroke
 
 A petrol engine is moved by thousands of small fires a minute. Each cylinder draws in air and fuel, squeezes it and lights it with a spark. The hot gas pushes the piston down, which turns the wheels. Then the piston rises again and pushes the burnt gas out.
 

@@ -68,7 +68,7 @@ Heat anything enough and it shines. First it glows a dull red, then orange, yell
 ## Why the sky is blue | dusk
 Air scatters blue light much more than red. When the Sun is high, that scattered blue reaches you from every part of the sky. When the Sun is low, its light crosses far more air on the way to you. Most of the blue is lost along the way, and what is left is yellow, orange and red. On Mars it is the other way round: fine dust makes the daytime sky reddish, and the sunset looks blue-grey.
 
-## How we see colour | mixing
+## How we see colour | lampcolours
 Colour is partly made by you. Your eyes have three kinds of colour-sensing cell, and your brain compares how strongly each one responds. So a screen needs only red, green and blue dots to show almost any colour. There is no yellow light in the yellow on this wall, only red and green together. About 1 man in 12 and 1 woman in 200 is colour-blind, most often because one kind of cell is missing or works differently.
 
 ## Looking into the past

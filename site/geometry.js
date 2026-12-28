@@ -55,7 +55,7 @@ Object.assign(IDEAS,(()=>{
       say(o,'Syene: no shadow',P(la-.42,R*1.1),0,'#fff');say(o,'Alexandria: a short shadow',o.at(top[0]-.1,top[1]+.05,0),0,'#fff');say(o,'Sunlight',o.at(C[0]+u[0]*(R+.2),C[1]+u[1]*(R+.2)-.04,0),16,'#ffe48a')}},
 
   /* ---------- the first proof in Euclid's Elements ---------- */
-  compass:{solo:1,bare:1,still:10,note:'',
+  rulercompass:{solo:1,bare:1,still:10,note:'',
     draw(o){const r=.29,A=[-r/2,-.1],B=[r/2,-.1],top=[0,A[1]+r*Math.sqrt(3)/2],S=get('compass',()=>{const s={};s.G=parts(G=>{const m=mat('#c9d3e2',{metalness:.5,roughness:.3});s.K=new THREE.Group();s.a=mesh(s.K,CYL,m);s.b=mesh(s.K,CYL,m);s.h=ball(s.K,[0,0,0],.016,mat(GOLD,{roughness:.3}),SPS);G.add(s.K);const w=mat('#fff',{roughness:.3});s.D=[A,B,top].map(p=>ball(G,[...p,0],.0105,w,SPS))});return s}),t=o.t%13.5,q=turned(o,-.28+.12*Math.sin(o.t*.3),-.08),at=from(o,q),
       c1=ss(t,1.4,4.6),c2=ss(t,5,8.2),ln=ss(t,.2,1.1),sd=ss(t,8.6,9.8),show=o.a*(1-ss(t,12.9,13.5)),leg=(q,a,b)=>{const u=v3(...a),v=v3(...b);q.position.copy(u).add(v).multiplyScalar(.5);q.scale.set(.0055,u.distanceTo(v),.0055);q.quaternion.setFromUnitVectors(UP,v.sub(u).normalize())};
       const arc=(c,a0,k)=>[...Array(Math.ceil(72*k)+1)].map((_,i)=>{const f=a0+T*Math.min(k,i/72);return at(c[0]+Math.cos(f)*r,c[1]+Math.sin(f)*r,0)});
