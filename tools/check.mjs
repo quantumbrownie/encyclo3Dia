@@ -11,13 +11,26 @@ for (const f of fs.readdirSync(at('pages')).sort()) {
 }
 const by = new Map(pages.map(e => [e.id, e]));
 const num = (v, a, b) => typeof v === 'number' && Number.isFinite(v) && v >= a && v <= b;
-const code = ['models', 'trips', 'globes', 'empires', 'life', 'body', 'cell', 'plant', 'buildings', 'skyline', 'land', 'sstars', 'fusion', 'giant', 'rocky', 'sections', 'ideas', 'sun', 'heart', 'lives', 'constellations', 'engine'].map(f => fs.readFileSync(at(`site/${f}.js`), 'utf8')).join('\n');
+const code = ['models', 'trips', 'globes', 'empires', 'life', 'body', 'cell', 'plant', 'buildings', 'skyline', 'land', 'animals', 'sstars', 'fusion', 'giant', 'rocky', 'sections', 'ideas', 'sun', 'heart', 'lives', 'constellations', 'engine'].map(f => fs.readFileSync(at(`site/${f}.js`), 'utf8')).join('\n');
 const drawn = m => new RegExp(`\\bD\\.${m}\\s*=|[{,\\n]\\s*${m}\\s*[(:]`).test(code);
 const layers = Object.keys(new Function('return ' + /const LAYERS=(\{.*?\});/.exec(fs.readFileSync(at('site/app.js'), 'utf8'))[1])());
 // scenes that a page draws for its own sections: the keys given to SECTION.add
 const views = fs.readdirSync(at('site')).filter(f => f.endsWith('.js')).map(f => fs.readFileSync(at('site', f), 'utf8')).filter(s => /SECTION\.add\(\{\n/.test(s)).flatMap(s => [...s.split('SECTION.add({\n')[1].matchAll(/^    (\w+):\{/gm)].map(m => m[1]));
 // scenes are in ideas.js, and in every file that adds to IDEAS
 const ideas = [...fs.readdirSync(at('site')).filter(f => f.endsWith('.js')).map(f => fs.readFileSync(at('site', f), 'utf8')).filter(s => /IDEAS=|Object\.assign\(IDEAS,/.test(s)).join('\n').matchAll(/^  (\w+):\{(?:solo|still|build|wide|note)\b/gm)].map(m => m[1]);
+// the description of an animal: every part must hang from a bone and use a colour that is there
+const recipe = j => {
+  let r; try { r = JSON.parse(fs.readFileSync(at(j), 'utf8')); } catch (x) { return [`is not valid JSON: ${x.message}`]; }
+  const why = [], bones = Object.keys(r.bones || {}), tones = Object.keys(r.tones || {});
+  if (!num(r.cell, 1e-6, 1)) why.push('"cell" must be the size of the grid in metres');
+  if (!bones.length || !tones.length || !Array.isArray(r.flesh)) return [...why, 'needs "bones", "tones" and "flesh"'];
+  const bone = (n, w) => { if (!bones.includes(n) && !bones.includes(n.replace(/[LR]$/, '*'))) why.push(`${w} names a bone that isn't there: "${n}"`); };
+  for (const n of bones) if (r.bones[n][0]) bone(r.bones[n][0], `the bone "${n}"`);
+  for (const [n, t] of r.flesh) { bone(n, 'flesh'); if (!tones.includes(t)) why.push(`flesh uses a colour that isn't in "tones": "${t}"`); }
+  for (const k of ['eyes', 'lines', 'hard', 'wings', 'swing']) for (const q of r[k] || []) bone(q[0], `"${k}"`);
+  for (const L of Object.values(r.legs || {})) for (const n of L) bone(n, '"legs"');
+  return why;
+};
 const names = new Map();
 for (const e of pages) {
   const f = `pages/${e.id}.md`;
@@ -110,6 +123,7 @@ for (const e of pages) {
   if (e.blocks && !fs.existsSync(at(`site/data/skyline/${e.blocks}.json`))) say(f, `site/data/skyline/${e.blocks}.json is missing`);
   if (e.clear && !(e.on && num(e.clear[0], 0, 2000) && num(e.clear[1], e.clear[0], 2000))) say(f, '"clear" must be [metres to clear of all buildings, metres to clear of those over 40 m], on a page with "on"');
   if (e.model === 'land' && !fs.existsSync(at(`site/data/land/${e.id}.json`))) say(f, `site/data/land/${e.id}.json is missing`);
+  if (e.model === 'animal') { const j = `site/data/animals/${e.id}.json`; if (!fs.existsSync(at(j))) say(f, `${j} is missing`); else for (const why of recipe(j)) say(j, why); if (!(Array.isArray(e.coat) && ['fur', 'skin', 'wet'].includes(e.coat[0]))) say(f, '"coat" must be ["fur", "skin" or "wet", fineness, depth]'); if (e.person && !(Array.isArray(e.person) && e.person.length > 1 && e.person.every(v => num(v, -100, 100)))) say(f, '"person" must be [forwards, sideways, up], in metres from the middle of the animal'); }
   if (e.shape && !fs.existsSync(at(`site/img/${e.shape}`))) say(f, `site/img/${e.shape} is missing`);
   if (e.img && !fs.existsSync(at(`site/img/${e.img}.jpg`))) say(f, `site/img/${e.img}.jpg is missing`);
 }
