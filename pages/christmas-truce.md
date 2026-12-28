@@ -12,6 +12,6 @@ scene:
   on: ["earth",50.74,2.9]
   size: 250000
   model: "none"
-  battle: [179,181]
+  battle: [179,180]
 ---
 Along parts of the front, soldiers climbed out of their trenches, swapped gifts, buried their dead and here and there kicked a football. Most were British and German, but some French and Belgian troops joined in. Commanders strictly forbade it the next year.

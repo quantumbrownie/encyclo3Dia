@@ -14,6 +14,6 @@ scene:
   on: ["earth",49.7,4.95]
   size: 250000
   model: "none"
-  battle: [252,298]
+  battle: [252,295]
 ---
 The main German attack came through the Ardennes forest, around the end of France’s strongest defences, and reached the sea in ten days. Paris fell on 14 June, and France signed an armistice on 22 June.

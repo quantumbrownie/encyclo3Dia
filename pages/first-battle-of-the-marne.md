@@ -12,6 +12,6 @@ scene:
   on: ["earth",48.96,2.95]
   size: 250000
   model: "none"
-  battle: [69,76]
+  battle: [70,74]
 ---
 French and British armies stopped the German advance less than 50 km from Paris and pushed it back. Both sides then dug in, and the trenches soon ran from the Swiss border almost to the sea.

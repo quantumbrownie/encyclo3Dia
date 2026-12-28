@@ -14,6 +14,6 @@ scene:
   on: ["earth",48.7,44.5]
   size: 250000
   model: "none"
-  battle: [1087,1250]
+  battle: [1050,1250]
 ---
 Heavy bombing wrecked the city in late August 1942, and Soviet soldiers fought for the ruins street by street. In November a huge counterattack surrounded the German Sixth Army. Its surrender is often called a turning point of the war in Europe.

@@ -14,6 +14,6 @@ scene:
   on: ["earth",46.25,13.58]
   size: 250000
   model: "none"
-  battle: [1214,1240]
+  battle: [1214,1247]
 ---
 German and Austro-Hungarian troops broke through in the mountains and drove the Italian army back about 100 km or more. It made a stand on the River Piave, only about 30 km from Venice.

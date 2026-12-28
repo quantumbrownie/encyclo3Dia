@@ -12,6 +12,6 @@ scene:
   on: ["earth",49.75,3]
   size: 250000
   model: "none"
-  battle: [1362,1481]
+  battle: [1362,1480]
 ---
 With Russia out of the war, Germany threw everything at the Western Front before American troops could arrive in strength. It gained more ground than anyone had since 1914, but not a decision, and it used up its best soldiers.
