@@ -49,7 +49,7 @@ await Promise.all([[390, 780], [395, 780], [1280, 800], [1600, 3000]].map(async 
   }
 }));
 // The other worlds: every section has its turn and its own view, and leaving puts everything back
-const WORLDS = [['mars', ['sea', 'inside'], 'olympus-mons'], ['jupiter', ['winds', 'aurora', 'inside'], 'io'], ['saturn', ['storm', 'cap', 'inside'], 'mimas'], ['titan', ['clear', 'cap'], 'rhea'], ['enceladus', ['jets', 'trail', 'vents'], 'dione'], ['moon', ['heights', 'crash', 'day', 'umbra', 'heat'], 'tycho'], ['mercury', ['clear', 'heat', 'field', 'tail'], 'caloris'], ['venus', ['winds', 'heat', 'sea'], 'maat-mons']];
+const WORLDS = [['mars', ['sea', 'inside'], 'olympus-mons'], ['jupiter', ['winds', 'aurora', 'inside'], 'io'], ['saturn', ['storm', 'cap', 'inside'], 'mimas'], ['titan', ['clear', 'cap'], 'rhea'], ['enceladus', ['jets', 'trail', 'vents'], 'dione'], ['moon', ['heights', 'crash', 'day', 'umbra', 'heat'], 'tycho'], ['mercury', ['clear', 'heat', 'field', 'tail'], 'venus'], ['venus', ['winds', 'heat', 'sea'], 'maat-mons']];
 await Promise.all(WORLDS.flatMap(w => [[390, 780, ...w], [1280, 800, ...w]]).map(async ([width, height, id, shows, away]) => {
   const page = await (await browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce' })).newPage();
   const say = why => errors.push(`${id}, ${width} wide: ${why}`);
