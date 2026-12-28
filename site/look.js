@@ -127,8 +127,10 @@ const LOOK=(()=>{
   new MutationObserver(()=>{if(el('list').hidden)seek(false)}).observe(el('list'),{attributes:true,attributeFilter:['hidden']});
 
   /* a new page starts short, at its top */
-  let last='';new MutationObserver(()=>{const n=el('name').textContent;if(n===last)return;last=n;if(!wide())open(false);ease=null;panel.getAnimations().forEach(a=>a.cancel());read(false)}).observe(el('name'),{childList:true});
+  let last=el('name').textContent;new MutationObserver(()=>{const n=el('name').textContent;if(n===last)return;last=n;if(!wide())open(false);ease=null;panel.getAnimations().forEach(a=>a.cancel());read(false)}).observe(el('name'),{childList:true});
   document.fonts?.ready.then(()=>own.refit());
   read(false);
+  /* until the engine calls place(), the page is laid out as it will be, so that nothing jumps when the view arrives */
+  fit();{const up=innerHeight-panel.offsetTop;document.body.style.setProperty('--up',up+'px');el('tools').style.bottom=(wide()?14:up)+'px'}
   return own;
 })();

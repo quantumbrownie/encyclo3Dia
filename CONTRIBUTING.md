@@ -58,6 +58,8 @@ The part after the bar is optional. It changes the 3D view while someone is read
 
 Copy a similar page, and name the new file after its subject: `lake-baikal.md`. Lowercase letters, digits and dashes only. A place on Earth needs `parent: earth`, a `size`, `on: ["earth", latitude, longitude]` and `model: "none"`.
 
+The page's address is its file name: `lake-baikal.md` becomes `/lake-baikal`. When someone shares it, the link shows a picture. `node tools/previews.mjs lake-baikal` takes one, after `npm install`. Until then, a general picture is used.
+
 ## House style
 
 - Two or three plain sentences, for a curious reader who knows nothing about the subject.
