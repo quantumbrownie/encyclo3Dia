@@ -9,6 +9,7 @@ The site is plain JavaScript with no framework. `index.html` loads the scripts i
 - `sections.js`: the parts of a page that change the view as you read.
 - `ideas.js` and `lives.js`: pages about people, and the 3D scenes for their ideas.
 - `electricity.js` and `computer.js`: the 3D scenes for those two subjects.
+- `geometry.js` and `music.js`: the scenes for those two pages. `music.js` also makes the sounds.
 - `engine.js`: positions, camera flights and drawing. Knows nothing about particular subjects.
 - `streets.js`: city maps.
 - `app.js`: search, the article panel and buttons.
@@ -165,6 +166,12 @@ A page about something like electricity works the same way, with a scene for eac
 - `elev` in a scene, or in `stops`, says how high to look from. `lift` in `stops` looks at a point above the ground, for something tall such as a storm cloud.
 - On a phone the drawing area is wide and low. `fit` in `computer.js` draws a flat scene bigger there.
 - “Learning from examples” on the computer page is a real network. `tools/data/digits/make.py` trains it, and `data/digits.json` holds its links and 16-shade digits to read.
+- A diagram with no real size, such as a triangle, takes `bare: 1`. That leaves out the size rings and the width of the view.
+- `pages/geometry.md` and `pages/music.md` are finished examples.
+
+### Sounds
+
+`SOUND` in `music.js` makes every note in code, so there are no recordings to license. A song is one entry in `SONGS`: a length, and notes as [start, frequency, length, kind, loudness]. A scene lists its buttons in `listen`, and asks `SOUND.at('song')` how many seconds in it is (-1 when it isn't playing), so that the picture can follow. Nothing plays until a button is pressed, and it stops when the reader moves on. `tests/sound.mjs` checks this for the Music page.
 
 ## Small moons
 
