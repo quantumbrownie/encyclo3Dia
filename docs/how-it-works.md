@@ -80,7 +80,7 @@ Add `?gpu` to the address to draw with WebGPU instead of WebGL. It's there to tr
 - Cutting planes work on a whole group, not on one material. A page's group is cut as a whole.
 - `SECTION.coat` changes a standard material by swapping lines of GLSL. `GPU.coat` puts the same lines in a short program of their own.
 - A picture that was drawn by the renderer has its top row first, so the black hole's later passes read it upside down (`post` in `engine.js`).
-- three.js sends each `R.render` to the graphics chip as a job of its own, and a frame here has 2 to 11 of them. That made WebGPU slower than WebGL. `join` makes one job of the parts that draw on the same picture.
+- three.js sends each `R.render` to the graphics chip as a job of its own, and a frame here has 2 to 11 of them. That made WebGPU slower than WebGL. `join` makes one job of the parts that draw on the same picture. It also keeps only the finished picture at the end of a frame, not the four dots behind each pixel or their depth. Saving those took about half a millisecond on an M1 Pro, a third of a usual frame.
 
 A new program should work in both. If it doesn't, look in the browser's console for "THREE.TSL" or "WGSL", and write the GLSL more simply. `node tests/gpu.mjs` compares some pages in both. To compare the speed, run `node tools/compare/make.mjs . '.?gpu' WebGL WebGPU`.
 
