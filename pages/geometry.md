@@ -41,7 +41,7 @@ A point has a place but no size. Slide it along and it draws a line, which has l
 
 More than 2,200 years ago, Eratosthenes measured the Earth with a stick. At noon on midsummer’s day the Sun shone straight down a well at Syene, in the south of Egypt. In Alexandria, to the north, a stick cast a shadow at about 7.2°, a fiftieth of a circle. So the whole way round had to be 50 times the distance between the two cities. His answer was 250,000 stadia. Nobody is sure how long his stadion was, but it was probably within about a sixth of the truth.
 
-## Proving it | rulercompass
+## Proving it | proof
 
 About 300 BCE, Euclid gathered what the Greeks knew into 13 books called the Elements. He started from a few simple rules and proved everything else, one step at a time. This is his first proof: how to draw a triangle with three equal sides, using only a straight edge and a compass. It works because every point on a circle is the same distance from its middle. People treated the book as the model of good reasoning until the late 1800s.
 

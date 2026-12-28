@@ -18,8 +18,7 @@ const layers = Object.keys(new Function('return ' + /const LAYERS=(\{.*?\});/.ex
 const views = fs.readdirSync(at('site')).filter(f => f.endsWith('.js')).map(f => fs.readFileSync(at('site', f), 'utf8')).filter(s => /SECTION\.add\(\{\n/.test(s)).flatMap(s => [...s.split('SECTION.add({\n')[1].matchAll(/^    (\w+):\{/gm)].map(m => m[1]));
 // scenes are in ideas.js, and in every file that adds to IDEAS
 const ideas = [...fs.readdirSync(at('site')).filter(f => f.endsWith('.js')).map(f => fs.readFileSync(at('site', f), 'utf8')).filter(s => /IDEAS=|Object\.assign\(IDEAS,/.test(s)).join('\n').matchAll(/^  (\w+):\{(?:solo|still|build|wide|note)\b/gm)].map(m => m[1]);
-// two scenes with one name: the file that loads last would show its own on both pages
-for (const n of new Set(ideas.filter((n, i) => ideas.indexOf(n) !== i))) say('site', `two scenes are called "${n}". Give one of them another name`);
+for (const k of new Set(ideas.filter((k, i) => ideas.indexOf(k) !== i))) say('site', `two scenes are called "${k}", and only the last one loaded is ever shown`);
 const nations = JSON.parse(fs.readFileSync(at('site/data/countries.json'), 'utf8')).map(c => c.c);
 const names = new Map();
 for (const e of pages) {
