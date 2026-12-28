@@ -9,6 +9,9 @@ facts:
   Push at lift-off: About 80 million newtons, more than twice a Saturn V
   First flight: 20 April 2023
 note: Shown at Starbase in Texas, as version 3. Details as of December 2026. The figure by the base is 1.8 m tall.
+sources:
+  - Wikipedia: SpaceX Starship | https://en.wikipedia.org/wiki/SpaceX_Starship
+  - Teslarati: First double catch | https://www.teslarati.com/spacex-completes-first-ever-double-catch-starship-booster-16/
 scene:
   size: 124.4
   on: ["earth",25.9968,-97.1551]
@@ -18,4 +21,4 @@ scene:
   view: 1.55
   elev: 0.1
 ---
-The tallest and most powerful rocket ever flown. Both halves are meant to land back at the tower and fly again, caught by a pair of huge arms. It’s the ship NASA has picked to land astronauts on the Moon, though it hasn’t carried people yet.
+The tallest and most powerful rocket ever flown. Both halves are built to fly back to the tower and be caught by a pair of huge arms, and in December 2026 both were caught on the same flight for the first time. It’s the ship NASA has picked to land astronauts on the Moon, though it hasn’t carried people yet.

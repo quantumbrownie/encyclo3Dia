@@ -8,6 +8,9 @@ facts:
   Fastest here: Pacific, about 7 cm a year
   Australia: About 6 to 7 cm a year, heading north-north-east
 note: The drifting streaks show which way each plate moves, sped up enormously. Speeds are for the spot where the label sits, measured against the average of all the plates. The smallest plates have edges but no streaks.
+sources:
+  - USGS: How fast do plates move? | https://www.usgs.gov/faqs/how-fast-do-tectonic-plates-move
+  - Physical Geology: Plates and their motions | https://opentextbc.ca/physicalgeology2ed/chapter/10-4-plate-plate-motions-and-plate-boundary-processes/
 scene:
   size: 11200000
   on: ["earth",18,-140]

@@ -10,6 +10,11 @@ facts:
   One of the last: New Zealand, about 750 years ago
 data: Published dates for about 150 sites and regions; PaleoMIST 1.0
 note: Dates are the earliest widely accepted evidence, and many are debated: new finds keep pushing them back. The colouring between sites is a guess, and the routes are simplified. Ice and coastlines are real reconstructions back to 80,000 years; earlier ones use today’s.
+sources:
+  - Australian Museum: Where did our species come from? | https://australian.museum/learn/science/human-evolution/when-and-where-did-our-species-originate/
+  - Clarkson and others: 65,000 years in Australia | https://www.nature.com/nature-index/article/10.1038/nature22968
+  - USGS: The White Sands footprints | https://www.usgs.gov/news/national-news-release/study-confirms-age-oldest-fossil-human-footprints-north-america
+  - Te Ara: The history of New Zealand | https://teara.govt.nz/en/history/page-1
 scene:
   size: 11500000
   on: ["earth",12,40]

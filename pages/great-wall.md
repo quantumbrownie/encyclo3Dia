@@ -6,6 +6,10 @@ also: great wall, mutianyu, wall of china
 facts:
   All walls together: About 21,000 km
   Ming wall: About 8,850 km
+sources:
+  - CBC: Survey of the whole Great Wall | https://www.cbc.ca/news/world/great-wall-of-china-even-longer-than-previously-thought-1.1263111
+  - Wikipedia: Ming Great Wall | https://en.wikipedia.org/wiki/Ming_Wall
+  - UNESCO: The Great Wall | https://whc.unesco.org/en/list/438/
 scene:
   size: 600
   on: ["earth",40.4319,116.5704]

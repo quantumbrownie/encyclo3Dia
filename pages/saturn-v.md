@@ -9,6 +9,10 @@ facts:
   Push at lift-off: About 35 million newtons
   Flights: 13, ten of them with crew
 note: Shown at Launch Complex 39A in Florida. The figure by the base is 1.8 m tall.
+sources:
+  - NASA: What was the Saturn V? | https://www.nasa.gov/learning-resources/what-was-the-saturn-v
+  - Wikipedia: Saturn V | https://en.wikipedia.org/wiki/Saturn_V
+  - Space.com: Facts about the Saturn V | https://www.space.com/38720-nasa-saturn-v-rocket-surprising-facts.html
 scene:
   size: 110.6
   on: ["earth",28.6084,-80.6043]
@@ -18,4 +22,4 @@ scene:
   view: 1.55
   elev: 0.1
 ---
-The rocket that sent people to the Moon. It flew 13 times and never lost a crew or a main payload. Most of what you see here is fuel: only the small cone near the top came home.
+The rocket that sent people to the Moon. It flew 13 times and never lost a crew, though the last one damaged the Skylab space station on the way up. Most of what you see here is fuel: only the small cone near the top came home.

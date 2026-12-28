@@ -12,6 +12,10 @@ facts:
   Out of contact: About 40 minutes, behind the Moon
 data: JPL Horizons; NASA
 note: The path, the Moon’s position and the sunlight are real, from NASA’s tracking. It starts 3.4 hours after launch, once Orion was flying on its own, and ends 15 minutes before splashdown. Dots on the path mark every 24 hours. Speeds are relative to Earth. Earth’s clouds are from another day, and the ship is lit a little more than it would be.
+sources:
+  - NASA: Artemis II moonfarers back on Earth | https://www.nasa.gov/news-release/nasa-welcomes-record-setting-artemis-ii-moonfarers-back-to-earth/
+  - NASA: Artemis II crew passes the distance record | https://www.nasa.gov/news-release/nasas-artemis-ii-crew-eclipses-record-for-farthest-human-spaceflight
+  - NBC: The old record, and the first Moon crew since 1972 | https://www.nbcnewyork.com/news/national-international/artemis-2-astronauts-set-new-distance-record-moon-flyby/6486198/
 scene:
   size: 19
   mission: 1
