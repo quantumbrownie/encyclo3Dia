@@ -27,6 +27,7 @@ They are working notes, not a finished tool. They were written one at a time, ex
 | `skyline` | Plain buildings around them and in city middles, with their heights |
 | `constellations` | `constellations.json` |
 | `s-stars` | Stars around Sagittarius A* |
+| `three` | `vendor/three.min.js` and `vendor/gltf-loader.js`, packed from three.js. This one is run again for each update |
 | `digits` | `digits.json`, a small network trained to read handwritten digits |
 | `trips` | Spacecraft and comet paths |
 | `satellite` | Sentinel-2 photos of the mapped cities |

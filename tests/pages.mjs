@@ -10,6 +10,8 @@ const page = await (await browser.newContext({ viewport: { width: 390, height: 7
 const errors = [], outside = new Set();
 let now = 'start';
 page.on('pageerror', e => errors.push(`${now}: ${e.message}`));
+// the graphics chip refused something, which leaves a hole in the picture
+page.on('console', m => /GL_INVALID/.test(m.text()) && errors.push(`${now}: ${m.text()}`));
 page.on('response', r => r.status() >= 400 && errors.push(`${now}: ${r.status()} ${r.url()}`));
 page.on('request', r => { if (/^https?:/.test(r.url()) && !r.url().startsWith('http://localhost:8124' + BASE)) outside.add(r.url()); });
 
@@ -23,6 +25,13 @@ for (const id of ids) {
   }, id);
   if (wrong) errors.push(`${id}: ${wrong}`);
   await page.waitForTimeout(60);
+}
+// ground with real heights is drawn once before its photo is unpacked, so stay until the photo shows
+for (const id of await page.evaluate(() => ENT.filter(e => e.model === 'land').map(e => e.id))) {
+  now = id;
+  await page.evaluate(id => visit(BY[id], true), id);
+  await page.waitForFunction(id => BY[id].land?.uniforms.a0.value === 1, id, { timeout: 30000 }).catch(() => errors.push(`${id}: the photo of the ground never came`));
+  await page.waitForTimeout(400);
 }
 now = 'end';
 await page.waitForTimeout(1500);

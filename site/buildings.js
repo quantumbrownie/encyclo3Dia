@@ -5,7 +5,7 @@ const BLD={T:{},f:0,
   F:{},
   file(id){return this.F[id]||(this.F[id]=fetch('data/buildings/'+id+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete this.F[id];throw e}))},
   /* the same stone or glass is shared between landmarks */
-  tex(x,s){if(this.T[x])return this.T[x];const c=document.createElement('canvas');c.width=c.height=1;const t=this.T[x]=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;createImageBitmap(new Blob([BODY.bytes(s)],{type:'image/webp'})).then(b=>{c.width=b.width;c.height=b.height;c.getContext('2d').drawImage(b,0,0);t.needsUpdate=true;dirty=true}).catch(()=>{});return t},
+  tex(x,s){if(this.T[x])return this.T[x];const c=document.createElement('canvas');c.width=c.height=1;const t=this.T[x]=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;createImageBitmap(new Blob([BODY.bytes(s)],{type:'image/webp'})).then(b=>{c.width=b.width;c.height=b.height;c.getContext('2d').drawImage(b,0,0);t.dispose()/* a texture can't change size once it is on the graphics card */;t.needsUpdate=true;dirty=true}).catch(()=>{});return t},
   arm(G){const M=new Map();G.traverse(q=>{if(q.material)M.set(q.material,[1,false])});G.userData.m=[...M];G.userData.a=-1;dirty=true},
   /* the landmark itself: loaded the first time it is big enough to see */
   need(e){if(e.ask||e.bare)return;e.ask=1;const G=MODEL(e);this.file(e.id).then(d=>{const S=new THREE.Group();S.scale.setScalar(1/e.size);for(const m of d.m){const V=this.nums(m.v,m.n*3),I=this.nums(m.i,m.t*3),P=new Float32Array(m.n*3),X=new Uint32Array(m.t*3),at=[0,0,0];for(let j=0;j<V.length;j++){at[j%3]+=V[j];P[j]=at[j%3]*d.q}let k=0;for(let j=0;j<I.length;j++){k+=I[j];X[j]=k}

@@ -10,7 +10,7 @@ const errors = [];
 let now = 'start';
 const page = await (await browser.newContext({ viewport: { width: 390, height: 780 }, reducedMotion: 'reduce' })).newPage();
 page.on('pageerror', e => errors.push(`${now}: ${e.message}`));
-page.on('console', m => /country |THREE.*(error|warn)/i.test(m.text()) && errors.push(`${now}: ${m.text()}`));
+page.on('console', m => /country |THREE.*(error|warn)|GL_INVALID/i.test(m.text()) && errors.push(`${now}: ${m.text()}`));
 // an old address, from before the country had a page of its own
 await page.goto(`http://localhost:${PORT}${BASE}#c-eg`, { waitUntil: 'domcontentloaded', timeout: 90000 });
 await page.waitForFunction(() => ELS.length && cur && PLACES, null, { timeout: 60000 });

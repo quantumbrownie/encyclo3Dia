@@ -2,6 +2,8 @@
    Each function fills a group that is 1 unit across; the engine scales it to real size. */
 const T=Math.PI*2,OBL=23.4393*T/360;
 const ss=(x,a,b)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+/* colours are worked out as they are written, in screen colours, with no conversion to linear light: every shader here expects that */
+THREE.ColorManagement.enabled=false;
 let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647,gau=()=>rnd()+rnd()+rnd()-1.5;
 const v3=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),HI=v3(1,1,1);
 
@@ -332,7 +334,7 @@ D.eiffel.base=-.5;D.everest.base=-.5;
 /* Earth in the style of the butterfly travel map: relief and sea depth, live night with city lights, clouds, aurora, sea temperature and ice */
 const HOME={U:{a:{value:1},relief:{value:null},ground:{value:null},tint:{value:0},photo:{value:null},lights:{value:null},c0:{value:null},c1:{value:null},sst:{value:null},ice:{value:null},sun:{value:v3(1,0,0)},mix2:{value:0},cloud:{value:0},night:{value:0},aur:{value:0},hot:{value:0},frost:{value:0},real:{value:0},p0:{value:null},p1:{value:null},pmix:{value:0},past:{value:0},kp:{value:1},ms:{value:0},eye:{value:v3()}},
   KP:[1.33,1.67,1,1,1,1.33,1.67,.67,2.67,.33,1,1.67,.33,.33,.67,.67,.67,.33,.67,1,2,.67,1,2.33],C:[],on:{},t:0,frame:-1,
-  need(k,f,then){if(this.on[k])return this.on[k]===2;this.on[k]=1;new THREE.TextureLoader().load('img/'+f,t=>{t.wrapS=THREE.RepeatWrapping;const big=k==='relief'||k==='photo'||k==='ground';t.anisotropy=big?8:2;t.generateMipmaps=big||k==='lights';if(!t.generateMipmaps)t.minFilter=THREE.LinearFilter;if(k[0]==='c')t.format=THREE.LuminanceFormat;t.needsUpdate=true;then(t);this.on[k]=2;self.dispatchEvent(new Event('redraw'))},undefined,()=>{this.on[k]=3});return false},
+  need(k,f,then){if(this.on[k])return this.on[k]===2;this.on[k]=1;new THREE.TextureLoader().load('img/'+f,t=>{t.wrapS=THREE.RepeatWrapping;const big=k==='relief'||k==='photo'||k==='ground';t.anisotropy=big?8:2;t.generateMipmaps=big||k==='lights';if(!t.generateMipmaps)t.minFilter=THREE.LinearFilter;if(k[0]==='c')t.format=THREE.RedFormat;t.needsUpdate=true;then(t);this.on[k]=2;self.dispatchEvent(new Event('redraw'))},undefined,()=>{this.on[k]=3});return false},
   subsolar(t){const r=Math.PI/180,c=(t-Date.UTC(2000,0,1,12))/864e5/36525,m=(357.52911+c*35999.05029)*r,l=(280.46646+c*36000.76983)%360*r,e=.016708634-c*.000042037,C=(Math.sin(m)*(1.914602-c*.004817)+Math.sin(2*m)*.019993+Math.sin(3*m)*.000289)*r,ob=(23.439291-c*.0130042)*r,y=Math.tan(ob/2)**2,eq=y*Math.sin(2*l)-2*e*Math.sin(m)+4*e*y*Math.sin(m)*Math.cos(2*l)-.5*y*y*Math.sin(4*l)-1.25*e*e*Math.sin(2*m),d=((t/864e5)%1+1)%1;return[(-d*360+180)-eq/r,Math.asin(Math.sin(ob)*Math.sin(l+C))/r]},
   /* called before each frame that shows Earth; L is the zoom */
   tick(lay,L,clock,eye){const U=this.U,f=(v,k)=>{U[k].value=v};f(eye,'eye');const near=ss(L,6.6,7.12),show=(k,n,fl)=>lay[k]&&this.need(n,fl,t=>{U[n].value=t});

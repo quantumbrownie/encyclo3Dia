@@ -29,7 +29,7 @@ const ROCKY={KEYS:['heat','day','umbra','tail','crash'],t:0,on:null,e:null,lon:0
   paint(e,C){if(!e.heat&&!e.day&&!e.umbra&&!e.tail&&!e.crash)return{head:'',body:''};for(const k of['heat','umbra','crash'])C[k]={value:0};C.sun={value:v3(1,0,0)};C.gone={value:0};const n=v=>`(${Number(v).toFixed(4)})`,K=(e.heat||[0,0]).map(v=>v+273.15),c=v=>new THREE.Color(v).toArray().map(n).join();
     return{head:`uniform float q_heat,q_umbra,q_gone;uniform vec3 q_sun;
 vec3 q_warm(float t){vec3 c=vec3(${c(this.RAMP[0][1])});${this.RAMP.slice(1).map((b,i)=>`c=mix(c,vec3(${c(b[1])}),clamp((t-${n(this.RAMP[i][0])})/${n(b[0]-this.RAMP[i][0])},0.,1.));`).join('')}return c;}\n`,
-      body:`if(q_heat+q_umbra>0.){float la=(vUv.y-.5)*3.14159,lo=(vUv.x-.5)*6.28318;vec3 p=vec3(cos(la)*cos(lo),sin(la),cos(la)*sin(lo));
+      body:`if(q_heat+q_umbra>0.){float la=(vMapUv.y-.5)*3.14159,lo=(vMapUv.x-.5)*6.28318;vec3 p=vec3(cos(la)*cos(lo),sin(la),cos(la)*sin(lo));
  if(q_heat>0.){float t=pow(${n(K[1]**4/1e8)}+${n((K[0]**4-K[1]**4)/1e8)}*max(0.,dot(p,q_sun)),.25)*100.-273.15,g=dot(diffuseColor.rgb,vec3(.33));vec3 c=q_warm(t);q_hot+=c*(.72+.5*smoothstep(.05,.6,g))*q_heat;diffuseColor.rgb*=1.-.94*q_heat;}
  if(q_umbra>0.){float r=length(vec2(p.z-q_gone,p.y-${n(this.LOW)})),in1=1.-smoothstep(${n(this.DARK-.09)},${n(this.DARK+.09)},r),w=clamp(r/${n(this.DARK)},0.,1.);vec3 red=mix(vec3(.2,.032,.012),vec3(.62,.17,.06),w*w);red=mix(red,vec3(.5,.42,.44),smoothstep(.93,1.,w));
   vec3 k=mix(vec3(mix(.2,1.,pow(smoothstep(${n(this.DARK)},${n(this.PALE)},r),.7))),red,in1);diffuseColor.rgb*=mix(vec3(1.),k,q_umbra);}}\n`}},
