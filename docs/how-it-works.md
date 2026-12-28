@@ -17,6 +17,7 @@ The site is plain JavaScript with no framework. `index.html` loads the scripts i
 - `geometry.js` and `music.js`: the scenes for those two pages. `music.js` also makes the sounds.
 - `sun.js` and `heart.js`: the 3D scenes for the pages about the Sun and the heart.
 - `water.js` and `fire.js`: the 3D scenes for the pages about water and fire.
+- `ocean.js` and `flora.js`: the 3D scenes for the pages about the ocean and plants. (`plant.js` is the plant cell.)
 - `animals.js`: living animals.
 - `country.js`: countries that stand out from the globe.
 - `engine.js`: positions, camera flights and drawing. Knows nothing about particular subjects.
@@ -275,6 +276,14 @@ Two things on the water and fire pages come from real data:
 
 - `site/data/water/ice.bin` and `liquid.bin` are simulated molecules, made by `tools/data/water/molecules.py`.
 - `site/img/earth/fires.png` holds the fires a satellite saw on the 15th of each month of 2026, made by `tools/data/fire/spots.py`. To bring it up to date, change the year there and in the `spots` scene in `fire.js`.
+
+The ocean and plant pages have parts worth using again:
+
+- `tools/data/ocean/get.py` and `make.py` make the drained world, the flat map of one ocean, the Mariana Trench and the map of warming. `globe` in `ocean.js` draws Earth with its real sea floor and the water at any level, and `flat` unrolls it.
+- `tank` in `ocean.js` cuts a block out of the sea, with moving waves on top.
+- `pen`, `stem`, `leafGeo` and `ground` in `flora.js` draw stalks, leaves and cut-open soil. `pen` puts many still parts in one mesh. `stem` changes shape as it is drawn.
+- A scene can switch on one of Earth's own layers by setting `o.e.layer`, and off again in `end`. `drift` does this for the currents.
+- `site/img/earth/green.webp` holds how green the land was in each month of 2025, made by `tools/data/plant/green.py`.
 
 Three things on the DNA and Evolution pages are worth knowing:
 

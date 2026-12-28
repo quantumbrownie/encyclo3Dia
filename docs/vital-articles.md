@@ -4,22 +4,22 @@ Made by `node tools/vital.mjs`. Change `tools/data/vital/level3.json`, not this 
 
 The subjects are Wikipedia's [level 3 vital articles](https://en.wikipedia.org/wiki/Wikipedia:Vital_articles/Level_3), as listed on 28 December 2026 (999 of them), by its editors, CC BY-SA 4.0. A star marks the 100 at [level 2](https://en.wikipedia.org/wiki/Wikipedia:Vital_articles/Level_2). The sorting is this project's own judgement.
 
-**18 of the top 100 and 64 of all 999 have a page of their own.** Another 67 are covered in part by a page about something else, and 63 countries, cities and elements open with facts from data but no article.
+**20 of the top 100 and 66 of all 999 have a page of their own.** Another 66 are covered in part by a page about something else, and 63 countries, cities and elements open with facts from data but no article.
 
 | | Subjects | Own page | Part of another | Only basic facts | Missing |
 |---|---|---|---|---|---|
-| Top 100 | 100 | 18 | 5 | 0 | 77 |
+| Top 100 | 100 | 20 | 4 | 0 | 76 |
 | Living animals | 22 | 8 | 0 | 0 | 14 |
 | Countries | 40 | 6 | 0 | 33 | 1 |
 | People | 96 | 1 | 1 | 0 | 94 |
 | History | 80 | 4 | 2 | 0 | 74 |
-| Places and the Earth | 95 | 11 | 10 | 21 | 53 |
-| Life, body and health | 105 | 8 | 18 | 0 | 79 |
+| Places and the Earth | 95 | 12 | 9 | 21 | 53 |
+| Life, body and health | 105 | 9 | 18 | 0 | 78 |
 | Space, matter and numbers | 159 | 22 | 25 | 9 | 103 |
 | Inventions | 95 | 1 | 8 | 0 | 86 |
 | Arts and everyday life | 95 | 2 | 3 | 0 | 90 |
 | Society and belief | 212 | 1 | 0 | 0 | 211 |
-| **All** | 999 | 64 | 67 | 63 | 805 |
+| **All** | 999 | 66 | 66 | 63 | 804 |
 
 The groups below are in the order to work through them. **Full pages** have sections and several views. **Shorter pages** have one good model: see "Shorter pages" in [how-it-works.md](how-it-works.md). **Last** are ideas such as justice or belief, which have no obvious thing to model and need a plan first. A page in brackets already covers part of the subject.
 
@@ -59,17 +59,17 @@ Elephant, camel, blue whale and honey bee have pages too, but are on Wikipedia's
 
 ## 5. Places and the Earth
 
-**Done (11):** [Africa](../pages/africa.md)*, [Asia](../pages/asia.md)*, [Europe](../pages/europe.md)*, [North America](../pages/north-america.md)*, [South America](../pages/south-america.md)*, [Sahara](../pages/sahara.md), [Amazon rainforest](../pages/amazon-rainforest.md), [Atlantic Ocean](../pages/atlantic-ocean.md), [Indian Ocean](../pages/indian-ocean.md), [Pacific Ocean](../pages/pacific-ocean.md), [Plate tectonics](../pages/tectonic-plates.md).
+**Done (12):** [Africa](../pages/africa.md)*, [Asia](../pages/asia.md)*, [Europe](../pages/europe.md)*, [North America](../pages/north-america.md)*, [South America](../pages/south-america.md)*, [Sahara](../pages/sahara.md), [Amazon rainforest](../pages/amazon-rainforest.md), [Ocean](../pages/ocean.md)*, [Atlantic Ocean](../pages/atlantic-ocean.md), [Indian Ocean](../pages/indian-ocean.md), [Pacific Ocean](../pages/pacific-ocean.md), [Plate tectonics](../pages/tectonic-plates.md).
 
-**Full pages (14):** Antarctica, Arctic, Forest, Mountain, Ocean* ([earth](../pages/earth.md)), River, City, Atmosphere of Earth* ([earth](../pages/earth.md)), Climate change, Weather, History of Earth, Earthquake ([tectonic-plates](../pages/tectonic-plates.md)), Internal structure of Earth ([earth](../pages/earth.md)), Volcano ([ring-of-fire](../pages/ring-of-fire.md)).
+**Full pages (13):** Antarctica, Arctic, Forest, Mountain, River, City, Atmosphere of Earth* ([earth](../pages/earth.md)), Climate change, Weather, History of Earth, Earthquake ([tectonic-plates](../pages/tectonic-plates.md)), Internal structure of Earth ([earth](../pages/earth.md)), Volcano ([ring-of-fire](../pages/ring-of-fire.md)).
 
 **Shorter pages (70):** Geography*, Continent, Sub-Saharan Africa, East Asia, South Asia, Southeast Asia, Caribbean, Central America, Middle East, Oceania*, Polynesia, Land*, Desert, Grassland, Island, Java, Andes, Himalayas ([everest](../pages/everest.md)), Rocky Mountains, Sea, Arctic Ocean, Mediterranean Sea, Lake, Caspian Sea, Amazon River ([amazon-rainforest](../pages/amazon-rainforest.md)), Ganges, Mississippi River, Nile, Yangtze, Human settlement*, Town, Urbanization, Village, Cairo, Lagos, Beijing, Hong Kong, Tokyo, Bangkok, Jakarta, Singapore, Delhi, Mumbai, Istanbul, Jerusalem, Mecca, London, Moscow, Paris, Rome, Mexico City, New York City, São Paulo, Earth science, Climate* ([ice-age](../pages/ice-age.md)), Season, Cloud, Flood, Lightning, Rain ([water](../pages/water.md)), Snow ([water](../pages/water.md)), Storm, Wind, Natural disaster, Natural resource, Geology*, Erosion, Mineral, Rock (geology), Soil.
 
 ## 6. Life, body and health
 
-**Done (8):** [Cell (biology)](../pages/cell.md)*, [Evolution](../pages/evolution.md)*, [Human](../pages/human.md)*, [Heart](../pages/heart.md), [Eye](../pages/eye.md), [Hair](../pages/hair.md), [Brain](../pages/brain.md), [Lung](../pages/lungs.md).
+**Done (9):** [Cell (biology)](../pages/cell.md)*, [Evolution](../pages/evolution.md)*, [Human](../pages/human.md)*, [Plant](../pages/plant.md)*, [Heart](../pages/heart.md), [Eye](../pages/eye.md), [Hair](../pages/hair.md), [Brain](../pages/brain.md), [Lung](../pages/lungs.md).
 
-**Full pages (12):** Medicine*, Life*, Extinction ([dinosaurs](../pages/dinosaurs.md)), Bacteria ([e-coli](../pages/e-coli.md)), Human evolution ([human-migration](../pages/human-migration.md)), Plant*, Virus ([coronavirus](../pages/coronavirus.md)), Immune system, Muscle, Nervous system ([human](../pages/human.md)), Photosynthesis ([plant-cell](../pages/plant-cell.md)), Reproduction*.
+**Full pages (11):** Medicine*, Life*, Extinction ([dinosaurs](../pages/dinosaurs.md)), Bacteria ([e-coli](../pages/e-coli.md)), Human evolution ([human-migration](../pages/human-migration.md)), Virus ([coronavirus](../pages/coronavirus.md)), Immune system, Muscle, Nervous system ([human](../pages/human.md)), Photosynthesis ([plant-cell](../pages/plant-cell.md)), Reproduction*.
 
 **Shorter pages (83):** Disease*, Allergy, Arthritis, Cancer, Cardiovascular disease, Myocardial infarction, Stroke, Dementia, Diabetes, Gastroenteritis, Infection, Common cold, Influenza ([influenza-pandemic-of-1918](../pages/influenza-pandemic-of-1918.md)), Malaria, Pneumonia, Sexually transmitted infection, HIV/AIDS, Smallpox, Tuberculosis, Mental disorder, Injury, Hospital, Nursing, Surgery, Ageing, Exercise, Health, Health care, Mental health, Hygiene, Sanitation, Nutrition, Vitamin, Obesity, Drug, Medication, Anesthesia, Antibiotic, Birth control, Vaccine, Addiction, Smoking, Biology*, Death*, Abiogenesis, Ecology*, Biodiversity, Ecosystem, Natural selection, History of life ([evolution](../pages/evolution.md)), Organism, Genetics, Gene ([dna](../pages/dna.md)), Heredity, Paleontology, Taxonomy (biology), Species, Archaea, Eukaryote, Algae, Botany, Tree, Fungus, Anatomy ([human](../pages/human.md)), Human body ([human](../pages/human.md)), Circulatory system ([heart](../pages/heart.md)), Blood ([red-blood-cell](../pages/red-blood-cell.md)), Ear, Liver ([digestive-system](../pages/digestive-system.md)), Respiratory system ([lungs](../pages/lungs.md)), Sense, Skeleton ([human](../pages/human.md)), Bone ([skull](../pages/skull.md)), Skin, Flower, Seed, Physiology, Digestion ([digestive-system](../pages/digestive-system.md)), Metabolism, Egg, Biological sex, Pregnancy, Sleep.
 
