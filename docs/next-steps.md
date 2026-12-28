@@ -8,8 +8,12 @@ The claude.ai copy doesn't have them: they are 368 files, and it holds at most 5
 
 ## 2. Sources and fact-checking
 
-238 of the 385 pages list no sources, and most of their text hasn’t been checked. `npm run missing` lists them. All the world war pages are done, and ten other popular subjects. Reliable sources often disagree on death tolls and dates, so give the range.
+237 of the 387 pages list no sources, and most of their text hasn’t been checked. `npm run missing` lists them. All the world war pages are done, and ten other popular subjects. Reliable sources often disagree on death tolls and dates, so give the range.
 
-## 3. Small things
+## 3. More pages with sections
+
+Mars is the pattern: see "Making a page like this" in `how-it-works.md`. Good ones to do next are Jupiter, the Sun, the human heart and DNA. Bodies and cells have no `look` or `pins` yet, so the last two need new code.
+
+## 4. Small things
 
 - Volcano positions come from the Smithsonian, whose general terms are non-commercial. Look for an openly licensed list.
