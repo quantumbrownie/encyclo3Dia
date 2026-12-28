@@ -13,12 +13,13 @@ const LOOK=(()=>{
     fit();const top=panel.offsetTop; // not its box on screen, which is still moving while an article opens
     const tall=reading||panel.offsetHeight>H*.55;document.body.classList.toggle('tall',tall); // a long article gets a side of its own, and a darker ground
     if(wide())return[tall?Math.min(560,W*.45):Math.round(W*.2),66,H-84];
-    const low=menu.hidden?top:Math.min(top,menu.getBoundingClientRect().top+48);
-    return[0,el('top').getBoundingClientRect().bottom+4,low-58];
+    /* on a phone, the buttons lie over the foot of the view, and the view stops short of them only a little */
+    const low=menu.hidden?top-28:Math.min(top-28,menu.getBoundingClientRect().top-10);
+    return[0,el('form').getBoundingClientRect().bottom,low];
   };
-  own.zoom=()=>mix(3,reading?1:1.08); // how much larger things are drawn than the frame they are measured by
+  own.zoom=()=>mix(3,reading?1:wide()?1.08:1.14); // how much larger things are drawn than the frame they are measured by
   own.place=v=>{ // called with the view's {W,H,cx,cy,V} each time it changes
-    view=v;const y=wide()?14:v.H-panel.offsetTop+8;
+    view=v;const up=v.H-panel.offsetTop,y=wide()?14:up;document.body.style.setProperty('--up',up+'px');
     el('tools').style.bottom=el('nav').style.bottom=y+'px';beside();line();
   };
   const beside=()=>{el('nav').style.right=wide()?el('tools').offsetWidth+34+'px':''};
@@ -26,7 +27,7 @@ const LOOK=(()=>{
 
   /* ---------- the name: as large as fits on two lines, or three for long ones ---------- */
   function fit(){
-    const h=el('name');let s=wide()?Math.min(84,innerWidth*.06):40;
+    const h=el('name');let s=wide()?Math.min(84,innerWidth*.06):32;
     const set=()=>h.style.setProperty('font-size',s+'px','important');
     h.style.overflowWrap='normal';set();
     while(s>24&&(h.scrollWidth>h.clientWidth||h.offsetHeight>s*(s>56?2.2:3.2))){s-=3;set()}
@@ -51,7 +52,7 @@ const LOOK=(()=>{
   function read(on){
     reading=on;document.body.classList.toggle('reading',on);
     const parts=[...document.querySelectorAll('#parts h2')].map(h=>h.textContent.toLowerCase());
-    more.textContent=on?'Show less':'Scroll for more'+(parts.length&&el('years').hidden/* a life has too many parts to list */?': '+new Intl.ListFormat('en-AU').format(parts.length>6?[...parts.slice(0,3),`${parts.length-3} more`]:parts):'');more.setAttribute('aria-expanded',on);
+    more.textContent=on?'Show less':'Scroll for more'+(wide()&&parts.length&&el('years').hidden/* a life has too many parts to list */?': '+new Intl.ListFormat('en-AU').format(parts.length>6?[...parts.slice(0,3),`${parts.length-3} more`]:parts):'');more.setAttribute('aria-expanded',on);
     if(!on){panel.scrollTop=0;el('cred').open=false;panel.dispatchEvent(new Event('scroll'))/* so an open section closes */}own.refit();
   }
   /* the same, with the name carried from its old place to its new one and the view moving over to make room */
@@ -86,7 +87,7 @@ const LOOK=(()=>{
     if(!reading&&up>14){touch=null;slide(true)}
     else if(reading&&up<-40){const top=touch.top&&panel.scrollTop<1;touch=null;if(top)slide(false)}
   },{passive:true});
-  el('cred').addEventListener('toggle',()=>{if(el('cred').open&&!reading)read(true)});
+  el('cred').addEventListener('toggle',()=>{if(el('cred').open&&!reading){read(true);el('cred').scrollIntoView()}});
 
   /* ---------- the layers menu: switches for the buttons app.js puts in #layers ---------- */
   const GROUPS=[['Sky',['clouds','night','aurora']],['Sea and ice',['ice','sst','sea','ocean']],['Wind',['jet','trade','jul','jan']],['Moving ground',['plates','drift','quakes','volc']],['Land',['photo','coast']]];
@@ -100,7 +101,7 @@ const LOOK=(()=>{
     menu.innerHTML=parts.map(([t,h])=>`<section>${t?`<h3>${t}</h3>`:''}${h}</section>`).join('')+(earth?`<button id="clear"${n?'':' disabled'}>Turn all off</button><p></p>`:'');
     if(earth)menu.lastElementChild.textContent=el('hn').textContent;
     el('hn').classList.toggle('moved',earth);
-    opener.hidden=!all.length;opener.innerHTML=`${earth?'Map layers':'Show'}<span>${n} on</span>`;
+    opener.hidden=!all.length;const word=earth?'Map layers':'Show';opener.innerHTML=`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 4.8-9 4.8-9-4.8zM3.5 13.2L12 17.7l8.5-4.5"/></svg><b>${word}</b><span>${n}<i> on</i></span>`;opener.setAttribute('aria-label',`${word}, ${n} on`);
     if(!all.length)menu.hidden=true;
     menu.scrollTop=at;if(focus)menu.querySelector(`[data-sw="${focus}"]`)?.focus();
   }
@@ -116,6 +117,14 @@ const LOOK=(()=>{
   el('q').addEventListener('focus',()=>open(false));
   new MutationObserver(fill).observe(el('layers'),{childList:true,subtree:true,attributes:true,attributeFilter:['aria-pressed']});
   new MutationObserver(fill).observe(el('hn'),{childList:true});
+
+  /* ---------- search on a phone: an icon until it is wanted, then the whole top row ---------- */
+  const find=el('find'),seek=on=>{if(document.body.classList.contains('seeking')===on)return;document.body.classList.toggle('seeking',on);find.setAttribute('aria-label',on?'Close search':'Search')};
+  const leave=()=>{seek(false);el('q').blur();el('list').hidden=true;el('q').setAttribute('aria-expanded','false')};
+  find.onclick=()=>document.body.classList.contains('seeking')?leave():el('q').focus();
+  el('q').addEventListener('focus',()=>seek(true));
+  el('c').addEventListener('pointerdown',()=>{if(!wide())leave()});
+  new MutationObserver(()=>{if(el('list').hidden)seek(false)}).observe(el('list'),{attributes:true,attributeFilter:['hidden']});
 
   /* a new page starts short, at its top */
   let last='';new MutationObserver(()=>{const n=el('name').textContent;if(n===last)return;last=n;if(!wide())open(false);ease=null;panel.getAnimations().forEach(a=>a.cancel());read(false)}).observe(el('name'),{childList:true});
