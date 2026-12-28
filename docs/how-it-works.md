@@ -88,6 +88,20 @@ Every page's model is kept in ordinary memory once it is made. `put` in `engine.
 
 If the browser takes the graphics card away, the page says so after four seconds and offers to reload. If the card comes back first, the view is simply drawn again. `tests/memory.mjs` checks both.
 
+## Addresses, search engines and shared links
+
+Every written page has an address of its own, such as `/mars`. `tools/html.mjs`, which the build runs, makes `site/mars.html` from a copy of `site/index.html` with that page's title, description, preview picture and whole article written in. GitHub Pages shows it at `/mars`, and so does `tools/serve.mjs`. These files aren't stored in the repository.
+
+- **One place for the site's address.** It is in the `canonical` line at the top of `site/index.html`, and the build takes it from there. If the site moves, change it there and in the `og:` lines below it.
+- **Things that aren't written pages**, such as towns, most countries and exoplanets, are `#name` on the front page. They have no preview of their own. Old links to written pages, such as `/#mars`, still open them, and the address bar then shows the new address.
+- **In the browser**, `PAGE` in `app.js` keeps the address bar, the tab's name and the address that phones share in step with the open page. Use `PAGE.of(e)` for a link to an entry.
+- **The article comes before the 3D view.** It can be read while the rest loads, and `app.js` then draws the same article again with its buttons. If the browser has no 3D graphics, the article stays, opened in full, and its links lead to other articles. Search engines may see the site that way.
+- **Changing `index.html`:** the build looks for certain parts of it to fill in, and stops with a message if one is gone.
+- **For search engines**, the build lists all pages in `sitemap.xml`. Pages with `noindex` are left out. `404.html` is what a wrong address shows, and it sends an address with capitals or a stroke at the end to the right page.
+- **Preview pictures** are in `site/img/preview/`, 1200 by 630. `node tools/previews.mjs` takes the missing ones with the site itself, and `node tools/previews.mjs mars` takes one again after its 3D view has changed. A page without one shows the picture of the front page, so nothing breaks if you leave it out.
+
+`tests/addresses.mjs` checks all of this.
+
 ## Scene settings
 
 These go under `scene:` in a page file. Required: `size` (metres) and `model`. Optional: `view` (frame width as a multiple of size). In the code, a page is called an entry.

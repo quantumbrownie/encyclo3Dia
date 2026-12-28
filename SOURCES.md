@@ -150,6 +150,7 @@ If you reuse something from this list, follow its licence and credit its makers.
 
 ## Software
 
+- **Preview pictures for shared links.** Taken from this site’s own 3D views by tools/previews.mjs. Licence: The licences of the data, pictures and models that each one shows, as listed here. Files: `img/preview/*`.
 - **Logo and icon.** Drawn for this project, with letters from the Archivo typeface. Licence: Made for this project. Files: `img/logo.svg`, `img/icon.svg`, `img/icon-180.png`.
 - **[GLTFLoader from three.js r188, which reads ready-made 3D models](https://github.com/mrdoob/three.js/blob/r188/examples/jsm/loaders/GLTFLoader.js).** three.js authors. Licence: MIT. Changed here: packed into one plain script. Files: `vendor/gltf-loader.js`.
 - **[meshopt decoder, which unpacks 3D models](https://github.com/zeux/meshoptimizer).** Arseny Kapoulkine. Licence: MIT. Files: `vendor/meshopt-decoder.js`.

@@ -6,3 +6,6 @@ __pycache__/
 site/data/entries.json
 site/data/credits.json
 site/config.js
+site/*.html
+!site/index.html
+site/sitemap.xml
