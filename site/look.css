@@ -24,9 +24,11 @@ html,body,#panel{overscroll-behavior:none}/* pulling down closes the article, no
 body:not(.reading) :is(#art,#photo,#years,#hn:not(:has(.key)),#parts,#more,#wp,#src,#refs,#edit,#kh,#kids,#hh,#here){display:none}
 #layers,#hn.moved{display:none}
 #cred{margin-top:4px}
-:is(#kids,#here,#alive,#views,#trip,#fronts,#orb){gap:4px 20px}
-:is(#kids,#here,#alive,#views,#trip,#fronts,#orb) button{background:none!important;color:var(--ink);border-radius:0;padding:0;border-bottom:1px solid var(--line)}
-:is(#kids,#here,#alive,#views,#trip,#fronts,#orb) button:is(:hover,[aria-current],[aria-pressed=true]){color:var(--hot);border-color:var(--hot)}
+:is(#kids,#here,#alive,#views,#trip,#fronts,#orb,.plays){gap:4px 20px}
+:is(#kids,#here,#alive,#views,#trip,#fronts,#orb,.plays) button{background:none!important;color:var(--ink);border-radius:0;padding:0;border-bottom:1px solid var(--line)}
+:is(#kids,#here,#alive,#views,#trip,#fronts,#orb,.plays) button:is(:hover,[aria-current],[aria-pressed=true]){color:var(--hot);border-color:var(--hot)}
+/* buttons that play a sound: a triangle that becomes a square while it plays */
+.plays{display:flex;flex-wrap:wrap;margin-top:6px}.plays button{border:solid var(--line);border-width:0 0 1px;min-height:44px;font-size:15px;display:flex;align-items:center;gap:9px}.plays button::before{content:"";width:10px;height:12px;background:var(--hot);clip-path:polygon(0 0,100% 50%,0 100%)}.plays button[aria-pressed=true]::before{height:10px;clip-path:none}
 
 /* controls on the view */
 #tools,#nav{background:#071022b8}
