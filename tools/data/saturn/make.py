@@ -158,7 +158,7 @@ def titan():
 
 def moons():
     # name, picture, width, how much of the boosted colour to keep, brightness
-    for name, pia, w, keep, bright in (('dione', 'PIA18434', 2048, .3, 1.15), ('enceladus', 'PIA18435', 2816, .2, 1.45), ('iapetus', 'PIA18436', 2048, .55, 1.05),
+    for name, pia, w, keep, bright in (('dione', 'PIA18434', 2048, .08, 1.15), ('enceladus', 'PIA18435', 2816, .2, 1.45), ('iapetus', 'PIA18436', 2048, .55, 1.05),
                                        ('mimas', 'PIA18437', 2048, .25, 1.15), ('rhea', 'PIA18438', 2048, .3, 1.15), ('tethys', 'PIA18439', 2048, .3, 1.25)):
         big = load(pia + '.jpg')
         a = np.roll(np.asarray(big.resize((w, w // 2), Image.BOX)).astype(np.float32), w // 2, 1)
