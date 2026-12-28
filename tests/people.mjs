@@ -15,7 +15,7 @@ const read = async ([width, height, reducedMotion]) => {
   page.on('console', m => /THREE.*(error|warn)/i.test(m.text()) && say(m.text()));
   await page.goto(`http://localhost:${PORT}${BASE}`);
   await page.waitForFunction(() => ELS.length && cur && PLACES, null, { timeout: 60000 });
-  const settled = (what, name) => until(what, name => LIVES.now === name && LIVES.k === name && !(LIVES.due > 0) && !fl && Math.abs(L - Math.log10(name ? LIVES.stop(cur, name).wide : cur.first.size)) < .01, name);
+  const settled = (what, name) => until(what, name => LIVES.now === name && LIVES.k === name && !(LIVES.due > 0) && !fl && Math.abs(L - Math.log10(name ? LIVES.stop(cur, name).wide : cur.first.size * (cur.first.view || 1))) < .01, name);
   const people = await page.evaluate(() => ENT.filter(e => e.stops).map(e => e.id));
   for (const id of people) {
     await page.evaluate(id => visit(BY[id], true), id);
@@ -29,7 +29,7 @@ const read = async ([width, height, reducedMotion]) => {
       for (const [i, n] of names.entries()) {
         await page.evaluate(n => LIVES.show(n), n);
         await settled(`${id}: the view did not go to "${n}"`, n);
-        const at = await page.evaluate(n => { const S = LIVES.stop(cur, n), s = S.at, b = s === 'night' ? cur.b : Array.isArray(s) ? surface(BY.earth, ...s).b : s === 'sun' ? SUN : sky(...s.sky).multiplyScalar(s.sky[2] * LY); return { off: cur.b.distanceTo(b) / 10 ** L, spin: S.spin, year: cur.born === undefined || $('years').textContent, solo: cur.solo }; }, n);
+        const at = await page.evaluate(n => { const S = LIVES.stop(cur, n), s = S.at, b = !s || cur.model !== 'none' ? cur.b : s === 'night' ? cur.b : Array.isArray(s) ? surface(BY.earth, ...s).b : s === 'sun' ? SUN : sky(...s.sky).multiplyScalar(s.sky[2] * LY); return { off: cur.b.distanceTo(b) / 10 ** L, spin: S.spin, year: cur.born === undefined || $('years').textContent, solo: cur.solo }; }, n);
         if (at.off > .01 && !at.spin && !at.solo) say(`${id}: "${n}" is shown in the wrong place`);
         if (!at.year) say(`${id}: "${n}" has no year`);
         if (i % 5 === 4) { // another page and back again starts from the beginning
@@ -40,6 +40,9 @@ const read = async ([width, height, reducedMotion]) => {
           await page.click('#read');
         }
       }
+      // small things are set down where the reader is, and the page's own model is back in its place
+      await page.evaluate(() => { self.left = cur; visit(BY.cell, true); draw(); });
+      await until(`${id}: its own model did not come back after the page was left`, () => !left.first.model || left.model === left.first.model && !left.idea);
     } else {
       // changing course on the way never makes the picture jump
       const jumps = await page.evaluate(async names => {

@@ -29,5 +29,6 @@ They are working notes, not a finished tool. They were written one at a time, ex
 | `satellite` | Sentinel-2 photos of the mapped cities |
 | `rome`, `silk-road`, `world-wars` | History maps |
 | `tree-of-life`, `body`, `cell` | Life |
+| `dna` | Molecules, chromosome bands and one protein in ten living things, for the DNA and Evolution pages |
 
 The satellite scripts also need mgrs and requests. Most need Python 3 with numpy, scipy, Pillow, OpenCV and shapely. A few also use rasterio, netCDF4, scikit-image, h5py or pyarrow. `water` uses OpenMM and GenIce.
