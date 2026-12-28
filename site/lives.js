@@ -12,6 +12,7 @@
                place   shown with the years. If it is one of the places in life, that one is picked out
                aged    their age, in words
                layers  ["night", "clouds", "aurora"], any of these to show on the globe. "night" has the first two without asking
+               elev, lift  how high to look from, in radians above the horizon, and how far above the ground to look, as a share of wide
                spin    1 turns the globe slowly, so that places on every side come past
      pins    {section title: [[name, latitude, longitude, page], ...], ...} other places in a section. With a page's file name at the end, pressing it opens that page
      photo   [file in img/people, what it shows, who by, licence, address], and photos {section title: the same}
@@ -21,9 +22,9 @@ const LIVES={e:null,k:'',now:'',due:0,t:0,dt:0,
   /* a page is about to open: start from its first view, wherever it was left */
   home(e){if(cur===e)cur={...e};if(fl){if(fl.to===e)fl.to=cur;if(fl.from===e)fl.from=cur}this.e=e;this.k=this.now='';this.due=0;this.put(e,null);this.years()},
   /* move the page itself to one of its places */
-  put(e,S,idea=S?null:e.open){const F=e.first||(e.first={on:e.on,size:e.size,parent:e.parent});for(const k of['on','sunpos','sky','body','n','elev','solo','idea'])delete e[k];e.parent=F.parent;e.view=1;e.size=S?S.wide:F.size;const I=idea&&IDEAS[idea];if(I)e.idea=idea;
+  put(e,S,idea=S?null:e.open){const F=e.first||(e.first={on:e.on,size:e.size,parent:e.parent});for(const k of['on','sunpos','sky','body','n','elev','lift','solo','idea'])delete e[k];e.parent=F.parent;e.view=1;e.size=S?S.wide:F.size;const I=idea&&IDEAS[idea];if(I)e.idea=idea;
     if(!S)e.on=F.on;else if(S.at==='night'){const[lo,la]=HOME.subsolar(Date.now());e.on=['earth',-la,((lo%360+720)%360)-180]}else if(S.at==='sun'){e.sunpos=1;e.parent='sun'}else if(S.at.sky){e.sky=S.at.sky;e.parent='universe'}else e.on=['earth',...S.at];
-    if(I&&I.solo){e.solo=1;e.elev=.2}else if(S&&e.on)e.elev=S.wide>4e6?1.45:1.2;
+    if(I&&I.solo){e.solo=1;e.elev=I.elev||.2}else if(S&&e.on)e.elev=S.elev||(S.wide>4e6?1.45:1.2);if(S&&S.lift)e.lift=S.lift;
     locate(e);if(e.solo)e.b.addScaledVector(e.n,.85);if(e.solo||!e.on)e.min=e.L-.6},
   /* the reader has reached another section (s), or gone back above the first */
   go(s){if(cur!==this.e||!cur)return;const k=s?s.name:'';if(this.k===k)return;this.k=k;this.years();/* wait a moment, so that scrolling past several sections makes one flight */this.due=calm?1:240},
@@ -40,7 +41,7 @@ const LIVES={e:null,k:'',now:'',due:0,t:0,dt:0,
     dirty=true},
 
   /* stopped by hand on the way, nearer to where it set off (was): the page goes back there */
-  back(was){const e=this.e;for(const k of['on','sunpos','sky','body','n','elev','solo','idea'])delete e[k];const{key,ran,...at}=was;Object.assign(e,at);this.k=this.now=key;this.t=ran;this.years()},
+  back(was){const e=this.e;for(const k of['on','sunpos','sky','body','n','elev','lift','solo','idea'])delete e[k];const{key,ran,...at}=was;Object.assign(e,at);this.k=this.now=key;this.t=ran;this.years()},
 
   /* ---------- drawing ---------- */
   draw(rel,relB,s,scr,pin,lab,faces){const P=cur.stops?cur:fl&&fl.from.stops?fl.from:null;if(!P)return;const dt=this.dt;this.dt=0;

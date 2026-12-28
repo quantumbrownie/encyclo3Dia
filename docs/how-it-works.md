@@ -8,6 +8,7 @@ The site is plain JavaScript with no framework. `index.html` loads the scripts i
 - `giant.js`: what sections can show on a giant planet.
 - `sections.js`: the parts of a page that change the view as you read.
 - `ideas.js` and `lives.js`: pages about people, and the 3D scenes for their ideas.
+- `electricity.js` and `computer.js`: the 3D scenes for those two subjects.
 - `engine.js`: positions, camera flights and drawing. Knows nothing about particular subjects.
 - `streets.js`: city maps.
 - `app.js`: search, the article panel and buttons.
@@ -161,6 +162,9 @@ A page about something like electricity works the same way, with a scene for eac
 - `## Title | scene` shows a scene. It appears where the page is, unless `stops` gives that section its own `at` and `wide`. `when` and `place` there are shown above the heading.
 - Each subject keeps its scenes in its own file, loaded after `ideas.js`, which says what a scene needs. `IDEA` has the helpers they share.
 - A section without a scene can still go to a place, with `pins` to mark others. `at: "night"` goes to wherever on Earth it is about midnight.
+- `elev` in a scene, or in `stops`, says how high to look from. `lift` in `stops` looks at a point above the ground, for something tall such as a storm cloud.
+- On a phone the drawing area is wide and low. `fit` in `computer.js` draws a flat scene bigger there.
+- “Learning from examples” on the computer page is a real network. `tools/data/digits/make.py` trains it, and `data/digits.json` holds its links and 16-shade digits to read.
 
 ## Small moons
 

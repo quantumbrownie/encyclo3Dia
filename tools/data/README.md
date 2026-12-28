@@ -21,6 +21,7 @@ They are working notes, not a finished tool. They were written one at a time, ex
 | `skyline` | Plain buildings around them and in city middles, with their heights |
 | `constellations` | `constellations.json` |
 | `s-stars` | Stars around Sagittarius A* |
+| `digits` | `digits.json`, a small network trained to read handwritten digits |
 | `trips` | Spacecraft and comet paths |
 | `satellite` | Sentinel-2 photos of the mapped cities |
 | `rome`, `silk-road`, `world-wars` | History maps |

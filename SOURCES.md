@@ -94,6 +94,7 @@ If you reuse something from this list, follow its licence and credit its makers.
 
 ## History
 
+- **[Handwritten digits, and a small network trained to read them](https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits).** Digits by E. Alpaydin and C. Kaynak, UC Irvine Machine Learning Repository. Changed: a small network was trained on them for this site. Licence: CC BY 4.0. Files: `data/digits.json`.
 - **[Roman Empire to AD 200](https://github.com/AWMC/geodata).** Ancient World Mapping Center, by way of siriusbontea/roman-empire. Later borders were drawn for this project. Licence: ODbL 1.0. Changed here: packed into a picture, dates added. Files: `img/earth/rome.png`.
 - **[Roman roads](https://itiner-e.org/).** Itiner-e, de Soto, Pažout, Brughmans, Vahlstrup and others 2025. Licence: CC BY 4.0. Changed here: simplified. Files: `data/rome-roads.json`.
 - **[Borders on the Silk Road page](https://doi.org/10.1038/s41597-025-04516-9).** Cliopatria, Bennett and others 2025, Scientific Data 12, 247. Licence: CC BY 4.0. Changed here: chosen dates, packed into a picture. Files: `img/earth/silk.png`.
