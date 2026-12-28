@@ -32,7 +32,7 @@
       await caught();
       const t = performance.now();
       /* catching up after every frame would time the wait as well, and never doing so would pile up frames */
-      for (let i = 0; i < n; i++) { if (from && fl) fl.ms = n * 1000 / 60; frame(!from); if (i % 10 === 9 || i === n - 1) await caught(); }
+      for (let i = 0; i < n; i++) { if (from && fl) fl.ms = n * 1000 / 60; frame(!from); await null; /* a frame ends where the code does */ if (i % 10 === 9 || i === n - 1) await caught(); }
       return performance.now() - t;
     },
     info: () => { if (!gl) return { chip: 'WebGPU', size: [R.domElement.width, R.domElement.height] }; const x = gl.getExtension('WEBGL_debug_renderer_info'); return { chip: gl.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : gl.RENDERER), size: [gl.drawingBufferWidth, gl.drawingBufferHeight], memory: { ...R.info.memory } }; },

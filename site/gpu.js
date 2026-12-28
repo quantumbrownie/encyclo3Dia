@@ -97,8 +97,12 @@ const GPU=(()=>{
      Values are sent straight away but a job is drawn later, so when something a waiting job uses is about to change, that job goes first */
   const join=dev=>{const Q=dev.queue,make=dev.createCommandEncoder.bind(dev),send=Q.submit.bind(Q),parts=new WeakMap(),fmt=new WeakMap(),wipes=new Map();let job=null;
     const state=()=>({pipe:null,groups:[],vb:[],ib:null,view:null,cut:null,ref:null,mix:null});
-    const start=d=>{job.enc=make();job.pass=job.enc.beginRenderPass(d);job.used=new Set();join.jobs++};
-    const flush=()=>{if(!job)return;const j=job;job=null;j.pass.end();send([j.enc.finish()])};
+    /* A job is noted down first and written when it's sent, because only then is it known whether the frame goes on in another one.
+       If it doesn't, the four dots behind each pixel and their depth aren't kept: saving them took longer than drawing most pages */
+    const note={};for(const k of['setPipeline','setBindGroup','setVertexBuffer','setIndexBuffer','setViewport','setScissorRect','setStencilReference','setBlendConstant','draw','drawIndexed','drawIndirect','drawIndexedIndirect','executeBundles'])note[k]=(...a)=>{job.list.push(k,a)};
+    const start=d=>{job.d=d;job.list=[];job.used=new Set();job.pass=note;join.jobs++;queueMicrotask(last)};
+    const flush=end=>{if(!job)return;const j=job,c=j.d.colorAttachments[0],z=j.d.depthStencilAttachment;job=null;if(c.resolveTarget)c.storeOp=z.depthStoreOp=end===true?'discard':'store';
+      const enc=make(),p=enc.beginRenderPass(j.d),l=j.list;for(let i=0;i<l.length;i+=2)p[l[i]](...l[i+1]);p.end();send([enc.finish()])},last=()=>flush(true);
     /* there's no way to clear the depth in the middle of a job, so a triangle over the whole picture sets it to "far away" */
     const wipe=()=>{const c=job.d.colorAttachments[0].view,z=job.d.depthStencilAttachment.view,[f,n]=fmt.get(c),[df]=fmt.get(z),k=f+n+df;let w=wipes.get(k);
       if(!w){const module=dev.createShaderModule({code:'@vertex fn v(@builtin(vertex_index) i:u32)->@builtin(position) vec4f{return vec4f(f32(i&1u)*4.-1.,f32(i>>1u)*4.-1.,1.,1.);}@fragment fn f()->@location(0) vec4f{return vec4f(0.);}'});
@@ -106,7 +110,7 @@ const GPU=(()=>{
       job.pass.setPipeline(w);job.pass.draw(3)};
     /* what three.js draws into. If its job has gone already, it goes on in a new one that starts from the same picture */
     const pass=()=>{const s=state(),mine=job,use=b=>job.used.add(b),load=o=>{for(const k in o)if(/oadOp$/.test(k)&&o[k])o[k]='load'};
-      const P=()=>{if(job===mine)return job.pass;flush();job=mine;load(job.d.colorAttachments[0]);load(job.d.depthStencilAttachment);start(job.d);queueMicrotask(flush);const p=job.pass;
+      const P=()=>{if(job===mine)return job.pass;flush();job=mine;load(job.d.colorAttachments[0]);load(job.d.depthStencilAttachment);start(job.d);const p=job.pass;
         if(s.view)p.setViewport(...s.view);if(s.cut)p.setScissorRect(...s.cut);if(s.ref!=null)p.setStencilReference(s.ref);if(s.mix)p.setBlendConstant(s.mix);if(s.pipe)p.setPipeline(s.pipe);s.groups.forEach((g,i)=>{if(g){p.setBindGroup(i,...g);(parts.get(g[0])||[]).forEach(use)}});s.vb.forEach((v,i)=>{if(v){p.setVertexBuffer(i,...v);use(v[0])}});if(s.ib){p.setIndexBuffer(...s.ib);use(s.ib[0])}return p};
       return{
       setPipeline(x){s.pipe=x;P().setPipeline(x)},setBindGroup(i,...g){s.groups[i]=g;P().setBindGroup(i,...g);(parts.get(g[0])||[]).forEach(use)},setVertexBuffer(i,...v){s.vb[i]=v;P().setVertexBuffer(i,...v);use(v[0])},setIndexBuffer(...v){s.ib=v;P().setIndexBuffer(...v);use(v[0])},
@@ -117,14 +121,14 @@ const GPU=(()=>{
           /* only parts of the main picture are joined. Everything else is a job of its own, in its place in the order */
           if(!c||!z||d.colorAttachments.length>1||d.timestampWrites||d.occlusionQuerySet||!fmt.has(c.view)||!fmt.has(z.view)||z.stencilLoadOp)return (join.jobs++,R().beginRenderPass(d));
           if(job&&job.c===c.view&&job.z===z.view&&c.loadOp==='load'){const[,,w,h]=fmt.get(c.view);job.pass.setViewport(0,0,w,h,0,1);job.pass.setScissorRect(0,0,w,h);if(z.depthLoadOp==='clear')wipe();return pass()}
-          flush();job={d:{...d,colorAttachments:[{...c}],depthStencilAttachment:{...z}},c:c.view,z:z.view};start(job.d);queueMicrotask(flush);return pass()}
+          flush(c.loadOp==='clear'&&job&&job.c===c.view);job={d:{...d,colorAttachments:[{...c}],depthStencilAttachment:{...z}},c:c.view,z:z.view};start(job.d);return pass()}
         :k==='finish'?()=>own?real.finish():null:(...a)=>R()[k](...a)})};
     Q.submit=l=>{const real=l.filter(Boolean);if(real.length){flush();send(real)}};
     const before=(o,k,f)=>{const g=o[k].bind(o);o[k]=(...a)=>{f(...a);return g(...a)}};
-    before(Q,'writeBuffer',b=>{if(job&&job.used.has(b))flush()});before(Q,'writeTexture',flush);before(Q,'copyExternalImageToTexture',flush);before(Q,'onSubmittedWorkDone',flush);
+    before(Q,'writeBuffer',b=>{if(job&&job.used.has(b))flush()});before(Q,'writeTexture',()=>flush());before(Q,'copyExternalImageToTexture',()=>flush());before(Q,'onSubmittedWorkDone',last);
     const group=dev.createBindGroup.bind(dev);dev.createBindGroup=d=>{const g=group(d);parts.set(g,d.entries.map(e=>e.resource&&e.resource.buffer).filter(Boolean));return g};
-    const tex=dev.createTexture.bind(dev);dev.createTexture=d=>{const t=tex(d),view=t.createView.bind(t);if(d.usage&GPUTextureUsage.RENDER_ATTACHMENT)t.createView=v=>{const x=view(v);fmt.set(x,[t.format,t.sampleCount,t.width,t.height]);return x};before(t,'destroy',flush);return t};
-    const buf=dev.createBuffer.bind(dev);dev.createBuffer=d=>{const b=buf(d);before(b,'destroy',flush);return b}};
+    const tex=dev.createTexture.bind(dev);dev.createTexture=d=>{const t=tex(d),view=t.createView.bind(t);if(d.usage&GPUTextureUsage.RENDER_ATTACHMENT)t.createView=v=>{const x=view(v);fmt.set(x,[t.format,t.sampleCount,t.width,t.height]);return x};before(t,'destroy',()=>flush());return t};
+    const buf=dev.createBuffer.bind(dev);dev.createBuffer=d=>{const b=buf(d);before(b,'destroy',()=>flush());return b}};
   join.jobs=0;
   /* the renderer needs a moment to get hold of the graphics chip. Until then nothing is drawn */
   const renderer=canvas=>{const R=new THREE.WebGPURenderer({canvas,antialias:true,alpha:false,forceWebGL:/gpu=webgl/.test(location.search)});R.extensions={has:()=>false};R.on=false;R.init().then(()=>{if(R.backend.isWebGPUBackend){const dev=R.backend.device;/* WebGPU doesn't give the graphics chip back by itself, so engine.js offers to reload the page */dev.lost.then(()=>{R.on=false;canvas.dispatchEvent(new Event('webglcontextlost',{cancelable:true}))});if(!/gpu=parts/.test(location.search))join(dev)}R.on=true;self.dispatchEvent(new Event('redraw'))},e=>{console.error(e)});
