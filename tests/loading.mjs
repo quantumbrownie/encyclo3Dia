@@ -44,17 +44,19 @@ const list = 'data/places.json';
   // a lost 3D view gets its pictures back
   await page.evaluate(() => visit(BY.mars, true));
   await page.waitForFunction(() => !PIC.busy && !PIC.done.length, null, { timeout: 60000 });
-  await page.waitForTimeout(500);
   const light = () => page.evaluate(() => { dirty = true; draw(); const c = document.createElement('canvas'); c.width = c.height = 40; const x = c.getContext('2d'); x.drawImage(document.getElementById('gl'), 0, 0, 40, 40); const p = x.getImageData(0, 0, 40, 40).data; let s = 0; for (let i = 0; i < p.length; i += 4) s += p[i]; return s / 1600; });
-  const before = await light();
+  // slow computers take a while to draw everything, so look until two looks in a row agree
+  const steady = async () => { for (let was = -1, same = 0, i = 0; ; i++) { await page.waitForTimeout(700); const is = await light(); same = Math.abs(is - was) < .3 ? same + 1 : 0; was = is; if (same > 1 || i > 20) return is; } };
+  const before = await steady();
   for (const [what, act] of [
     ['its pictures were taken off the graphics chip', () => { for (const t of [...PIC.have]) t.dispose(); }],
     ['a lost 3D view', () => { const x = R.getContext().getExtension('WEBGL_lose_context'); x.loseContext(); return new Promise(ok => setTimeout(() => { x.restoreContext(); ok(); }, 300)); }],
   ]) {
     await page.evaluate(act);
     await page.evaluate(() => { dirty = true; });
-    await page.waitForTimeout(2500);
-    const after = await light();
+    await page.waitForTimeout(1000);
+    await page.waitForFunction(() => { dirty = true; return cur.G.userData.m.every(([m]) => !m.map || m.map.image); }, null, { timeout: 30000 }).catch(() => errors.push(`Mars's picture didn't come back after ${what}`));
+    const after = await steady();
     if (!(before > 5 && Math.abs(after - before) < before * .25)) errors.push(`Mars after ${what}: ${after.toFixed(1)} instead of ${before.toFixed(1)}`);
   }
   await page.close(); }
