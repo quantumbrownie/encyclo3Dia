@@ -10,6 +10,7 @@ They are working notes, not a finished tool. They were written one at a time, ex
 | `galaxies` | Pictures of Andromeda, Triangulum and the Magellanic Clouds |
 | `planets` | Planet and moon maps, shading maps and Saturn's rings |
 | `mars` | Ground of Olympus Mons, Valles Marineris and the Face of Mars |
+| `earth-ground` | 3D ground of the Grand Canyon |
 | `atoms` | `elements.json`, from a density calculation for each element |
 | `earth` | Jet streams, winds, plates, earthquakes, volcanoes, ice age |
 | `ancient-earth` | `past.json` and `past/` |
@@ -24,4 +25,4 @@ They are working notes, not a finished tool. They were written one at a time, ex
 | `rome`, `silk-road`, `world-wars` | History maps |
 | `tree-of-life`, `body`, `cell` | Life |
 
-Most need Python 3 with numpy, scipy, Pillow, OpenCV and shapely. A few also use netCDF4, scikit-image, h5py or pyarrow.
+Most need Python 3 with numpy, scipy, Pillow, OpenCV and shapely. A few also use rasterio, netCDF4, scikit-image, h5py or pyarrow.
