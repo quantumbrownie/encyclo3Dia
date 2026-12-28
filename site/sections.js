@@ -85,6 +85,8 @@ const SECTION={e:null,at:-1,layer:null,show:null,t:0,open:0,air:0,C:null,K:null,
   scenes(what,e,p,d,a,scr,lab,pin){if(e!==this.e)return;for(const k in VIEWS){const m=this.mix[k],v=VIEWS[k];if(m&&v[what])v[what]({e,p,d,q:e.q,a:a*ss(m,0,1),k:m,t:v.t,on:this.show===k,scr,lab,pin,at:(x,y,z)=>v3(x,y,z).multiplyScalar(d).applyQuaternion(e.q).add(p)})}},
   /* how much of something on or near this world to draw: patches of real ground would cover the colours, the sea and the cut */
   shows(e){if(e.on)return this.e&&e.body===this.e?1-ss(Math.max(this.open,...Object.values(this.mix)),0,.6):1;if(!e.equator)return 1;const P=BY[e.parent];return e===cur||fl&&fl.from===e?1:ss(L,P.L+.12,P.L+.35)*(P===this.e?1-this.mix.seasons:1)},
+  /* a world that lies on its side is shown upright while it is cut open, so that the names fit beside it */
+  upright(e){return e===this.e?this.open:0},
   /* moons on their way round. The nearer, the faster, as in life: the innermost takes 9 seconds */
   orbits(dt,P=cur){const M=ENT.filter(m=>m.orbit&&m.parent===P.id),r=Math.min(...M.map(m=>m.orbit[0]));for(const m of M){m.orbit[1]+=dt/9000*T*(r/m.orbit[0])**1.5;m.b=P.b.clone().add(onOrbit(m,P,m.orbit[1]).multiplyScalar(m.orbit[0]));if(m.model==='moonlet')facing(m,P)}dirty=true},
   /* heights, sea and dust are painted into the world's own surface, so its light and relief stay */
