@@ -93,6 +93,9 @@ If you reuse something from this list, follow its licence and credit its makers.
 - **[Neuron](https://neuromorpho.org/).** Tamás lab, through NeuroMorpho.Org. Licence: CC BY 4.0. Changed here: turned into a surface. Files: `data/cell/neuron.json`.
 - **[Tree of life](https://tree.opentreeoflife.org/about/licenses).** Open Tree of Life, synthesis 16.1. Dates are rounded from published estimates. Licence: CC0 1.0. Files: `data/life.json`.
 - **[Dinosaur finds](https://paleobiodb.org/).** Paleobiology Database, moved back in time with the PALEOMAP plate model. Licence: CC BY 4.0. Files: `data/dinos.json`.
+- **[DNA and the proteins that work on it](https://www.rcsb.org/).** Protein Data Bank entries 1BNA, 5F9R, 5FLM, 6TNY, 6XTX and 7AHL. Licence: CC0 1.0. Changed here: simplified and recoloured; stretches of DNA and RNA that weren't seen were drawn in. Files: `data/dna/polymerase.json`, `data/dna/scissors.json`, `data/dna/pore.json`, `data/dna/helicase.json`, `data/dna/copier.json`, `data/dna/dna.json`.
+- **[Bands on human chromosomes](https://genome.ucsc.edu/).** UCSC Genome Browser, University of California, Santa Cruz (hg38, cytoBandIdeo). Licence: Free for any use. Files: `data/dna/dna.json`.
+- **[Cytochrome c in ten living things](https://www.uniprot.org/).** UniProt Consortium. Licence: CC BY 4.0. Changed here: lined up, without the first unit. Files: `data/dna/dna.json`.
 
 ## History
 

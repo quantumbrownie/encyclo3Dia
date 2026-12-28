@@ -171,12 +171,19 @@ A page about something like electricity works the same way, with a scene for eac
 - On a phone the drawing area is wide and low. `fit` in `computer.js` draws a flat scene bigger there.
 - “Learning from examples” on the computer page is a real network. `tools/data/digits/make.py` trains it, and `data/digits.json` holds its links and 16-shade digits to read.
 - A diagram with no real size, such as a triangle, takes `bare: 1`. That leaves out the size rings and the width of the view.
+- A page that already has a model keeps it as its opening view, with no `open`. `pages/dna.md` opens at its place inside the cell, and `pages/evolution.md` with the tree of life and its slider. A scene with `model: 1` works on that model, as `dying` in `evolution.js` does.
 - `pages/geometry.md`, `pages/music.md`, `pages/water.md` and `pages/fire.md` are finished examples.
 
 Two things on the water and fire pages come from real data:
 
 - `site/data/water/ice.bin` and `liquid.bin` are simulated molecules, made by `tools/data/water/molecules.py`.
 - `site/img/earth/fires.png` holds the fires a satellite saw on the 15th of each month of 2026, made by `tools/data/fire/spots.py`. To bring it up to date, change the year there and in the `spots` scene in `fire.js`.
+
+Three things on the DNA and Evolution pages are worth knowing:
+
+- `site/data/dna/` holds measured molecules, made by `tools/data/dna/make.py`. `dna.js` says what is in each file. `DNA.strands` draws DNA from a list of points, so it can move.
+- Each letter of DNA keeps one colour everywhere: `DNA.C`.
+- The moths, the beads and the bacteria in `evolution.js` really compute. Their chances start from fixed numbers, so they play out the same way each time. The moths' chances are stronger than in life, and the page says so.
 
 ### Sounds
 

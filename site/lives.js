@@ -17,7 +17,8 @@
                spin    1 turns the globe slowly, so that places on every side come past
      pins    {section title: [[name, latitude, longitude, page], ...], ...} other places in a section. With a page's file name at the end, pressing it opens that page
      photo   [file in img/people, what it shows, who by, licence, address], and photos {section title: the same}
-     see     [page, ...] other pages worth reading */
+     see     [page, ...] other pages worth reading
+   A page with a model of its own, such as DNA or the tree of life, opens with that model instead of an idea. It makes way for the scenes, and comes back at the top. */
 const LIVES={e:null,k:'',now:'',due:0,t:0,dt:0,
   stop(e,k=this.k){const s=k&&e.sections.find(q=>q.name===k);if(!s)return null;const F=e.first||e,I=IDEAS[s.show];return{at:F.on&&F.on.slice(1),wide:I&&I.wide||F.size*(F.view||1),...e.stops[k]}},
   /* a page is about to open: start from its first view, wherever it was left */
@@ -28,7 +29,7 @@ const LIVES={e:null,k:'',now:'',due:0,t:0,dt:0,
   /* the page has been left: its own model goes back where it was, for the pages around it */
   tidy(){const e=this.e;if(e&&e.first&&e.first.model&&cur&&cur.id!==e.id&&!fl&&this.now){this.k=this.now='';this.put(e,null)}},
   /* move the page itself to one of its places */
-  put(e,S,idea=S?null:e.open){const F=this.first(e);for(const k of['on','sunpos','sky','body','n','elev','solo','idea'])delete e[k];e.parent=F.parent;e.size=S?S.wide:F.size;const I=idea&&IDEAS[idea];if(I)e.idea=idea;
+  put(e,S,idea=S?null:e.open){const F=this.first(e),old=e.idea&&IDEAS[e.idea];if(old&&old.end&&e.idea!==idea)old.end(e);for(const k of['on','sunpos','sky','body','n','elev','solo','idea'])delete e[k];e.parent=F.parent;e.size=S?S.wide:F.size;const I=idea&&IDEAS[idea];if(I)e.idea=idea;
     /* a page with a model of its own, such as DNA in its place inside the cell: the model makes way for the scenes, and comes back at the top or where a scene is built on it */
     const own=F.model&&(!S&&!I||I&&I.model);for(const k of this.OWN)e[k]=own?F[k]:undefined;e.model=own?F.model:'none';e.view=own?F.view:1;if(own)e.size=F.size;if(F.exhibit&&!(S&&S.at))e.exhibit=F.exhibit;
     if(!S||own)e.on=F.on;else if(!S.at)e.on=undefined;else if(S.at==='night'){const[lo,la]=HOME.subsolar(Date.now());e.on=['earth',-la,((lo%360+720)%360)-180]}else if(S.at==='sun'){e.sunpos=1;e.parent='sun'}else if(S.at.sky){e.sky=S.at.sky;e.parent='universe'}else e.on=['earth',...S.at];
