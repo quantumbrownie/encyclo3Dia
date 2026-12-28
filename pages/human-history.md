@@ -31,6 +31,7 @@ sources:
   - Estimates of the slave trade, SlaveVoyages | https://legacy.slavevoyages.org/assessment/estimates
   - The slave trade by region and century, table from SlaveVoyages | https://izajom.springeropen.com/articles/10.1186/s40176-016-0072-0/tables/1
   - Where people were taken from and to, History | https://www.history.com/articles/what-part-of-africa-did-most-slaves-come-from
+  - Atlantic slave trade, Wikipedia | https://en.wikipedia.org/wiki/Atlantic_slave_trade
   - The Newcomen engine, National Museums Scotland | https://www.nms.ac.uk/discover-catalogue/the-newcomen-engine-and-its-role-in-britains-industrial-revolution
   - Newcomen engine, Wikipedia | https://en.wikipedia.org/wiki/Newcomen_atmospheric_engine
   - Child deaths in the past, Our World in Data | https://ourworldindata.org/child-mortality-in-the-past
@@ -42,7 +43,7 @@ scene:
   model: "none"
   open: "bigcity"
   elev: 1.45
-  see: ["human-migration","evolution","roman-empire","silk-road","ocean-trade","ww1","ww2","number","human"]
+  see: ["human-migration","evolution","roman-empire","silk-road","ocean-trade","ww1","ww2","number","time","energy","human"]
   stops: {"Hands on a wall":{"at":[-5,122.6],"wide":0.4,"when":"At least 67,800 years ago","place":"Muna, Indonesia"},"Learning to farm":{"at":[16,60],"wide":12500000,"spin":1,"when":"From about 11,000 years ago"},"A town with no streets":{"at":[37.667,32.828],"wide":34,"when":"About 7100 to 5600 BC","place":"Çatalhöyük, Turkey"},"Writing it down":{"at":[31.32,45.64],"wide":0.115,"when":"About 3000 BC","place":"Southern Iraq"},"Bigger and bigger empires":{"at":[36,58],"wide":12300000,"when":"2400 BC to 1920"},"Faiths that travelled":{"at":[24,62],"wide":11300000,"when":"From about 1500 BC"},"The Black Death":{"at":[45,20],"wide":5400000,"when":"1347 to 1353"},"Books for everyone":{"at":[50,8.27],"wide":0.25,"when":"About 1450","place":"Mainz, Germany"},"Two worlds meet":{"at":[14,-46],"wide":12300000,"when":"From 1492"},"The slave trade":{"at":[5,-28],"wide":11300000,"when":"1501 to 1866"},"Power from steam":{"at":[52.51,-2.08],"wide":10,"when":"1712","place":"Dudley, England"},"Two world wars":{"at":[45,68],"wide":9800000,"when":"1914 to 1945"}}
   pins: {"Two world wars":[["Sarajevo",43.858,18.429,"assassination-in-sarajevo"],["Verdun",49.21,5.42,"battle-of-verdun"],["Stalingrad",48.71,44.51,"battle-of-stalingrad"],["Auschwitz",50.03,19.18,"auschwitz"],["Hiroshima",34.39,132.45,"atomic-bombing-of-hiroshima"]]}
 ---
@@ -58,7 +59,7 @@ About 11,000 years ago, people in the Middle East began to sow wheat and barley 
 Thousands of years before the first cities, people packed their mud-brick houses together at Çatalhöyük, in what is now Turkey. There were no streets. They walked over the roofs and climbed down ladders into their homes. They hung the heads of cattle on the walls and buried their dead under the floor. Older estimates say 5,000 people or more lived here at once. Newer ones say 600 to 800.
 
 ## Writing it down | tablet
-Writing didn’t begin with stories. The oldest we can link to a language comes from cities in southern Iraq, about 5,000 years ago, and much of it is lists: grain, animals and beer for the workers. The first signs were small pictures. Later they became groups of wedge shapes, which could also stand for sounds, and then people could write down anything they could say. History, in the strict sense, starts here.
+Writing didn’t begin with stories. The oldest writing we know of comes from cities in southern Iraq, about 5,000 years ago, and much of it is lists: grain, animals and beer for the workers. The first signs were small pictures. Later they became groups of wedge shapes, which could also stand for sounds, and then people could write down anything they could say. History, in the strict sense, starts here.
 
 ## Bigger and bigger empires | records
 Cities grew into kingdoms, and kingdoms swallowed one another. Each disc is an empire that was larger than any before it. Horses, roads and officials who could write let rulers hold more land. The Mongols ruled the largest empire in one piece, and the British the largest of all, with almost a quarter of the world’s land. None of them lasted. The page on the Roman Empire shows one rise and fall in detail.

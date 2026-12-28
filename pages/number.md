@@ -32,7 +32,7 @@ scene:
   model: "none"
   open: "coil"
   elev: 0.16
-  see: ["geometry","music","computer","universe"]
+  see: ["geometry","music","computer","time","universe","human-history"]
   stops: {"Notches on a bone":{"at":[-0.13,29.6],"wide":0.106,"when":"About 20,000 years ago","place":"Ishango, Congo"},"A sign for nothing":{"when":"AD 876","place":"Gwalior, India"},"How the digits travelled":{"at":[33,42],"wide":9400000,"when":"600s to 1200s"},"Less than nothing":{"when":"About 2,000 years ago","place":"China","at":[34.4,108.7]}}
 ---
 A number says how many there are, how much, or in what order. Three stones, three days and three songs have nothing in common except being three. Here are the numbers from 1 to 100 on a coil with ten to a turn. Pick out every second one, or every third, and patterns appear that nobody put there.

@@ -60,7 +60,7 @@ const wiki=e=>{if(e.con)return'https://en.wikipedia.org/wiki/Special:Search?go=G
 const HERE=['human','salt','cell','dna','carbon-atom','proton'];
 const TRY=['milky-way','einstein','sagittarius-a','x-trappist-1-e','gaia-bh21','mars','sydney-opera-house','carbon-atom','exoplanets'];
 function suggest(){const q=$('q').value.trim();picks=q?search(q):TRY.map(i=>BY[i]?{e:BY[i],n:BY[i].name,k:BY[i].kind}:INDEX.find(x=>x.id===i)).filter(Boolean);active=0;let h=picks.map((p,i)=>`<button role="option" id="o${i}" data-i="${i}" aria-selected="${i===0}"><b>${esc(p.n)}</b><span>${esc(p.k)}</span></button>`).join('');
-  if(q&&!(picks[0]&&picks[0].s>=100))h+=ask?`<button data-ask="1"><b>Ask Claude about “${esc(q)}”</b><span>Writes a new entry and places it. Uses your Claude usage.</span></button>`:picks.length?'':`<p>${PLACES?'Nothing called that yet.':'Still loading the list of places…'}</p>`;
+  if(q&&!(picks[0]&&picks[0].s>=100))h+=ask?`<button data-ask="1"><b>Ask Claude about “${esc(q)}”</b><span>Writes a new entry and places it. Uses your Claude usage.</span></button>`:picks.length?'':`<p>${PLACES?'Nothing called that yet.':late?'The list of places isn’t loading. Trying again…':'Still loading the list of places…'}</p>`;
   $('list').innerHTML=h;$('list').hidden=false;$('q').setAttribute('aria-expanded','true')}
 const shut=()=>{$('list').hidden=true;$('q').setAttribute('aria-expanded','false')};
 function visit(e,quick){if(!e)return;if(e.jump)return e.jump();if(e.id==='atomic-nucleus'&&ELS.length)e=BY['nuc-'+(shown||6)];const k=HOSTOF[e.id];if(k&&SYS[k])system(SYS[k]);if(e.table||e.atom){if(ELS.length)show(e.Z||shown||6)}if(e.exhibit&&cur&&(!cur.exhibit||roam)){let h=cur;if(roam){h={...roam,roam:0,id:'spot',name:pos(roam.on[1],roam.on[2]),kind:'Spot on '+roam.body.name,parent:roam.body.id,text:'A spot you moved to on '+roam.body.name+'.',facts:{},L:cl(L,3.5,9),size:1e4,temp:1}}settle(h)}shut();$('q').value='';$('q').blur();if(e.on&&e.on[0]==='earth'||e.exhibit)loadMap();if(e.stops)LIVES.home(e);article(e);fly(e,quick);size();const id=e.temp&&!e.sys&&!e.id.startsWith('n-')?'':e.id;if(id&&location.hash.slice(1)!==id)try{location.hash=id}catch{}}
@@ -178,6 +178,8 @@ async function request(q){if(!ask||!q)return;shut();$('q').blur();$('note').text
   catch(x){$('note').textContent=x&&x.code==='not_granted'?'Claude needs your permission to write new entries.':x&&x.code==='rate_limited'?'Claude is busy. Try again in a minute.':'That entry didn’t come through. Try again.';if(x&&x.code==='not_granted')ask=null}}
 
 /* ---------- start ---------- */
+/* a list the page can do without for now: keep asking for it, and leave the article alone meanwhile */
+let late=false;const list=(f,wait=2000)=>fetch(`data/${f}.json`).then(r=>r.json()).catch(()=>{late=true;if(!$('list').hidden)suggest();return new Promise(ok=>setTimeout(ok,wait)).then(()=>list(f,Math.min(wait*2,30000)))});
 (async()=>{
   if(no3D)throw Error('No WebGL');
   let want=location.hash.slice(1);
@@ -196,8 +198,8 @@ async function request(q){if(!ask||!q)return;shut();$('q').blur();$('note').text
   fetch('data/gaia.json').then(r=>r.json()).then(gaiaLayer).catch(()=>{});
   /* an address like #k-lyra or #c-fr names a page that only exists once its data is here, so open it then, if the reader hasn't moved on */
   const reh=()=>{if(want&&cur){const h=cur.id==='earth'&&!roam?find(want):cur;if(h){want='';if(h!==cur)return visit(h)}}const h=find(location.hash.slice(1));if(h&&h!==cur&&!fl)visit(h);if(!$('list').hidden)suggest()};
-  const[cs,ps]=await Promise.all(['countries','places'].map(f=>fetch(`data/${f}.json`).then(r=>r.json())));
+  const[cs,ps]=await Promise.all(['countries','places'].map(f=>list(f)));
   COUNTRIES=cs.map(c=>locate({id:'c-'+c.c.toLowerCase(),name:c.n,code:c.c,country:c.c,kind:'Country or territory'+(c.r&&c.c!=='AQ'?', '+c.r:''),alias:[c.o,...c.al],parent:'earth',on:['earth',c.lat,c.lon],model:'none',size:Math.max(c.s,2e4),view:c.s>4e6?1.25:1.5,g:c.g,text:`${c.n}${c.o&&c.o!==c.n?`, officially ${c.o},`:''} is in ${c.r||'the world'}.`,facts:{...(c.cap?{Capital:c.cap}:{}),...(c.a>0?{Area:Math.round(c.a).toLocaleString('en')+' km²'}:{}),Position:pos(c.lat,c.lon)}}));
   {const q=COUNTRIES.find(c=>c.code==='AQ');if(q)Object.assign(q,{kind:'Continent',text:'The coldest, driest and windiest continent, almost all of it under ice that averages about 2 km thick. Nobody lives here permanently, and a treaty signed in 1959 sets it aside for peace and science.',facts:{Area:'About 14 million km²','Coldest reading':'−89.2 °C, at Vostok in 1983',Position:'Around the South Pole'}})}
   COUNTRIES=COUNTRIES.map(c=>{const p=ENT.find(e=>e.nation===c.code);if(p){BY[c.id]=COUNTRY.join(c,p);const x=INDEX.find(x=>x.e===p);x.keys=[p.name,...p.alias].map(norm);x.w=Math.max(x.w,24);return p}c.L=Math.min(c.L,7.28);BY[c.id]=c;indexEntry(c,24);return c});PLACES=ps;AREA.init();WORDS=null;cityKey='';if(cur)article(cur);dirty=true;reh();
-})().catch(e=>{console.error(e);$('text').textContent=no3D?'This browser can’t show 3D graphics, which the encyclopedia needs. Turn on hardware acceleration in the browser’s settings, or try another browser or device.':'The encyclopedia could not load its entries. Reload the page to try again.'});
+})().catch(e=>{console.error(e);if(!no3D&&cur)return;/* an article is open, so the entries did load */$('text').textContent=no3D?'This browser can’t show 3D graphics, which the encyclopedia needs. Turn on hardware acceleration in the browser’s settings, or try another browser or device.':'The encyclopedia could not load its entries. Reload the page to try again.'});
