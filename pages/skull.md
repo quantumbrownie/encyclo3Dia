@@ -6,6 +6,9 @@ also: cranium, teeth, jaw, mandible
 facts:
   Bones: 22, plus 6 tiny ones in the ears
   Adult teeth: Up to 32
+sources:
+  - Wikipedia: Skull | https://en.wikipedia.org/wiki/Skull
+  - Wikipedia: Human tooth | https://en.wikipedia.org/wiki/Human_tooth
 scene:
   size: 0.2147
   exhibit: [0.33998,0.74731,-0.01435]

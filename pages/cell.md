@@ -9,6 +9,10 @@ facts:
   Mitochondria traced: About 300
   Cells in your body: Tens of trillions
 note: This is a HeLa cell, scanned at Janelia Research Campus. HeLa cells descend from cancer cells taken from Henrietta Lacks in 1951 without her knowledge. The thin edges run past the edge of the scan. Colours are added, and the busiest parts are drawn faint. Use the buttons to see each one clearly.
+sources:
+  - Heinrich and others: Whole-cell organelle segmentation | https://doi.org/10.1038/s41586-021-03977-3
+  - Sender and others: How many cells are in the body | https://doi.org/10.1371/journal.pbio.1002533
+  - Embryo Project: Henrietta Lacks | https://embryo.asu.edu/pages/henrietta-lacks-1920-1951
 scene:
   size: 0.000047872
   exhibit: [0,0,0]
