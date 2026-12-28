@@ -8,7 +8,7 @@ const ROCKY={KEYS:['heat','day','umbra','tail','crash'],t:0,on:null,e:null,lon:0
     tail:'The gas is far too faint to see by eye. Only the first part of the tail fits in the view, and its shape is simplified.',
     crash:'Simulated for this page with 12,000 blobs of rock and iron, following one well-known version of the idea. Real studies use many more. The last step, gathering into a moon, isn’t shown.'},
   /* temperatures in °C and their colours, the same on every world so that they can be compared */
-  RAMP:[[-180,'#141a4a'],[-90,'#3b2f8f'],[0,'#8a2f86'],[110,'#cf4256'],[270,'#f58a2c'],[430,'#ffd95a'],[480,'#fff2b8']],
+  RAMP:[[-180,'#141a4a'],[-90,'#3b2f8f'],[0,'#8a2f86'],[110,'#cf4256'],[270,'#ee6f2d'],[430,'#ffb347'],[480,'#ffdc8c']],
   key(){const R=this.RAMP,a=R[0][0],b=R[R.length-1][0];return`<div class="ramp"><i style="background:linear-gradient(90deg,${R.map(([t,c])=>`${c} ${((t-a)/(b-a)*100).toFixed(1)}%`).join()})"></i><span>−180 °C</span><span>480 °C</span></div>`},
   /* the longitude the Sun is over, and how far through the day it is, from 0 to 1. Mercury's path round the Sun is stretched, so there the Sun
      slows down, and even turns back for a few days each year */
@@ -20,22 +20,24 @@ const ROCKY={KEYS:['heat','day','umbra','tail','crash'],t:0,on:null,e:null,lon:0
   tick(e,dt,show){const on=this.KEYS.includes(show)?show:null;if(on&&(on!==this.on||e!==this.e))this.t=0;if(on){this.on=on;this.e=e}else if(!this.on)return 0;const M=SECTION.mix;this.dim=Math.max(...this.KEYS.map(k=>M[k]));if(!this.dim){this.on=null;return 0}
     if(!calm&&!document.hidden)this.t+=dt/1000;
     const v=e.look&&SECTION.at>=0&&e.sections[SECTION.at]&&e.look[e.sections[SECTION.at].name];
-    if(on)this.lon=on==='day'?this.sunAt(e,this.part()):on==='heat'?(v?v[1]:0)-48-(calm?0:this.t*4):on==='umbra'?0:on==='tail'?(v?v[1]:0)-90:this.lon;
+    if(on)this.lon=on==='day'?this.sunAt(e,this.part()):on==='heat'?(v?v[1]:0)-48-(calm?0:this.t*4):on==='umbra'?0:on==='tail'?SECTION.led?this.aside(e):this.lon:this.lon;
     if(e.coat&&e.coat.sun)e.coat.sun.value.set(Math.cos(this.lon*rad),0,Math.sin(this.lon*rad));return on&&!calm},
+  /* the Sun to the left of the view, and a little on this side of the world. It stays there when you turn the view yourself */
+  aside(e){const i=e.q.clone().invert(),f=x=>x.applyQuaternion(cam.quaternion).applyQuaternion(i),s=f(v3(-1,0,0)).addScaledVector(f(v3(0,0,1)),.45);return Math.atan2(-s.z,s.x)/rad},
   /* the light comes from the Sun in these views, in place of over your shoulder */
-  light(){if(!this.on||!this.e||this.e!==cur&&!(fl&&fl.from===this.e))return;const M=SECTION.mix,k=ss(Math.max(M.heat,M.day,M.umbra,M.tail),0,1);if(!k)return;const s=onBall(0,this.lon).applyQuaternion(this.e.q);sunL.position.normalize().lerp(s,k).normalize();sunL.intensity=.88+.3*k;hemi.intensity*=1-.88*k},
+  light(){if(!this.on||!this.e||this.e!==cur&&!(fl&&fl.from===this.e))return;const M=SECTION.mix,k=ss(Math.max(M.heat,M.day,M.umbra,M.tail),0,1);if(!k)return;const s=onBall(0,this.lon).applyQuaternion(this.e.q);sunL.position.normalize().lerp(s,k).normalize();sunL.intensity=.88+.55*k;hemi.intensity*=1-.88*k},
   paint(e,C){if(!e.heat&&!e.day&&!e.umbra&&!e.tail&&!e.crash)return{head:'',body:''};for(const k of['heat','umbra','crash'])C[k]={value:0};C.sun={value:v3(1,0,0)};C.gone={value:0};const n=v=>`(${Number(v).toFixed(4)})`,K=(e.heat||[0,0]).map(v=>v+273.15),c=v=>new THREE.Color(v).toArray().map(n).join();
     return{head:`uniform float q_heat,q_umbra,q_gone;uniform vec3 q_sun;
 vec3 q_warm(float t){vec3 c=vec3(${c(this.RAMP[0][1])});${this.RAMP.slice(1).map((b,i)=>`c=mix(c,vec3(${c(b[1])}),clamp((t-${n(this.RAMP[i][0])})/${n(b[0]-this.RAMP[i][0])},0.,1.));`).join('')}return c;}\n`,
       body:`if(q_heat+q_umbra>0.){float la=(vUv.y-.5)*3.14159,lo=(vUv.x-.5)*6.28318;vec3 p=vec3(cos(la)*cos(lo),sin(la),cos(la)*sin(lo));
- if(q_heat>0.){float t=pow(${n(K[1]**4/1e8)}+${n((K[0]**4-K[1]**4)/1e8)}*max(0.,dot(p,q_sun)),.25)*100.-273.15,g=dot(diffuseColor.rgb,vec3(.33));q_hot+=q_warm(t)*(.62+.75*min(g,.6))*q_heat;diffuseColor.rgb*=1.-.94*q_heat;}
+ if(q_heat>0.){float t=pow(${n(K[1]**4/1e8)}+${n((K[0]**4-K[1]**4)/1e8)}*max(0.,dot(p,q_sun)),.25)*100.-273.15,g=dot(diffuseColor.rgb,vec3(.33));vec3 c=q_warm(t);q_hot+=c*(.72+.5*smoothstep(.05,.6,g))*q_heat;diffuseColor.rgb*=1.-.94*q_heat;}
  if(q_umbra>0.){float r=length(vec2(p.z-q_gone,p.y-${n(this.LOW)})),in1=1.-smoothstep(${n(this.DARK-.09)},${n(this.DARK+.09)},r),w=clamp(r/${n(this.DARK)},0.,1.);vec3 red=mix(vec3(.2,.032,.012),vec3(.62,.17,.06),w*w);red=mix(red,vec3(.5,.42,.44),smoothstep(.93,1.,w));
   vec3 k=mix(vec3(mix(.2,1.,pow(smoothstep(${n(this.DARK)},${n(this.PALE)},r),.7))),red,in1);diffuseColor.rgb*=mix(vec3(1.),k,q_umbra);}}\n`}},
   /* gas streaming away from the Sun: soft dots that spread and fade */
   stream(e){if(e.gas)return e.gas;const n=5200,A=new Float32Array(n*4);for(let i=0;i<n;i++){const f=fib(4999,Math.floor(rnd()*4999));A[i*4]=rnd();A[i*4+1]=f[1];A[i*4+2]=f[2];A[i*4+3]=Math.sqrt(rnd())}
     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(n*3),3));g.setAttribute('q',new THREE.BufferAttribute(A,4));
-    const m=new THREE.ShaderMaterial({uniforms:{a:{value:1},t:{value:0},px:{value:1},c:{value:new THREE.Color(e.tail)}},transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,vertexShader:`attribute vec4 q;uniform float t,px;varying float b;void main(){float f=fract(q.x+t*.05),x=f*f*42.,r=(.5+.075*x)*q.w;vec2 s=normalize(q.yz+1e-4);vec3 p=vec3(x-.3*(1.-q.w*q.w)+.02,s*r);vec4 v=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*v;float z=.34+.05*x;gl_PointSize=clamp(z*length(modelMatrix[0].xyz)*px/-v.z,1.,220.);b=(1.-f)*(1.-f)*smoothstep(0.,.03,f)/(1.+.22*x);}`,
-      fragmentShader:`precision highp float;uniform float a;uniform vec3 c;varying float b;void main(){float r=length(gl_PointCoord-.5)*2.;gl_FragColor=vec4(c*b*a*.17*max(0.,1.-r)*max(0.,1.-r),1.);}`});
+    const m=new THREE.ShaderMaterial({uniforms:{a:{value:1},t:{value:0},px:{value:1},c:{value:new THREE.Color(e.tail)}},transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,vertexShader:`attribute vec4 q;uniform float t,px;varying float b;void main(){float f=fract(q.x+t*.05),x=f*f*42.,r=(.5+.075*x)*q.w;vec2 s=normalize(q.yz+1e-4);vec3 p=vec3(x-.3*(1.-q.w*q.w)+.02,s*r);vec4 v=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*v;float z=.5+.09*x;gl_PointSize=clamp(z*length(modelMatrix[0].xyz)*px/-v.z,1.,220.);b=(1.-f)*(1.-f)*smoothstep(0.,.03,f)/(1.+.22*x);}`,
+      fragmentShader:`precision highp float;uniform float a;uniform vec3 c;varying float b;void main(){float r=length(gl_PointCoord-.5)*2.;gl_FragColor=vec4(c*b*a*.085*max(0.,1.-r)*max(0.,1.-r),1.);}`});
     return e.gas={u:m.uniforms,G:wrap(G=>{const q=new THREE.Points(g,m);q.frustumCulled=false;G.add(q)})}},
   /* the crash: data/moon/crash.bin, made by tools/data/rocky/crash.py. A line of JSON, then for each moment the place of every blob
      in steps of 'q' km (three whole numbers each), then how hot each one is (one byte each) */

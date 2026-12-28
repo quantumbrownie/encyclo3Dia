@@ -42,13 +42,14 @@ scene:
   heights: {"img":"venus_h.webp","knots":[[0,-3880],[110,-580],[190,1320],[255,10720]],"scale":0.45}
   sea: -200
   heat: [465,465]
-  day: {"days":116.75,"back":1}
+  day: {"days":116.75,"back":1,"from":-115}
   winds: [[75,-25],[60,-65],[45,-98],[30,-100],[0,-97],[-30,-100],[-45,-98],[-60,-65],[-75,-25]]
   gases: [["Carbon dioxide",96.5],["Nitrogen",3.5]]
   inside: [["Core",3500,"#f5a83c"],["Mantle",6022,"#96452c"],["Crust",6052,"#c99a5e"]]
   slice: [20,52]
   look: {"Racing clouds":[6,0,1.5],"Under the clouds":[5,-150,1.35],"An oven of a planet":[4,60,1.6],"Crushing air":[10,120,1.6],"A backwards day":[3,0,1.75],"Highlands and plains":[14,95,1.5],"Volcanoes":[4,-168,0.7],"A young surface":[6,45,1.0],"Was there an ocean?":[16,20,1.5],"Life in the clouds?":[-25,-60,1.5],"Landers":[4,-45,1.2],"What’s next":[-24,4,0.9]}
-  pins: {"Under the clouds":[["Maat Mons",0.5,-165.4]],"Highlands and plains":[["Ishtar Terra",68,-15],["Maxwell Montes",65.2,3.3],["Aphrodite Terra",-6,105]],"Volcanoes":[["Maat Mons",0.5,-165.4],["Sapas Mons",8.5,-171.7],["Ozza Mons",4.5,-159]],"A young surface":[["Mead crater",12.5,57.2]],"Landers":[["Venera 7, 1970",-5,-9],["Venera 9, 1975",32,-69],["Venera 10, 1975",16,-69],["Venera 13, 1982",-7.5,-57],["Venera 14, 1982",-13.25,-50]],"What’s next":[["Alpha Regio",-25.5,1.3]]}
+  pins: {"Under the clouds":[["Maat Mons",0.5,-165.4,"maat-mons"]],"Highlands and plains":[["Ishtar Terra",68,-15],["Maxwell Montes",65.2,3.3],["Aphrodite Terra",-6,105]],"Volcanoes":[["Maat Mons",0.5,-165.4,"maat-mons"],["Sapas Mons",8.5,-171.7],["Ozza Mons",4.5,-159]],"A young surface":[["Mead crater",12.5,57.2]],"Landers":[["Venera 7, 1970",-5,-9],["Venera 9, 1975",32,-69],["Venera 10, 1975",16,-69],["Venera 13, 1982",-7.5,-57],["Venera 14, 1982",-13.25,-50]],"What’s next":[["Alpha Regio",-25.5,1.3]]}
+  say: {"Racing clouds":"The speeds follow the measured winds near the cloud tops, simplified, and are shown about 16,000 times faster than in life. Everything blows west.","Under the clouds":"Radar brightness, not a photo. The colours are added.","An oven of a planet":"Drawn at one temperature everywhere. In life the highest mountains are cooler, at about 380 °C.","Was there an ocean?":"An imagined sea on today’s ground, covering about half the planet. The ground is much younger than any ocean would have been, so the shores are only for show."}
 ---
 Almost Earth’s twin in size, but one of the harshest places in the solar system. Seen from Earth it is the brightest thing in the night sky after the Moon, because its thick clouds reflect so much sunlight.
 

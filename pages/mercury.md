@@ -38,11 +38,12 @@ scene:
   tail: "#ffb040"
   field: "mercury.json"
   under: "mercury_c.webp"
-  cap: {"img":"mercury_p.webp","reach":8,"pole":"north","plain":1,"whirls":[]}
+  cap: {"img":"mercury_p.webp","reach":8,"pole":"north","plain":1}
   inside: [["Solid inner core",1000,"#ffe9a6"],["Liquid outer core",2020,"#f5a83c"],["Mantle",2405,"#7d6a5c"],["Crust",2440,"#b9aea2"]]
   slice: [140,52]
-  look: {"Covered in craters":[-8,20,1.3],"Hidden colours":[14,30,1.4],"Caloris Basin":[28,165,1.05],"Hot and cold":[6,60,1.6],"A day longer than a year":[4,0,1.75],"The shrinking planet":[-32,80,1.0],"Ice beside the Sun":[86,60,0.38],"A weak, lopsided magnet":[10,120,4.6],"A tail like a comet":[18,-40,15],"Spacecraft":[40,-140,1.4]}
-  pins: {"Hidden colours":[["Bach",-68.5,-103.4]],"Caloris Basin":[["Caloris Basin",30.5,161.2]],"The shrinking planet":[["Enterprise Rupes",-36.54,76.54],["Beagle Rupes",-1.9,101.11]],"Ice beside the Sun":[["Prokofiev",85.8,63],["Kandinsky",87.9,79],["Tolkien",88.8,150],["Chesterton",88.5,-127]],"Spacecraft":[["MESSENGER’s crash site, 2015",54.4,-149.9]]}
+  look: {"Covered in craters":[-8,20,1.3],"Hidden colours":[14,30,1.4],"Caloris Basin":[27,162,0.95],"Hot and cold":[6,60,1.6],"A day longer than a year":[4,0,1.75],"The shrinking planet":[-32,80,1.0],"Ice beside the Sun":[86,60,0.38],"A weak, lopsided magnet":[10,120,4.6],"A tail like a comet":[18,-40,15],"Spacecraft":[40,-140,1.4]}
+  pins: {"Hidden colours":[["Bach",-68.5,-103.4]],"Caloris Basin":[["Caloris Basin",31.5,162.5,"caloris"]],"The shrinking planet":[["Enterprise Rupes",-36.54,76.54],["Beagle Rupes",-1.9,101.11]],"Ice beside the Sun":[["Prokofiev",85.8,63],["Kandinsky",87.9,79],["Tolkien",88.8,150],["Chesterton",88.5,-127]],"Spacecraft":[["MESSENGER’s crash site, 2015",54.4,-149.9]]}
+  say: {"Caloris Basin":"The same turned-up colours as in the section before.","Hidden colours":"Made from pictures in three kinds of light, with the differences turned up. To the eye it’s all greyish brown.","Ice beside the Sun":"A mosaic of pictures from MESSENGER. The black shapes are crater floors in shadow, where the ice is.","A weak, lopsided magnet":"A simple bar magnet, placed where MESSENGER found the real one to be. Near the Sun the solar wind squashes and stretches the real lines, which isn’t shown."}
 ---
 The smallest planet and the closest to the Sun. It is only about 1.4 times as wide as our Moon, and it races round the Sun at about 47 km every second.
 
@@ -54,9 +55,9 @@ Mercury looks a lot like our Moon. It has almost no air to burn up falling rocks
 
 To the eye, Mercury is a dull greyish brown. Turning up the faint differences in colour shows what the ground is made of. Tan areas are plains of old lava, dark blue areas are rich in a dark mineral, and young craters are pale blue or white. Some craters hold thousands of small, bright pits called hollows, which may still be growing. Nobody is sure how they form.
 
-## Caloris Basin | heights
+## Caloris Basin | clear
 
-Something at least 100 km wide hit Mercury about 3.8 to 3.9 billion years ago and left a basin about 1,550 km across. Lava later filled its floor. On the exact opposite side of the planet the ground is broken into jumbled hills, perhaps because the shock waves met there.
+Something at least 100 km wide hit Mercury about 3.8 to 3.9 billion years ago and left a basin about 1,550 km across. Lava later filled its floor, which is the big tan circle here. On the exact opposite side of the planet the ground is broken into jumbled hills, perhaps because the shock waves met there.
 
 ## Hot and cold | heat
 
@@ -66,7 +67,7 @@ In the day the ground reaches about 430 °C, hot enough to melt lead. With almos
 
 Mercury turns three times for every two trips round the Sun. Because of that, one sunrise to the next takes 176 Earth days, which is two of its years. The Sun also moves oddly in the sky. When Mercury is closest to it, the Sun stops, goes backwards for about eight days, and then carries on.
 
-## The shrinking planet
+## The shrinking planet | heights
 
 As its hot inside cools, Mercury shrinks, and its crust wrinkles like the skin of a drying apple. The wrinkles are long cliffs. The biggest, Enterprise Rupes, is about 820 to 1,000 km long and more than 3 km high. How much Mercury has shrunk isn’t settled: estimates run from about 2 to 11 km off its width. It may still be going on.
 

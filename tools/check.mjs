@@ -11,7 +11,7 @@ for (const f of fs.readdirSync(at('pages')).sort()) {
 }
 const by = new Map(pages.map(e => [e.id, e]));
 const num = (v, a, b) => typeof v === 'number' && Number.isFinite(v) && v >= a && v <= b;
-const code = ['models', 'trips', 'globes', 'empires', 'life', 'body', 'cell', 'plant', 'buildings', 'skyline', 'land', 'sstars', 'fusion', 'giant', 'sections', 'ideas', 'lives', 'constellations', 'engine'].map(f => fs.readFileSync(at(`site/${f}.js`), 'utf8')).join('\n');
+const code = ['models', 'trips', 'globes', 'empires', 'life', 'body', 'cell', 'plant', 'buildings', 'skyline', 'land', 'sstars', 'fusion', 'giant', 'rocky', 'sections', 'ideas', 'lives', 'constellations', 'engine'].map(f => fs.readFileSync(at(`site/${f}.js`), 'utf8')).join('\n');
 const drawn = m => new RegExp(`\\bD\\.${m}\\s*=|[{,\\n]\\s*${m}\\s*[(:]`).test(code);
 const layers = Object.keys(new Function('return ' + /const LAYERS=(\{.*?\});/.exec(fs.readFileSync(at('site/app.js'), 'utf8'))[1])());
 // scenes are in ideas.js, and in every file that adds to IDEAS
@@ -35,8 +35,8 @@ for (const e of pages) {
     if (!s.text) say(f, `${t} has no text`);
     if (s.text.length > 900) say(f, `${t} is ${s.text.length} characters long; keep it under 900`);
     if (/<|&[a-z]+;/i.test(s.name + s.text)) say(f, `${t}: write plain words, without HTML`);
-    if (s.show && !['inside', 'gases', 'flow', 'provinces', 'heights', 'sea', 'dust', 'moons', 'around', 'winds', 'cap', 'scars', 'field', 'aurora', 'rings', 'magnetosphere', ...layers].includes(s.show) && !(e.stops && ideas.includes(s.show))) say(f, `${t} can't show "${s.show}"`);
-    for (const k of { inside: ['inside'], gases: ['gases'], flow: ['inside', 'slice', 'plumes', 'slabs'], provinces: ['inside', 'slice', 'provinces'], heights: ['heights'], sea: ['heights', 'sea'], dust: ['dust'], around: ['pins'], winds: ['winds'], cap: ['winds', 'cap'], scars: ['winds', 'scars'], field: ['winds', 'field'], aurora: ['winds', 'field'], rings: ['winds', 'faint'], magnetosphere: ['field'] }[s.show] || []) if (!e[k]) say(f, `${t} needs "${k}" under scene`);
+    if (s.show && !['inside', 'gases', 'flow', 'provinces', 'heights', 'sea', 'dust', 'moons', 'clear', 'vents', 'around', 'winds', 'cap', 'storm', 'scars', 'field', 'aurora', 'rings', 'jets', 'trail', 'magnetosphere', 'heat', 'day', 'umbra', 'tail', 'crash', ...layers].includes(s.show) && !(e.stops && ideas.includes(s.show))) say(f, `${t} can't show "${s.show}"`);
+    if (!e.stops) for (const k of { inside: ['inside'], gases: ['gases'], flow: ['inside', 'slice', 'plumes', 'slabs'], provinces: ['inside', 'slice', 'provinces'], heights: ['heights'], sea: ['heights', 'sea'], dust: ['dust'], clear: ['under'], vents: ['inside', 'slice', 'vents'], around: ['pins'], winds: ['winds'], cap: ['cap'], storm: ['storm'], scars: ['scars'], field: ['field'], aurora: ['field'], rings: ['faint'], jets: ['jets'], trail: ['trail'], magnetosphere: ['field'], heat: ['heat'], day: ['day'], umbra: ['umbra'], tail: ['tail'], crash: ['crash'] }[s.show] || []) if (!e[k]) say(f, `${t} needs "${k}" under scene`);
   }
   if (e.inside && !(Array.isArray(e.inside) && e.inside.length && e.inside.every((s, i) => typeof s[0] === 'string' && num(s[1], i ? e.inside[i - 1][1] : 0, 1e6) && /^#[0-9a-f]{6}$/i.test(s[2])))) say(f, '"inside" must be [[name, outer radius in km, "#colour"], ...] from the centre out');
   const side = s => s === 'west' || s === 'east', all = (k, ok, how) => e[k] && !(Array.isArray(e[k]) && e[k].every(ok)) && say(f, `"${k}" must be ${how}`);
@@ -46,8 +46,8 @@ for (const e of pages) {
   all('provinces', q => typeof q[0] === 'string' && typeof q[1] === 'string' && side(q[2]) && num(q[3], -90, 90) && num(q[4], q[3], 90) && num(q[5], 1, 1e6), '[[name, small print, "west" or "east", south, north, height in km], ...]');
   if (e.gases && !(Array.isArray(e.gases) && e.gases.every(g => typeof g[0] === 'string' && num(g[1], 0, 100)) && Math.abs(e.gases.reduce((n, g) => n + g[1], 0) - 100) < 0.5)) say(f, '"gases" must be [[name, percent], ...] adding up to 100');
   const titles = new Set((e.sections || []).map(s => s.name));
-  for (const k of ['look', 'pins']) for (const t of Object.keys(e[k] || {})) if (!titles.has(t)) say(f, `"${k}" names a section that isn't there: "${t}"`);
-  for (const [t, v] of Object.entries(e.look || {})) if (!(num(v[0], -89, 89) && num(v[1], -180, 180) && num(v[2], 0.3, 100))) say(f, `"look" for "${t}" must be [latitude, longitude, width of the view in world widths]`);
+  for (const k of ['look', 'pins', 'say']) for (const t of Object.keys(e[k] || {})) if (!titles.has(t)) say(f, `"${k}" names a section that isn't there: "${t}"`);
+  for (const [t, v] of Object.entries(e.look || {})) if (!(num(v[0], -89, 89) && num(v[1], -180, 180) && num(v[2], 0.3, 1e4))) say(f, `"look" for "${t}" must be [latitude, longitude, width of the view in world widths]`);
   for (const [t, L] of Object.entries(e.pins || {})) for (const p of L) { if (!(typeof p[0] === 'string' && num(p[1], -90, 90) && num(p[2], -180, 180))) say(f, `"pins" for "${t}" must be [[name, latitude, longitude], ...]`); if (p[3] && !by.has(p[3])) say(f, `"pins" for "${t}" names a page that isn't there: "${p[3]}"`); }
   // pages about people, and about subjects that aren't a place
   if (e.stops) {
@@ -72,12 +72,24 @@ for (const e of pages) {
   }
   if (e.sections?.some(s => s.show === 'moons') && !pages.some(m => m.parent === e.id && m.orbit)) say(f, 'the section with moons needs pages for them, with "orbit" and this page as their parent');
   if (e.heights) { const K = e.heights.knots; if (!fs.existsSync(at('site/img', String(e.heights.img)))) say(f, `site/img/${e.heights.img} is missing`); if (!(Array.isArray(K) && K.length > 1 && K[0][0] === 0 && K.at(-1)[0] === 255 && K.every((q, i) => !i || q[0] > K[i - 1][0] && q[1] > K[i - 1][1]))) say(f, '"heights" needs knots: [[0, lowest height in metres], ..., [255, highest]]'); }
+  if (e.heights?.scale && !num(e.heights.scale, 0.1, 10)) say(f, '"scale" in "heights" must be from 0.1 to 10');
+  if (e.heat && !(num(e.heat[0], -180, 480) && num(e.heat[1], -273, e.heat[0]))) say(f, '"heat" must be [°C with the Sun overhead, °C at night], up to 480');
+  if (e.day && !(num(e.day.days, 0.1, 1e4) && (!('stretch' in e.day) || num(e.day.stretch, 0, 0.9)))) say(f, '"day" must be {"days": Earth days from one sunrise to the next, ...}');
+  if (e.tail && !/^#[0-9a-f]{6}$/i.test(e.tail)) say(f, '"tail" must be a "#colour"');
+  if (e.crash && !fs.existsSync(at('site/data', String(e.crash)))) say(f, `site/data/${e.crash} is missing`);
   if (e.flat && !num(e.flat, 0, 0.5)) say(f, '"flat" must be how much shorter the world is from pole to pole, from 0 to 0.5');
-  all('winds', q => num(q[0], -78, 78) && num(q[1], -200, 200), '[[latitude, east wind in m/s], ...]');
+  all('winds', q => num(q[0], -85, 85) && num(q[1], -600, 600), '[[latitude, east wind in m/s], ...]');
   all('whirls', q => num(q[0], -90, 90) && num(q[1], -180, 180) && num(q[2], 0.1, 90) && num(q[3], 0.1, 90) && num(q[4], -1000, 1000) && q[4], '[[latitude, longitude, half its width in degrees, half its height, days to turn once], ...]');
   all('scars', q => typeof q[0] === 'string' && num(q[1], -90, 90) && num(q[2], -180, 180) && num(q[3], 1, 1e5), '[[name, latitude, longitude, width in km], ...]');
-  all('faint', q => typeof q[0] === 'string' && num(q[1], 1, 1e7) && num(q[2], q[1], 1e7) && num(q[3], 0, 1) && /^#[0-9a-f]{6}$/i.test(q[4]) && num(q[5], -180, 180), '[[name, inner edge in km, outer edge in km, brightness from 0 to 1, "#colour", where its name goes in degrees], ...]');
-  if (e.cap && !(fs.existsSync(at('site/img', String(e.cap.img))) && num(e.cap.reach, 1, 60) && Array.isArray(e.cap.whirls))) say(f, '"cap" must be {"img": a picture in site/img, "reach": degrees of latitude it covers, "whirls": [[right, up, radius], ...]}');
+  all('faint', q => typeof q[0] === 'string' && num(q[1], 1, 1e7) && num(q[2], q[1], 1e7) && num(q[3], 0, 1) && /^#[0-9a-f]{6}$/i.test(q[4]) && num(q[5], -180, 180) && (q[6] === undefined || num(q[6], q[1], q[2])), '[[name, inner edge in km, outer edge in km, brightness from 0 to 1, "#colour", where its name goes in degrees, where it is brightest in km if not all over], ...]');
+  all('vents', q => side(q[0]) && num(q[1], -90, 90), '[["west" or "east", latitude], ...]');
+  if (e.trail && !(typeof e.trail[0] === 'string' && num(e.trail[1], 1, 1e8) && num(e.trail[2], e.trail[1], 1e8) && num(e.trail[3], 0, 1) && /^#[0-9a-f]{6}$/i.test(e.trail[4]) && num(e.trail[5], -180, 180) && num(e.trail[6], e.trail[1], e.trail[2]))) say(f, '"trail" must be [name, inner edge in km, outer edge in km, brightness from 0 to 1, "#colour", where its name goes in degrees, where it is brightest in km]');
+  if (e.rings && !(fs.existsSync(at('site/img', String(e.rings[0]))) && num(e.rings[1], 1, 1e7) && num(e.rings[2], e.rings[1], 1e7))) say(f, '"rings" must be [a picture in site/img, distance from the centre in km at its left edge, and at its right edge]');
+  if (e.storm && !(num(e.storm[0], -80, 80) && num(e.storm[1], -180, 180) && num(e.storm[2], 1, 20))) say(f, '"storm" must be [latitude, longitude where it starts, half its width in degrees of latitude]');
+  if (e.jets && !(Array.isArray(e.jets.at) && e.jets.at.length && e.jets.at.every(q => num(q[0], -90, 90) && num(q[1], -180, 180)) && num(e.jets.tall, 0.1, 1e5))) say(f, '"jets" must be {"at": [[latitude, longitude], ...], "tall": km, "color": "#colour"}');
+  if (e.under && !fs.existsSync(at('site/img', String(e.under)))) say(f, `site/img/${e.under} is missing`);
+  if (e.fast && !num(e.fast, 1, 1e6)) say(f, '"fast" must be how many times faster than life the winds blow');
+  if (e.cap && !(fs.existsSync(at('site/img', String(e.cap.img))) && num(e.cap.reach, 1, 60) && [undefined, 'north', 'south'].includes(e.cap.pole) && (e.cap.whirls || []).every(q => num(q[0], -1, 1) && num(q[1], -1, 1) && num(q[2], 0.01, 1)))) say(f, '"cap" must be {"img": a picture in site/img, "reach": degrees of latitude it covers, "whirls": [[right, down, radius], ...]}, with "pole": "north" for the other pole');
   if (e.field && !fs.existsSync(at('site/data/field', String(e.field)))) say(f, `site/data/field/${e.field} is missing`);
   if (e.dust && !/^#[0-9a-f]{6}$/i.test(e.dust)) say(f, '"dust" must be a "#colour"');
   if (!e.noindex) { const k = e.name.toLowerCase(); if (names.has(k)) say(f, `pages/${names.get(k)}.md has the same name`); names.set(k, e.id); }
