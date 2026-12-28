@@ -13,6 +13,8 @@ They are working notes, not a finished tool. They were written one at a time, ex
 | `earth-ground` | 3D ground of the Grand Canyon |
 | `atoms` | `elements.json`, from a density calculation for each element |
 | `earth` | Jet streams, winds, plates, earthquakes, volcanoes, ice age, magnetic field in space |
+| `water` | Moving molecules of liquid water and ice |
+| `fire` | A year of fires seen by satellite |
 | `ancient-earth` | `past.json` and `past/` |
 | `land-colour` | Colours of the land on the globe |
 | `streets` | City street maps |
@@ -27,4 +29,4 @@ They are working notes, not a finished tool. They were written one at a time, ex
 | `rome`, `silk-road`, `world-wars` | History maps |
 | `tree-of-life`, `body`, `cell` | Life |
 
-The satellite scripts also need mgrs and requests. Most need Python 3 with numpy, scipy, Pillow, OpenCV and shapely. A few also use rasterio, netCDF4, scikit-image, h5py or pyarrow.
+The satellite scripts also need mgrs and requests. Most need Python 3 with numpy, scipy, Pillow, OpenCV and shapely. A few also use rasterio, netCDF4, scikit-image, h5py or pyarrow. `water` uses OpenMM and GenIce.

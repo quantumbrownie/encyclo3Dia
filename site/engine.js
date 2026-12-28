@@ -103,7 +103,7 @@ const isHome=e=>e.id==='earth'||e.body===BY.earth;
 /* air colour seen from the ground, where a world has air */
 const AIR={mars:[172,122,86],venus:[196,144,78],titan:[178,122,48],lava:[92,36,20],rock:[60,44,38],mild:[92,140,168],ice:[96,118,136],sun:[150,72,14]},airOf=e=>{const b=e.body||e;return AIR[b.id]||AIR[b.look]||(b.model==='star'?AIR.sun:EXO[b.look]?hex(EXO[b.look][1]).map(v=>v*150):null)};
 const dayOf=(e,L)=>!inOrbit(e)&&(e.n||e.model==='body'||e.model==='exo')&&airOf(e)?1-ss(L,3.6,Math.min(6,lg((e.body||e).size)-.9)):0,tiny=(e,L)=>e.exhibit?1-ss(L,-2.6,-1):0,mix3=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
-const bgOf=(e,L)=>e.solo?mix3([6,15,34],col(L),ss(L,3.4,5)):e.fuse?FUSE.bg(L):e.deep?mix3(e.deep,col(L),ss(L,3.4,5)):e.trip?mix3([3,5,11],col(L),e.trip.frame==='l2'?ss(L,9.8,11):ss(L,14.4,15.4)):e.mission?mix3([3,5,11],col(L),ss(L,9,10)):inOrbit(e)&&L<7?[3,5,11]:isHome(e)?col(L):mix3(mix3(col(Math.max(L,13)),airOf(e)||[0,0,0],dayOf(e,L)),col(L),tiny(e,L)),spaceOf=(e,L)=>e.fuse?ss(L,8,8.75):inOrbit(e)||e.mission||e.trip?1:isHome(e)?ss(L,7,9):(1-dayOf(e,L))*(1-tiny(e,L));
+const bgOf=(e,L)=>e.solo>1?[6,15,34]:e.solo?mix3([6,15,34],col(L),ss(L,3.4,5)):e.fuse?FUSE.bg(L):e.deep?mix3(e.deep,col(L),ss(L,3.4,5)):e.trip?mix3([3,5,11],col(L),e.trip.frame==='l2'?ss(L,9.8,11):ss(L,14.4,15.4)):e.mission?mix3([3,5,11],col(L),ss(L,9,10)):inOrbit(e)&&L<7?[3,5,11]:isHome(e)?col(L):mix3(mix3(col(Math.max(L,13)),airOf(e)||[0,0,0],dayOf(e,L)),col(L),tiny(e,L)),spaceOf=(e,L)=>e.fuse?ss(L,8,8.75):inOrbit(e)||e.mission||e.trip?1:isHome(e)?ss(L,7,9):(1-dayOf(e,L))*(1-tiny(e,L));
 
 /* ---------- close-up map of Earth, drawn from vector outlines around the current spot ---------- */
 let MAP=null,mapWait=null;
