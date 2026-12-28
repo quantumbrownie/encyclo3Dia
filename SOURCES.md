@@ -47,6 +47,7 @@ If you reuse something from this list, follow its licence and credit its makers.
 - **[Ancient Earth: maps, coastlines and plate positions](https://zenodo.org/records/5460860).** PALEOMAP PaleoDEMs (Scotese and Wright, 2018) and plate model (Scotese, 2016). Licence: CC BY 4.0. Changed here: recoloured. Files: `data/past.json`, `data/past/*.json`.
 - **[Ice sheets, ground movement and sea level](https://doi.org/10.1038/s41467-021-21469-w).** PaleoMIST 1.0, Gowan and others, 2021. Licence: CC BY 4.0. Changed here: packed into pictures. Files: `img/earth/ice_thick.png`, `img/earth/ground_shift.png`.
 - **[Sea floor for the ice age page](https://github.com/tilezen/joerd/blob/master/docs/attribution.md).** Terrain Tiles on AWS, from ETOPO1 and other public data. Licence: Public domain, with credit. Files: `img/earth/depth.png`.
+- **[Fires on the 15th of each month of 2026](https://registry.opendata.aws/noaa-jpss/).** NOAA, VIIRS active fires from the NOAA-20 satellite. Licence: Public domain. Changed here: counted on a map of quarter degrees, with gas flares, volcanoes and other steady heat left out. Files: `img/earth/fires.png`.
 
 ## Places
 
@@ -82,6 +83,7 @@ If you reuse something from this list, follow its licence and credit its makers.
 - **Path of Apollo 11.** Worked out here from NASA’s recorded departure from Earth orbit. It is not tracking data. Licence: Made for this project. Files: `data/apollo.json`.
 - **[Space station and Hubble orbits (numbers in their page files)](https://celestrak.org/).** CelesTrak, 27 December 2026. Licence: Free to use with credit.
 - **Electron clouds.** Calculated for this project (local density approximation, non-relativistic). Licence: Made for this project. Files: `data/elements.json`.
+- **Moving molecules of water and ice.** Simulated for this project with OpenMM and the TIP4P/2005 model of water. The ice crystal was laid out with GenIce. Licence: Made for this project. Files: `data/water/liquid.bin`, `data/water/ice.bin`.
 
 ## Life
 

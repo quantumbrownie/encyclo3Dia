@@ -11,7 +11,7 @@ facts:
 sources:
   - Discovery of the atom, OpenStax | https://openstax.org/books/college-physics-2e/pages/30-1-discovery-of-the-atom
   - Just how small is nano, US National Nanotechnology Initiative | https://www.nano.gov/about-nanotechnology/just-how-small-is-nano
-  - GRAPHITE
+  - The structure of graphite, University of Bristol | https://www.chm.bris.ac.uk/~paulmay/webprojects1997/SeanP/GRAPHITE.HTM
   - Rutherford and the atomic nucleus, American Physical Society | https://www.aps.org/apsnews/2006/05/rutherford-discovery-atomic-nucleus
   - Properties of nuclei, OpenStax | https://openstax.org/books/university-physics-volume-3/pages/10-1-properties-of-nuclei
   - Electron cloud model, Universe Today | https://www.universetoday.com/articles/electron-cloud-model

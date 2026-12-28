@@ -1,7 +1,7 @@
 /* Ideas shown as small moving 3D scenes, each at a real place and size. A page with stops turns one on with "## Title | idea"; see lives.js.
    Other subjects keep theirs in a file of their own: Object.assign(IDEAS,(()=>{const{parts,many,set,trace,net}=IDEA;return{...}})()).
    Every scene is built 1 unit across and y up, like the models. In each:
-     solo   it is something small, set down just above the ground
+     solo   1: it is something small, set down just above the ground. 2: it is about 100 m to 100 km wide, and floats with nothing behind it
      still  the moment to show, in seconds, where the reader has asked for less movement
      note   the small print under the section
      wide   how much to show, in metres, where the page doesn't say
@@ -22,12 +22,15 @@ const IDEA={},IDEAS=(()=>{
 void main(){q=position.xz;y=h(length(q),q.x,q.y);gl_Position=projectionMatrix*modelViewMatrix*vec4(position.x,y,position.z,1.);}`,
       fragmentShader:`uniform float a;uniform vec3 c;varying vec2 q;varying float y;void main(){float r=length(q)*${(2/size).toFixed(5)};vec2 u=q*${(cells/size).toFixed(5)},w=fwidth(u)+1e-5,k=abs(fract(u-.5)-.5)/w;
  float l=1.-min(min(k.x,k.y)/1.25,1.),e=1.-smoothstep(.72,1.,r);gl_FragColor=vec4(c*(.75+.25*l),a*e*(l*.85+.07));}`}),q=mesh(G,new THREE.PlaneGeometry(size,size,n,n).rotateX(-Math.PI/2),m);q.frustumCulled=false;return m};
-  /* on a phone the space for the view is wide and low: draw the scene k times as large on a wide screen, m times on a phone, and y higher */
-  const fit=(o,k,m=k,y=0)=>(k=W-LX>520?k:m,{...o,d:o.d*k,p:o.at(0,y,0),at:(a,b,c)=>o.at(a*k,b*k+y,c*k)});
+  /* on a phone the space for the view is wide and low: draw the scene k times as large on a wide screen, m times on a phone, and y higher.
+     low is then the height for words under it */
+  const fit=(o,k,m=k,y=0)=>{const big=W-LX>520;k=big?k:m;return{...o,low:((big?-.47:-.4)-y)/k,d:o.d*k,p:o.at(0,y,0),at:(a,b,c)=>o.at(a*k,b*k+y,c*k)}};
   /* the same scene turned: y round the upright axis, then x towards the reader */
   const turned=(o,y,x=0)=>{const q=o.q.clone().multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(x,y,0)));return{...o,q,at:(a,b,c)=>v3(a,b,c).multiplyScalar(o.d).applyQuaternion(q).add(o.p)}};
   const say=(o,t,p,dy=0,c='#fff',pr=9e5)=>{if(o.a>.9)o.lab(t,p,dy,pr,0,c)};
-  Object.assign(IDEA,{parts,many,set,trace,net,fit,turned,say});const own={};let I;
+  /* one or two lines of words under a scene that has been through fit */
+  const under=(o,a,c='#ffe48a',b,c2='#cfe0ff')=>{const y=b&&W-LX<=520?-19:0;say(o,a,o.at(0,o.low,0),y,c);if(b)say(o,b,o.at(0,o.low,0),y+20,c2,8e5)};
+  Object.assign(IDEA,{parts,many,set,trace,net,fit,turned,say,under});const own={};let I;
 
   return I={
   /* ---------- light hits a metal ---------- */
