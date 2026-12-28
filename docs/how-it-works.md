@@ -82,6 +82,12 @@ What the reader is looking at comes first, and nothing that arrives may stop the
 - **Big outlines.** `Path2D.closePath()` takes longer the more there is in the same path. Paris in one path took 3 seconds, so `CITY.open` makes it in pieces of 200 outlines and joins them with `addPath`.
 - **Taken off the graphics chip.** `texture.dispose()` is safe: `PIC` fetches the picture again, from the browser's own store, the next time that `put()` draws something it belongs to. The same happens to every picture after a lost 3D view.
 
+## Graphics memory
+
+Every page's model is kept in ordinary memory once it is made. `put` in `engine.js` notes when each was last drawn, and `tidy` takes the longest unseen off the graphics card when it holds too much: `tidy.room`, which is about 250 MB on small screens and 700 MB on others. three.js sends a shape or picture back by itself the next time it is drawn. This works as long as things are drawn with `put` and the shapes and pictures keep their data, so don't empty a geometry's arrays after it has been shown. Pictures that came through `PIC` are the exception: they're fetched again (see "Loading").
+
+If the browser takes the graphics card away, the page says so after four seconds and offers to reload. If the card comes back first, the view is simply drawn again. `tests/memory.mjs` checks both.
+
 ## Scene settings
 
 These go under `scene:` in a page file. Required: `size` (metres) and `model`. Optional: `view` (frame width as a multiple of size). In the code, a page is called an entry.
