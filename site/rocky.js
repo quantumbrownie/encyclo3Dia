@@ -49,7 +49,7 @@ vec3 q_warm(float t){vec3 c=vec3(${c(this.RAMP[0][1])});${this.RAMP.slice(1).map
  vec3 g=mix(vec3(.55,.06,.01),vec3(1.,.42,.07),smoothstep(.2,.55,h));g=mix(g,vec3(1.,.86,.5),smoothstep(.55,1.,h));c=mix(c,g*(.72+.28*l),smoothstep(.1,.42,h));gl_FragColor=vec4(c,a);}`});
       e.blobs={H,X,U,P,K,g,n,k,u:m.uniforms,i:-1,G:wrap(G=>{const q=new THREE.Points(g,m);q.frustumCulled=false;G.add(q)})};this.t=0;redraw()}).catch(()=>setTimeout(()=>{e.blobs=0;redraw()},8000))},
   /* hours since the two bodies touched. The first few hours go by slowly, and the last moment is held for a while */
-  hours(B){const T0=B.H.t,end=T0[T0.length-1],z=B.H.hit;if(calm)return Math.min(end,z+5);const t=this.t%34;return t<14?T0[0]+(z+5-T0[0])*t/14:Math.min(end,z+5+(end-z-5)*(t-14)/14)},
+  hours(B){const T0=B.H.t,end=T0[T0.length-1],z=B.H.hit;if(calm)return Math.min(end,z+5);const t=this.t%34;return t<14?T0[0]+.3+(z+4.7-T0[0])*t/14:Math.min(end,z+5+(end-z-5)*(t-14)/14)},
   blast(e){const B=e.blobs;if(!B||!B.H)return null;const h=this.hours(B),L=B.H.t;let i=0;while(i<L.length-2&&L[i+1]<=h)i++;B.u.f.value=cl((h-L[i])/(L[i+1]-L[i]));B.h=h-B.H.hit;
     if(i!==B.i){B.i=i;for(const s of[0,1,2,3]){const o=cl(i+s-1,0,L.length-1)*B.n*3,A=B.P[s];for(let j=0;j<B.n*3;j++)A[j]=B.X[o+j]*B.k}for(const s of[0,1]){const Q=B.K[s];for(let j=0;j<B.n;j++)Q[j]=B.U[(i+s)*B.n+j]/255}for(const n of['position','p1','p2','p3','h0','h1'])B.g.attributes[n].needsUpdate=true}
     const M=B.H.mid,o=k=>v3(...M[k]).multiplyScalar(B.k);B.u.mid.value.copy(o(i)).lerp(o(i+1),B.u.f.value);return B},
