@@ -2,11 +2,11 @@
 
 ## 1. Sources and fact-checking
 
-237 of the 388 pages list no sources, and most of their text hasn’t been checked. `npm run missing` lists them. All the world war pages are done, and ten other popular subjects. Reliable sources often disagree on death tolls and dates, so give the range.
+232 of the 388 pages list no sources, and most of their text hasn’t been checked. `npm run missing` lists them. All the world war pages are done, and ten other popular subjects. Reliable sources often disagree on death tolls and dates, so give the range.
 
 ## 2. More pages with sections
 
-Mars is the pattern: see "Making a page like this" in `how-it-works.md`. Good ones to do next are Jupiter, the Sun, the human heart and DNA. Bodies and cells have no `look` or `pins` yet, so the last two need new code.
+Mars and Jupiter are the pattern: see "Making a page like this" in `how-it-works.md`. Good ones to do next are Saturn, which can reuse all of Jupiter's views, the Sun, the human heart and DNA. Bodies and cells have no `look` or `pins` yet, so the last two need new code.
 
 ## 3. More people
 

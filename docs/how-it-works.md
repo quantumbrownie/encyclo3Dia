@@ -5,6 +5,7 @@ For the format of a page file, see [CONTRIBUTING.md](../CONTRIBUTING.md). Paths 
 The site is plain JavaScript with no framework. `index.html` loads the scripts in order, and each adds to the ones before it:
 
 - `models.js`: 3D shapes. Each is built 1 unit across and scaled to real size. Then `trips`, `globes`, `empires`, `life`, `body`, `cell`, `plant`, `buildings`, `skyline`, `sstars`, `fusion`, `constellations` and `areas` add their own subjects.
+- `giant.js`: what sections can show on a giant planet.
 - `sections.js`: the parts of a page that change the view as you read.
 - `ideas.js` and `lives.js`: pages about people, and the 3D scenes for their ideas.
 - `engine.js`: positions, camera flights and drawing. Knows nothing about particular subjects.
@@ -87,6 +88,7 @@ Satellites use `craft: [epoch ms, inclination, node, eccentricity, perigee, mean
 - `dust` covers the world in a storm. It needs `dust: "#c8955f"`, its colour.
 - `moons` shows the moons going round, faster the nearer they are. They are the pages with this one as their `parent` and an `orbit`.
 - `around` turns the world slowly, so that pins on every side come past.
+- `winds`, `cap`, `scars`, `field`, `aurora` and `rings` are for giant planets: see below.
 - Any key of `LAYERS` in `app.js`, such as `ocean`, turns that layer on for as long as the section is being read.
 
 Two more scene settings work with any section, even one with nothing after its title. Both are listed by section title:
@@ -94,9 +96,23 @@ Two more scene settings work with any section, even one with nothing after its t
 - `look: {"Ice caps": [68, -40, 1.15], ...}` turns the world to a latitude and longitude, and sets how wide the view is in world widths.
 - `pins: {"Search for life": [["Jezero Crater", 18.38, 77.58]], ...}` marks places. A pin opens the page with the same name, or the page whose file name comes fourth. While a section has pins, other places on the world aren't marked.
 
+### Giant planets
+
+`giant.js` draws these, and `pages/jupiter.md` uses them all. The page always needs `winds`, because that setting also gets the surface ready for the others.
+
+- `winds` moves the clouds along and adds streaks. It needs `winds: [[23.7, 148.5], ...]`: the latitude of each jet and its speed towards the east in m/s, with smooth changes in between. Storms that turn go in `whirls: [[latitude, longitude, half the width in degrees, half the height, days to turn once], ...]`; a minus sign turns one clockwise. `GIANT.FAST` is how much faster than life it all moves; change the small print with it.
+- `cap` lays a picture over the south pole. It needs `cap: {"img": "jupiter_s.webp", "reach": 10, "whirls": [[right, up, radius], ...]}`: the picture is centred on the pole, with longitude 0 at the top and 90 east on the right, and `reach` is the degrees of latitude from its middle to its edge. The whirls are places in it that turn, where 1 is the edge.
+- `scars` makes marks appear one by one. It needs `scars: [["G", -47.5, -26, 12500], ...]`: name, latitude, longitude and width in km.
+- `field` draws magnetic field lines, and `aurora` the light around the poles. Both need `field: "jupiter.json"`, a file in `data/field/` made by `tools/data/jupiter/make.py`. The line through Io, and the spots where it comes down, follow Io.
+- `rings` draws faint rings. It needs `faint: [["Main ring", 123000, 128940, 1, "#f0b080", 0], ...]`: name, inner and outer edge in km from the centre, brightness, colour, and where the name goes, in degrees from the right.
+
+`flat: 0.065` makes any world that much shorter from pole to pole. `size` stays its average width.
+
+Longitudes on Jupiter are System III, counted towards the east, so 26 west is -26. The clouds drift, so the Great Red Spot is where the picture has it, not where it is now. Jupiter's latitudes here are planetographic, as in most tables of its winds. The layers inside are rounded from models: the edge of the metallic hydrogen from the depth where the magnetic field starts (about 0.81 of the way out), and the edge of the core from models that put it at 50 to 60%. The auroras are drawn where field lines from 15 radii out come down in Juno's model, without the sheet of gas that stretches the real field, which is close to where they are seen.
+
 ### Making a page like this
 
-`pages/mars.md` is the one to copy. What it does:
+`pages/mars.md` is the one to copy, or `pages/jupiter.md` for a giant planet. What it does:
 
 1. Eight to eleven sections of two to five sentences, each about one idea, with its own view. Start with what can be seen from outside, and finish with what people are doing there now.
 2. The view changes with every section, even if it only turns to a new place.
