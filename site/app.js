@@ -31,12 +31,12 @@ function namedStar(q){const id='n-'+slug(q[0]);if(BY[id])return BY[id];const[n,r
 /* turn a web address like #x-k2-18-b back into an entry */
 /* every written page has an address of its own, such as /mars, made by the build. Everything else, such as a town, is #name on the front page, which is Earth. Old links to written pages, such as #mars, still work */
 const PAGE={home:new URL('.',location.href).href,title:document.title,back:false,// back: true while the browser's own Back and Forward open a page
-  of:e=>e.written?e.id:'./#'+e.id,
+  of:(e,ask='')=>e.written?e.id+ask:'./'+ask+'#'+e.id,
   asked:()=>location.pathname.split('/').pop().replace(/\.html$/,'').replace(/^index$/,'')||location.hash.slice(1),
   /* put the open page in the address bar, the tab's name and the address that phones share. quiet: the reader didn't move, so there is nothing to go back to */
   set(e,quiet){const id=e.temp&&!e.sys&&!e.id.startsWith('n-')?'':e.id,front=id==='earth'&&!this.asked();
-    if(id&&!front&&(this.asked()!==id||e.written&&location.hash))try{history[quiet?'replaceState':'pushState'](null,'',this.of(e))}catch{}
-    document.title=front?this.title:e.name+' | encyclo3Dia';const c=document.querySelector('link[rel=canonical]');if(c)c.href=front?this.home:location.href},
+    if(id&&!front&&(this.asked()!==id||e.written&&location.hash))try{history[quiet?'replaceState':'pushState'](null,'',this.of(e,location.search/* such as ?gpu */))}catch{}
+    document.title=front?this.title:e.name+' | encyclo3Dia';const c=document.querySelector('link[rel=canonical]');if(c)c.href=front?this.home:location.origin+location.pathname+location.hash},
   newTab:e=>e.ctrlKey||e.metaKey||e.shiftKey};
 const find=id=>BY[id]||(INDEX.find(x=>x.id===id)||{}).e;
 const LAYERS={arms:'Arm names',gaia:'Gaia stars',exo:'Exoplanet systems',bh:'Black holes',eht:'Telescope blur',disc:'Glowing disc',doppler:'Doppler effect',clouds:'Clouds',night:'Night and city lights',aurora:'Aurora',ice:'Sea ice',sst:'Sea temperature',photo:'Satellite colours',jet:'Jet streams',sea:'Currents',ocean:'Ocean currents',trade:'Trade winds',jul:'July winds',jan:'January winds',plates:'Plate edges',drift:'Plate motion',quakes:'Earthquakes',volc:'Volcanoes',coast:'Today’s coastlines'};

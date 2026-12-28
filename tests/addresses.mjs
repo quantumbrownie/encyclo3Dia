@@ -55,6 +55,10 @@ await page.click('#logo'); await open('earth'); await where('the logo', 'earth',
 await page.goto('about:blank'); await page.goto(site + '#mars'); await open('mars'); await where('an old link', 'mars', 'Mars | encyclo3Dia');
 await page.goto(site + '#c-nz'); await open('c-nz'); await where('a link to a country', '#c-nz', 'New Zealand | encyclo3Dia');
 
+await page.goto(site + 'mars?x=1'); await open('mars'); await page.evaluate(() => visit(BY.jupiter)); await open('jupiter');
+is('a setting in the address, after moving on', page.url(), site + 'jupiter?x=1');
+is('a setting in the address, address to share', await page.getAttribute('link[rel=canonical]', 'href'), site + 'jupiter');
+
 // an article that is opened before the 3D view is there stays open, at the same place
 let go; const gate = new Promise(ok => { go = ok; });
 await page.route('**/data/entries.json', async r => { await gate; await r.continue(); });
