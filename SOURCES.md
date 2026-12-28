@@ -11,6 +11,8 @@ If you reuse something from this list, follow its licence and credit its makers.
 - **[Mars, Moon, Mercury and Neptune maps, Saturn’s rings](https://www.solarsystemscope.com/textures/).** Solar System Scope, from NASA data. Licence: CC BY 4.0. Changed here: colours, contrast and size. Files: `img/mars.jpg`, `img/moon.jpg`, `img/mercury.jpg`, `img/neptune.jpg`, `img/rings.png`.
 - **[Shape of the ground on the Moon](https://pds-geosciences.wustl.edu/missions/lro/lola.htm).** NASA, LRO LOLA elevation model. Licence: Public domain. Changed here: turned into a shading map. Files: `img/moon_n.jpg`.
 - **[Shape of the ground on Mars](https://pds-geosciences.wustl.edu/missions/mgs/mola.html).** NASA, MGS MOLA elevation model. Licence: Public domain. Changed here: turned into a shading map. Files: `img/mars_n.jpg`.
+- **[Ground of Olympus Mons and Valles Marineris](https://astrogeology.usgs.gov/search/map/mars_mgs_mola_dem_463m).** Heights: NASA, Mars Global Surveyor MOLA. Detail: NASA, Viking orbiters. Both maps by the USGS Astrogeology Science Center. Overall colour: Solar System Scope, from NASA data. Licence: Public domain (heights and detail), CC BY 4.0 (colour). Changed here: cut out, made smaller, and Viking detail laid over the colours of the globe. Files: `data/land/olympus-mons.json`, `data/land/valles-marineris.json`.
+- **[Ground of the Face of Mars](https://stac.astrogeology.usgs.gov/docs/).** Heights: USGS Astrogeology Science Center, from NASA/JPL/MSSS Context Camera pictures. Photo: NASA/JPL-Caltech/University of Arizona, HiRISE PSP_003234_2210. Licence: CC0 1.0. Changed here: two height models joined, a gap at the north-west edge filled in, photo tinted and moved to fit. Files: `data/land/face-of-mars.json`.
 - **[Ceres, Venus, Europa and Uranus maps](https://github.com/Stellarium/stellarium/tree/master/textures).** Oleg Pluton (Helleformer), via Stellarium. Licence: CC BY 4.0. Changed here: size and brightness. Files: `img/ceres.jpg`, `img/venus.jpg`, `img/europa.jpg`, `img/uranus.jpg`.
 - **[Pluto map](https://github.com/Stellarium/stellarium/tree/master/textures).** Kexitt, processed by Oleg Pluton, via Stellarium. Licence: CC BY 4.0. Changed here: size and brightness. Files: `img/pluto.jpg`.
 - **[Callisto map](https://github.com/Stellarium/stellarium/tree/master/textures).** John van Vliet, modified by RVS, via Stellarium. Licence: CC BY-SA. Changed here: size and brightness. Files: `img/callisto.jpg`.
@@ -23,6 +25,7 @@ If you reuse something from this list, follow its licence and credit its makers.
 ## Earth
 
 - **[Satellite colours](https://visibleearth.nasa.gov/collection/1484/blue-marble).** NASA Blue Marble. Licence: Public domain. Files: `img/earth.jpg`.
+- **[Colours of the land, 2021](https://registry.opendata.aws/esa-worldcover-vito-composites/).** © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Licence: CC BY 4.0. Changed here: size and brightness, and coasts filled outwards. Files: `img/earth/land_colour.jpg`.
 - **[Relief and sea depth](https://www.ncei.noaa.gov/products/etopo-global-relief-model).** NOAA ETOPO1, with Natural Earth ice and lakes. Styled after Ehmel & Müller’s Butterfly World Map, for the Butterfly Travel Map. Licence: Public domain. Files: `img/earth/relief.jpg`, `img/earth_bump.jpg`, `img/earth/land.png`.
 - **[City lights](https://earthdata.nasa.gov/gibs).** NASA Black Marble (VIIRS), via NASA GIBS. Licence: Public domain. Files: `img/earth/lights.jpg`.
 - **[Clouds, 16 to 19 December 2026](https://registry.opendata.aws/noaa-gmgsi/).** NOAA GMGSI infrared mosaics. Licence: Public domain. Files: `img/earth/c*.webp`.
@@ -59,6 +62,7 @@ If you reuse something from this list, follow its licence and credit its makers.
 - **[Sky background](https://www.cosmos.esa.int/web/gaia).** ESA/Gaia/DPAC, Sandro Moreira and André Moitinho, Gaia DR4. Licence: CC BY-SA 3.0 IGO. Changed here: contrast raised. Files: `img/gaiasky.jpg`.
 - **[Hot stars, Cepheids and black holes](https://www.cosmos.esa.int/web/gaia-users/license).** ESA/Gaia/DPAC, Gaia DR4. Cepheid distances worked out here from their periods. Licence: CC BY-SA 3.0 IGO. Files: `data/gaia.json`.
 - **[Bright stars](https://www.astronexus.com/hyg).** HYG database, David Nash. Licence: CC BY-SA 4.0. Changed here: shortened. Files: `data/stars.json`.
+- **[Constellation figures](https://github.com/Stellarium/stellarium/tree/master/skycultures/modern).** Lines from Stellarium’s modern sky culture, by the Stellarium team. Star positions and distances from the HYG database, David Nash. Licence: CC BY-SA 4.0. Changed here: joined together and shortened. Files: `data/constellations.json`.
 - **[Exoplanets, 26 December 2026](https://exoplanetarchive.ipac.caltech.edu/).** NASA Exoplanet Archive. Licence: Free to use with credit. Files: `data/exoplanets.json`.
 - **[Artist’s impressions of exoplanets and black holes](https://commons.wikimedia.org/).** NASA, ESA, ESO and others. Each picture’s maker, licence and page are listed in data/art.json and shown under it. Licence: Public domain, CC BY 4.0 or free to use with credit. Changed here: smaller. Files: `img/art/*`, `data/art.json`.
 - **[Stars around Sagittarius A*](https://doi.org/10.3847/1538-4357/aa5c41).** Orbits published by Gillessen and others 2017 (ApJ 837, 30), GRAVITY Collaboration 2022 (A&A 657, L12) and Abd El Dayem and others 2026 (arXiv 2607.12664, first of two possible orientations). Licence: Published measurements, credited. Files: `data/sstars.json`.
@@ -91,6 +95,7 @@ If you reuse something from this list, follow its licence and credit its makers.
 ## Good to know
 
 - The Orion, dinosaur, spacecraft, Eiffel Tower and Statue of Liberty models were made for this project and are simplified. Dinosaur colours are guesses.
+- The plant cell was drawn for this project from published measurements. It isn’t a scan.
 - Planets are placed for today’s date. Moons other than ours are not.
 - Orbits round other stars have real sizes and shapes, but their tilt and where each planet sits on them are not known here.
 - Nebulae and other galaxies are illustrations. The warp of the Milky Way is approximate.
