@@ -9,6 +9,7 @@ facts:
   This spot: Housesteads fort
 scene:
   size: 4000
+  view: 60
   on: ["earth",55.0132,-2.331]
   model: "none"
 ---

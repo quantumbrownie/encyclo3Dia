@@ -8,6 +8,7 @@ facts:
   Zenobia’s revolt: About AD 270 to 272
 scene:
   size: 3000
+  view: 100
   on: ["earth",34.5514,38.2687]
   model: "none"
 ---

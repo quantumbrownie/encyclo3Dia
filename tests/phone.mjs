@@ -23,6 +23,15 @@ for (const [id, share] of [['horse', .55], ['mars', .6], ['eiffel-tower', .6], [
   if (got.more > 780) errors.push(`${id}: "Scroll for more" is below the screen`);
 }
 
+// the button to the war map has a row of its own, above "Scroll for more"
+await open('battle-of-verdun');
+await check('the war map button and "Scroll for more" share a row', () => $('world').getBoundingClientRect().bottom <= $('read').getBoundingClientRect().top + 1);
+
+// the small print of a page shows once its article is open
+await open('cell');
+await page.evaluate(() => $('read').click());
+await check('the small print of the human cell is missing', () => $('hn').offsetHeight > 0 && /Henrietta Lacks/.test($('hn').textContent));
+
 // search is an icon until it is wanted
 await open('mars');
 const seeking = () => document.body.classList.contains('seeking'), closed = () => !document.body.classList.contains('seeking') && $('list').hidden;
@@ -40,6 +49,12 @@ await check('the search box stayed open after a search', closed);
 await page.tap('#find');
 await page.touchscreen.tap(195, 520);
 await check('touching the view did not close the search', closed);
+await page.tap('#find');
+await page.fill('#q', 'volcano');
+await check('searching for a kind of thing does not find it', () => /Mount Fuji/.test($('list').textContent));
+await page.fill('#q', 'qwzx');
+await check('a search with no result has no way on', () => /search=qwzx/.test($('list').querySelector('a')?.href));
+await page.tap('#find');
 await page.tap('#dice');
 await page.waitForTimeout(300);
 await check('Random did not open another page', () => cur.id !== 'saturn');
