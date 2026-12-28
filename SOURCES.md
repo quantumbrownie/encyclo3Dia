@@ -112,6 +112,7 @@ If you reuse something from this list, follow its licence and credit its makers.
 - **[Space station and Hubble orbits (numbers in their page files)](https://celestrak.org/).** CelesTrak, 27 December 2026. Licence: Free to use with credit.
 - **Electron clouds.** Calculated for this project (local density approximation, non-relativistic). Licence: Made for this project. Files: `data/elements.json`.
 - **Moving molecules of water and ice.** Simulated for this project with OpenMM and the TIP4P/2005 model of water. The ice crystal was laid out with GenIce. Licence: Made for this project. Files: `data/water/liquid.bin`, `data/water/ice.bin`.
+- **[3D model: Space Shuttle Discovery](https://3d.si.edu/object/3d/orbiter-space-shuttle-ov-103-discovery:d8c636ce-4ebc-11ea-b77f-2e728ce88125).** Smithsonian National Air and Space Museum. Licence: Public domain (CC0). Changed here: levelled and cut into parts, so that the wheels and the cargo doors can move; fewer triangles and smaller pictures. Files: `data/shuttle/discovery.glb`.
 
 ## Life
 
