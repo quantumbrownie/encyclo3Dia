@@ -15,7 +15,7 @@ await Promise.all([[390, 780], [395, 780], [1280, 800], [1600, 3000]].map(async 
   page.on('console', m => /THREE.*(error|warn)/i.test(m.text()) && say(m.text()));
   await page.goto(`http://localhost:${PORT}${BASE}`);
   await page.waitForFunction(() => ELS.length && cur && PLACES, null, { timeout: 60000 });
-  await page.click('#read'); // the sections are in the part that Read more opens
+  await page.click('#read'); // the sections are in the part that scrolling, or this button, opens
   const scrolls = await page.evaluate(() => $('panel').scrollHeight > $('panel').clientHeight + 5);
   if (scrolls) {
     // every section has its turn, in order, without jumping back and forth

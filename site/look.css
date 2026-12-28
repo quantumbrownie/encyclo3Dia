@@ -17,7 +17,10 @@ body::after{inset:0 0 auto;height:130px;background:linear-gradient(#050b1ae0 35%
 h1{font-weight:300;font-stretch:125%;line-height:1;letter-spacing:-.02em}
 #kind{color:var(--soft);font-weight:400;font-size:17px;margin-top:8px}
 #facts{display:flex;flex-wrap:wrap;gap:8px 32px}#facts div{max-width:220px}dd{font-weight:500}
-#read{border:0;background:none;color:var(--hot);padding:0;min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+#read{border:0;background:none;color:var(--hot);padding:0;min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;text-align:left}
+body:not(.reading) #read::after{content:"";display:inline-block;width:8px;height:8px;margin:0 3px 3px 12px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg)}
+body:not(.reading) #panel{touch-action:pan-x pinch-zoom}/* the first swipe only opens it; look.js */
+html,body,#panel{overscroll-behavior:none}/* pulling down closes the article, not reloads the page */
 body:not(.reading) :is(#art,#hn:not(:has(.key)),#parts,#more,#wp,#src,#refs,#edit,#kh,#kids,#hh,#here){display:none}
 #layers,#hn.moved{display:none}
 #cred{margin-top:4px}
