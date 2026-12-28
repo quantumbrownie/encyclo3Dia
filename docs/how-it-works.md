@@ -13,6 +13,7 @@ The site is plain JavaScript with no framework. `index.html` loads the scripts i
 - `atom.js` and `light.js`: the scenes for those two pages.
 - `orbitals.js`: the shapes of electron clouds, for the element pages and the Atom page.
 - `geometry.js` and `music.js`: the scenes for those two pages. `music.js` also makes the sounds.
+- `sun.js` and `heart.js`: the 3D scenes for the pages about the Sun and the heart.
 - `water.js` and `fire.js`: the 3D scenes for the pages about water and fire.
 - `engine.js`: positions, camera flights and drawing. Knows nothing about particular subjects.
 - `streets.js`: city maps.
@@ -149,7 +150,7 @@ Uranus and Neptune are made by `tools/data/ice-giants/make.py`. Their winds are 
 
 ### Making a page like this
 
-`pages/mars.md` is the one to copy, or `pages/jupiter.md` for a giant planet. What it does:
+`pages/mars.md` is the one to copy, or `pages/jupiter.md` for a giant planet. `pages/heart.md` is an example for something that isn't a world. What it does:
 
 1. Eight to eleven sections of two to five sentences, each about one idea, with its own view. Start with what can be seen from outside, and finish with what people are doing there now.
 2. The view changes with every section, even if it only turns to a new place.
@@ -160,6 +161,19 @@ Uranus and Neptune are made by `tools/data/ice-giants/make.py`. Their winds are 
 Height maps of other worlds are in the same open store as the Mars one: see `tools/data/mars/globe.py`.
 
 The slice is taken out with clipping planes, so a planet's own shader has to include three.js's clipping code, as `homeMat` and `rim` do.
+
+### Scenes that one page draws for itself
+
+The Sun and the heart need views that no other page would use. Each has its own file, `sun.js` and `heart.js`, loaded after `engine.js`, that calls `SECTION.add({name: view, ...})`. The page then uses `## Title | name`. What a view can have is listed above `VIEWS` in `sections.js`: the small print, the 3D part, the names over it, and where to look. `tools/check.mjs` finds the names by itself, as long as each view starts on its own line.
+
+- `look` works as for a planet. `[null, null, width]` leaves the world as it stands on its own page, for views from far away. For the heart, the second number is degrees round from the front, towards the person's left.
+- `aim` on a view looks at a spot on the surface, so the view can come close to it. The Sun's bubbling surface is seen from about 50,000 km up this way.
+- The slow swing of the view and the size rings are left out while one of these scenes is on.
+- Another star gets a plain face. Only the Sun has the detailed one, from the shader in `sun.js`.
+
+The Sun's scenes are to scale unless the small print says otherwise. The spots, the flare and the wind are made up from typical numbers, and the corona is a real picture, `img/sun_corona.webp`. If the Sun gets a new picture, its disc should be 1/1.283 of the picture's width.
+
+The heart's scenes all use the same anatomical model. Each says in `S` how solid each kind of part is, where to cut, how far it's squeezed, and where the electric wave has got to, and the scenes in view are blended. The numbers that every point needs, such as when the wave reaches it, are worked out once, in `dress`. Other organs would need their own version of that.
 
 ## People
 
