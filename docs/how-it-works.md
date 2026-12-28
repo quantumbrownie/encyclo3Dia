@@ -18,6 +18,7 @@ The site is plain JavaScript with no framework. `index.html` loads the scripts i
 - `sun.js` and `heart.js`: the 3D scenes for the pages about the Sun and the heart.
 - `water.js` and `fire.js`: the 3D scenes for the pages about water and fire.
 - `animals.js` and `sculpt.js`: living animals.
+- `country.js`: countries that stand out from the globe.
 - `engine.js`: positions, camera flights and drawing. Knows nothing about particular subjects.
 - `streets.js`: city maps.
 - `app.js`: search, the article panel and buttons.
@@ -298,6 +299,24 @@ Three things on the DNA and Evolution pages are worth knowing:
 ## Earth long ago
 
 An entry with `time` (millions of years ago) shows the time slider and swaps the globe for a picture from `data/past/<n>.json` (nine ages to a file, as base64 WebP), one every 5 million years from 0 to 400. `data/past.json` has today's coastlines split by plate (`coast`), each plate's rotation every 10 million years (`q`, as x, y, z, w) and labels. `PAST` in `models.js` draws them.
+
+## Countries
+
+Every country has a page made from `data/countries.json`: a name, a capital and an outline. A file in `pages/` with `model: "country"` takes that page's place, with an article and a 3D model of the land. It keeps the outline, the other names and the list of largest cities, and old links such as `#c-eg` still open it.
+
+`country.js` draws `data/countries/<id>.json`; the format is at the top of the file. The country is cut out along its borders, lifted a little off the globe, and its heights are stretched. "Where people live" sinks the ground and raises one column for each hexagon of land, all to the same scale, so a column twice as tall means twice as many people. Columns can be compared within a country but not between countries: the tallest is always the same height, and big countries use bigger hexagons.
+
+Scene settings: `nation` is the two-letter code in `countries.json`, and `tall` how many times the heights are stretched at first. A value that makes the highest mountains 5 to 10% as tall as the country is wide looks right: about 40 for Egypt, 100 for Brazil. `elev: 0.62` suits countries up to about 2,500 km across. Bigger ones need about 0.75, because the ground curves away.
+
+To add one:
+
+1. Add a line to `tools/data/countries/places.py`, with a box around the parts to show. Leave out far-off islands, or the country gets very small, and say so in `data`.
+2. In a working folder outside the project, run `get.py` and then `make.py <id>`. The first download is about 200 MB, and each country adds 10 MB to a few GB of satellite colours. `make.py` prints the middle and the width for `on` and `size`.
+3. Copy `pages/egypt.md`. Say what shapes the land and where people live, because that is what the model shows. Give the capital, the population and the highest point, each with a source.
+
+Canada needs a coarser zoom level in `get.py`, or a credit for its own height data. For a country with disputed borders, look at the outline first, and say in the article what is disputed and by whom.
+
+`tests/countries.mjs` checks that each one rises, shows its people and is found once in the search.
 
 ## Living animals
 

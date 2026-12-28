@@ -4,13 +4,13 @@ Made by `node tools/vital.mjs`. Change `tools/data/vital/level3.json`, not this 
 
 The subjects are Wikipedia's [level 3 vital articles](https://en.wikipedia.org/wiki/Wikipedia:Vital_articles/Level_3), as listed on 28 December 2026 (999 of them), by its editors, CC BY-SA 4.0. A star marks the 100 at [level 2](https://en.wikipedia.org/wiki/Wikipedia:Vital_articles/Level_2). The sorting is this project's own judgement.
 
-**18 of the top 100 and 58 of all 999 have a page of their own.** Another 67 are covered in part by a page about something else, and 69 countries, cities and elements open with facts from data but no article.
+**18 of the top 100 and 64 of all 999 have a page of their own.** Another 67 are covered in part by a page about something else, and 63 countries, cities and elements open with facts from data but no article.
 
 | | Subjects | Own page | Part of another | Only basic facts | Missing |
 |---|---|---|---|---|---|
 | Top 100 | 100 | 18 | 5 | 0 | 77 |
 | Living animals | 22 | 8 | 0 | 0 | 14 |
-| Countries | 40 | 0 | 0 | 39 | 1 |
+| Countries | 40 | 6 | 0 | 33 | 1 |
 | People | 96 | 1 | 1 | 0 | 94 |
 | History | 80 | 4 | 2 | 0 | 74 |
 | Places and the Earth | 95 | 11 | 10 | 21 | 53 |
@@ -19,7 +19,7 @@ The subjects are Wikipedia's [level 3 vital articles](https://en.wikipedia.org/w
 | Inventions | 95 | 1 | 8 | 0 | 86 |
 | Arts and everyday life | 95 | 2 | 3 | 0 | 90 |
 | Society and belief | 212 | 1 | 0 | 0 | 211 |
-| **All** | 999 | 58 | 67 | 69 | 805 |
+| **All** | 999 | 64 | 67 | 63 | 805 |
 
 The groups below are in the order to work through them. **Full pages** have sections and several views. **Shorter pages** have one good model: see "Shorter pages" in [how-it-works.md](how-it-works.md). **Last** are ideas such as justice or belief, which have no obvious thing to model and need a plan first. A page in brackets already covers part of the subject.
 
@@ -35,7 +35,9 @@ Elephant, camel, blue whale and honey bee have pages too, but are on Wikipedia's
 
 ## 2. Countries
 
-**Full pages (12):** Egypt, Nigeria, China, Japan, India, France, Russia, United Kingdom, Mexico, United States, Australia, Brazil.
+**Done (6):** [Egypt](../pages/egypt.md), [Japan](../pages/japan.md), [France](../pages/france.md), [Mexico](../pages/mexico.md), [Australia](../pages/australia.md), [Brazil](../pages/brazil.md).
+
+**Full pages (6):** Nigeria, China, India, Russia, United Kingdom, United States.
 
 **Shorter pages (28):** Country, Algeria, Democratic Republic of the Congo, Ethiopia, Kenya, Morocco, South Africa, Tanzania, South Korea, Bangladesh, Pakistan, Indonesia, Malaysia, Myanmar, Philippines, Thailand, Vietnam, Iran, Israel, Saudi Arabia, Turkey, Germany, Italy, Poland, Spain, Canada, Argentina, Colombia.
 

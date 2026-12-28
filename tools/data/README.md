@@ -22,6 +22,7 @@ They are working notes, not a finished tool. They were written one at a time, ex
 | `land-colour` | Colours of the land on the globe |
 | `streets` | City street maps |
 | `outlines` | Outlines of places |
+| `countries` | Countries in 3D: heights, colours and where people live |
 | `buildings` | Famous buildings |
 | `skyline` | Plain buildings around them and in city middles, with their heights |
 | `constellations` | `constellations.json` |

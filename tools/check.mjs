@@ -11,13 +11,14 @@ for (const f of fs.readdirSync(at('pages')).sort()) {
 }
 const by = new Map(pages.map(e => [e.id, e]));
 const num = (v, a, b) => typeof v === 'number' && Number.isFinite(v) && v >= a && v <= b;
-const code = ['models', 'trips', 'globes', 'empires', 'life', 'body', 'cell', 'plant', 'buildings', 'skyline', 'land', 'animals', 'sstars', 'fusion', 'giant', 'rocky', 'sections', 'ideas', 'sun', 'heart', 'lives', 'constellations', 'engine'].map(f => fs.readFileSync(at(`site/${f}.js`), 'utf8')).join('\n');
+const code = ['models', 'trips', 'globes', 'empires', 'life', 'body', 'cell', 'plant', 'buildings', 'skyline', 'land', 'country', 'animals', 'sstars', 'fusion', 'giant', 'rocky', 'sections', 'ideas', 'sun', 'heart', 'lives', 'constellations', 'engine'].map(f => fs.readFileSync(at(`site/${f}.js`), 'utf8')).join('\n');
 const drawn = m => new RegExp(`\\bD\\.${m}\\s*=|[{,\\n]\\s*${m}\\s*[(:]`).test(code);
 const layers = Object.keys(new Function('return ' + /const LAYERS=(\{.*?\});/.exec(fs.readFileSync(at('site/app.js'), 'utf8'))[1])());
 // scenes that a page draws for its own sections: the keys given to SECTION.add
 const views = fs.readdirSync(at('site')).filter(f => f.endsWith('.js')).map(f => fs.readFileSync(at('site', f), 'utf8')).filter(s => /SECTION\.add\(\{\n/.test(s)).flatMap(s => [...s.split('SECTION.add({\n')[1].matchAll(/^    (\w+):\{/gm)].map(m => m[1]));
 // scenes are in ideas.js, and in every file that adds to IDEAS
 const ideas = [...fs.readdirSync(at('site')).filter(f => f.endsWith('.js')).map(f => fs.readFileSync(at('site', f), 'utf8')).filter(s => /IDEAS=|Object\.assign\(IDEAS,/.test(s)).join('\n').matchAll(/^  (\w+):\{(?:solo|still|build|wide|note)\b/gm)].map(m => m[1]);
+const nations = JSON.parse(fs.readFileSync(at('site/data/countries.json'), 'utf8')).map(c => c.c);
 // the description of an animal: every part must hang from a bone and use a colour that is there
 const recipe = j => {
   let r; try { r = JSON.parse(fs.readFileSync(at(j), 'utf8')); } catch (x) { return [`is not valid JSON: ${x.message}`]; }
@@ -28,6 +29,8 @@ const recipe = j => {
   for (const n of bones) if (r.bones[n][0]) bone(r.bones[n][0], `the bone "${n}"`);
   for (const [n, t] of r.flesh) { bone(n, 'flesh'); if (!tones.includes(t)) why.push(`flesh uses a colour that isn't in "tones": "${t}"`); }
   for (const k of ['eyes', 'lines', 'hard', 'wings', 'swing']) for (const q of r[k] || []) bone(q[0], `"${k}"`);
+  for (const [t, q] of r.strokes || []) { if (!tones.includes(t)) why.push(`"strokes" uses a colour that isn't in "tones": "${t}"`); if (!Array.isArray(q) || q.length < 2 || q.some(p => p.length !== 4 || !p.every(Number.isFinite))) why.push('"strokes" must be [colour, [[x, y, z, half its width], ...]], with two points or more'); }
+  if ((r.strokes || []).reduce((n, [, q]) => n + q.length - 1, 0) > 40) why.push('"strokes" has more than 40 pieces');
   for (const L of Object.values(r.legs || {})) for (const n of L) bone(n, '"legs"');
   return why;
 };
@@ -123,6 +126,7 @@ for (const e of pages) {
   if (e.blocks && !fs.existsSync(at(`site/data/skyline/${e.blocks}.json`))) say(f, `site/data/skyline/${e.blocks}.json is missing`);
   if (e.clear && !(e.on && num(e.clear[0], 0, 2000) && num(e.clear[1], e.clear[0], 2000))) say(f, '"clear" must be [metres to clear of all buildings, metres to clear of those over 40 m], on a page with "on"');
   if (e.model === 'land' && !fs.existsSync(at(`site/data/land/${e.id}.json`))) say(f, `site/data/land/${e.id}.json is missing`);
+  if (e.model === 'country') { const j = `site/data/countries/${e.id}.json`; if (!fs.existsSync(at(j))) say(f, `${j} is missing`); if (!nations.includes(e.nation)) say(f, `"nation" must be a two-letter code from site/data/countries.json, not "${e.nation}"`); if (!num(e.tall, 1, 200)) say(f, '"tall" must say how many times to stretch the heights, from 1 to 200'); }
   if (e.model === 'animal') { const j = `site/data/animals/${e.id}.json`; if (!fs.existsSync(at(j))) say(f, `${j} is missing`); else for (const why of recipe(j)) say(j, why); if (!(Array.isArray(e.coat) && ['fur', 'wool', 'feather', 'skin', 'wet'].includes(e.coat[0]))) say(f, '"coat" must be ["fur", "wool", "feather", "skin" or "wet", fineness, depth]'); if (e.person && !(Array.isArray(e.person) && e.person.length > 1 && e.person.every(v => num(v, -100, 100)))) say(f, '"person" must be [forwards, sideways, up], in metres from the middle of the animal'); }
   if (e.shape && !fs.existsSync(at(`site/img/${e.shape}`))) say(f, `site/img/${e.shape} is missing`);
   if (e.img && !fs.existsSync(at(`site/img/${e.img}.jpg`))) say(f, `site/img/${e.img}.jpg is missing`);
