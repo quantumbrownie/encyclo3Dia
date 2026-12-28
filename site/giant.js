@@ -53,7 +53,7 @@ diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*mix(vec3(.16,.1,.08),vec3
     return{head,body}},
   load(e,C){if(e.cap)new THREE.TextureLoader().load('img/'+e.cap.img,t=>{t.minFilter=THREE.LinearFilter;t.generateMipmaps=false;C.pole.value=t;redraw()})},
   /* how many times its own width fits across the view */
-  span:d=>Math.min(W-LX,H)/(d*V),
+  span:d=>1/(d*Math.max(1,V/Math.max(1,W-LX))),
   /* before each frame. The marks appear one by one from the moment their section opens */
   tick(e,dt,show){const u=e.coat;if(!u||!u.since)return 0;if(e.disc)e.disc.dim.value=1-Math.max(.88*SECTION.open,.45*u.field.value,.6*u.aurora.value);const on=show==='scars'||show==='storm'||u.scars.value+u.storm.value>0;u.since.value=on?calm?1e3:u.since.value+dt/1000:0;return!calm&&(this.KEYS.includes(show)&&show!=='rings'&&show!=='trail'||SECTION.open&&!!e.jets)},
   need(e){if(e.lines||!e.field)return;e.lines=1;fetch('data/field/'+e.field).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{e.lines=d;redraw()}).catch(()=>setTimeout(()=>{e.lines=0;redraw()},8000))},
@@ -92,11 +92,11 @@ void main(){float e=1.-D.x*D.x,u=D.y,s=.55+.9*n(vec2(D.x*3.+D.z*7.,u*7.-t*1.6+D.
   draw(e,p,d,a){const M=SECTION.mix,t=e.coat?e.coat.time.value:0,say=k=>a*ss(M[k],0,1);if(M.field||M.aurora)this.need(e);
     if(e.lines&&e.lines.lines){const I=this.flux(e);if(M.field)for(const F of[this.loops(e),I])if(F){F.u.t.value=t;F.u.still.value=calm?1:0;F.u.res.value.set(W,H);F.u.w.value=F.w*cl(V/560,.6,1.2);put(F.G,p,d,say('field'),0,e.q)}
       if(M.aurora){const F=this.curtains(e);F.u.t.value=t;put(F.G,p,d,say('aurora'),0,e.q);if(I)put(I.spot,p,d,say('aurora'),0,e.q)}}
-    if(M.rings&&e.faint)put(this.hoops(e),p,d,say('rings')*(e.rings?ss(this.span(d),2.6,4.2):1),0,e.q);
+    if(M.rings&&e.faint)put(this.hoops(e),p,d,say('rings')*(e.rings?ss(this.span(d),3.4,5):1),0,e.q);
     if(e.jets){const k=Math.max(M.jets,e.inside?SECTION.open:0);if(k){const F=this.plumes(e);F.u.t.value=t;put(F.G,p,d,a*ss(k,0,1),0,e.q)}}
     /* the ring that a moon makes lies round its planet */
     if(M.trail&&e.trail){const P=BY[e.parent];put(e.hoopla||(e.hoopla=wrap(G=>this.hoop(G,P.size,e.trail))),p.clone().addScaledVector(P.b.clone().sub(e.b),d/e.size),d*P.size/e.size,say('trail'),0,P.q)}},
   marks(e,p,d,show,lab,faces){const at=q=>p.clone().addScaledVector(q.clone().applyQuaternion(e.q),d);
     if(show==='aurora'&&e.curtains){for(const[t,q]of[['Main aurora',e.curtains.at],[`${BY[e.lines.moon||'io'].name}’s footprint`,e.flux&&e.flux.P[0]]])if(q){const n=q.clone().applyQuaternion(e.q).normalize(),z=at(q);if(faces(z,n))lab(t,z,20,9e4,0,'#dfe4ff')}}
     if(show==='trail'&&e.trail){const P=BY[e.parent],r=e.trail[6]*1000/P.size,x=v3(1,0,0).applyQuaternion(cam.quaternion).applyQuaternion(P.q.clone().invert());x.y=0;x.normalize().applyAxisAngle(UP,e.trail[5]*rad);lab(e.trail[0],p.clone().addScaledVector(P.b.clone().sub(e.b),d/e.size).addScaledVector(x.applyQuaternion(P.q),r*d*P.size/e.size),0,9e4,0,'#cfe6ff')}
-    if(show==='rings'&&e.faint)(e.rings?e.faint.filter(q=>q[3]?this.span(d)>3:this.span(d)<2.4):e.faint).forEach(([t,a,b,,,turn,peak])=>{const r=(peak||(a+b)/2)*1000/e.size,x=v3(1,0,0).applyQuaternion(cam.quaternion).applyQuaternion(e.q.clone().invert());x.y=0;x.normalize().applyAxisAngle(UP,turn*rad);lab(t,at(x.multiplyScalar(r)),0,9e4,0,'#ffe48a')})}};
+    if(show==='rings'&&e.faint)(e.rings?e.faint.filter(q=>q[3]?this.span(d)>4:this.span(d)<2.4):e.faint).forEach(([t,a,b,,,turn,peak])=>{const r=(peak||(a+b)/2)*1000/e.size,x=v3(1,0,0).applyQuaternion(cam.quaternion).applyQuaternion(e.q.clone().invert());x.y=0;x.normalize().applyAxisAngle(UP,turn*rad);lab(t,at(x.multiplyScalar(r)),0,9e4,0,'#ffe48a')})}};

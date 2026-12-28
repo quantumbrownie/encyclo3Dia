@@ -37,7 +37,7 @@ scene:
   gases: [["Nitrogen",95],["Methane",5]]
   inside: [["Rock core",2000,"#a8683c"],["Water or slush",2510,"#3f8fd0"],["Ice",2575,"#dfeaf2"]]
   slice: [20,55]
-  look: {"Thick orange air":[10,30,1.5],"Under the haze":[-5,-120,1.45],"Seas and lakes":[74,75,1.05],"Rain and rivers":[73,118,0.6],"Oceans of sand":[-6,95,1.1],"The landing":[-10,167,1],"How it formed":[8,-20,1.8],"A drone on its way":[7,161,0.8]}
+  look: {"Thick orange air":[10,30,1.5],"Under the haze":[-5,-120,1.45],"Seas and lakes":[74,75,0.85],"Rain and rivers":[73,118,0.6],"Oceans of sand":[-6,95,1.1],"The landing":[-10,167,1],"How it formed":[8,-20,1.8],"A drone on its way":[7,161,0.8]}
   pins: {"Under the haze":[["Xanadu",-15,-100],["Shangri-La",-10,-165]],"Seas and lakes":[["Kraken Mare",68,50],["Ligeia Mare",79,112],["Punga Mare",85,20]],"Rain and rivers":[["Vid Flumina",73,118],["Ligeia Mare",79,112]],"Oceans of sand":[["Belet dunes",-5,105],["Shangri-La",-10,-165]],"The landing":[["Huygens, 2005",-10.6,167.7]],"A drone on its way":[["Selk crater",7,161]]}
   say: {"Under the haze":"What infrared light shows through the haze, in false colour. The seas are added from radar maps.","Seas and lakes":"A radar map in false colour: liquid is blue and black, and dry ground is tan.","Inside Titan":"The cross section is drawn to scale. The colours are not real, and the middle layer is still argued about."}
 ---
