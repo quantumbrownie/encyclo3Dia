@@ -100,29 +100,39 @@ Satellites use `craft: [epoch ms, inclination, node, eccentricity, perigee, mean
 - `sea` fills the low ground with water. It needs `heights`, and `sea: -2540`, the level in metres. Where the picture is slightly see-through, the ground stays dry.
 - `dust` covers the world in a storm. It needs `dust: "#c8955f"`, its colour.
 - `moons` shows the moons going round, faster the nearer they are. They are the pages with this one as their `parent` and an `orbit`.
+- `clear` thins haze or cloud away to show the ground. It needs `under: "titan_s.webp"`, a picture of the whole ground from -180 to 180 degrees. The glow of the air fades with it. It works on any world, with or without the settings for giant planets.
+- `vents` is the same cut as `inside`, with warm water rising through the layer whose name has "Ocean" in it. It needs `vents: [["west", -72], ...]`, the side of the slice and the latitude, and `slice`.
 - `around` turns the world slowly, so that pins on every side come past.
-- `winds`, `cap`, `scars`, `field`, `aurora` and `rings` are for giant planets: see below.
+- `winds`, `cap`, `storm`, `scars`, `field`, `aurora`, `rings`, `jets` and `trail` are mostly for giant planets and their moons: see below.
 - `magnetosphere` steps back to show the space Earth's magnetic field controls. It needs `field: "earth.json"`, made by `tools/data/earth/field.py`. `magnet.js` draws it. The Sun's side is where the Sun is now, seen from Earth, and the field lines are those for the nearest 5 degrees of the magnet's tilt. The edge of the field and the shock are worked out in `magnet.js`, and the solar wind's paths are only drawn to go round them. The same code would need other numbers and another field file for another planet.
 - Any key of `LAYERS` in `app.js`, such as `ocean`, turns that layer on for as long as the section is being read.
 
-Two more scene settings work with any section, even one with nothing after its title. Both are listed by section title:
+Three more scene settings work with any section, even one with nothing after its title. They are listed by section title:
 
 - `look: {"Ice caps": [68, -40, 1.15], ...}` turns the world to a latitude and longitude, and sets how wide the view is in world widths.
 - `pins: {"Search for life": [["Jezero Crater", 18.38, 77.58]], ...}` marks places. A pin opens the page with the same name, or the page whose file name comes fourth. While a section has pins, other places on the world aren't marked.
+- `say: {"The hexagon": "A real picture, in false colour."}` gives the section its own small print, in place of the usual line for its view. A section with `gases` can't have one.
 
-### Giant planets
+### Giant planets and their moons
 
-`giant.js` draws these, and `pages/jupiter.md` uses them all. The page always needs `winds`, because that setting also gets the surface ready for the others.
+`giant.js` draws these. `pages/jupiter.md` and `pages/saturn.md` use most of them, and `pages/enceladus.md` the last two. The usual small print is about Jupiter, so another planet needs `say` for most of them.
 
-- `winds` moves the clouds along and adds streaks. It needs `winds: [[23.7, 148.5], ...]`: the latitude of each jet and its speed towards the east in m/s, with smooth changes in between. Storms that turn go in `whirls: [[latitude, longitude, half the width in degrees, half the height, days to turn once], ...]`; a minus sign turns one clockwise. `GIANT.FAST` is how much faster than life it all moves; change the small print with it.
-- `cap` lays a picture over the south pole. It needs `cap: {"img": "jupiter_s.webp", "reach": 10, "whirls": [[right, up, radius], ...]}`: the picture is centred on the pole, with longitude 0 at the top and 90 east on the right, and `reach` is the degrees of latitude from its middle to its edge. The whirls are places in it that turn, where 1 is the edge.
+- `winds` moves the clouds along and adds streaks. It needs `winds: [[23.7, 148.5], ...]`: the latitude of each jet and its speed towards the east in m/s, with smooth changes in between. Storms that turn go in `whirls: [[latitude, longitude, half the width in degrees, half the height, days to turn once], ...]`; a minus sign turns one clockwise. `fast` is how much faster than life it all moves, 16,000 unless the page says otherwise; the small print has to match.
+- `cap` lays a picture over the south pole. It needs `cap: {"img": "jupiter_s.webp", "reach": 10, "whirls": [[right, down, radius], ...]}`: the picture is centred on the pole, with longitude 0 at the top and 90 east on the right, and `reach` is the degrees of latitude from its middle to its edge. The whirls are places in it that turn, where 1 is the edge; leave them out if nothing does, and add -1 to one to turn it the other way. `"pole": "north"` puts the picture over the north pole, with longitude 0 at the bottom and 90 east on the right. `"plain": 1` is for an ordinary picture or map, where the usual one glows, for heat.
+- `storm` starts a white storm that stretches until it goes all the way round. It needs `storm: [35, -60, 7.5]`: latitude, longitude where it starts, and half its width in degrees of latitude.
 - `scars` makes marks appear one by one. It needs `scars: [["G", -47.5, -26, 12500], ...]`: name, latitude, longitude and width in km.
-- `field` draws magnetic field lines, and `aurora` the light around the poles. Both need `field: "jupiter.json"`, a file in `data/field/` made by `tools/data/jupiter/make.py`. The line through Io, and the spots where it comes down, follow Io.
-- `rings` draws faint rings. It needs `faint: [["Main ring", 123000, 128940, 1, "#f0b080", 0], ...]`: name, inner and outer edge in km from the centre, brightness, colour, and where the name goes, in degrees from the right.
+- `field` draws magnetic field lines, and `aurora` the light around the poles. Both need `field: "jupiter.json"`, a file in `data/field/` made by `tools/data/jupiter/make.py`. The line through Io, and the spots where it comes down, follow Io. Another file can name its own moon in `moon`, with that moon's lines under its name, and give the lower and upper `colors` of the auroras.
+- `rings` draws faint rings. It needs `faint: [["Main ring", 123000, 128940, 1, "#f0b080", 0], ...]`: name, inner and outer edge in km from the centre, brightness, colour, and where the name goes, in degrees from the right. A seventh number is the distance where the ring is brightest, if it fades both ways.
+- `jets` sprays plumes out of the ground, which also show when the world is cut open. It needs `jets: {"at": [[latitude, longitude], ...], "tall": 190, "color": "#cfe6ff"}`, with the height in km. `lean` is how far they can tilt.
+- `trail` steps back to show the ring that a moon makes around its planet. It needs `trail`, one ring in the same form as `faint`, with the seventh number.
+
+Bright rings like Saturn's are part of the planet, in every view: `rings: ["rings.png", 74000, 141000]` is a picture of one row of colours, and the distance in km from the planet's centre at its left and right edge. How much light each ring stops is its transparency. The rings and the planet throw shadows on each other. On such a planet, a ring in `faint` with a brightness of 0 is only a name for part of the picture.
 
 `flat: 0.065` makes any world that much shorter from pole to pole. `size` stays its average width.
 
 Longitudes on Jupiter are System III, counted towards the east, so 26 west is -26. The clouds drift, so the Great Red Spot is where the picture has it, not where it is now. Jupiter's latitudes here are planetographic, as in most tables of its winds. The layers inside are rounded from models: the edge of the metallic hydrogen from the depth where the magnetic field starts (about 0.81 of the way out), and the edge of the core from models that put it at 50 to 60%. The auroras are drawn where field lines from 15 radii out come down in Juno's model, without the sheet of gas that stretches the real field, which is close to where they are seen.
+
+Saturn's rings, hexagon and field, and the maps of its moons, are made by `tools/data/saturn/make.py`. Its winds are Read and others' (2009), in planetographic latitudes and System III, read from the file that comes with NASA's EPIC model. The edge of its blurry core is from the 2021 study on the page, and the top of the metallic hydrogen is a round number between published models.
 
 ### Making a page like this
 
