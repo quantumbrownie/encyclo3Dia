@@ -31,9 +31,12 @@ const SCULPT=(()=>{
     const n=loc.length,nor=new Float32Array(n*3),col=new Float32Array(n*3),si=new Uint16Array(n*4),sw=new Float32Array(n*4),top=hi[1]-lo[1],G=[0,0,0],e=h*.5;
     const grad=(L,Q,x,y,z)=>{G[0]=field(L,Q,x+e,y,z)-field(L,Q,x-e,y,z);G[1]=field(L,Q,x,y+e,z)-field(L,Q,x,y-e,z);G[2]=field(L,Q,x,y,z+e)-field(L,Q,x,y,z-e);const l=Math.hypot(...G)||1;for(let i=0;i<3;i++)G[i]/=l;return l/(2*e)};
     const paint=(r.paint||[]).flatMap(([name,p,soft=.4])=>{const m=p[2]?[1,-1]:[1];return m.map(s=>({c:hex(r.tones[name]),x:p[0],y:p[1],z:p[2]*s,r:p[3],ry:p[4]??p[3],rz:p[5]??p[3],soft}))}),rims=(r.eyes||[]).flatMap(q=>[1,-1].map(s=>[q[1],q[2],q[3]*s,q[4]])),bel=r.belly&&{c:hex(r.tones[r.belly[0]]),a:r.belly[1],b:r.belly[2]};
+    const lump=r.fleece&&new Float32Array(n);
     for(let i=0;i<n;i++){const[L,Q,mid]=loc[i];let x=pos[i*3],y=pos[i*3+1],z=pos[i*3+2];for(let s=0;s<2;s++){const g=grad(L,Q,x,y,z),d=Math.max(-h,Math.min(h,field(L,Q,x,y,z)/Math.max(g,.5)));x-=G[0]*d;y-=G[1]*d;z-=G[2]*d}grad(L,Q,x,y,z);pos[i*3]=x;pos[i*3+1]=y;pos[i*3+2]=z;nor.set(G,i*3);
       /* the nearest pieces decide the colour, and which bones pull this point along */
       const D=L.map(p=>one(p,x,y,z)),m=Math.min(...D),W=new Map(),c=[0,0,0];let t=0;L.forEach((p,j)=>{const w=Math.max(0,1-(D[j]-m)/(p.k*1.1+h));if(!w)return;const q=w*w;W.set(p.b,Math.max(W.get(p.b)||0,q));t+=q*q;for(let u=0;u<3;u++)c[u]+=rgb[p.t][u]*q*q});for(let u=0;u<3;u++)c[u]/=t;
+      /* a fleece stands out from the skin in soft lumps: [their width, their height] by colour */
+      const fl=r.fleece&&r.fleece[tones[L[D.indexOf(m)].t]];if(fl){const f=fl[0],q=noise(x/f+7,y/f+3,z/f+5)*.65+noise(x/f*2.1,y/f*2.1+9,z/f*2.1)*.35,u=(q-.35)*fl[1];for(let v=0;v<3;v++)pos[i*3+v]+=G[v]*u;lump[i]=q}
       if(bel){const q=smooth(-G[1],bel.a,bel.b)*.9;for(let u=0;u<3;u++)c[u]+=(bel.c[u]-c[u])*q}
       /* markings: patches as on a cow, or stripes as on a tabby cat */
       for(const[kind,tone,o]of r.marks||[]){if(o.only&&!o.only.includes(tones[L[D.indexOf(m)].t]))continue;const u=hex(r.tones[tone]);let q;if(kind==='patches'){const f=o.size;q=smooth(noise(x/f+o.seed,y/f*.8,z/f+(z>0?9:0))+.35*noise(x/f*2.3+4,y/f*2.3,z/f*2.3+o.seed)-.175,o.cut-.02,o.cut+.02)}else{const a=x*Math.cos(o.lean||0)+y*Math.sin(o.lean||0);q=smooth(Math.sin(a/o.gap*6.283+2.2*noise(x/o.gap*.5,y/o.gap*.35,z/o.gap*.5)),o.cut??.1,(o.cut??.1)+.5)*(o.share||.8)*(o.round?1:smooth(G[1],-.6,.1))}for(let v=0;v<3;v++)c[v]+=(u[v]-c[v])*q}
@@ -43,7 +46,7 @@ const SCULPT=(()=>{
       for(const[X,Y,Z,s]of rims){const q=.8*(1-smooth(Math.hypot(x-X,y-Y,z-Z)/s,1.05,1.9));if(q>0)for(let u=0;u<3;u++)c[u]*=1-q}
       const S=[...W].sort((a,b)=>b[1]-a[1]).slice(0,4),sum=S.reduce((s,q)=>s+q[1],0);S.forEach(([b,w],j)=>{si[i*4+j]=b;sw[i*4+j]=w/sum});
       /* skin in a fold gets less light from around it */
-      let ao=0;mid.L||(mid.L=P.filter(p=>one(p,mid.x,mid.y,mid.z)<top*.24+R+p.k));for(let s=1;s<=4;s++){const l=top*.028*s*s*.5,q=field(mid.L,[],x+G[0]*l,y+G[1]*l,z+G[2]*l);ao+=Math.max(0,l-q)/l*[0,.34,.28,.2,.18][s]}const g=1-.6*Math.min(1,ao);for(let u=0;u<3;u++)col[i*3+u]=c[u]*g}
+      let ao=0;mid.L||(mid.L=P.filter(p=>one(p,mid.x,mid.y,mid.z)<top*.24+R+p.k));for(let s=1;s<=4;s++){const l=top*.028*s*s*.5,q=field(mid.L,[],x+G[0]*l,y+G[1]*l,z+G[2]*l);ao+=Math.max(0,l-q)/l*[0,.34,.28,.2,.18][s]}const g=(1-.6*Math.min(1,ao))*(lump&&lump[i]?.8+.7*lump[i]:1);for(let u=0;u<3;u++)col[i*3+u]=c[u]*g}
     /* eyes and thin lines, such as a mouth, are moved onto the skin nearest to where they were put */
     const onto=(q,sink=0)=>{let[x,y,z]=q;for(let i=0;i<8;i++){const d=field(P,C,x,y,z);grad(P,C,x,y,z);x-=G[0]*(d+sink);y-=G[1]*(d+sink);z-=G[2]*(d+sink)}return[x,y,z]};
     const eyes=(r.eyes||[]).map(([b,x,y,z,s,c,slit])=>[b,...onto([x,y,z],s*.68),s,c,slit,[...G]]),lines=(r.lines||[]).map(([b,c,w,Q])=>[b,c,Q.flatMap((q,i)=>{if(i===Q.length-1)return[[...onto(q,w*.7),w*.4]];const N=Q[i+1];return[0,1,2,3].map(t=>[...onto(q.map((v,j)=>v+(N[j]-v)*t/4),w*.7),i||t?w:w*.4])})]);

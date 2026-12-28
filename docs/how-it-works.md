@@ -263,12 +263,13 @@ An entry with `time` (millions of years ago) shows the time slider and swaps the
 | `flesh` | `[bone, colour, [[x, y, z, half its height, half its width], ...], options]`: a rounded limb through those points. Options: `k` is its own softness, `level` makes a flat part lie level, such as a foot, `face: [x, y, z]` makes a thin sheet, such as an ear |
 | `belly`, `marks`, `paint` | A paler underside, patches or stripes, and single areas of colour |
 | `eyes`, `lines`, `hard`, `hairs`, `wings` | Eyes, a mouth, horns or tusks, loose hairs, and thin see-through wings |
+| `fleece` | Which colours stand out from the skin in soft lumps, each with the width and height of a lump: `{"wool": [0.05, 0.034]}` |
 | `legs`, `walk` | The bones of each leg from the top down, and the walk: length of a stride, seconds for one, how high the feet lift, and `phase`, which says when each foot starts |
 | `swing`, `swim`, `fly` | A trunk, a swimming tail, and beating wings |
 
-Scene settings: `coat: ["fur", "skin" or "wet", how fine, how deep]`. `person: [forwards, sideways, up]` is where a person of 1.7 m stands when asked for, and `wide` is how much wider the view gets then. `walks: 0` leaves out the walking buttons. `yaw` turns the animal.
+Scene settings: `coat: ["fur", "wool", "feather", "skin" or "wet", how fine, how deep]`. `person: [forwards, sideways, up]` is where a person of 1.7 m stands when asked for, and `wide` is how much wider the view gets then. `walks: 0` leaves out the walking buttons. `yaw` turns the animal.
 
-To make another, copy the nearest one: horse for hoofed animals, dog or cat for those on paws, blue whale for swimmers, honey bee for insects. Get the height, length and the places of the joints right first, from published measurements. Then look at it from the side, the front and above, and watch a whole stride. `tests/animals.mjs` checks that each has a whole skin, walks and stops.
+To make another, copy the nearest one: horse for hoofed animals, dog or cat for those on paws, blue whale for swimmers, honey bee for insects, chicken for birds that walk (it has only `h` legs), sheep for a thick fleece. Get the height, length and the places of the joints right first, from published measurements. Then look at it from the side, the front and above, and watch a whole stride. `tests/animals.mjs` checks that each has a whole skin, walks and stops.
 
 The walks move the real order of the feet, but are simplified. The honey bee's wings beat 3 times a second, about 75 times slower than life, and its page says so.
 
