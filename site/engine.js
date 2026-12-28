@@ -38,7 +38,7 @@ function locate(e){
   else if(e.sunpos)e.b=SUN.clone();
   else if(e.gal)e.b=fromGal(...e.gal).multiplyScalar(PC);
   else if(e.orbit){const a=e.id==='moon'?(218.316+13.176396*DAYS)*rad:e.orbit[1];P.reach=Math.max(P.reach||0,e.orbit[0]);if(P.model!=='body'&&!P.tiltQ)P.tiltQ=tiltOf(P);e.b=P.b.clone().add(onOrbit(e,P,a).multiplyScalar(e.orbit[0]))}
-  else if(e.sky)e.b=sky(e.sky[0],e.sky[1]).multiplyScalar(e.sky[2]*LY);
+  else if(e.sky)e.b=e.sky.spot?e.sky.spot.clone():sky(e.sky[0],e.sky[1]).multiplyScalar(e.sky[2]*LY);
   if(e.model==='moonlet')facing(e,P);
   if(e.model==='body'||e.model==='star'||e.model==='exo'){const p=e.pole?sky(e.pole[0]/15,e.pole[1]):UP.clone();e.q.setFromUnitVectors(UP,p);e.axis=p;
     /* turn the Moon so its near side faces us */
@@ -232,10 +232,12 @@ void main(){vec2 p=(u*res-ctr)*k;vec3 d=normalize(p.x*X+p.y*Y+Z),x=cam;float r=l
 /* the black hole's drawing programs, made during the flight there */
 LENS.warm=()=>{if(LENS.warmed||!AHEAD)return;LENS.warmed=1;LENS.wait=performance.now()+1500;const G=new THREE.Group(),b=new THREE.PlaneGeometry(2,2);for(const m of[LENS.trace,LENS.blur,LENS.comp,LENS.photo,LENS.beam])G.add(new THREE.Mesh(b,m));
   R.compileAsync(G,new THREE.Camera()).catch(()=>{}).then(()=>{LENS.wait=0;b.dispose();dirty=true})};
-const lensOf=()=>{if(fl&&LENS.wait>performance.now())return null;for(const e of[cur,fl&&fl.from,cur.host,BY[cur.parent]])if(e&&e.model==='hole'){const px=e.size/10**L*V,a=ss(px,3,9);if(a>.01&&GAIASKY&&!(cur.exhibit&&L<lg(e.size)-1.5))return{e,a}}return null};
+const lensOf=()=>{if(fl&&LENS.wait>performance.now())return null;for(const e of[cur,fl&&fl.from,cur.host,BY[cur.parent],cur.idea&&BY[IDEAS[cur.idea].hole]])if(e&&e.model==='hole'){const px=e.size/10**L*V,a=ss(px,3,9);if(a>.01&&GAIASKY&&!(cur.exhibit&&L<lg(e.size)-1.5))return{e,a}}return null};
+/* A scene can draw a hole of its own by giving e a size, a turn (q) and these: plain leaves the reader's switches for the disc and the colours alone, gaze is the way to look,
+   near how close the view may come, in horizon radii, and wide how much more than usual fits in the view */
 function drawLens(e,p,a,sp){const Z=LENS,U=Z.U,d=e.size/10**L,k=PR*Z.q*Math.min(1,Math.sqrt(9e5/(W*H*PR*PR*Z.q*Z.q))),w=Math.max(8,W*k|0),h=Math.max(8,H*k|0),key=w+','+h;if(key!==Z.key){Z.key=key;Z.A.setSize(w,h);for(const t of[Z.B,Z.C])t.setSize(w>>2||1,h>>2||1);for(const t of[Z.D,Z.E])t.setSize(w>>4||1,h>>4||1)}
-  const inv=e.q.clone().invert(),r=x=>x.applyQuaternion(inv);r(U.cam.value.copy(cam.position).sub(p).divideScalar(d/2));const len=U.cam.value.length();if(len<1.35)U.cam.value.multiplyScalar(1.35/len);const f=q=>r(v3(...q).applyQuaternion(cam.quaternion));U.X.value.copy(f([1,0,0]));U.Y.value.copy(f([0,1,0]));U.Z.value.copy(f([0,0,-1]));
-  const g1=r(GX.clone()),g2=r(GY.clone()),g3=r(GZ.clone());U.G.value.set(g1.x,g1.y,g1.z,g2.x,g2.y,g2.z,g3.x,g3.y,g3.z);U.res.value.set(w,h);U.ctr.value.set(cx/W*w,(1-cy/H)*h);U.k.value=W/w/(V*DIST);U.time.value=40+CLOCK*1.6;U.dop.value=LAY.doppler;U.disc.value=e.disc&&LAY.disc?1:0;U.sp.value=1;PIC.want(U.map.value=GAIASKY);const shot=e.eht&&LAY.eht&&LAY.disc;U.eht.value=e.eht?shot?2:1:0;U.spin.value=e.eht&&e.eht.spin||1;U.knots.value=e.eht&&e.eht.knots?1:0;
+  const inv=e.q.clone().invert(),r=x=>x.applyQuaternion(inv);r(U.cam.value.copy(cam.position).sub(p).divideScalar(d/2));const len=U.cam.value.length();const least=e.near||1.35;if(len<least)U.cam.value.multiplyScalar(least/len);const f=q=>r(v3(...q).applyQuaternion(e.gaze||cam.quaternion));U.X.value.copy(f([1,0,0]));U.Y.value.copy(f([0,1,0]));U.Z.value.copy(f([0,0,-1]));
+  const g1=r(GX.clone()),g2=r(GY.clone()),g3=r(GZ.clone());U.G.value.set(g1.x,g1.y,g1.z,g2.x,g2.y,g2.z,g3.x,g3.y,g3.z);U.res.value.set(w,h);U.ctr.value.set(cx/W*w,(1-cy/H)*h);U.k.value=W/w/(V*DIST)*(e.wide||1);U.time.value=40+CLOCK*1.6;U.dop.value=e.plain?1:LAY.doppler;U.disc.value=e.disc&&(e.plain||LAY.disc)?1:0;U.sp.value=1;PIC.want(U.map.value=GAIASKY);const shot=e.eht&&(LENS.shot??(LAY.eht&&LAY.disc));U.eht.value=e.eht?shot?2:1:0;U.spin.value=e.eht&&e.eht.spin||1;U.knots.value=e.eht&&e.eht.knots?1:0;
   if(e.eht&&e.eht.knots){const d0=e.b.clone().normalize().negate();U.knot.value.set(...e.eht.knots.map(a=>{const n=r(perpAt(e,d0,a));return Math.atan2(n.z,n.x)}))}
   const two=(s,A,B,k)=>{const b=Z.blur.uniforms;b.k.value=k;b.t.value=s.texture;b.d.value.set(1/A.width,0);Z.pass(Z.blur,A);b.k.value=0;b.t.value=A.texture;b.d.value.set(0,1/A.height);Z.pass(Z.blur,B)};
   if(shot){const sg=e.eht.beam*d/2*V*DIST/len/(d/2)/W,go=(s,t,x,y)=>{Z.beam.uniforms.t.value=s.texture;Z.beam.uniforms.d.value.set(x,y);Z.pass(Z.beam,t)};Z.pass(Z.trace,Z.A);two(Z.A,Z.B,Z.C,0);let s=Z.C,t=Z.B;if(sg*w>40){two(Z.C,Z.D,Z.E,0);s=Z.E;t=Z.D}go(s,t,sg,0);go(t,s,0,sg*W/H);Z.photo.uniforms.a.value=s.texture;Z.photo.uniforms.gain.value=e.eht.gain;Z.photo.uniforms.f.value=a*sp;Z.pass(Z.photo,null);R.clearDepth();Z.on=1;return}
