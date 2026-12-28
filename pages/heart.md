@@ -44,7 +44,7 @@ A muscle about the size of a fist that never stops. The right side sends blood t
 
 ## In the middle of your chest | ribs
 
-The heart sits between the lungs, behind the breastbone. It leans a little to the left, and its lower tip points that way, which is why the beat is easiest to feel there. It’s about 12 cm long and weighs about 300 g.
+The heart sits between the lungs, behind the breastbone. It leans a little to the left, and its lower tip points that way. It’s about 12 cm long and weighs about 300 g.
 
 ## Four rooms | rooms
 
@@ -68,7 +68,7 @@ The heart starts its own beat. A small patch of cells near the top fires an elec
 
 ## A supply of its own | supply
 
-The blood inside the heart can’t feed its thick walls. That’s the job of the coronary arteries, which branch off the aorta just above the heart and spread over its surface. They are only a few millimetres wide.
+The blood inside the heart can’t feed its thick walls. That’s the job of the coronary arteries, which branch off the aorta just above the heart and spread over its surface.
 
 ## When it’s blocked | blocked
 
