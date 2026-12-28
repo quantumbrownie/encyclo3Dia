@@ -10,7 +10,7 @@ const errors = [];
 let now = 'start';
 const page = await (await browser.newContext({ viewport: { width: 390, height: 780 }, reducedMotion: 'reduce' })).newPage();
 page.on('pageerror', e => errors.push(`${now}: ${e.message}`));
-page.on('console', m => /animal |THREE.*(error|warn)/i.test(m.text()) && errors.push(`${now}: ${m.text()}`));
+page.on('console', m => /animal |THREE.*(error|warn)|GL_INVALID/i.test(m.text()) && errors.push(`${now}: ${m.text()}`));
 await page.goto(`http://localhost:${PORT}${BASE}`);
 await page.waitForFunction(() => ELS.length && cur && PLACES, null, { timeout: 60000 });
 const ids = await page.evaluate(() => ENT.filter(e => e.model === 'animal').map(e => e.id));
