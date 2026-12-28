@@ -262,6 +262,10 @@ Models: 3dmr.eu, user ysimonx, CC0. Ground is flat, so hills are missing. The Mi
 
 Pieces about 1 km across are built one at a time, nearest first. Only one group is shown at once.
 
+Plain buildings, landmarks and other models standing on the ground share one depth buffer, so whatever is nearer hides what is behind it. `BLD.f` says that one of them has already been drawn in this frame: the first clears the depth of the map, and the rest must not.
+
+`clear: [near, far]` in a scene leaves out the plain buildings of a mapped city around a model that brings its own surroundings: all of them within `near` metres, and those over 40 m within `far` metres. Saturn V and Starship use it, because the real pads have towers today that would stand beside, or in front of, the ones in the models.
+
 To make them again (needs numpy, scipy, pandas, shapely, pyarrow, rasterio and requests), from `tools/data/skyline/`: `index.py` once, then `far.py [group]` and `middles.py [city]`. Run `middles.py` after making a street map again. For a new landmark, add `blocks` to its page first; if it joins a group, its name may change the group's.
 
 Heights come from, in this order: OpenStreetMap and the other maps in Overture Maps; the number of floors times 3.2 m; Google's height map, which covers Africa, South and South-East Asia and Latin America; and a guess from similar buildings within 300 m. Where OpenStreetMap heights exist to compare with, Google's were off by 5 m on average in São Paulo and Rio, and 10 m in Singapore, mostly by making tall towers too low.
