@@ -9,6 +9,7 @@ body::after{inset:0 0 auto;height:130px;background:linear-gradient(#050b1ae0 35%
 #q{background:none;border-radius:0;color:var(--ink);padding:0 4px;height:44px;border-bottom:1px solid var(--line)}#q::placeholder{color:var(--soft)}
 #dice,#mapbtn{height:44px;background:none;color:var(--ink);border:0;border-radius:0;padding:0 6px;font-weight:500;white-space:nowrap}#dice:focus-visible{outline-color:var(--hot)}
 #dice:hover,#mapbtn:hover,#mapbtn[aria-expanded=true]{color:var(--hot)}#mapbtn span{margin-left:10px;color:var(--soft)}
+#find,#top .ico{display:none}.ico{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.dots{stroke-width:3}#mapbtn b,#mapbtn i{font:inherit}
 #list{background:var(--sheet);border-radius:0}#list button{border-radius:0}
 
 /* the article */
@@ -60,11 +61,31 @@ body::before{inset:auto auto 0 0;width:min(900px,75vw);height:80%;background:rad
 #menu{right:26px;top:66px;width:310px;max-height:calc(100% - 140px)}
 }
 @media(max-width:819.9px){
-#top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:6px 12px 0}
-#form,#list,#note{flex:0 0 100%}#logo{margin:0;min-height:44px;display:flex;align-items:center}#mapbtn{order:1}#form{order:2}#list{order:3}#note{order:4}
-#tools{left:12px;right:auto;gap:4px}#front:not([hidden])~#view{display:none}#nav{max-width:120px}#nav:has(#shotby:not([hidden])){max-width:186px}#shots{flex:0 0 100%;justify-content:flex-end}
-#panel{background:linear-gradient(#050b1a00,#050b1ae6 34px);padding:34px 20px 14px;max-height:52%}.reading #panel{height:55%;max-height:none;background:#050b1af2;padding-top:16px}
-#facts{gap:6px 24px}
+/* one row at the top: the logo, then icons. Search takes the whole row while it is in use; look.js */
+#top{display:flex;flex-wrap:wrap;align-items:center;padding:4px 6px 0 14px}body::after{height:84px}
+#logo{margin:0 auto 0 0;height:44px;padding:0;display:flex;align-items:center}@media(max-width:359.9px){#logo img{height:14px}}
+#top :is(#find,#dice,#mapbtn){display:flex;align-items:center;justify-content:center;gap:4px;min-width:44px;height:44px;padding:0;border:0;background:none;color:var(--ink);flex:none}
+#top .ico{display:block}#dice span,#mapbtn b,#mapbtn i{display:none}#mapbtn{order:1;padding:0 4px!important}#mapbtn span{margin:0;font-size:14px}
+#form{order:2;gap:0;position:relative}#list{order:3}#note{order:4}#list,#note{flex:0 0 100%}
+body:not(.seeking) #q{position:absolute;inset:0 auto auto 0;width:44px;opacity:0;pointer-events:none}body:not(.seeking) .cross,.seeking .glass{display:none!important}
+.seeking :is(#logo,#mapbtn,#dice){display:none!important}.seeking #form{flex:1 1 100%}.seeking #find{order:1}#q:focus-visible{outline-offset:-3px}#q::-webkit-search-cancel-button{display:none}/* the cross beside it does this */
+/* the buttons lie on the view, over a shade that keeps them readable on snow and cloud */
+body::before{inset:auto 0 calc(var(--up,0px) - 28px);height:124px;background:linear-gradient(#050b1a00,#050b1ab8 84px)}
+#tools,#nav{background:none;text-shadow:0 0 3px #04070d,0 0 8px #04070d}#nav svg{filter:drop-shadow(0 0 2px #04070d)}#view{color:var(--ink)}
+#tools{left:10px;right:auto;gap:0}#view{padding:0 6px 0 10px}#nav{right:8px}#front:not([hidden])~#view{display:none}#nav{max-width:120px}#nav:has(#shotby:not([hidden])){max-width:186px}#shots{background:#071022b8;margin-left:auto}
+/* the article: a name and three lines until it is opened */
+#panel{background:linear-gradient(#050b1a00,#050b1af0 28px);padding:28px 20px 6px;max-height:58%}.reading #panel{height:44%;max-height:none;background:#050b1af2;padding-top:16px}
+#kind{font-size:16px;margin-top:5px}#facts{gap:6px 24px}
+body:not(.reading) :is(#crumb,#facts,#cred span){display:none}body:not(.reading) #read{float:left}body:not(.reading) #cred{float:right;margin:0}body:not(.reading) #cred summary{padding:0;line-height:44px}
+body:not(.reading) #text{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+/* buttons stay on one row, which slides sideways */
+body:not(.reading) #panel>:is(#alive,#views,#trip,#fronts,#orb):not([hidden]){flex-wrap:nowrap;gap:0 20px;overflow-x:auto;scrollbar-width:none;margin-right:-20px;padding-right:20px}body:not(.reading) #panel>:is(#alive,#views,#trip,#fronts,#orb)>*{flex:none;white-space:nowrap}
+/* of the notes on a map, only what the colours mean, on one row */
+body:not(.reading) #hn:has(.key){display:flex;overflow-x:auto;scrollbar-width:none;font-size:0;max-width:none;margin-right:-20px;padding-right:20px}body:not(.reading) #hn .key{flex:none;font-size:14px;margin:0 16px 0 0}body:not(.reading) #hn br{display:none}
+/* pages with a slider need the room for it */
+body:not(.reading) #panel:has(#time:not([hidden])) :is(#text,#era){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}body:not(.reading) #panel:has(#time:not([hidden])) #at{display:none}
+body:not(.reading) #panel:has(#fronts:not([hidden])):has(#alive:not([hidden])) :is(#text,#era){-webkit-line-clamp:1;min-height:0}
+@media(max-height:620px){body:not(.reading) #era{display:none!important}}
 #menu{inset:auto 0 0;max-height:52%;background:color-mix(in srgb,var(--sheet) 98%,transparent)/* a solid sheet makes some Chrome versions blank the canvas behind it */;z-index:5}
 }
 @media(max-width:819.9px){body:has(#menu:not([hidden])) :is(#panel,#tools,#nav){visibility:hidden}}

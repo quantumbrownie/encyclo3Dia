@@ -1,0 +1,50 @@
+// Checks the layout on phones: room for the 3D view, the search icon, and nothing cut off. Run: node tests/phone.mjs
+// Set CHROME to a browser's path to use that one instead of Playwright's own.
+import { chromium } from 'playwright';
+import { serve } from '../tools/serve.mjs';
+
+const BASE = '/encyclo3dia/', PORT = 8133;
+const server = await serve(PORT, BASE);
+const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', ...(process.env.CI || process.getuid?.() === 0 ? ['--no-sandbox'] : [])] });
+const errors = [];
+const page = await (await browser.newContext({ viewport: { width: 390, height: 780 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' })).newPage();
+page.on('pageerror', e => errors.push(e.message));
+await page.goto(`http://localhost:${PORT}${BASE}`);
+await page.waitForFunction(() => ELS.length && cur && PLACES, null, { timeout: 60000 });
+const check = async (what, test, arg) => { if (!await page.evaluate(test, arg)) errors.push(what); };
+const open = id => page.evaluate(id => visit(BY[id], true), id);
+
+// how much of the screen's height the 3D view gets on a page as it opens, and whether the way to the rest is in sight
+for (const [id, share] of [['horse', .55], ['mars', .6], ['eiffel-tower', .6], ['heart', .4], ['ww2', .36], ['roman-empire', .36]]) {
+  await open(id);
+  await page.waitForTimeout(100);
+  const got = await page.evaluate(() => ({ share: ($('panel').offsetTop - $('form').getBoundingClientRect().bottom) / innerHeight, more: $('read').getBoundingClientRect().bottom }));
+  if (got.share < share) errors.push(`${id}: the 3D view gets ${Math.round(got.share * 100)}% of the height, not ${share * 100}%`);
+  if (got.more > 780) errors.push(`${id}: "Scroll for more" is below the screen`);
+}
+
+// search is an icon until it is wanted
+await open('mars');
+const seeking = () => document.body.classList.contains('seeking'), closed = () => !document.body.classList.contains('seeking') && $('list').hidden;
+await page.tap('#find');
+await check('the search icon did not open the search box', seeking);
+await check('the search box is not ready to type in', () => document.activeElement === $('q') && $('q').offsetWidth > 250);
+await page.tap('#find');
+await check('the cross did not close the search', closed);
+await page.tap('#find');
+await page.fill('#q', 'saturn');
+await page.keyboard.press('Enter');
+await page.waitForTimeout(300);
+await check('searching did not open the page', () => cur.id === 'saturn');
+await check('the search box stayed open after a search', closed);
+await page.tap('#find');
+await page.touchscreen.tap(195, 520);
+await check('touching the view did not close the search', closed);
+await page.tap('#dice');
+await page.waitForTimeout(300);
+await check('Random did not open another page', () => cur.id !== 'saturn');
+
+await browser.close();
+server.close();
+if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
+console.log('Phones give the 3D view its room, and search opens and closes.');
