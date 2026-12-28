@@ -26,8 +26,12 @@ Tested on Sydney, London, Singapore and Hobart, which look good. The wide pictur
 
 ## 2. Sources and fact-checking
 
-302 of the 385 pages list no sources, and most of their text hasn't been checked. `npm run missing` lists them. The first 20 are done: the two world war pages, eight of their main events, and ten other popular subjects. Next, the other 64 world war pages, whose death tolls and dates need particular care. Reliable sources often disagree on these, so give the range.
+302 of the 387 pages list no sources, and most of their text hasn't been checked. `npm run missing` lists them. The first 20 are done: the two world war pages, eight of their main events, and ten other popular subjects. Next, the other 64 world war pages, whose death tolls and dates need particular care. Reliable sources often disagree on these, so give the range.
 
-## 3. Small things
+## 3. More pages with sections
+
+Mars is the pattern: see "Making a page like this" in `how-it-works.md`. Good ones to do next are Jupiter, the Sun, the human heart and DNA. Bodies and cells have no `look` or `pins` yet, so the last two need new code.
+
+## 4. Small things
 
 - Volcano positions come from the Smithsonian, whose general terms are non-commercial. Look for an openly licensed list.

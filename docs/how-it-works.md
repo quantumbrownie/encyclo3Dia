@@ -81,9 +81,35 @@ Satellites use `craft: [epoch ms, inclination, node, eccentricity, perigee, mean
 
   Earth's plumes and plates are a simplified drawing, not a measured map. The provinces' places and heights are approximate, from the studies listed on the page. The page's small print says both.
 - `gases` draws a pie chart, and marks 100 km above the ground in the view. It needs `gases: [["Nitrogen", 78.08], ...]`, adding up to 100. `GAS` in `sections.js` gives each gas the same colour on every page.
+- `heights` colours the world by height. It needs `heights: {"img": "mars_h.webp", "knots": [[0, -8300], ..., [255, 21300]]}`: a grey picture of the whole world, and the height in metres that each grey stands for. `RAMP` in `sections.js` has the colours.
+- `sea` fills the low ground with water. It needs `heights`, and `sea: -2540`, the level in metres. Where the picture is slightly see-through, the ground stays dry.
+- `dust` covers the world in a storm. It needs `dust: "#c8955f"`, its colour.
+- `moons` shows the moons going round, faster the nearer they are. They are the pages with this one as their `parent` and an `orbit`.
+- `around` turns the world slowly, so that pins on every side come past.
 - Any key of `LAYERS` in `app.js`, such as `ocean`, turns that layer on for as long as the section is being read.
 
-The slice is taken out with clipping planes, so a planet's own shader has to include three.js's clipping code, as `homeMat` does. `rim` doesn't yet, so check the glow around Mars or Titan before giving them an `inside`.
+Two more scene settings work with any section, even one with nothing after its title. Both are listed by section title:
+
+- `look: {"Ice caps": [68, -40, 1.15], ...}` turns the world to a latitude and longitude, and sets how wide the view is in world widths.
+- `pins: {"Search for life": [["Jezero Crater", 18.38, 77.58]], ...}` marks places. A pin opens the page with the same name, or the page whose file name comes fourth. While a section has pins, other places on the world aren't marked.
+
+### Making a page like this
+
+`pages/mars.md` is the one to copy. What it does:
+
+1. Eight to eleven sections of two to five sentences, each about one idea, with its own view. Start with what can be seen from outside, and finish with what people are doing there now.
+2. The view changes with every section, even if it only turns to a new place.
+3. Places with their own page are named in the text, so they become links.
+4. Say what isn't settled, and put a line of small print under anything imagined or simplified.
+5. Every section has its own sources, in the same order as the sections.
+
+Height maps of other worlds are in the same open store as the Mars one: see `tools/data/mars/globe.py`.
+
+The slice is taken out with clipping planes, so a planet's own shader has to include three.js's clipping code, as `homeMat` and `rim` do.
+
+## Small moons
+
+`model: "moonlet"` is for moons too light to be round. `axes` is the length towards the planet, the height and the width, in metres. `equator: 1` puts the orbit over the planet's equator, and hides it close to the planet. `shape` names a picture of measured heights over a ball of radius `ball`, made for Phobos by `tools/data/mars/globe.py`. Without one, the moon is a smooth shape with made-up craters, so say so in `data`.
 
 ## Patterns that move
 
