@@ -9,6 +9,8 @@ The site is plain JavaScript with no framework. `index.html` loads the scripts i
 - `sections.js`: the parts of a page that change the view as you read.
 - `ideas.js` and `lives.js`: pages about people, and the 3D scenes for their ideas.
 - `electricity.js` and `computer.js`: the 3D scenes for those two subjects.
+- `atom.js` and `light.js`: the scenes for those two pages.
+- `orbitals.js`: the shapes of electron clouds, for the element pages and the Atom page.
 - `geometry.js` and `music.js`: the scenes for those two pages. `music.js` also makes the sounds.
 - `sun.js` and `heart.js`: the 3D scenes for the pages about the Sun and the heart.
 - `water.js` and `fire.js`: the 3D scenes for the pages about water and fire.
@@ -60,7 +62,15 @@ Nearby galaxies are telescope pictures laid on the galaxy's tilted disc, so the 
 
 ## Elements and orbitals
 
-`data/elements.json` holds all 118 elements. Each subshell has its occupancy, 75 radial quantiles in ångströms, its energy in eV and its radial nodes, from a self-consistent local-density calculation without relativity. `D.atom` in `models.js` scatters dots from those and the real spherical harmonics.
+`data/elements.json` holds all 118 elements. Each subshell has its occupancy, 75 radial quantiles in ångströms, its energy in eV and its radial nodes, from a self-consistent local-density calculation without relativity. 
+
+`ORB` in `orbitals.js` draws them in three ways, and the buttons on an element's page switch between them:
+
+- Solid shapes, the first view: the surface that holds 90% of the electron, found by stepping along each line of sight through the real wave. Gold and blue mark its opposite signs.
+- Cut open: the same shapes with a slice taken out, so the layers inside show.
+- Cloud: dots scattered where the electron is likely to be, drawn by `D.atom` in `models.js`.
+
+Other pages can use the same shapes: `ORB.shape` draws one orbital, `ORB.shells` a whole atom, and `ORB.wave` a surface of any formula. `atom.js` has an example of each. Don't name a uniform `k` or `f` in these shaders, because `alpha` in `engine.js` sets those itself.
 
 ## Exoplanet pictures
 
@@ -182,7 +192,7 @@ A page about something like electricity works the same way, with a scene for eac
 - A section without a scene can still go to a place, with `pins` to mark others. `at: "night"` goes to wherever on Earth it is about midnight.
 - Keep the page's own `on` out of cities with a street map. The map has to load as the view leaves, which stalls the first flight.
 - `elev` in a scene does the same for something small. `lift` in `stops` looks at a point above the ground, for something tall such as a storm cloud.
-- On a phone the drawing area is wide and low. `fit` in `computer.js` draws a flat scene bigger there.
+- On a phone the drawing area is wide and low. `fit` in `ideas.js` draws a scene at one size on a wide screen and another on a phone, `turned` turns it, and `under` writes a line or two below it. (`computer.js` has its own simpler `fit`.)
 - “Learning from examples” on the computer page is a real network. `tools/data/digits/make.py` trains it, and `data/digits.json` holds its links and 16-shade digits to read.
 - A diagram with no real size, such as a triangle, takes `bare: 1`. That leaves out the size rings and the width of the view.
 - `pages/geometry.md`, `pages/music.md`, `pages/water.md` and `pages/fire.md` are finished examples.
