@@ -61,6 +61,7 @@ def ground(name, box, heights, metres, picture, steps, globe, size, q, tidy=0, r
         wide = v.shape[1] / 14
         c = blur(g, wide / 5) * np.clip(v / blur(v, wide), .1, 1.9)[..., None] ** .8
         c = 255 * (1 - np.exp(-c / 255 * 1.05))  # keeps the brightest slopes from turning plain white
+        c *= (blur(g, wide) / blur(c, wide))  # as bright as the globe around it
     save(name, box, z, q, c)
 
 
