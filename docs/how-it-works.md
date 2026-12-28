@@ -263,7 +263,7 @@ Choose the longer kind, with sections, when the subject has parts or stages that
 A page about something like electricity works the same way, with a scene for each section in place of a life. Add `stops: {}` to its scene settings, a place to stand (`on`), and `open: "scene"` for the view it opens with. Leave out `born`, `died` and `life`, and there is no line of years.
 
 - `## Title | scene` shows a scene. It appears where the page is, unless `stops` gives that section its own `at` and `wide`. `when` and `place` there are shown above the heading.
-- Each subject keeps its scenes in its own file, loaded after `ideas.js`, which says what a scene needs. `IDEA` has the helpers they share.
+- Each subject keeps its scenes in its own file, loaded after `ideas.js`, which says what a scene needs. `IDEA` has the helpers they share. All scenes share one list, so each needs a name no other page uses; the check tells you if it is taken.
 - `solo: 2` on a scene is for something from about 100 m to 100 km wide, such as a hillside. It floats in the dark, with no ground behind it. `solo: 1` is for smaller things.
 - `elev` in `stops`, or in the scene settings for the opening view, tilts the view: 0 is level with the ground and 1.57 is straight down.
 - A section without a scene can still go to a place, with `pins` to mark others. `at: "night"` goes to wherever on Earth it is about midnight.
