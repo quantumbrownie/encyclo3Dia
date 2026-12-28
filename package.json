@@ -11,7 +11,7 @@
     "build": "node tools/build.mjs",
     "check": "node tools/check.mjs",
     "missing": "node tools/check.mjs --missing",
-    "test": "node tools/build.mjs && node tests/messages.mjs && node tests/sections.mjs && node tests/pages.mjs"
+    "test": "node tools/build.mjs && node tests/messages.mjs && node tests/scroll.mjs && node tests/sections.mjs && node tests/pages.mjs"
   },
   "devDependencies": { "playwright": "^1.50.0" }
 }

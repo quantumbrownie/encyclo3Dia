@@ -100,7 +100,7 @@ const incl=(n,i,pa)=>{const u=n.clone().cross(v3(0,1,0)).normalize(),w=n.clone()
 
 /* models added for the encyclopedia */
 const NGP=sky(12.857,27.13);
-D.andromeda=gal(12000,incl(sky(.712,41.27),1.34,.6),'#8f9ad8');D.tri=gal(5000,incl(sky(1.564,30.66),.95,2),'#8fb0e0');
+D.andromeda=gal(12000,incl(sky(.712,41.27),1.34,.6),'#8f9ad8');
 D.none=()=>{};
 D.star=(G,e)=>{const t=pic(256,128,(x,w,h)=>{const d=x.createImageData(w,h);for(let j=0;j<h;j++)for(let i=0;i<w;i++){const a=i/w*T,b=j/h*Math.PI,n=fbm(Math.sin(b)*Math.cos(a)*7,Math.cos(b)*7,Math.sin(b)*Math.sin(a)*7),k=(j*w+i)*4;d.data[k]=d.data[k+1]=d.data[k+2]=150+n*150;d.data[k+3]=255}x.putImageData(d,0,0)});mesh(G,SPH,lit(e.color,{map:t}),null,.5);rim(G,'#fff',.502,2,.35);glow(G,e.color,3.4,.55)};
 D.hole=(G,e)=>{if(!e.disc){mesh(G,SPH,lit('#000'),null,.5);rim(G,'#cfe0ff',.66,6,.9);return}const q=new THREE.Group(),L=[];for(let i=0;i<16000;i++){const r=1.35+rnd()**1.5*2.1,a=rnd()*T,k=(r-1.35)/2.1;L.push([Math.cos(a)*r,gau()*.03*r,Math.sin(a)*r,1.6,1,.86-k*.42,.6-k*.5,.55*(1-k)+.06])}points(q,L);q.rotation.x=.3;G.add(q);mesh(G,SPH,lit('#000'),null,.5);rim(G,'#ffcf8a',.62,5,1.2);glow(G,'#ff9a3c',7,.35)};
@@ -468,8 +468,37 @@ const groundMat=()=>{const t=pic(512,512,(x,w,h)=>{const d=x.createImageData(w,h
   return new THREE.ShaderMaterial({uniforms:{t:{value:t},c:{value:new THREE.Color()},a:{value:1},s:{value:1},f:{value:0},o:{value:new THREE.Vector2()}},transparent:true,depthWrite:false,depthTest:false,side:THREE.DoubleSide,vertexShader:'varying vec2 p;void main(){p=position.xz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
     fragmentShader:'varying vec2 p;uniform sampler2D t;uniform vec3 c;uniform float a,s,f;uniform vec2 o;void main(){vec2 q=p*s+o;float g=mix(texture2D(t,q).r,texture2D(t,q*.1+.37).r,f)*.7+texture2D(t,q*.31+.2).r*.3;float r=length(p);gl_FragColor=vec4(c*(.42+1.05*g),a*(1.-smoothstep(5.,11.,r)));}'})};
 
+/* Galaxies drawn from telescope pictures. Each picture has north up and east left, is centred on the nucleus and is `w` galaxy sizes wide.
+   It lies on the galaxy's tilted disc, stretched so that from Earth it looks just like the picture. `pa` is the long axis, measured from north
+   through east, `inc` the tilt from face-on and `near` the side of the sky closest to us, both in degrees. `thick` is the depth of the stars.
+   `bulge` is the round middle, taken out of the picture and drawn as a ball: its radius, then its colour from the centre outwards. */
+const PHOTO={
+  andromeda:{img:'m31.jpg',w:.806,pa:38,inc:77,near:308,thick:.004,stars:20000,bulge:[0.0204,'#4a4a49','#474645','#3f3d3a','#312e2a','#201d19','#0e0d0b','#000000']},
+  triangulum:{img:'m33.jpg',w:.791,pa:22.5,inc:54,near:292,thick:.006,stars:16000},
+  lmc:{img:'lmc.jpg',w:.91,pa:140,inc:34,near:50,thick:.02,stars:16000},
+  smc:{img:'smc.jpg',w:.979,pa:150,inc:40,near:60,thick:.07,stars:16000}};
+/* single stars only show close up. From far off they would drown the picture */
+const nearOnly=(G,z)=>{z.onBeforeRender=()=>{z.material.uniforms.a.value*=cl((G.scale.x*V-120)/500,.04,1)}};
+const lightBall=(G,r,...C)=>{const t=pic(256,256,x=>{const g=x.createRadialGradient(128,128,0,128,128,128);C.forEach((k,i)=>g.addColorStop(i/(C.length-1),k));x.fillStyle=g;x.fillRect(0,0,256,256)});glow(G,'#fff',r*2).material.map=t};
+const photoGal=(G,e)=>{const P=PHOTO[e.id],n=sky(e.sky[0],e.sky[1]),N=v3(0,Math.cos(OBL),-Math.sin(OBL)).addScaledVector(n,-v3(0,Math.cos(OBL),-Math.sin(OBL)).dot(n)).normalize(),E=N.clone().cross(n).normalize(),rad=T/360;
+  const M=N.clone().multiplyScalar(Math.cos(P.pa*rad)).addScaledVector(E,Math.sin(P.pa*rad)),W=N.clone().multiplyScalar(-Math.sin(P.pa*rad)).addScaledVector(E,Math.cos(P.pa*rad)),c=Math.cos(P.inc*rad),s=Math.sin(P.inc*rad);
+  /* away from us on the far side, towards us on the near one */
+  const side=Math.cos((P.near-P.pa-90)*rad)>0?-1:1,depth=(x,y)=>(x*E.dot(W)+y*N.dot(W))*side*s/c,at=(x,y)=>v3().addScaledVector(E,x).addScaledVector(N,y).addScaledVector(n,depth(x,y));
+  const axis=at(E.dot(M),N.dot(M)).cross(at(E.dot(W),N.dot(W))).normalize(),b=new THREE.BufferGeometry(),h=P.w/2;
+  b.setAttribute('position',new THREE.Float32BufferAttribute([[h,-h],[-h,-h],[-h,h],[h,h]].flatMap(q=>at(...q).toArray()),3));b.setAttribute('uv',new THREE.Float32BufferAttribute([0,0,1,0,1,1,0,1],2));b.setIndex([0,1,2,0,2,3]);
+  const m=new THREE.MeshBasicMaterial({color:'#000',blending:THREE.AdditiveBlending,depthWrite:false,depthTest:false,transparent:true,side:THREE.DoubleSide}),q=mesh(G,b,m);q.frustumCulled=false;
+  if(P.bulge)lightBall(G,...P.bulge);
+  load(P.img,t=>{t.anisotropy=8;m.map=t;m.color.set('#fff');m.needsUpdate=true;
+    const k=512,v=document.createElement('canvas');v.width=v.height=k;const x=v.getContext('2d',{willReadFrequently:true});x.drawImage(t.image,0,0,k,k);const d=x.getImageData(0,0,k,k).data,L=[];let tries=0;
+    while(L.length<P.stars&&tries++<9e5){const u=rnd()*k,w=rnd()*k,i=((w|0)*k+(u|0))*4,r=d[i]/255,g=d[i+1]/255,B=d[i+2]/255,l=(r+g+B)/3;if(rnd()>l*l*1.5+l*.12)continue;const p=at((.5-u/k)*P.w,(.5-w/k)*P.w).addScaledVector(axis,gau()*P.thick),f=Math.max(r,g,B)+.01;L.push([p.x,p.y,p.z,1+rnd()*.8,r/f,g/f,B/f,.04+rnd()*.1])}
+    const o=new THREE.Group();points(o,L,.6);const z=o.children[0];G.add(z);G.userData.m.push([z.material,[1,true]]);nearOnly(G,z)})};
+for(const k of['andromeda','lmc']){const old=D[k];D[k]=(G,e)=>PHOTO[e.id]?photoGal(G,e):old(G,e)}
+D.tri=photoGal;
+
 /* a giant elliptical galaxy: old golden stars, crowding inwards at every scale, with globular clusters around it */
-D.ellip=G=>{const L=[];for(let i=0;i<26000;i++){const q=fib(4999,Math.floor(rnd()*4999)),r=.5*10**(-4.2*rnd()**1.7),k=rnd();L.push([q[0]*r,q[1]*r*.86,q[2]*r*.9,1+rnd()*.9,1,.8+k*.1,.55+k*.2,.3])}for(let i=0;i<700;i++){const q=fib(700,i),r=.06+rnd()**1.6*.5;L.push([q[0]*r,q[1]*r,q[2]*r,2.2,1,.95,.8,.7])}points(G,L);glow(G,'#ffcf8a',1.05,.42);glow(G,'#ffe0b0',.36,.5);glow(G,'#fff2d8',.09,.6)};
+D.ellip=G=>{const L=[];for(let i=0;i<26000;i++){const q=fib(4999,Math.floor(rnd()*4999)),r=.5*10**(-4.2*rnd()**1.7),k=rnd();L.push([q[0]*r,q[1]*r*.86,q[2]*r*.9,1+rnd()*.9,1,.9+k*.06,.7+k*.14,.3*(1-ss(r,.01,.12)*.72)])}for(let i=0;i<500;i++){const q=fib(500,i),r=.06+rnd()**1.6*.4;L.push([q[0]*r,q[1]*r,q[2]*r,1.4,1,.96,.86,.4])}nearOnly(G,points(G,L));
+  /* the colours of the telescope picture, from the middle outwards */
+  lightBall(G,.556,'#f6f3dc','#cfc9a0','#aba689','#898673','#6f6b5e','#59574c','#49463f','#3b3932','#312f29','#292721','#221f1b','#1c1a15','#181511','#14110f','#110e0b','#0e0b09','#0a0908','#080706','#070505','#050404','#030303','#020202','#020101','#010001','#000000')};
 /* a jet, drawn once per power of ten so it runs unbroken from the hole to the galaxy */
 const JET=()=>wrap(G=>{const L=[];for(let i=0;i<1500;i++){const y=10**(-1+rnd()),w=y*(.035+.03*noise(y*9,2,1)),a=rnd()*T,r=Math.sqrt(rnd()),k=noise(y*14,5,3);L.push([Math.cos(a)*r*w,y,Math.sin(a)*r*w,1.5+k*1.6,.68,.82,1,.1+k*k*.5])}points(G,L)});
 /* a nucleus with the right number of protons and neutrons, packed as tightly as spheres allow */

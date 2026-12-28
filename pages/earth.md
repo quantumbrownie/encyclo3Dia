@@ -13,6 +13,11 @@ sources:
   - Layers of the atmosphere, US National Oceanic and Atmospheric Administration | https://www.nesdis.noaa.gov/news/peeling-back-the-layers-of-the-atmosphere
   - How deep is the ocean?, US National Oceanic and Atmospheric Administration | https://oceanservice.noaa.gov/facts/oceandepth.html
   - Inside the Earth, US Geological Survey | https://pubs.usgs.gov/gip/dynamic/inside.html
+  - Mantle, National Geographic Society | https://education.nationalgeographic.org/resource/mantle/
+  - Plumes and volcanic hot spots, University of California, Berkeley | https://vcresearch.berkeley.edu/node/19905
+  - Sinking plates in the deep mantle, GSA Today, 1997 | https://rock.geosociety.org/net/gsatoday/archive/7/4/pdf/i1052-5173-7-4-1.pdf
+  - Heights of the low shear provinces, Yuan and Li, 2022 | https://par.nsf.gov/servlets/purl/10387858
+  - How the low shear provinces may have formed, Wang and others, 2021 | https://www.nature.com/articles/s41467-021-22185-1
 scene:
   size: 12742000
   model: "body"
@@ -22,7 +27,11 @@ scene:
   color: "#4aa4f5"
   air: "#7cc4ff"
   gases: [["Nitrogen",78.08],["Oxygen",20.95],["Argon",0.93],["Carbon dioxide",0.04]]
-  inside: [["Inner core",1221,"#ffe9a6"],["Outer core",3471,"#f59a2c"],["Mantle",6341,"#b8432a"],["Crust",6371,"#6f5a4c"]]
+  inside: [["Inner core",1221,"#ffe9a6"],["Outer core",3471,"#f59a2c"],["Lower mantle",5711,"#a83c2c"],["Upper mantle",6341,"#c2553a"],["Crust",6371,"#6f5a4c"]]
+  slice: [95,80]
+  plumes: [["west",-38,-27],["west",4,17],["east",-20,-14],["east",10,22]]
+  slabs: [["west",38,54,1700],["west",-52,-66,1200],["east",52,66,2750],["east",-36,-50,1800]]
+  provinces: [["Under Africa","May reach 1,300 to 1,800 km above the core","west",-44,10,1500],["Under the Pacific","May reach 500 to 800 km above the core","east",-28,16,750]]
 ---
 Our home, and the only place known to have life. Oceans cover about 71% of it. Zoom in, or search for any country, city or landmark.
 
@@ -36,4 +45,12 @@ The oceans hold about 97% of Earth’s water and are about 3.7 km deep on averag
 
 ## Mantle | inside
 
-Under a thin crust is the mantle, about 2,900 km of hot, dense rock that is soft enough to flow slowly. Below it is the core: a liquid outer part, then a solid ball of iron and nickel about 2,440 km across.
+Under a thin crust is the mantle, about 2,900 km of hot, dense rock that is soft enough to flow slowly. About 660 km down, pressure has packed its minerals into denser forms, which divides the upper mantle from the lower. Below the mantle is the core: a liquid outer part, then a solid ball of iron and nickel about 2,440 km across.
+
+## Plumes and sinking plates | flow
+
+The mantle slowly turns over. Cold plates slide under their neighbours and sink, some to at least 1,600 km and perhaps all the way to the core. Hot rock rises in plumes, which can be 600 to 1,000 km wide in the lower mantle and probably feed volcanic hot spots such as Hawaii. How many plumes there are is still debated.
+
+## Low shear provinces | provinces
+
+Two vast regions rest on top of the core, one under Africa and the other under the Pacific. Shear waves from earthquakes travel up to about 3% slower through them, so the rock there may be hotter, made of something different, or both. Together they may fill as much as 8% of the mantle, and many plumes seem to rise from them. How they formed isn’t settled.
