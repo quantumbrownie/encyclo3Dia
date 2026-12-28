@@ -9,6 +9,8 @@ The site is plain JavaScript with no framework. `index.html` loads the scripts i
 - `sections.js`: the parts of a page that change the view as you read.
 - `ideas.js` and `lives.js`: pages about people, and the 3D scenes for their ideas.
 - `electricity.js` and `computer.js`: the 3D scenes for those two subjects.
+- `atom.js` and `light.js`: the scenes for those two pages.
+- `orbitals.js`: the shapes of electron clouds, for the element pages and the Atom page.
 - `geometry.js` and `music.js`: the scenes for those two pages. `music.js` also makes the sounds.
 - `water.js` and `fire.js`: the 3D scenes for the pages about water and fire.
 - `animals.js` and `sculpt.js`: living animals.
@@ -60,7 +62,15 @@ Nearby galaxies are telescope pictures laid on the galaxy's tilted disc, so the 
 
 ## Elements and orbitals
 
-`data/elements.json` holds all 118 elements. Each subshell has its occupancy, 75 radial quantiles in ångströms, its energy in eV and its radial nodes, from a self-consistent local-density calculation without relativity. `D.atom` in `models.js` scatters dots from those and the real spherical harmonics.
+`data/elements.json` holds all 118 elements. Each subshell has its occupancy, 75 radial quantiles in ångströms, its energy in eV and its radial nodes, from a self-consistent local-density calculation without relativity. 
+
+`ORB` in `orbitals.js` draws them in three ways, and the buttons on an element's page switch between them:
+
+- Solid shapes, the first view: the surface that holds 90% of the electron, found by stepping along each line of sight through the real wave. Gold and blue mark its opposite signs.
+- Cut open: the same shapes with a slice taken out, so the layers inside show.
+- Cloud: dots scattered where the electron is likely to be, drawn by `D.atom` in `models.js`.
+
+Other pages can use the same shapes: `ORB.shape` draws one orbital, `ORB.shells` a whole atom, and `ORB.wave` a surface of any formula. `atom.js` has an example of each. Don't name a uniform `k` or `f` in these shaders, because `alpha` in `engine.js` sets those itself.
 
 ## Exoplanet pictures
 
@@ -182,7 +192,7 @@ A page about something like electricity works the same way, with a scene for eac
 - A section without a scene can still go to a place, with `pins` to mark others. `at: "night"` goes to wherever on Earth it is about midnight.
 - Keep the page's own `on` out of cities with a street map. The map has to load as the view leaves, which stalls the first flight.
 - `elev` in a scene does the same for something small. `lift` in `stops` looks at a point above the ground, for something tall such as a storm cloud.
-- On a phone the drawing area is wide and low. `fit` in `computer.js` draws a flat scene bigger there.
+- On a phone the drawing area is wide and low. `fit` in `ideas.js` draws a scene at one size on a wide screen and another on a phone, `turned` turns it, and `under` writes a line or two below it. (`computer.js` has its own simpler `fit`.)
 - “Learning from examples” on the computer page is a real network. `tools/data/digits/make.py` trains it, and `data/digits.json` holds its links and 16-shade digits to read.
 - A diagram with no real size, such as a triangle, takes `bare: 1`. That leaves out the size rings and the width of the view.
 - `pages/geometry.md`, `pages/music.md`, `pages/water.md` and `pages/fire.md` are finished examples.
@@ -219,7 +229,7 @@ An entry with `time` (millions of years ago) shows the time slider and swaps the
 | `cell`, `blend` | Size of the grid the skin is found on, and how softly the limbs melt together |
 | `tones` | Colours by name |
 | `bones` | `"name": [the bone it hangs from, x, y, z]` |
-| `flesh` | `[bone, colour, [[x, y, z, half its height, half its width], ...], options]`: a rounded limb through those points. Options: `k` is its own softness, `level` measures a foot flat, `face: [x, y, z]` makes a thin sheet, such as an ear |
+| `flesh` | `[bone, colour, [[x, y, z, half its height, half its width], ...], options]`: a rounded limb through those points. Options: `k` is its own softness, `level` makes a flat part lie level, such as a foot, `face: [x, y, z]` makes a thin sheet, such as an ear |
 | `belly`, `marks`, `paint` | A paler underside, patches or stripes, and single areas of colour |
 | `eyes`, `lines`, `hard`, `hairs`, `wings` | Eyes, a mouth, horns or tusks, loose hairs, and thin see-through wings |
 | `legs`, `walk` | The bones of each leg from the top down, and the walk: length of a stride, seconds for one, how high the feet lift, and `phase`, which says when each foot starts |
@@ -296,6 +306,10 @@ Models: 3dmr.eu, user ysimonx, CC0. Ground is flat, so hills are missing. The Mi
 - **In the middle of each mapped city**: `z` in `data/streets/<city>.json` holds a height in metres for each outline in `b`.
 
 Pieces about 1 km across are built one at a time, nearest first. Only one group is shown at once.
+
+Plain buildings, landmarks and other models standing on the ground share one depth buffer, so whatever is nearer hides what is behind it. `BLD.f` says that one of them has already been drawn in this frame: the first clears the depth of the map, and the rest must not.
+
+`clear: [near, far]` in a scene leaves out the plain buildings of a mapped city around a model that brings its own surroundings: all of them within `near` metres, and those over 40 m within `far` metres. Saturn V and Starship use it, because the real pads have towers today that would stand beside, or in front of, the ones in the models.
 
 To make them again (needs numpy, scipy, pandas, shapely, pyarrow, rasterio and requests), from `tools/data/skyline/`: `index.py` once, then `far.py [group]` and `middles.py [city]`. Run `middles.py` after making a street map again. For a new landmark, add `blocks` to its page first; if it joins a group, its name may change the group's.
 

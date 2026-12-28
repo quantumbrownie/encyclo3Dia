@@ -3,7 +3,7 @@
 import { chromium } from 'playwright';
 import { serve } from '../tools/serve.mjs';
 
-const BASE = '/encyclo3dia/', PORT = 8129;
+const BASE = '/encyclo3dia/', PORT = 8132;
 const server = await serve(PORT, BASE);
 const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', ...(process.env.CI || process.getuid?.() === 0 ? ['--no-sandbox'] : [])] });
 const errors = [];

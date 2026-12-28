@@ -40,6 +40,24 @@ await stands('round Tokyo Skytree', 'tokyo-skytree');
 await page.evaluate(() => { const e = cityEntry(PLACES.rows.find(r => r[0] === 'Boston')), [, , , , [[la, lo]]] = CITY.list.find(c => c[0] === 'boston'); Object.assign(e, { on: ['earth', la, lo], size: 2000 }); locate(e); visit(e, true); });
 await stands('in the middle of Boston', 'boston/');
 
+// a model that isn't one of the detailed buildings must hide the plain buildings behind it, and stand clear of today's launch towers
+for (const [id, key] of [['saturn-v', 'kennedy-space-center/'], ['starship', 'starbase/'], ['statue-of-liberty', 'brooklyn-bridge'], ['berlin-wall', 'brandenburg-gate']]) {
+  await page.evaluate(id => visit(BY[id], true), id);
+  await page.waitForFunction(k => { const T = [...BLOCKS.P].find(([n]) => n.startsWith(k)); return T && T[1].S && T[1].S.children.length && !BLOCKS.todo.length; }, key, { timeout: 60000 }).catch(() => errors.push(`no buildings round ${id}`));
+  const { over, tall } = await page.evaluate(key => {
+    // clearing the depth after the model is drawn would put everything drawn later on top of it
+    let model = false, over = false; const clear = R.clearDepth, render = R.render, mine = MODEL(cur);
+    R.render = function (s, c) { if (root.children.includes(mine)) model = true; return render.call(this, s, c); };
+    const rise = BLOCKS.rise; BLOCKS.rise = function (...a) { R.clearDepth = function () { if (model) over = true; return clear.call(this); }; rise.apply(this, a); R.clearDepth = clear; };
+    draw(); BLOCKS.rise = rise; R.render = render; R.clearDepth = clear;
+    let tall = 0;
+    if (cur.clear) for (const m of [...BLOCKS.P].find(([n]) => n.startsWith(key))[1].S.children) { const P = m.geometry.attributes.position; for (let i = 0; i < P.count; i++) if (P.getY(i) > 80 && Math.hypot(P.getX(i) * m.scale.x + m.position.x, P.getZ(i) * m.scale.z + m.position.z) < cur.clear[1]) tall++; }
+    return { over, tall };
+  }, key);
+  if (over) errors.push(`the buildings behind ${id} are drawn over it`);
+  if (tall) errors.push(`a tall building stands too close to ${id}`);
+}
+
 await browser.close();
 server.close();
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }

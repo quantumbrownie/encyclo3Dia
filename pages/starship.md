@@ -13,6 +13,7 @@ scene:
   size: 124.4
   on: ["earth",25.9968,-97.1551]
   model: "starship"
+  clear: [57,400]
   lift: 0.45
   view: 1.55
   elev: 0.1
