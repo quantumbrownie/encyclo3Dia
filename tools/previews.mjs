@@ -31,8 +31,8 @@ await Promise.all([...Array(Math.min(3, todo.length))].map(async () => {
     try {
       await page.clock.setFixedTime(Date.UTC(2026, 2, 20) + (noon + 1) * 36e5);
       await page.goto(site + (id === 'front' ? '' : id));
-      // the names in the view say where a place is on the map, and which star is which. On anything else they are clutter at this size
-      await page.addStyleTag({ content: CSS + (on && e.model === 'none' || e.con ? '' : '#c{display:none!important}') });
+      // the names in the view say where a place is on the map, which star is which, and the paths of the stars at the centre of the galaxy. On anything else they are clutter at this size
+      await page.addStyleTag({ content: CSS + (on && e.model === 'none' || e.con || e.model === 'sstars' ? '' : '#c{display:none!important}') });
       await page.waitForFunction(() => cur, null, { timeout: 60000 });
       await page.evaluate(() => PIC.rest(45000));
       await page.evaluate(() => { LOOK.zoom = () => 1.2; LOOK.free = (W, H) => [W * .27, 40, H - 40]; size(); });

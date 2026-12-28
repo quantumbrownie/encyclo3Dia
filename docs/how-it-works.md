@@ -77,7 +77,7 @@ Every written page has an address of its own, such as `/mars`. `tools/html.mjs`,
 - **In the browser**, `PAGE` in `app.js` keeps the address bar, the tab's name and the address that phones share in step with the open page. Use `PAGE.of(e)` for a link to an entry.
 - **The article comes before the 3D view.** It can be read while the rest loads, and `app.js` then draws the same article again with its buttons. If the browser has no 3D graphics, the article stays, opened in full, and its links lead to other articles. Search engines may see the site that way.
 - **Changing `index.html`:** the build looks for certain parts of it to fill in, and stops with a message if one is gone.
-- **For search engines**, the build lists all pages in `sitemap.xml`. Pages with `noindex` are left out. `404.html` is what a wrong address shows, and it sends capitals or a stroke at the end to the right page.
+- **For search engines**, the build lists all pages in `sitemap.xml`. Pages with `noindex` are left out. `404.html` is what a wrong address shows, and it sends an address with capitals or a stroke at the end to the right page.
 - **Preview pictures** are in `site/img/preview/`, 1200 by 630. `node tools/previews.mjs` takes the missing ones with the site itself, and `node tools/previews.mjs mars` takes one again after its 3D view has changed. A page without one shows the picture of the front page, so nothing breaks if you leave it out.
 
 `tests/addresses.mjs` checks all of this.
