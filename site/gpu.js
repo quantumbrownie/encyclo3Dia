@@ -16,6 +16,10 @@ const GPU=(()=>{
   /* what a loop repeats always gets braces, and a block by itself an if, because three.js can't read those */
   const brace=s=>{s=s.replace(/([;{}]\s*)\{/g,'$1if(1>0){');for(;;){const m=[...s.matchAll(/for\s*\([^()]*\)\s*(?=[^{\s])/g)].pop();if(!m)return s;const i=m.index+m[0].length;let j=s.indexOf(')',i)+1,d=0;
     for(;;j++){if(s[j]==='{')d++;if(s[j]==='}'&&!--d){j++;break}if(s[j]===';'&&!d){j++;break}}s=s.slice(0,i)+'{'+s.slice(i,j)+'}'+s.slice(j)}};
+  /* WGSL can't hand a picture to a function, so a function that takes one is copied for each picture it's called with */
+  const spread=s=>{for(;;){const m=s.match(/\b(\w+)\s+(\w+)\s*\(\s*sampler2D\s+(\w+)\s*,?([^)]*)\)\s*\{/);if(!m)return s;let j=m.index+m[0].length,d=1;const i=j;for(;d;j++)d+=s[j]==='{'?1:s[j]==='}'?-1:0;
+    const body=s.slice(i,j),rest=s.slice(j),call=new RegExp(`\\b${m[2]}\\s*\\(\\s*(\\w+)\\s*,?`,'g'),each=[...new Set([...rest.matchAll(call)].map(c=>c[1]))];
+    s=s.slice(0,m.index)+each.map(t=>`${m[1]} ${m[2]}_${t}(${m[4]}){${body.replace(new RegExp(`\\b${m[3]}\\b`,'g'),t)}`).join('\n')+rest.replace(call,(c,t)=>`${m[2]}_${t}(`)}};
   /* a variable every function of a program can see. three.js would drop it when it's only read in another function */
   const prop=(type,name)=>{const p=T.property(type,name);p.isDeadCode=()=>false;p.generate=b=>b.getPropertyName(b.getVarFromNode(p,name,type,undefined,false,false,undefined,'private'));return p};
   /* one GLSL program as a function that runs its main(), given what its names stand for */
@@ -24,7 +28,7 @@ const GPU=(()=>{
     s=s.replace(/\b(uniform|varying|attribute)\s+(\w+)\s+([^;]+);/g,(m,q,t,l)=>{for(const n of l.split(',')){const[,k,c]=n.trim().match(/^(\w+)(?:\[(\w+)\])?$/);names[q][k]={t,n:c}}return''});
     /* the reader of GLSL needs the declarations for textures only, and gets everything else as plain names */
     const decl=Object.entries(names.uniform).filter(([,x])=>/^sampler/.test(x.t)).map(([k,x])=>`uniform ${x.t} ${k};\n`).join('');
-    const w=new Writer();let js=new THREE.Transpiler(new THREE.GLSLDecoder(),w).parse(decl+brace(s));
+    const w=new Writer();let js=new THREE.Transpiler(new THREE.GLSLDecoder(),w).parse(decl+brace(spread(s)));
     const uses=[...js.matchAll(/^import \{([^}]*)\} from 'three\/tsl';/gm)].flatMap(m=>m[1].split(',').map(x=>x.trim())).filter(Boolean);
     js=js.replace(/^import[^\n]*\n/gm,'').replace(/^const gl_FragCoord = [^\n]*\n/gm,'').replace(/^const \w+ = texture\([^\n]*\n/gm,'').replace(/^export /gm,'');
     js=js.replace(/(?<![\w.)])(- )?(\d*\.\d+|\d+\.?)\.([a-z]\w*)\(/g,(m,a,n,f)=>`float( ${a||''}${n} ).${f}(`).replace(/\breturn;/g,'Return();').replace(/const main = [^\n]*\n/,m=>m+w.first.join('\n'));

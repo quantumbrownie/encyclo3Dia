@@ -9,7 +9,7 @@ const server = await serve(PORT, BASE);
 const browser = await chromium.launch({ ...(process.env.CHROME ? { executablePath: process.env.CHROME } : { channel: 'chromium' }), args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--enable-unsafe-webgpu', '--use-webgpu-adapter=swiftshader', ...(process.env.CI || process.getuid?.() === 0 ? ['--no-sandbox'] : [])] });
 const errors = [];
 // each program that is drawn in its own way: page, or page@section
-const VIEWS = process.env.ONLY ? process.env.ONLY.split(',') : ['earth', 'mars', 'mars@3', 'saturn', 'sun', 'milky-way', 'gaia-bh1', 'atom', 'cell', 'heart', 'dna', 'water', 'horse'];
+const VIEWS = process.env.ONLY ? process.env.ONLY.split(',') : ['earth', 'mars', 'mars@3', 'saturn', 'sun', 'milky-way', 'gaia-bh1', 'atom', 'cell', 'heart', 'dna', 'water', 'horse', 'human-migration'];
 
 const start = async how => {
   const page = await (await browser.newContext({ viewport: { width: 390, height: 500 }, reducedMotion: 'reduce' })).newPage();

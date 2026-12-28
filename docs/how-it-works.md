@@ -75,6 +75,7 @@ Add `?gpu` to the address to draw with WebGPU instead of WebGL. It's there to tr
 `site/gpu.js` makes the site's drawing code work with three.js's WebGPU renderer, so no scene is written twice:
 
 - WebGPU doesn't read GLSL. `GPU.read` translates each program when it's first needed, with three.js's own translator. Materials with the same program share the result.
+- WebGPU can't hand a picture to a function, so a GLSL function with a `sampler2D` parameter is copied for each picture it's called with (`spread`).
 - Points can only be one pixel wide, so each point becomes a small square.
 - Cutting planes work on a whole group, not on one material. A page's group is cut as a whole.
 - `SECTION.coat` changes a standard material by swapping lines of GLSL. `GPU.coat` puts the same lines in a short program of their own.
