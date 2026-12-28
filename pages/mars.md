@@ -4,10 +4,13 @@ kind: Planet
 parent: solar-system
 also: red planet
 facts:
-  Across: 6,779 km
+  Across: About 6,780 km
   Year: 687 Earth days
-  Day: 24 h 37 min
+  Day: About 24.6 hours
   Moons: 2
+sources:
+  - Mars facts, NASA | https://science.nasa.gov/mars/facts/
+  - Mars at a glance, NASA Jet Propulsion Laboratory | https://www.jpl.nasa.gov/news/press_kits/insight/launch/facts/mars-at-a-glance
 scene:
   size: 6779000
   model: "body"
@@ -18,4 +21,4 @@ scene:
   normal: 1
   air: "#ffb48a"
 ---
-A cold desert world with the tallest volcano and one of the longest canyons in the solar system. Rivers and lakes once shaped its surface.
+A cold desert world with the largest volcano in the solar system and one of its largest known canyons. Rivers and lakes once shaped its surface.

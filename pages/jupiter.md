@@ -3,9 +3,11 @@ name: Jupiter
 kind: Planet
 parent: solar-system
 facts:
-  Across: 139,820 km
-  Year: 11.9 Earth years
-  Moons: More than 90
+  Across: About 139,820 km
+  Year: About 11.9 Earth years
+  Moons: 115 recognised as of 2026
+sources:
+  - Jupiter facts, NASA | https://science.nasa.gov/jupiter/jupiter-facts/
 scene:
   size: 139820000
   model: "body"
@@ -14,4 +16,4 @@ scene:
   pole: [268.06,64.5]
   color: "#e8c49a"
 ---
-The largest planet, with more mass than all the others put together. Its coloured bands are clouds driven by fierce winds.
+The largest planet, with more than twice the mass of all the others put together. Its coloured bands are clouds, separated by strong jet streams.
