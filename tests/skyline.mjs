@@ -45,7 +45,8 @@ await stands('in the middle of Boston', 'boston/');
 // a model that isn't one of the detailed buildings must hide the plain buildings behind it, and stand clear of today's launch towers
 for (const [id, key] of [['saturn-v', 'kennedy-space-center/'], ['starship', 'starbase/'], ['statue-of-liberty', 'brooklyn-bridge'], ['berlin-wall', 'brandenburg-gate']]) {
   await page.evaluate(id => visit(BY[id], true), id);
-  await page.waitForFunction(k => { const T = [...BLOCKS.P].find(([n]) => n.startsWith(k)); return T && T[1].S && T[1].S.children.length && !BLOCKS.todo.length; }, key, { timeout: 150000 }).catch(async () => errors.push(`no buildings round ${id}: ${await state()}`));
+  const there = await page.waitForFunction(k => { const T = [...BLOCKS.P].find(([n]) => n.startsWith(k)); return T && T[1].S && T[1].S.children.length && !BLOCKS.todo.length; }, key, { timeout: 150000 }).catch(async () => errors.push(`no buildings round ${id}: ${await state()}`) && null);
+  if (!there) continue;
   const { over, tall } = await page.evaluate(key => {
     // clearing the depth after the model is drawn would put everything drawn later on top of it
     let model = false, over = false; const clear = R.clearDepth, render = R.render, mine = MODEL(cur);
