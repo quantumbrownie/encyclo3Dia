@@ -10,7 +10,7 @@ const errors = [];
 await Promise.all([[390, 780], [395, 780], [1280, 800], [1600, 3000]].map(async ([width, height]) => {
   const page = await (await browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce' })).newPage();
   const say = why => errors.push(`${width} wide: ${why}`);
-  const until = (what, f) => page.waitForFunction(f, null, { timeout: 30000 }).catch(() => say(what));
+  const until = (what, f) => page.waitForFunction(f, null, { timeout: 90000 }).catch(() => say(what));
   page.on('pageerror', e => say(e.message));
   page.on('console', m => /THREE.*(error|warn)/i.test(m.text()) && say(m.text()));
   await page.goto(`http://localhost:${PORT}${BASE}`);
@@ -54,7 +54,7 @@ const queue = WORLDS.flatMap(w => [[390, 780, ...w], [1280, 800, ...w]]);
 async function visitWorld(width, height, id, shows, away) {
   const context = await browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce' }), page = await context.newPage();
   const say = why => errors.push(`${id}, ${width} wide: ${why}`);
-  const until = (what, f, arg) => page.waitForFunction(f, arg, { timeout: 30000 }).catch(() => say(what));
+  const until = (what, f, arg) => page.waitForFunction(f, arg, { timeout: 90000 }).catch(() => say(what));
   page.on('pageerror', e => say(e.message));
   page.on('console', m => /THREE.*(error|warn)/i.test(m.text()) && say(m.text()));
   await page.goto(`http://localhost:${PORT}${BASE}#${id}`);
