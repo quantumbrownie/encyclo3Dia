@@ -7,6 +7,9 @@ facts:
   Length: About 155 km
   Height: About 3.6 m
   Stood: 1961 to 1989
+sources:
+  - Berlin Wall Foundation: Victims | https://stiftung-berliner-mauer.de/en/node/235
+  - Wikipedia: Berlin Wall | https://en.wikipedia.org/wiki/Berlin_Wall
 scene:
   size: 32
   on: ["earth",52.5351,13.3902]
