@@ -52,7 +52,7 @@ A longer page can have sections after its first few sentences. Each starts with 
 Two or three sentences about the mantle.
 ```
 
-The part after the bar is optional. It changes the 3D view while someone is reading that section. [docs/how-it-works.md](docs/how-it-works.md#sections) lists the choices.
+The part after the bar is optional. It changes the 3D view while someone is reading that section. [docs/how-it-works.md](docs/how-it-works.md#sections) lists the choices. A page about a person works a little differently: see [People](docs/how-it-works.md#people).
 
 ## Add a page
 

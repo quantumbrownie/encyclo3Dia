@@ -98,6 +98,8 @@ If you reuse something from this list, follow its licence and credit its makers.
 - **[Roman roads](https://itiner-e.org/).** Itiner-e, de Soto, Pažout, Brughmans, Vahlstrup and others 2025. Licence: CC BY 4.0. Changed here: simplified. Files: `data/rome-roads.json`.
 - **[Borders on the Silk Road page](https://doi.org/10.1038/s41597-025-04516-9).** Cliopatria, Bennett and others 2025, Scientific Data 12, 247. Licence: CC BY 4.0. Changed here: chosen dates, packed into a picture. Files: `img/earth/silk.png`.
 - **World war maps.** Made for this project from dated captures and liberations, on province outlines from Natural Earth. Licence: Made for this project. Files: `data/ww1.json`, `data/ww2.json`.
+- **[Portrait of Albert Einstein, 1921](https://commons.wikimedia.org/wiki/File:Einstein_1921_by_F_Schmutzer_-_restoration.jpg).** Ferdinand Schmutzer, restored by Adam Cuerden, from Wikimedia Commons. Licence: Public domain. Changed here: made smaller. **Note:** The picture is free to use. Using a famous person’s likeness in advertising can need separate permission. Files: `img/people/einstein-1921.jpg`.
+- **[Albert Einstein at the patent office in Bern, about 1904](https://commons.wikimedia.org/wiki/File:Einstein_patentoffice_full.jpg).** Lucien Chavan, Historical Museum of Berne, from Wikimedia Commons. Licence: Public domain. Changed here: made smaller. **Note:** The picture is free to use. Using a famous person’s likeness in advertising can need separate permission. Files: `img/people/einstein-patent-office.jpg`.
 
 ## Software
 
