@@ -23,11 +23,11 @@ When the site runs as an artifact on claude.ai, `self.claude` exists and readers
 
 ## Layout
 
-The name sits on the sky, with a line to the thing it names, and the rest of the article waits behind "Read more". `app.js` fills the parts of the panel and knows nothing of the layout. `look.js` arranges them:
+The name sits on the sky, with a line to the thing it names, and the rest of the article comes up when the reader scrolls or swipes on it. Scrolling up again from its top puts it away, and the "Scroll for more" line does the same when pressed. `app.js` fills the parts of the panel and knows nothing of the layout. `look.js` arranges them:
 
 - `LOOK.free` tells the engine how much of the window is left for the 3D view, and `LOOK.place` is called whenever that changes.
 - `#layers` holds the buttons for a page's layers, but stays hidden. The menu at the top right shows a switch for each. To put a new layer under a heading in that menu, add it to `GROUPS`; otherwise it goes under "Other".
-- `look.css` lists the parts that are hidden until "Read more" is pressed. Anything a reader needs in order to use a page, such as a slider, should stay off that list.
+- `look.css` lists the parts that are hidden until the article is opened. Anything a reader needs in order to use a page, such as a slider, should stay off that list.
 
 Blue marks what can be pressed. Yellow marks places and paths in the 3D view.
 
