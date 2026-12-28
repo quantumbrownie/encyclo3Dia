@@ -3,7 +3,7 @@
 <title>encyclo3Dia</title>
 <meta name="claude:search" content="encyclo3Dia is a 3D encyclopedia of everything. Type a planet, star, galaxy, country, city, landmark or something as small as an atom, and the view flies there at true scale and opens a short article. Covers Earth's countries and towns, features on Mars and the Moon, thousands of exoplanets, black holes with ray-traced light, and a Milky Way map from Gaia data. A dark space scene with a search box, similar to a planetarium, a globe viewer or Powers of Ten.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="img/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="img/icon-180.png"><link rel="stylesheet" href="vendor/archivo.css">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="img/icon-180.png"><link rel="stylesheet" href="vendor/archivo.css"><link rel="preload" href="data/entries.json" as="fetch" crossorigin><script>/* without an address the first page is Earth, so its biggest picture can set off early */if(location.hash.length<2)document.head.insertAdjacentHTML("beforeend",'<link rel="preload" href="img/earth/relief.jpg" as="fetch" crossorigin fetchpriority="low">')</script>
 <style>
 :root{color-scheme:dark;--ink:#fff;--soft:#ffffffc4;--hot:#ffd84a;--deep:#04070d}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
@@ -52,7 +52,7 @@ h1{margin:0;font-size:clamp(30px,5vw,40px);font-weight:750;font-stretch:110%;lin
 <div id="big" hidden><img id="bigpic" alt=""><button id="close">Back to 3D</button></div>
 <div id="tools"><button id="front" hidden>Reset</button><span id="view"></span><button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button></div>
 <script src="look.js"></script>
-<script src="config.js"></script><script src="vendor/three.min.js"></script>
+<script src="config.js"></script><script src="vendor/three.min.js"></script><script src="loading.js"></script>
 <script src="models.js"></script><script src="orbitals.js"></script><script src="trips.js"></script><script src="globes.js"></script><script src="empires.js"></script><script src="life.js"></script><script src="body.js"></script><script src="cell.js"></script><script src="plant.js"></script><script src="buildings.js"></script><script src="skyline.js"></script><script src="land.js"></script><script src="country.js"></script><script src="animals.js"></script><script src="sstars.js"></script><script src="fusion.js"></script><script src="constellations.js"></script><script src="areas.js"></script><script src="giant.js"></script><script src="rocky.js"></script><script src="magnet.js"></script><script src="paths.js"></script><script src="moons.js"></script><script src="sections.js"></script><script src="ideas.js"></script><script src="geometry.js"></script><script src="music.js"></script><script src="water.js"></script><script src="fire.js"></script>
 <script src="electricity.js"></script><script src="computer.js"></script>
 <script src="atom.js"></script><script src="light.js"></script>

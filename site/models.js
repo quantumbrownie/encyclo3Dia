@@ -334,7 +334,7 @@ D.eiffel.base=-.5;D.everest.base=-.5;
 /* Earth in the style of the butterfly travel map: relief and sea depth, live night with city lights, clouds, aurora, sea temperature and ice */
 const HOME={U:{a:{value:1},relief:{value:null},ground:{value:null},tint:{value:0},photo:{value:null},lights:{value:null},c0:{value:null},c1:{value:null},sst:{value:null},ice:{value:null},sun:{value:v3(1,0,0)},mix2:{value:0},cloud:{value:0},night:{value:0},aur:{value:0},hot:{value:0},frost:{value:0},real:{value:0},p0:{value:null},p1:{value:null},pmix:{value:0},past:{value:0},kp:{value:1},ms:{value:0},eye:{value:v3()}},
   KP:[1.33,1.67,1,1,1,1.33,1.67,.67,2.67,.33,1,1.67,.33,.33,.67,.67,.67,.33,.67,1,2,.67,1,2.33],C:[],on:{},t:0,frame:-1,
-  need(k,f,then){if(this.on[k])return this.on[k]===2;this.on[k]=1;new THREE.TextureLoader().load('img/'+f,t=>{t.wrapS=THREE.RepeatWrapping;const big=k==='relief'||k==='photo'||k==='ground';t.anisotropy=big?8:2;t.generateMipmaps=big||k==='lights';if(!t.generateMipmaps)t.minFilter=THREE.LinearFilter;if(k[0]==='c')t.format=THREE.RedFormat;t.needsUpdate=true;then(t);this.on[k]=2;self.dispatchEvent(new Event('redraw'))},undefined,()=>{this.on[k]=3});return false},
+  need(k,f,then){if(this.on[k])return this.on[k]===2;this.on[k]=1;const T=new THREE.TextureLoader();T.keep=k==='ground';T.load('img/'+f,t=>{t.wrapS=THREE.RepeatWrapping;const big=k==='relief'||k==='photo'||k==='ground';t.anisotropy=big?8:2;t.generateMipmaps=big||k==='lights';if(!t.generateMipmaps)t.minFilter=THREE.LinearFilter;if(k[0]==='c')t.format=THREE.RedFormat;t.needsUpdate=true;then(t);this.on[k]=2;self.dispatchEvent(new Event('redraw'))},undefined,()=>{this.on[k]=3});return false},
   subsolar(t){const r=Math.PI/180,c=(t-Date.UTC(2000,0,1,12))/864e5/36525,m=(357.52911+c*35999.05029)*r,l=(280.46646+c*36000.76983)%360*r,e=.016708634-c*.000042037,C=(Math.sin(m)*(1.914602-c*.004817)+Math.sin(2*m)*.019993+Math.sin(3*m)*.000289)*r,ob=(23.439291-c*.0130042)*r,y=Math.tan(ob/2)**2,eq=y*Math.sin(2*l)-2*e*Math.sin(m)+4*e*y*Math.sin(m)*Math.cos(2*l)-.5*y*y*Math.sin(4*l)-1.25*e*e*Math.sin(2*m),d=((t/864e5)%1+1)%1;return[(-d*360+180)-eq/r,Math.asin(Math.sin(ob)*Math.sin(l+C))/r]},
   /* called before each frame that shows Earth; L is the zoom */
   tick(lay,L,clock,eye){const U=this.U,f=(v,k)=>{U[k].value=v};f(eye,'eye');const near=ss(L,6.6,7.12),show=(k,n,fl)=>lay[k]&&this.need(n,fl,t=>{U[n].value=t});
@@ -432,7 +432,9 @@ const flowLoad=F=>{if(F.on)return;F.on=1;const im=new Image();im.onload=()=>{con
     const m=new THREE.ShaderMaterial({uniforms:{a:{value:1},t:{value:0},res:{value:new THREE.Vector2(1,1)},w:{value:F.w},still:{value:0}},transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,vertexShader:RIBBON,
       fragmentShader:`precision highp float;uniform float a,t,still;varying vec4 D,C;void main(){float h=fract(D.z+t/(C.w+1.5))*1.45,d=h-D.y,b=d>0.?pow(max(0.,1.-d/.42),1.6):smoothstep(-.02,0.,d);b=mix(b,.38,still);float e=1.-D.x*D.x;gl_FragColor=vec4(C.rgb*(.13+.95*b)*D.w*e*a,1.);}`});
     F.G=wrap(G=>{const q=new THREE.Mesh(g,m);q.frustumCulled=false;G.add(q)});F.m=m;F.count=made;self.dispatchEvent(new Event('redraw'))};im.src='img/'+F.src};
-D.body=(G,e)=>{const k=new THREE.Group();if(e.id==='earth'){mesh(k,new THREE.SphereGeometry(.5,192,128),homeMat());HOME.need('relief','earth/relief.jpg',t=>{HOME.U.relief.value=t})}else if(e.img){const m=mat(e.color,{roughness:.95}),L=new THREE.TextureLoader();if(e.sections&&SECTION.COATS.some(k=>e[k]))SECTION.coat(m,e);L.load('img/'+e.img+'.jpg',t=>{t.anisotropy=8;if(e.winds)t.wrapS=THREE.RepeatWrapping;m.map=t;m.color.set('#fff');m.needsUpdate=true;self.dispatchEvent(new Event('redraw'))});if(e.normal)L.load('img/'+e.img+'_n.jpg',t=>{t.anisotropy=8;m.normalMap=t;m.normalScale.set(1.6,1.6);m.needsUpdate=true});
+/* one white dot, in place of a picture that is still on its way: with it, the drawing program is the right one from the start */
+const BLANK=new THREE.DataTexture(new Uint8Array([255,255,255,255]),1,1);BLANK.needsUpdate=true;
+D.body=(G,e)=>{const k=new THREE.Group();if(e.id==='earth'){mesh(k,new THREE.SphereGeometry(.5,192,128),homeMat());HOME.need('relief','earth/relief.jpg',t=>{HOME.U.relief.value=t})}else if(e.img){const m=mat(e.color,{roughness:.95,map:BLANK}),L=new THREE.TextureLoader();if(e.sections&&SECTION.COATS.some(k=>e[k]))SECTION.coat(m,e);L.load('img/'+e.img+'.jpg',t=>{t.anisotropy=8;if(e.winds)t.wrapS=THREE.RepeatWrapping;m.map=t;m.color.set('#fff');m.needsUpdate=true;self.dispatchEvent(new Event('redraw'))});if(e.normal)L.load('img/'+e.img+'_n.jpg',t=>{t.anisotropy=8;m.normalMap=t;m.normalScale.set(1.6,1.6);m.needsUpdate=true});
     mesh(k,new THREE.SphereGeometry(.5,192,128),m).scale.copy(GIANT.shape(e))}else rocky(k,e.color,e.color,60,.01);
   if(e.rings)GIANT.disc(k,e);
   G.add(k);if(e.air){e.rim=rim(G,e.air,.507,3,.8);e.rim.geometry=new THREE.SphereGeometry(1,192,96)}};
@@ -452,7 +454,7 @@ const wrap=f=>{const G=new THREE.Group();f(G);merge(G);const M=new Map();G.trave
 
 /* galactic frame: x towards the galactic centre, y towards longitude 90, z north */
 const GX=sky(17.76112,-28.93617),GZ=NGP.clone().addScaledVector(GX,-NGP.dot(GX)).normalize(),GY=GZ.clone().cross(GX),GAL=new THREE.Matrix4().makeBasis(GX,GY,GZ),fromGal=(x,y,z)=>v3().addScaledVector(GX,x).addScaledVector(GY,y).addScaledVector(GZ,z);
-const redraw=()=>self.dispatchEvent(new Event('redraw')),load=(f,g)=>new THREE.TextureLoader().load('img/'+f,t=>{g&&g(t);redraw()});
+const redraw=()=>self.dispatchEvent(new Event('redraw')),load=(f,g)=>{const T=new THREE.TextureLoader();T.low=f==='gaiasky.jpg';return T.load('img/'+f,t=>{g&&g(t);redraw()})};
 /* the disc bends up on one side and down on the other beyond the Sun's orbit (after Skowron et al. 2019) */
 const warp=(x,y)=>{const r=Math.hypot(x,y),a=Math.atan2(y,-x);return r<8?0:Math.min(2.2,.0057*(r-8)**2)*Math.sin(a)};
 /* the Milky Way, from ESA's face-on map made with Gaia data: 40 kpc across, 1 unit = 30.8 kpc */
@@ -460,7 +462,7 @@ D.galaxy=G=>{const K=1/30.8,q=new THREE.Group();q.applyMatrix4(GAL);const b=new 
   const m=new THREE.MeshBasicMaterial({color:'#000',blending:THREE.AdditiveBlending,depthWrite:false,depthTest:false,transparent:true,side:THREE.DoubleSide,opacity:.8});mesh(q,b,m);G.add(q);
   load('galaxy.jpg',t=>{t.anisotropy=8;m.map=t;m.color.set('#fff');m.needsUpdate=true;
     /* give the flat map its thickness: stars scattered where the map is bright */
-    const n=512,c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(t.image,0,0,n,n);const d=x.getImageData(0,0,n,n).data,L=[];let k=0;while(L.length<46000&&k++<900000){const u=rnd()*n,v=rnd()*n,i=((v|0)*n+(u|0))*4,r=d[i]/255,g=d[i+1]/255,B=d[i+2]/255,l=(r+g+B)/3;if(rnd()>l*l*1.5+l*.12)continue;const X=(.5-v/n)*40,Y=(.5-u/n)*40,R=Math.hypot(X,Y),bul=Math.exp(-((R/2.1)**2)),h=.13+bul*.75*(rnd()<.7?1:.4)+(B>r?0:.12);const w=Math.max(r,g,B)+.01;
+    const n=512,c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d',{willReadFrequently:true});if(!t.flipY)x.setTransform(1,0,0,-1,0,n);/* it came upside down, the way the graphics chip wants it */x.drawImage(t.image,0,0,n,n);const d=x.getImageData(0,0,n,n).data,L=[];let k=0;while(L.length<46000&&k++<900000){const u=rnd()*n,v=rnd()*n,i=((v|0)*n+(u|0))*4,r=d[i]/255,g=d[i+1]/255,B=d[i+2]/255,l=(r+g+B)/3;if(rnd()>l*l*1.5+l*.12)continue;const X=(.5-v/n)*40,Y=(.5-u/n)*40,R=Math.hypot(X,Y),bul=Math.exp(-((R/2.1)**2)),h=.13+bul*.75*(rnd()<.7?1:.4)+(B>r?0:.12);const w=Math.max(r,g,B)+.01;
       L.push([X*K,Y*K,(warp(X,Y)+gau()*h)*K,1+rnd()*.9,r/w,g/w,B/w,(.05+rnd()*.13)*(1-bul*.6)])}
     const o=new THREE.Group();points(o,L,.6);const z=o.children[0];q.add(z);G.userData.m.push([z.material,[1,true]])});
   glow(q,'#ffe6bd',.14,.2)};
@@ -502,7 +504,7 @@ const photoGal=(G,e)=>{const P=PHOTO[e.id],n=sky(e.sky[0],e.sky[1]),N=v3(0,Math.
   const m=new THREE.MeshBasicMaterial({color:'#000',blending:THREE.AdditiveBlending,depthWrite:false,depthTest:false,transparent:true,side:THREE.DoubleSide}),q=mesh(G,b,m);q.frustumCulled=false;
   if(P.bulge)lightBall(G,...P.bulge);
   load(P.img,t=>{t.anisotropy=8;m.map=t;m.color.set('#fff');m.needsUpdate=true;
-    const k=512,v=document.createElement('canvas');v.width=v.height=k;const x=v.getContext('2d',{willReadFrequently:true});x.drawImage(t.image,0,0,k,k);const d=x.getImageData(0,0,k,k).data,L=[];let tries=0;
+    const k=512,v=document.createElement('canvas');v.width=v.height=k;const x=v.getContext('2d',{willReadFrequently:true});if(!t.flipY)x.setTransform(1,0,0,-1,0,k);/* it came upside down, the way the graphics chip wants it */x.drawImage(t.image,0,0,k,k);const d=x.getImageData(0,0,k,k).data,L=[];let tries=0;
     while(L.length<P.stars&&tries++<9e5){const u=rnd()*k,w=rnd()*k,i=((w|0)*k+(u|0))*4,r=d[i]/255,g=d[i+1]/255,B=d[i+2]/255,l=(r+g+B)/3;if(rnd()>l*l*1.5+l*.12)continue;const p=at((.5-u/k)*P.w,(.5-w/k)*P.w).addScaledVector(axis,gau()*P.thick),f=Math.max(r,g,B)+.01;L.push([p.x,p.y,p.z,1+rnd()*.8,r/f,g/f,B/f,.04+rnd()*.1])}
     const o=new THREE.Group();points(o,L,.6);const z=o.children[0];G.add(z);G.userData.m.push([z.material,[1,true]]);nearOnly(G,z)})};
 for(const k of['andromeda','lmc']){const old=D[k];D[k]=(G,e)=>PHOTO[e.id]?photoGal(G,e):old(G,e)}
