@@ -12,14 +12,15 @@ sources:
   - Arabian camel, National Geographic | https://www.nationalgeographic.com/animals/mammals/facts/arabian-camel
   - Ancient and modern DNA of the dromedary, ILRI | https://www.ilri.org/index.php/knowledge/publications/ancient-and-modern-dna-reveal-dynamics-domestication-and-cross-continental
   - How camels walk, San Diego Zoo Wildlife Alliance | https://ielc.libguides.com/sdzg/factsheets/extantcamels/behavior
-data: The model was drawn for this project from the usual proportions of the animal, not scanned from one. Its colours are one example of many, and its walk is simplified.
+  - 3D model, Camel, by Mathew (StormyChalice) | https://sketchfab.com/3d-models/0a01fac49e8d466c9ddbf55ccd97897a
+data: The model was made by Mathew (StormyChalice) and shared for free under CC BY 4.0. It isn’t a scan of a real camel.
 scene:
   size: 3.2
   on: ["earth",23.4,14.2]
   model: "animal"
   lift: 0.33
   ctl: "animal"
-  coat: ["fur",0.9,0.8]
+  glb: [3.2, 1.571]
   person: [-1.95, -0.2]
   wide: 1.2
   view: 1.2
