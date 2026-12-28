@@ -42,6 +42,8 @@ The name sits on the sky, with a line to the thing it names, and the rest of the
 - `#layers` holds the buttons for a page's layers, but stays hidden. The menu at the top right shows a switch for each. To put a new layer under a heading in that menu, add it to `GROUPS`; otherwise it goes under "Other".
 - `look.css` lists the parts that are hidden until the article is opened. Anything a reader needs in order to use a page, such as a slider, should stay off that list.
 
+On screens under 820 pixels wide, the 3D view comes first. The top is one row of icons, and search takes the whole row while it is in use. The short article is the name, three lines of text, and whatever is needed to use the page: a slider, one row of buttons that slides sideways, and the colour key of a map. The buttons for the view lie on the view itself, over a shade that ends at `--up`, the height of the article. `tests/phone.mjs` checks how much of the screen the 3D view gets. If a new part of the panel shows before the article is opened, look at it on a phone, because it takes that room from the view.
+
 Blue marks what can be pressed. Yellow marks places and paths in the 3D view.
 
 ## three.js and the drawing engine
