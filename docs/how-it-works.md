@@ -33,7 +33,9 @@ Data files:
 - `data/countries.json`, `data/places.json`, `data/map.json`: countries, towns and the close-up map of Earth.
 - `data/stars.json`, `data/gaia.json`, `data/exoplanets.json`: bright stars, Gaia DR4 stars and the NASA exoplanet table. Systems become pages when searched for.
 
-`config.js` holds the address of the project on GitHub, which turns on "Suggest an edit".
+`config.js` holds the address of the project on GitHub, which the "About" box links to.
+
+The welcome (`#hello`) and the "About" box are written in `site/index.html`. The welcome shows only on a visit without an address, until the reader goes somewhere; the build leaves it out of the other pages. `#unsure` is the line that says nobody has checked a page. It shows on every written page without `sources`.
 
 When the site runs as an artifact on claude.ai, `self.claude` exists and readers can ask Claude to write a missing page. Anywhere else, that feature and two links to other claude.ai pages stay hidden.
 

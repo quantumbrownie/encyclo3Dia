@@ -20,6 +20,7 @@ for (const [what, args, blocked, want] of [
     await page.waitForFunction(() => !/^Loading/.test(document.getElementById('text').textContent), null, { timeout: 30000 }).catch(() => {});
     const said = await page.textContent('#text');
     if (!want.test(said)) errors.push(`${what}, ${width} wide: the page says "${said}"`);
+    if (!await page.isVisible('#text')) errors.push(`${what}, ${width} wide: the message is hidden`);
     await page.close();
   }
   await browser.close();
