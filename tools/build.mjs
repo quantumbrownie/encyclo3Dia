@@ -1,10 +1,12 @@
 // Turns pages/ and sources.json into the files the site loads. Run: node tools/build.mjs
 import fs from 'fs';
 import { at, readAll } from './pages.mjs';
+import { writePages } from './html.mjs';
 
 const write = (file, text) => fs.writeFileSync(at(file), text);
 const pages = readAll();
 write('site/data/entries.json', '[\n' + pages.map(e => JSON.stringify(e)).join(',\n') + '\n]\n');
+writePages(pages);
 
 const S = JSON.parse(fs.readFileSync(at('sources.json'), 'utf8'));
 write('site/data/credits.json', JSON.stringify({ sources: S.sources.map(({ files, ...s }) => s), notes: S.notes }, null, 1) + '\n');

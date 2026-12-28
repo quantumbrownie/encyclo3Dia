@@ -33,7 +33,7 @@ Every written page is one small text file in [`pages/`](pages). Open one on GitH
 | `tools/` | Scripts that build, check and test the site |
 | `tools/data/` | Scripts that made the data files, kept for reference |
 
-`site/data/entries.json`, `site/data/credits.json` and `site/config.js` are made by the build, so they aren't stored here.
+`site/data/entries.json`, `site/data/credits.json`, `site/config.js`, `site/sitemap.xml` and a web page for every article, such as `site/mars.html`, are made by the build, so they aren't stored here.
 
 ## Put it online
 

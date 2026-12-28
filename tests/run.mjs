@@ -13,7 +13,7 @@ const GROUPS = [
   ['sections 2/3'],
   ['sections 3/3'],
   ['people 1/2'],
-  ['people 2/2'],
+  ['people 2/2', 'addresses'],
 ];
 
 const missed = fs.readdirSync(here).filter(f => f.endsWith('.mjs') && f !== 'run.mjs').map(f => f.slice(0, -4)).filter(f => !GROUPS.flat().some(t => t.split(' ')[0] === f));
