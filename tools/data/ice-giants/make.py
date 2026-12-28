@@ -36,7 +36,7 @@ def uranus():
     row = cv2.GaussianBlur(a.mean(1, keepdims=True), (1, 0), 6)
     a = flat + .35 * (row - flat) + .5 * (a - cv2.GaussianBlur(a.mean(1, keepdims=True), (1, 0), 3))
     la = (90 - (np.arange(512) + .5) / 512 * 180)[:, None, None]
-    cap = step(la, 40, 52) * .75 + step(la, 66, 80) * .25
+    cap = step(la, 38, 58) * .75 + step(la, 66, 80) * .25
     a = a * (1 + .1 * cap) + np.array([20, 17, 15]) * cap
     save(a * 1.14, 'uranus.jpg', 90)
 
@@ -176,14 +176,14 @@ def triton():
     soft = step(d + cv2.GaussianBlur(np.random.default_rng(1).normal(size=(H, W)).astype(np.float32), (0, 0), 14) * 220, 6, 50)[..., None]
     g = a.mean(2, keepdims=True)
     wide = cv2.GaussianBlur(a, (0, 0), 40)  # the colour changes slowly, and the fine speckle in it is noise
-    tint = (wide - wide.mean(2, keepdims=True)) * .33
-    c = (g + tint) * np.array([1.07, .985, .945]) * 1.12
+    tint = (wide - wide.mean(2, keepdims=True)) * .45
+    c = (g + tint) * np.array([1.1, .965, .95]) * 1.12
     c = 255 * (np.clip(c, 0, 255) / 255) ** .92
     save(c * soft + np.array([112, 106, 104]) * (1 - soft), 'triton.jpg', 80)
 
 
 def moons():
-    for n, keep, bright in (('miranda', .8, 1.15), ('ariel', 1, 1.55), ('umbriel', 1, 1.05), ('titania', .45, 1.2), ('oberon', .4, 1.35), ('proteus', 1, .75), ('nereid', 1, 1)):
+    for n, keep, bright in (('miranda', .8, 1.15), ('ariel', 1, 1.3), ('umbriel', 1, 1.05), ('titania', .45, 1.2), ('oberon', .4, 1.35), ('proteus', 1, .75), ('nereid', 1, 1)):
         a = load(n + '.png'); g = a.mean(2, keepdims=True)
         save((g + (a - g) * keep) * bright, n + '.jpg', 88)
 

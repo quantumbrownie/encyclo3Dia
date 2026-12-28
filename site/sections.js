@@ -65,7 +65,7 @@ const SECTION={e:null,at:-1,layer:null,show:null,t:0,open:0,air:0,C:null,K:null,
     if(this.open){const k=calm?1:1-Math.exp(-dt/220),F=this.show==='flow'||this.show==='vents'?1:this.show==='provinces'?.3:.6,P=this.show==='provinces'?1:.6;if(Math.abs(F-this.flow)+Math.abs(P-this.prov)>.01)dirty=true;this.flow+=(F-this.flow)*k;this.prov+=(P-this.prov)*k;if(!calm&&e_moves(this.e)){this.time+=dt/1000;dirty=true}}
     this.open=ss(t,0,1);if(!here&&(cur.mission||cur.trip))this.t=this.air=this.open=0;if(!this.open&&this.e.sliced)this.whole(this.e);if(!this.t&&!this.air&&!here&&!Object.values(this.mix).some(v=>v))this.e=null},
   /* how much of something on or near this world to draw: patches of real ground would cover the colours, the sea and the cut */
-  shows(e){if(e.on)return this.e&&e.body===this.e?1-ss(Math.max(this.open,...Object.values(this.mix)),0,.6):1;if(!e.equator)return 1;const P=BY[e.parent];return e===cur||fl&&fl.from===e?1:ss(L,P.L+.12,P.L+.35)},
+  shows(e){if(e.on)return this.e&&e.body===this.e?1-ss(Math.max(this.open,...Object.values(this.mix)),0,.6):1;if(!e.equator)return 1;const P=BY[e.parent];return e===cur||fl&&fl.from===e?1:ss(L,P.L+.12,P.L+.35)*(P===this.e?1-this.mix.seasons:1)},
   /* moons on their way round. The nearer, the faster, as in life: the innermost takes 9 seconds */
   orbits(dt,P=cur){const M=ENT.filter(m=>m.orbit&&m.parent===P.id),r=Math.min(...M.map(m=>m.orbit[0]));for(const m of M){m.orbit[1]+=dt/9000*T*(r/m.orbit[0])**1.5;m.b=P.b.clone().add(onOrbit(m,P,m.orbit[1]).multiplyScalar(m.orbit[0]));if(m.model==='moonlet')facing(m,P)}dirty=true},
   /* heights, sea and dust are painted into the world's own surface, so its light and relief stay */

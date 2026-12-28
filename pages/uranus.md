@@ -29,7 +29,8 @@ sources:
   - The 29th moon, NASA, 2025 | https://science.nasa.gov/blogs/webb/2025/08/19/new-moon-discovered-orbiting-uranus-using-nasas-webb-telescope
   - Moons that may hold water, NASA Jet Propulsion Laboratory, 2023 | https://www.jpl.nasa.gov/news/new-study-of-uranus-large-moons-shows-4-may-hold-water/
   - Voyager 2 at Uranus, NASA Jet Propulsion Laboratory, 2011 | https://www.jpl.nasa.gov/news/voyager-celebrates-25-years-since-uranus-visit/
-  - Plans to go back, Wikipedia, December 2026 | https://en.wikipedia.org/wiki/Exploration_of_Uranus
+  - The orbiter on the wish list, Wikipedia, December 2026 | https://en.wikipedia.org/wiki/Uranus_Orbiter_and_Probe
+  - Other plans to go back, Wikipedia, December 2026 | https://en.wikipedia.org/wiki/Proposed_Uranus_missions
 scene:
   size: 50724000
   model: "body"
@@ -40,7 +41,7 @@ scene:
   roll: 82
   flat: 0.0229
   view: 2.9
-  rings: ["uranus_rings.png",37000,53000]
+  rings: ["uranus_rings.png",37000,53000,3.5]
   seasons: {"from":1986,"years":84,"still":2030}
   fast: 5000
   winds: [[-80,-116],[-70,-205],[-60,-221],[-50,-187],[-40,-120],[-30,-51],[-20,-11],[-10,35],[0,68],[10,35],[20,-11],[30,-51],[40,-120],[50,-187],[60,-221],[70,-205],[80,-116]]
@@ -49,6 +50,8 @@ scene:
   slice: [20,55]
   field: "uranus.json"
   faint: [["Innermost four",41800,44800,0,"#c8ccd2",150],["Eta and gamma",47100,47700,0,"#c8ccd2",-150],["Epsilon ring",51100,51200,0,"#c8ccd2",-20],["Nu ring",65500,69300,0.5,"#e08a6a",35],["Mu ring",89200,106200,0.42,"#6aa8ff",-25,97700]]
+  look: {"A year lying down":[0,168,3.4],"What tipped it over?":[14,168,2.4],"A pale face":[42,168,1.45],"Winds both ways":[14,168,1.45],"Cold air":[10,168,1.9],"A crooked magnet":[12,168,7],"Auroras in odd places":[34,-126,1.05],"Dark, narrow rings":[32,168,2.3],"Two dusty rings":[36,168,5],"Moons from Shakespeare":[36,168,26],"One short visit":[-20,168,1.7]}
+  say: {"Winds both ways":"The wind speeds come from measurements, but are shown about 5,000 times faster than in life. Orange streaks blow the way the planet turns, and purple streaks blow against it.","Dark, narrow rings":"The rings are in their true places. In life they are far darker and most are thinner.","Two dusty rings":"The rings are drawn to scale, but these two are far brighter here than in life.","A crooked magnet":"The lines follow the field worked out from Voyager 2. Far out, the solar wind bends the real lines, which isn’t shown.","Auroras in odd places":"The places are worked out from the magnetic field that Voyager 2 measured. The light is imagined, and drawn far taller than it is.","Moons from Shakespeare":"The orbits are to scale. The moons are drawn bigger than they are, and move far faster here than in life."}
 ---
 A pale ice giant, about four times as wide as Earth, that lies on its side. It is so far away that sunlight takes about 2 hours 40 minutes to reach it.
 

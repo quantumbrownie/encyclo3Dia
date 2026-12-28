@@ -26,12 +26,16 @@ scene:
   model: "body"
   img: "triton"
   equator: 1
+  pole: [320.14,62.55]
   orbit: [354800000,2,157]
   color: "#e0cfc8"
   laps: 1
   inside: [["Metal core",600,"#d8a45e"],["Rock",950,"#8f5f48"],["Possible ocean",1239,"#2f86cc"],["Ice",1353,"#eadfdc"]]
   slice: [20,55]
-  jets: {"at":[[-49,2],[-57,28]],"tall":70,"drift":150,"color":"#5a4a48"}
+  jets: {"at":[[-49,2],[-57,28]],"tall":80,"drift":150,"color":"#0c0807"}
+  look: {"Going backwards":[24,0,330],"A captured world":[10,20,2],"Pink snow":[-40,10,1.3],"Melon skin":[16,-30,0.5],"Lakes of ice":[20,22,0.55],"Plumes":[-105,14,0.32],"The side nobody has seen":[44,20,1.5],"A slow fall":[24,0,330]}
+  pins: {"Lakes of ice":[["Ruach Planitia",28,24]],"Plumes":[["Mahilani",-49,2],["Hili",-57,28]]}
+  say: {"Plumes":"The two plumes are where Voyager 2 saw them, but drawn about ten times taller than in life.","Inside Triton":"The cross section is drawn to scale, but nobody has measured the layers. The colours are not real."}
 ---
 Neptune’s one big moon, about three quarters as wide as ours. It is among the coldest worlds ever visited, yet Voyager 2 saw plumes shooting up from its frozen ground.
 
