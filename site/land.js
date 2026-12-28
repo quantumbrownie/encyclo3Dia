@@ -1,4 +1,4 @@
-/* Real ground on other worlds: pages with model 'land'. data/land/<id>.json: box = west, south, east and north in degrees,
+/* Real ground, on other worlds and on Earth: pages with model 'land'. data/land/<id>.json: box = west, south, east and north in degrees,
    w and h = grid size, q = step in metres, z = heights from the north-west corner as base64 varints (differences, zigzag), map = the picture, a base64 WebP.
    The patch is bent to the curve of its world and drawn over the plain globe. Its edges sink to the globe's level and fade out.
    In the page: tall = how many times to stretch heights at first, and spots = view buttons as [name, latitude, longitude, frame width in metres, turn, height of the camera in degrees]. */
