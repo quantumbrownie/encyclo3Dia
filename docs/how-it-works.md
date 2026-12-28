@@ -89,6 +89,7 @@ Satellites use `craft: [epoch ms, inclination, node, eccentricity, perigee, mean
 - `moons` shows the moons going round, faster the nearer they are. They are the pages with this one as their `parent` and an `orbit`.
 - `around` turns the world slowly, so that pins on every side come past.
 - `winds`, `cap`, `scars`, `field`, `aurora` and `rings` are for giant planets: see below.
+- `magnetosphere` steps back to show the space Earth's magnetic field controls. It needs `field: "earth.json"`, made by `tools/data/earth/field.py`. `magnet.js` draws it. The Sun's side is where the Sun is now, seen from Earth, and the field lines are those for the nearest 5 degrees of the magnet's tilt. The edge of the field and the shock are worked out in `magnet.js`, and the solar wind's paths are only drawn to go round them. The same code would need other numbers and another field file for another planet.
 - Any key of `LAYERS` in `app.js`, such as `ocean`, turns that layer on for as long as the section is being read.
 
 Two more scene settings work with any section, even one with nothing after its title. Both are listed by section title:

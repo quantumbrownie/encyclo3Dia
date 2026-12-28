@@ -12,7 +12,7 @@ They are working notes, not a finished tool. They were written one at a time, ex
 | `mars` | Ground of Olympus Mons, Valles Marineris and the Face of Mars |
 | `earth-ground` | 3D ground of the Grand Canyon |
 | `atoms` | `elements.json`, from a density calculation for each element |
-| `earth` | Jet streams, winds, plates, earthquakes, volcanoes, ice age |
+| `earth` | Jet streams, winds, plates, earthquakes, volcanoes, ice age, magnetic field in space |
 | `ancient-earth` | `past.json` and `past/` |
 | `land-colour` | Colours of the land on the globe |
 | `streets` | City street maps |
