@@ -13,15 +13,16 @@ sources:
   - The joy of pigs, PBS Nature | https://www.pbs.org/wnet/nature/the-joy-of-pigs-smart-clean-and-lean/2126
   - Pig, National Geographic Kids | https://kids.nationalgeographic.com/animals/mammals/pig/
   - Pigs, number of animals, FAO figures for 2024 | https://statisticsoftheworld.com/series/FAO.L.HEAD.PIGS.A
-data: The model was drawn for this project from the usual proportions of the animal, not scanned from one. Its colours are one example of many, and its walk is simplified.
+  - 3D model, Realistic Domestic Pig - Mottled Barrel Body, by Pigcraft | https://sketchfab.com/3d-models/659af444a45a4740b80b0f437e270356
+data: The model was made by Pigcraft with the help of AI (Tripo) and shared for free under CC BY 4.0. It shows what a pig looks like, but small details may be wrong.
 scene:
   size: 1.45
   on: ["earth",38.2,39.7]
   model: "animal"
   lift: 0.3
   ctl: "animal"
-  coat: ["fur",4,0.1,0.3]
-  person: [-1.05, -0.1]
+  glb: [1.45, 3.142]
+  person: [-1.1, -0.1]
   wide: 1.9
   view: 1.3
   elev: 0.1

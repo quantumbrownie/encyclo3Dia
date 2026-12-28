@@ -13,14 +13,16 @@ sources:
   - Origin of domestic horses finally established, CNRS | https://www.cnrs.fr/en/press/origin-domestic-horses-finally-established
   - Equus caballus, Animal Diversity Web | https://animaldiversity.org/accounts/Equus_caballus
   - Horses stand up to sleep, Scientific American | https://www.scientificamerican.com/article/horses-stand-up-to-sleep-but-lie-down-perchance-to-dream/
-data: The model was drawn for this project from the usual proportions of the animal, not scanned from one. Its colours are one example of many, and its walk is simplified.
+  - 3D model, Akhal-Teke Stallion - Rigged & Animated, by Animal Animator | https://sketchfab.com/3d-models/3d6e93ffd4154c308ee2e35cfde3bc42
+data: The model is an Akhal-Teke stallion. It was made and animated by Animal Animator (animalanimator.com) and shared for free under CC BY 4.0. It isn’t a scan of a real horse.
 scene:
   size: 2.6
   on: ["earth",48.5,46.5]
   model: "animal"
   lift: 0.35
   ctl: "animal"
-  coat: ["fur",2.5,0.2,0.35,0.5]
+  glb: [2.75, 1.571]
+  moves: [["Standing", "Chewing"], ["Trotting", "Trot"], ["Galloping", "Run_Gallop"]]
   person: [-1.75, -0.2]
   wide: 1.25
   view: 1.35

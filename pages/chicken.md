@@ -12,14 +12,15 @@ sources:
   - Tempting rice, LMU Munich | https://www.lmu.de/en/about-lmu/structure/central-university-administration/media-relations-and-communications/press-room/press-release/tempting-rice-028f1eca.html
   - Gallus gallus, Animal Diversity Web | https://animaldiversity.org/accounts/Gallus_gallus/
   - Chickens, number of birds, FAO figures for 2024 | https://statisticsoftheworld.com/series/FAO.L.HEAD.CHICKENS.A
-data: The model was drawn for this project from the usual proportions of the animal, not scanned from one. Its colours are one example of many, and its walk is simplified.
+  - 3D model, Black Australorp Hen, by Evan Beasley-Muller | https://sketchfab.com/3d-models/f1e9d1004440424383b3fe86843fc284
+data: The model is a Black Australorp hen. It was made by Evan Beasley-Muller for teaching and shared for free under CC BY 4.0. Its maker calls it a typical hen, not a scan of a real one.
 scene:
   size: 0.42
   on: ["earth",15.27,102.27]
   model: "animal"
   lift: 0.46
   ctl: "animal"
-  coat: ["feather",1.5,0.35,0.45]
+  glb: [0.42, 1.571]
   person: [-0.5, -0.05]
   wide: 5.5
   view: 1.5
