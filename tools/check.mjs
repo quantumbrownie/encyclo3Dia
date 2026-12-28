@@ -90,6 +90,7 @@ for (const e of pages) {
   if (!e.noindex) { const k = e.name.toLowerCase(); if (names.has(k)) say(f, `pages/${names.get(k)}.md has the same name`); names.set(k, e.id); }
   if (e.model === 'build' && !fs.existsSync(at(`site/data/buildings/${e.id}.json`))) say(f, `site/data/buildings/${e.id}.json is missing`);
   if (e.blocks && !fs.existsSync(at(`site/data/skyline/${e.blocks}.json`))) say(f, `site/data/skyline/${e.blocks}.json is missing`);
+  if (e.clear && !(e.on && num(e.clear[0], 0, 2000) && num(e.clear[1], e.clear[0], 2000))) say(f, '"clear" must be [metres to clear of all buildings, metres to clear of those over 40 m], on a page with "on"');
   if (e.model === 'land' && !fs.existsSync(at(`site/data/land/${e.id}.json`))) say(f, `site/data/land/${e.id}.json is missing`);
   if (e.shape && !fs.existsSync(at(`site/img/${e.shape}`))) say(f, `site/img/${e.shape} is missing`);
   if (e.img && !fs.existsSync(at(`site/img/${e.img}.jpg`))) say(f, `site/img/${e.img}.jpg is missing`);
