@@ -38,9 +38,9 @@ scene:
   umbra: 1
   crash: "moon/crash.bin"
   cap: {"img":"moon_p.webp","reach":8,"plain":1}
-  inside: [["Solid inner core",258,"#ffe9a6"],["Liquid outer core",362,"#f5a83c"],["Mantle",1694,"#8a7a6a"],["Crust",1737,"#cfcac0"]]
+  inside: [["Inner core",258,"#ffe9a6"],["Outer core",362,"#f5a83c"],["Mantle",1694,"#8a7a6a"],["Crust",1737,"#cfcac0"]]
   slice: [20,52]
-  look: {"The face we see":[4,0,1.35],"The far side":[-12,180,1.4],"How it formed":[34,0,19],"Rays and craters":[-30,-14,0.8],"Phases":[3,0,1.7],"Eclipses":[0,0,3.2],"Tides and a slow goodbye":[24,0,250],"Hot days, cold nights":[8,20,1.6],"Ice in the dark":[-88.6,30,0.32],"People on the Moon":[10,8,1.15],"Going back":[-62,20,1.1]}
+  look: {"The face we see":[4,0,1.35],"The far side":[-12,180,1.4],"How it formed":[34,0,14],"Rays and craters":[-30,-14,0.8],"Phases":[3,0,1.7],"Eclipses":[0,0,3.2],"Tides and a slow goodbye":[24,0,250],"Hot days, cold nights":[8,20,1.6],"Ice in the dark":[-88.2,40,0.36],"People on the Moon":[10,8,1.15],"Going back":[-62,20,1.1]}
   pins: {"The face we see":[["Mare Imbrium",32.8,-15.6],["Sea of Serenity",28,17.5],["Sea of Tranquility",8.5,31.4,"tranquility-base"],["Ocean of Storms",18.4,-57.4]],"The far side":[["South Pole–Aitken basin",-53,-169],["Chang’e 4, 2019",-45.44,177.6],["Chang’e 6, 2024",-41.64,-153.99]],"Rays and craters":[["Tycho",-43.3,-11.4,"tycho"],["Copernicus",9.62,-20.08],["Clavius",-58.4,-14.4]],"Ice in the dark":[["Shackleton",-89.67,129.8],["Shoemaker",-88.14,45.9],["Cabeus",-85.33,-42.1]],"People on the Moon":[["Apollo 11, 1969",0.67,23.47,"tranquility-base"],["Apollo 12, 1969",-3.01,-23.42],["Apollo 14, 1971",-3.65,-17.47],["Apollo 15, 1971",26.13,3.63],["Apollo 16, 1972",-8.97,15.5],["Apollo 17, 1972",20.19,30.77]],"Going back":[["South pole",-89.9,0]]}
   say: {"Ice in the dark":"Blue marks ground that never sees the Sun, worked out from the heights. Ice has been found in some of these places, not all."}
 ---

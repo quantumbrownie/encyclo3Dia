@@ -39,9 +39,9 @@ scene:
   field: "mercury.json"
   under: "mercury_c.webp"
   cap: {"img":"mercury_p.webp","reach":8,"pole":"north","plain":1}
-  inside: [["Solid inner core",1000,"#ffe9a6"],["Liquid outer core",2020,"#f5a83c"],["Mantle",2405,"#7d6a5c"],["Crust",2440,"#b9aea2"]]
+  inside: [["Inner core",1000,"#ffe9a6"],["Outer core",2020,"#f5a83c"],["Mantle",2405,"#7d6a5c"],["Crust",2440,"#b9aea2"]]
   slice: [140,52]
-  look: {"Covered in craters":[-8,20,1.3],"Hidden colours":[14,30,1.4],"Caloris Basin":[27,162,0.95],"Hot and cold":[6,60,1.6],"A day longer than a year":[4,0,1.75],"The shrinking planet":[-32,80,1.0],"Ice beside the Sun":[86,60,0.38],"A weak, lopsided magnet":[10,120,4.6],"A tail like a comet":[18,-40,15],"Spacecraft":[40,-140,1.4]}
+  look: {"Covered in craters":[-8,20,1.3],"Hidden colours":[14,30,1.4],"Caloris Basin":[27,162,0.95],"Hot and cold":[6,60,1.6],"A day longer than a year":[4,0,1.75],"The shrinking planet":[-32,80,1.0],"Ice beside the Sun":[87,70,0.38],"A weak, lopsided magnet":[10,120,4.6],"A tail like a comet":[18,-40,15],"Spacecraft":[40,-140,1.4]}
   pins: {"Hidden colours":[["Bach",-68.5,-103.4]],"Caloris Basin":[["Caloris Basin",31.5,162.5,"caloris"]],"The shrinking planet":[["Enterprise Rupes",-36.54,76.54],["Beagle Rupes",-1.9,101.11]],"Ice beside the Sun":[["Prokofiev",85.8,63],["Kandinsky",87.9,79],["Tolkien",88.8,150],["Chesterton",88.5,-127]],"Spacecraft":[["MESSENGER’s crash site, 2015",54.4,-149.9]]}
   say: {"Caloris Basin":"The same turned-up colours as in the section before.","Hidden colours":"Made from pictures in three kinds of light, with the differences turned up. To the eye it’s all greyish brown.","Ice beside the Sun":"A mosaic of pictures from MESSENGER. The black shapes are crater floors in shadow, where the ice is.","A weak, lopsided magnet":"A simple bar magnet, placed where MESSENGER found the real one to be. Near the Sun the solar wind squashes and stretches the real lines, which isn’t shown."}
 ---

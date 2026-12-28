@@ -1,4 +1,4 @@
-// Checks that reading down the pages of Earth, Mars, Jupiter, Saturn, Titan and Enceladus changes the view, and that it changes back. Run: node tests/sections.mjs
+// Checks that reading down the pages of Earth and eight other worlds changes the view, and that it changes back. Run: node tests/sections.mjs
 // Set CHROME to a browser's path to use that one instead of Playwright's own.
 import { chromium } from 'playwright';
 import { serve } from '../tools/serve.mjs';
@@ -85,4 +85,4 @@ await Promise.all(WORLDS.flatMap(w => [[390, 780, ...w], [1280, 800, ...w]]).map
 await browser.close();
 server.close();
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
-console.log('The sections of the pages about Earth, Mars, Jupiter, Saturn, Titan and Enceladus open and close as they should.');
+console.log('The sections of the pages about Earth and other worlds open and close as they should.');
