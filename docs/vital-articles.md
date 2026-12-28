@@ -4,12 +4,12 @@ Made by `node tools/vital.mjs`. Change `tools/data/vital/level3.json`, not this 
 
 The subjects are Wikipedia's [level 3 vital articles](https://en.wikipedia.org/wiki/Wikipedia:Vital_articles/Level_3), as listed on 28 December 2026 (999 of them), by its editors, CC BY-SA 4.0. A star marks the 100 at [level 2](https://en.wikipedia.org/wiki/Wikipedia:Vital_articles/Level_2). The sorting is this project's own judgement.
 
-**18 of the top 100 and 61 of all 999 have a page of their own.** Another 67 are covered in part by a page about something else, and 63 countries, cities and elements open with facts from data but no article.
+**18 of the top 100 and 64 of all 999 have a page of their own.** Another 67 are covered in part by a page about something else, and 63 countries, cities and elements open with facts from data but no article.
 
 | | Subjects | Own page | Part of another | Only basic facts | Missing |
 |---|---|---|---|---|---|
 | Top 100 | 100 | 18 | 5 | 0 | 77 |
-| Living animals | 22 | 5 | 0 | 0 | 17 |
+| Living animals | 22 | 8 | 0 | 0 | 14 |
 | Countries | 40 | 6 | 0 | 33 | 1 |
 | People | 96 | 1 | 1 | 0 | 94 |
 | History | 80 | 4 | 2 | 0 | 74 |
@@ -19,7 +19,7 @@ The subjects are Wikipedia's [level 3 vital articles](https://en.wikipedia.org/w
 | Inventions | 95 | 1 | 8 | 0 | 86 |
 | Arts and everyday life | 95 | 2 | 3 | 0 | 90 |
 | Society and belief | 212 | 1 | 0 | 0 | 211 |
-| **All** | 999 | 61 | 67 | 63 | 808 |
+| **All** | 999 | 64 | 67 | 63 | 805 |
 
 The groups below are in the order to work through them. **Full pages** have sections and several views. **Shorter pages** have one good model: see "Shorter pages" in [how-it-works.md](how-it-works.md). **Last** are ideas such as justice or belief, which have no obvious thing to model and need a plan first. A page in brackets already covers part of the subject.
 
@@ -27,11 +27,11 @@ Elephant, camel, blue whale and honey bee have pages too, but are on Wikipedia's
 
 ## 1. Living animals
 
-**Done (5):** [Cat](../pages/cat.md), [Cattle](../pages/cattle.md), [Dog](../pages/dog.md), [Horse](../pages/horse.md), [Dinosaur](../pages/dinosaurs.md).
+**Done (8):** [Chicken](../pages/chicken.md), [Cat](../pages/cat.md), [Cattle](../pages/cattle.md), [Dog](../pages/dog.md), [Horse](../pages/horse.md), [Pig](../pages/pig.md), [Sheep](../pages/sheep.md), [Dinosaur](../pages/dinosaurs.md).
 
 **Full pages (4):** Animal*, Insect, Bird, Fish.
 
-**Shorter pages (13):** Zoology, Arthropod, Crustacean, Mollusca, Vertebrate, Amphibian, Chicken, Mammal, Pig, Primate, Rodent, Sheep, Reptile.
+**Shorter pages (10):** Zoology, Arthropod, Crustacean, Mollusca, Vertebrate, Amphibian, Mammal, Primate, Rodent, Reptile.
 
 ## 2. Countries
 

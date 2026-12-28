@@ -12,14 +12,15 @@ sources:
   - Bos taurus, Animal Diversity Web | https://animaldiversity.org/accounts/bos_taurus/
   - World cattle numbers, from the FAO | https://statisticsoftheworld.com/series/FAO.L.HEAD.CATTLE.A
   - Aurochs, Wikipedia | https://en.wikipedia.org/wiki/Aurochs
-data: The model was drawn for this project from the usual proportions of the animal, not scanned from one. Its colours are one example of many, and its walk is simplified.
+  - 3D model, Realistic Holstein Cow - Game Ready Asset, by 3Dima | https://sketchfab.com/3d-models/0bd2f1c0c79a4b5b9d36e67f0f700c5e
+data: The model is a Holstein cow. It was made by 3Dima and shared for free under CC BY 4.0. Its maker doesn’t say how, and it may have been made with AI, so small details may be wrong.
 scene:
   size: 2.7
   on: ["earth",37.1,38.8]
   model: "animal"
   lift: 0.27
   ctl: "animal"
-  coat: ["fur",1.4,0.5]
+  glb: [2.6, 0]
   person: [-1.8, -0.2]
   wide: 1.25
   view: 1.35
