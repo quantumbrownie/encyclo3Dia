@@ -70,7 +70,14 @@ Satellites use `craft: [epoch ms, inclination, node, eccentricity, perigee, mean
 
 `sections.js` draws the `## Title | show` parts of a page, and works for any page with `model: "body"`. Reading down to a section, or pressing its heading, turns on what it shows:
 
-- `inside` cuts the world open. It needs `inside: [["Inner core", 1221, "#ffe9a6"], ...]` in the scene settings: each layer's name, outer radius in km and colour, from the centre out. The layer with the same name as the section is lit up.
+- `inside` cuts the world open. It needs `inside: [["Inner core", 1221, "#ffe9a6"], ...]` in the scene settings: each layer's name, outer radius in km and colour, from the centre out. Layers named after the section are lit up: "Mantle" lights "Lower mantle" and "Upper mantle".
+- `flow` shows the same cut with hot rock rising and cold plates sinking, and `provinces` shows it with the low shear provinces. Both need these scene settings, where the side is "west" or "east" of the slice's middle:
+  - `slice: [95, 80]`: the longitude at the middle of the slice, and how far it reaches to each side, in degrees. The globe turns to face it.
+  - `plumes: [["west", -38, -27], ...]`: side, then the latitude at the core and at the surface.
+  - `slabs: [["west", 38, 54, 1700], ...]`: side, latitude of the deep end, latitude at the surface, and depth in km.
+  - `provinces: [["Under Africa", "small print", "west", -44, 10, 1500], ...]`: name, small print, side, south and north edges, and height above the core in km.
+
+  Earth's plumes and plates are a simplified drawing, not a measured map. The provinces' places and heights are approximate, from the studies listed on the page. The page's small print says both.
 - `gases` draws a pie chart, and marks 100 km above the ground in the view. It needs `gases: [["Nitrogen", 78.08], ...]`, adding up to 100. `GAS` in `sections.js` gives each gas the same colour on every page.
 - Any key of `LAYERS` in `app.js`, such as `ocean`, turns that layer on for as long as the section is being read.
 
