@@ -91,6 +91,7 @@ If you reuse something from this list, follow its licence and credit its makers.
 - **[The cell and its parts](https://openorganelle.janelia.org/).** HeLa cell jrc_hela-2, OpenOrganelle, Janelia Research Campus (Heinrich and others 2021, Xu and others 2021). Licence: CC BY 4.0. Changed here: simplified and recoloured; ribosomes, pores and inner folds drawn in. Files: `data/cell/*.json`.
 - **[Molecules](https://www.rcsb.org/).** Protein Data Bank entries 6QZP, 1KX5, 8H9S, 7R5J and 1A3N. Licence: CC0 1.0. Changed here: simplified and recoloured. Files: `data/cell/*.json`.
 - **[Neuron](https://neuromorpho.org/).** Tamás lab, through NeuroMorpho.Org. Licence: CC BY 4.0. Changed here: turned into a surface. Files: `data/cell/neuron.json`.
+- **Living animals.** Drawn for this project from the usual proportions of each animal. Licence: Made for this project. Files: `data/animals/*.json`.
 - **[Tree of life](https://tree.opentreeoflife.org/about/licenses).** Open Tree of Life, synthesis 16.1. Dates are rounded from published estimates. Licence: CC0 1.0. Files: `data/life.json`.
 - **[Dinosaur finds](https://paleobiodb.org/).** Paleobiology Database, moved back in time with the PALEOMAP plate model. Licence: CC BY 4.0. Files: `data/dinos.json`.
 
