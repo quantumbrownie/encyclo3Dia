@@ -2,11 +2,11 @@
 
 ## 1. Sources and fact-checking
 
-228 of the 401 pages list no sources, and most of their text hasn’t been checked. `npm run missing` lists them. All the world war pages are done, and ten other popular subjects. Reliable sources often disagree on death tolls and dates, so give the range.
+219 of the 409 pages list no sources, and most of their text hasn’t been checked. `npm run missing` lists them. All the world war pages are done, and ten other popular subjects. Reliable sources often disagree on death tolls and dates, so give the range.
 
 ## 2. More pages with sections
 
-Mars, Jupiter and its four big moons, Saturn, Titan and Enceladus have them: see "Making a page like this" in `how-it-works.md`. Good ones to do next are Uranus, Neptune and Triton, which can reuse the views made for Saturn and for Jupiter's moons, and DNA. The Sun and the heart are done, with scenes of their own: see "Scenes that one page draws for itself" there. Other organs, such as the brain and the lungs, could follow the heart.
+Mercury, Venus, the Moon, Mars, Jupiter and its four big moons, Saturn, Titan, Enceladus, Uranus, Neptune and Triton have them: see "Making a page like this" in `how-it-works.md`. Pluto could be next, with the views made for the other small worlds. The Sun and the heart are done, with scenes of their own: see "Scenes that one page draws for itself" there. Other organs, such as the brain and the lungs, could follow the heart. For something inside a cell, DNA is the pattern: see "Subjects that aren't a place".
 
 ## 3. More people
 

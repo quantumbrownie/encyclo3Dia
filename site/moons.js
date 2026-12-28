@@ -11,16 +11,16 @@ const MOONS={KEYS:['lava','tide','home','race','echo','beside'],t:0,turn:0,race:
   sec(){const e=SECTION.e,s=e&&e===cur&&e.sections&&e.sections[SECTION.at];return s?s.name:null},
   /* ---- painted into the moon's own surface: one sharper picture at a time, and darkness ---- */
   paint(e,C){let head='',body='';
-    if(e.close){Object.assign(C,{near:{value:0},spot:{value:null},mid:{value:v3(1,0,0)},east:{value:v3()},north:{value:v3()},span:{value:.2}});head+='uniform float q_near,q_span;uniform sampler2D q_spot;uniform vec3 q_mid,q_east,q_north;';
+    if(e.close){Object.assign(C,{near:{value:0},shot:{value:null},mid:{value:v3(1,0,0)},east:{value:v3()},north:{value:v3()},span:{value:.2}});head+='uniform float q_near,q_span;uniform sampler2D q_shot;uniform vec3 q_mid,q_east,q_north;';
       body+=`if(q_near>0.){float la=(vUv.y-.5)*3.14159265,lo=(vUv.x-.5)*6.2831853;vec3 P=vec3(cos(la)*cos(lo),sin(la),-cos(la)*sin(lo));vec2 q=vec2(dot(P,q_east),dot(P,q_north));float l=length(q);
- if(dot(P,q_mid)>0.&&l>1e-6){q*=asin(min(l,1.))/l/q_span;float w=1.-smoothstep(.8,.99,max(abs(q.x),abs(q.y)));if(w>0.)diffuseColor.rgb=mix(diffuseColor.rgb,mapTexelToLinear(texture2D(q_spot,.5+.5*q)).rgb,w*q_near);}}\n`}
+ if(dot(P,q_mid)>0.&&l>1e-6){q*=asin(min(l,1.))/l/q_span;float w=1.-smoothstep(.8,.99,max(abs(q.x),abs(q.y)));if(w>0.)diffuseColor.rgb=mix(diffuseColor.rgb,mapTexelToLinear(texture2D(q_shot,.5+.5*q)).rgb,w*q_near);}}\n`}
     if(e.hot){C.lava={value:0};head+='uniform float q_lava;';body+='diffuseColor.rgb*=1.-.9*q_lava;\n'}
     return{head,body}},
   /* the sharper picture fades in once it has loaded, and out before the next takes its place */
   close(e,dt){const u=e.coat;if(!u||!u.near)return;const t=this.sec(),want=t&&e.close[t]||null,S=e.spots||(e.spots={}),up=want&&u.is===want&&S[want[0]];
     if(want&&!S[want[0]]&&!(want[0]in S)){S[want[0]]=null;new THREE.TextureLoader().load('img/close/'+want[0],q=>{q.anisotropy=8;S[want[0]]=q;redraw()},undefined,()=>setTimeout(()=>{delete S[want[0]];redraw()},8000))}
     const was=u.near.value;u.near.value=calm?+!!up:cl(was+(up?dt/700:-dt/350));if(u.near.value!==was)dirty=true;
-    if(want&&u.is!==want&&!u.near.value&&S[want[0]]){const[,la,lo,r]=want;u.is=want;u.spot.value=S[want[0]];u.span.value=r*rad;u.mid.value.copy(onBall(la,lo));u.east.value.set(-Math.sin(lo*rad),0,-Math.cos(lo*rad));u.north.value.set(-Math.sin(la*rad)*Math.cos(lo*rad),Math.cos(la*rad),Math.sin(la*rad)*Math.sin(lo*rad));dirty=true}},
+    if(want&&u.is!==want&&!u.near.value&&S[want[0]]){const[,la,lo,r]=want;u.is=want;u.shot.value=S[want[0]];u.span.value=r*rad;u.mid.value.copy(onBall(la,lo));u.east.value.set(-Math.sin(lo*rad),0,-Math.cos(lo*rad));u.north.value.set(-Math.sin(la*rad)*Math.cos(lo*rad),Math.cos(la*rad),Math.sin(la*rad)*Math.sin(lo*rad));dirty=true}},
   /* ---- lava seen in the dark. hot: [[latitude, longitude, size], ...], where 1 is an ordinary hot spot ---- */
   embers(e){if(e.ember)return e.ember;const pos=[],off=[],idx=[];e.hot.forEach(([la,lo,k=1],i)=>{const n=onBall(la,lo),x=v3(0,1,0).cross(n).normalize(),y=n.clone().cross(x),r=.0125*Math.sqrt(k)*(1+.5*Math.abs(Math.sin(i*12.9)));for(const[a,b]of[[-1,-1],[1,-1],[1,1],[-1,1]]){const p=n.clone().addScaledVector(x,a*r*2).addScaledVector(y,b*r*2).multiplyScalar(.5035);pos.push(p.x,p.y,p.z);off.push(a,b,i*.618%1,k)}idx.push(4*i,4*i+1,4*i+2,4*i,4*i+2,4*i+3)});
     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('dat',new THREE.Float32BufferAttribute(off,4));g.setIndex(idx);
