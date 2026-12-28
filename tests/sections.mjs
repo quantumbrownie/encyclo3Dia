@@ -48,9 +48,12 @@ await Promise.all([[390, 780], [395, 780], [1280, 800], [1600, 3000]].map(async 
     await until(`the globe stayed cut on ${id}`, () => !SECTION.open && !BY.earth.sliced && !SECTION.e);
   }
 }));
-// Mars, Jupiter, the Sun and the heart: every section has its turn and its own view, and leaving puts everything back
+// The other worlds: every section has its turn and its own view, and leaving puts everything back
 const WORLDS = [['mars', ['sea', 'inside'], 'olympus-mons'], ['jupiter', ['winds', 'aurora', 'inside'], 'io'], ['sun', ['boil', 'corona', 'inside', 'redgiant'], 'mars'], ['heart', ['rooms', 'flaps', 'zoo'], 'human']];
-await Promise.all(WORLDS.flatMap(w => [[390, 780, ...w], [1280, 800, ...w]]).map(async ([width, height, id, shows, away]) => {
+// only a few at a time: with every world drawn at once, a slow computer needs longer than the waits below allow
+const queue = WORLDS.flatMap(w => [[390, 780, ...w], [1280, 800, ...w]]);
+await Promise.all([1, 2, 3, 4].map(async () => { while (queue.length) await visitWorld(...queue.shift()); }));
+async function visitWorld(width, height, id, shows, away) {
   const page = await (await browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce' })).newPage();
   const say = why => errors.push(`${id}, ${width} wide: ${why}`);
   const until = (what, f, arg) => page.waitForFunction(f, arg, { timeout: 30000 }).catch(() => say(what));
@@ -81,7 +84,8 @@ await Promise.all(WORLDS.flatMap(w => [[390, 780, ...w], [1280, 800, ...w]]).map
     await page.evaluate(id => visit(BY[id], true), away);
     await until(`"${s}" stayed on at ${away}`, ([id, s, away]) => !SECTION.e && !BY[id].sliced && !BY[id].coat?.[s]?.value && SECTION.shows(BY[away]) === 1, [id, s, away]);
   }
-}));
+  await page.context().close();
+}
 await browser.close();
 server.close();
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
