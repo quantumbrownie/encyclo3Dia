@@ -68,6 +68,12 @@ When you add to one of three.js's own shaders, the picture's place on a surface 
 
 Test on real devices, plugged in and cool, with Low Power Mode off. A computer without a graphics chip, such as GitHub's, can show that a page works but not how fast it is.
 
+## Graphics memory
+
+Every page's model is kept in ordinary memory once it is made. `put` in `engine.js` notes when each was last drawn, and `tidy` takes the longest unseen off the graphics card when it holds too much: `tidy.room`, which is about 250 MB on small screens and 700 MB on others. three.js sends a shape or picture back by itself the next time it is drawn. This works as long as things are drawn with `put` and the shapes and pictures keep their data, so don't empty a geometry's arrays or close a picture after it has been shown.
+
+If the browser takes the graphics card away, the page says so after four seconds and offers to reload. If the card comes back first, the view is simply drawn again. `tests/memory.mjs` checks both.
+
 ## Scene settings
 
 These go under `scene:` in a page file. Required: `size` (metres) and `model`. Optional: `view` (frame width as a multiple of size). In the code, a page is called an entry.

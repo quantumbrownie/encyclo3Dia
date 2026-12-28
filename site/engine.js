@@ -81,7 +81,20 @@ const sunL=new THREE.DirectionalLight('#fff',.88);const hemi=new THREE.Hemispher
 /* see-through parts are drawn from the farthest to the nearest, by where each one's own origin is, and in the order they were made if that is the same. three.js would go by the middle of each shape, which puts parts of one model in another order */
 const deep=o=>{const m=cam.matrixWorldInverse.elements,p=o.matrixWorld.elements;return m[2]*p[12]+m[6]*p[13]+m[10]*p[14]};R.setTransparentSort((a,b)=>a.groupOrder-b.groupOrder||a.renderOrder-b.renderOrder||deep(a.object)-deep(b.object)||a.id-b.id);
 const alpha=(G,a,d)=>{for(const[m,[b,tr]]of G.userData.m){if(m.uniforms){const big=m.userData.big;m.uniforms.a.value=m.uniforms.k?a*(big===1&&!G.userData.sky?cl(d*1.7,.06,1):big<1?cl(d*1.15,.05,1):1):a;if(m.uniforms.k){m.uniforms.k.value=PR*(big===1?1:cl(.75+d*.45,.8,1.7));m.uniforms.f.value=DIST}}else{const t=tr||a<.995;m.opacity=b*a;if(m.transparent!==t){m.transparent=t;m.needsUpdate=true}}}};
-const put=(G,p,d,a,clear,q)=>{root.add(G);G.position.copy(p);G.scale.setScalar(d);if(q)G.quaternion.copy(q);alpha(G,a,d);if(clear)R.clearDepth();R.render(scene,cam);root.remove(G)};
+/* ---------- graphics memory ----------
+   Everything drawn goes through put, which notes when. Once the graphics card holds more than tidy.room bytes, the parts that have gone longest
+   without being drawn are taken off it. They stay in ordinary memory, and three.js sends them back by itself when they're next drawn. */
+const HELD=new Map();let frame=0,tidied=0,lost=0;
+const holds=G=>{const S=new Map(),tex=t=>{if(!t||!t.isTexture||t.isRenderTargetTexture)return;const i=t.image;if(i&&i.width)S.set(t,i.width*i.height*(t.type===THREE.FloatType?16:t.type===THREE.HalfFloatType?8:4)*(t.generateMipmaps?1.33:1))};
+  G.traverse(q=>{const b=q.geometry;if(b)S.set(b,[...Object.values(b.attributes),b.index].reduce((n,a)=>n+(a?(a.data||a).array.byteLength:0),0));for(const m of[q.material].flat())if(m){for(const k in m)tex(m[k]);for(const k in m.uniforms)[m.uniforms[k].value].flat().forEach(tex)}});return S};
+function tidy(){const now=performance.now();if(now-tidied<1500)return;tidied=now;
+  const size=new Map(),all=[...HELD].sort((a,b)=>b[1].at-a[1].at).map(([G,h])=>({G,h,S:holds(G)})),bufs=new Set(),mine=b=>[...Object.values(b.attributes),b.index];let sum=0;
+  for(const{G,h,S}of all){let more=0;for(const[k,n]of S)if(!size.has(k))more+=n;
+    if(h.frame===frame||now-h.at<2000||sum+more<=tidy.room){sum+=more;for(const[k,n]of S){size.set(k,n);if(k.isBufferGeometry)mine(k).forEach(a=>bufs.add(a))}continue}
+    HELD.delete(G);for(const k of S.keys())if(!size.has(k)&&!(k.isBufferGeometry&&mine(k).some(a=>a&&bufs.has(a))))k.dispose()}
+  tidy.sum=sum}
+tidy.room=(Math.min(screen.width,screen.height)<820?250:700)*1e6;
+const put=(G,p,d,a,clear,q)=>{HELD.set(G,{at:performance.now(),frame});root.add(G);G.position.copy(p);G.scale.setScalar(d);if(q)G.quaternion.copy(q);alpha(G,a,d);if(clear)R.clearDepth();R.render(scene,cam);root.remove(G)};
 const field=(a,b,n,pal,z)=>{const F=[];for(let d=a;d<b;d++){const L=[];for(let i=0;i<n;i++){const q=fib(4999,Math.floor(rnd()*4999)),r=10**(rnd()**.7),c=hex(pal[Math.floor(rnd()*pal.length)]);L.push([q[0]*r,q[1]*r,q[2]*r,z[0]+rnd()**3*z[1],...c,.4+rnd()*.6])}const G=wrap(G=>points(G,L));G.userData.sky=1;F.push([10**d,G])}return F};
 const GALS=field(22.2,25.2,170,['#ffd9b0','#b9ccff','#fff'],[2.2,5]);
 const SKY=wrap(skyBall);SKY.userData.sky=1;
@@ -229,6 +242,7 @@ function mission(relB,scr,pin,lab){const M=MISSION,a=ss(L,5.6,6.8)*(1-ss(L,10.2,
   if(L>3)if(pin(relB(M.O),6,'#ffd84a',1))lab(cur.flight.craft,relB(M.O),-18,2e6,0,'#ffd84a')}
 let BERG=null;
 function draw(){
+  if(lost)return;frame++;
   FIG.tick();
   MISSION.sync(cur.mission&&(!fl||L>7.2));TRIP.sync(cur.trip&&(!fl||L>(cur.trip.frame==='l2'?7.2:10.8)));for(const e of ENT)if(e.craft)flyCraft(e,Date.now());
   const m=10**L,s=1/m,S=state(),A=S.a,rel=e=>e.b.clone().sub(A.b).multiplyScalar(s).add(e.o.clone().sub(A.o).multiplyScalar(s)),relB=b=>b.clone().sub(A.b).multiplyScalar(s).sub(A.o.clone().multiplyScalar(s)),labs=LABS=[];hits=[];
@@ -313,6 +327,7 @@ function draw(){
     if(rg){g.fillStyle='#ffffffa8';g.textAlign='left';g.fillText('10',b[0]+4,y);g.font='10px '+F;const w2=g.measureText(e).width;g.fillText(e,b[0]+19,y-5);g.font='13px '+F;g.fillText('m',b[0]+22+w2,y);g.textAlign='center'}
     else{g.lineWidth=3.5;g.lineJoin='round';g.strokeStyle='#04070dcc';g.strokeText(l.t,x,y);g.fillStyle=l.c||'#fff';g.fillText(l.t,x,y);if(l.o)hits.push([...b,l.o])}}
   $('view').hidden=bare;$('view').innerHTML=cs-ck>.5?`<b>${Math.round(2*Math.atan(.5/DIST)/rad)}°</b><i> of sky</i>`:`<b>${fmt(m)}</b><i> across</i>`;{const o=onBody();$('nav').hidden=!o;if(o){const N=o.n.clone().applyQuaternion(cam.quaternion.clone().invert());$('needle').style.transform=`rotate(${Math.atan2(N.x,N.y)}rad)`;if(roam&&W>=820)$('view').append('  '+roam.where())}}CITY.bar(patches[1].lat,patches[1].lon,L,!fl&&isHome(foc())&&!inOrbit(foc())&&!foc().deep&&!foc().exhibit&&!foc().solo&&!cur.time&&!cur.globe);$('front').hidden=!roam&&Math.abs(Math.sin(yaw/2))*2+Math.abs(tilt)<.12&&Math.abs(L-cur.L)<.05||!!fl;
+  tidy();
 }
 let LX=0;
 const sig=x=>x>=1e3?(+x.toPrecision(3)).toLocaleString('en'):x>=100?Math.round(x)+'':x>=10?String(+x.toFixed(0)):String(+x.toFixed(1));
@@ -374,3 +389,6 @@ $('compass').onclick=()=>face(0);$('lean').onclick=()=>{if(!orbiting()&&wander()
 addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName)||e.altKey||e.metaKey||!cur)return;const k=e.key,a={ArrowLeft:[1,0],ArrowRight:[-1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[k];if(a){e.preventDefault();if(e.shiftKey||e.ctrlKey||orbiting())turn(a[0]*-.12,a[1]*-.1);else if(wander()){const x=cx+a[0]*V*.16,y=cy+a[1]*V*.16,G=under(cx,cy);if(G)hold(G,x,y)}}else if(k==='+'||k==='=')zoomTo(-.3);else if(k==='-'||k==='_')zoomTo(.3);else if(k==='n'||k==='N')face(0);else if(k==='r'||k==='R')fly(cur)});
 const size=()=>{PR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;if(size.was!==(size.was=[W,H,PR].join())){cv.width=W*PR;cv.height=H*PR;R.setPixelRatio(PR);R.setSize(W,H,false)}[LX,top0,bot]=LOOK.free(W,H);cx=LX+(W-LX)/2;cy=top0+(bot-top0)/2;V=Math.max(120,Math.min(W-LX-16,bot-top0-8))*LOOK.zoom();DIST=DIST0=H/V/(2*Math.tan(FOV*T/720));cam.fov=FOV;cam.aspect=W/H;cam.setViewOffset(W,H,W/2-cx,H/2-cy,W,H);cam.updateProjectionMatrix();LOOK.place({W,H,cx,cy,V});dirty=true};LOOK.refit=size;
 addEventListener('redraw',()=>dirty=true);
+/* the browser can take the graphics card away, often when a phone runs short of memory. It usually gives it back, and three.js then sends everything again */
+$('gl').addEventListener('webglcontextlost',e=>{e.preventDefault();lost=setTimeout(()=>{$('note').innerHTML='The 3D view has stopped. <button>Reload the page</button>';$('note').firstElementChild.onclick=()=>location.reload();$('note').hidden=false},4000);$('gl').style.visibility='hidden';g.clearRect(0,0,W,H)});
+$('gl').addEventListener('webglcontextrestored',()=>{clearTimeout(lost);lost=0;HELD.clear();$('note').hidden=true;$('gl').style.visibility='';dirty=true});
