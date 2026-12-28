@@ -25,5 +25,13 @@ await build({
     b.onLoad({ filter: /.*/, namespace: 'page' }, () => ({ contents: 'module.exports = THREE;' }));
   } }],
 });
+// the WebGPU version, for ?gpu: another build of three.js, with the part that translates the site's own drawing programs
+const more = 'three/examples/jsm/transpiler/';
+await build({
+  stdin: { contents: `export * from 'three/webgpu'; ${['Transpiler', 'GLSLDecoder', 'TSLEncoder'].map(n => `export { default as ${n} } from '${more}${n}.js';`).join(' ')}`, resolveDir: at() },
+  bundle: true, minify: true, format: 'iife', globalName: 'THREE', target: 'es2020', legalComments: 'none',
+  banner: { js: `/* three.js ${version} for WebGPU, MIT licence, threejs.org. Packed by tools/data/three/make.mjs */` },
+  outfile: at('site', 'vendor', 'three.webgpu.min.js'),
+});
 fs.copyFileSync(lib + '/LICENSE', at('site', 'vendor', 'three-LICENSE.txt'));
 console.log(`Packed three.js ${version}, ${Math.round(fs.statSync(at('site', 'vendor', 'three.min.js')).size / 1000)} KB, and its model loader, ${Math.round(fs.statSync(at('site', 'vendor', 'gltf-loader.js')).size / 1000)} KB.`);

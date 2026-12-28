@@ -433,7 +433,7 @@ const flowLoad=F=>{if(F.on)return;F.on=1;const im=new Image();im.onload=()=>{con
       fragmentShader:`precision highp float;uniform float a,t,still;varying vec4 D,C;void main(){float h=fract(D.z+t/(C.w+1.5))*1.45,d=h-D.y,b=d>0.?pow(max(0.,1.-d/.42),1.6):smoothstep(-.02,0.,d);b=mix(b,.38,still);float e=1.-D.x*D.x;gl_FragColor=vec4(C.rgb*(.13+.95*b)*D.w*e*a,1.);}`});
     F.G=wrap(G=>{const q=new THREE.Mesh(g,m);q.frustumCulled=false;G.add(q)});F.m=m;F.count=made;self.dispatchEvent(new Event('redraw'))};im.src='img/'+F.src};
 /* one white dot, in place of a picture that is still on its way: with it, the drawing program is the right one from the start */
-const BLANK=new THREE.DataTexture(new Uint8Array([255,255,255,255]),1,1);BLANK.needsUpdate=true;
+const BLANK=new THREE.DataTexture(new Uint8Array([255,255,255,255]),1,1);BLANK.minFilter=BLANK.magFilter=THREE.LinearFilter;BLANK.needsUpdate=true;
 D.body=(G,e)=>{const k=new THREE.Group();if(e.id==='earth'){mesh(k,new THREE.SphereGeometry(.5,192,128),homeMat());HOME.need('relief','earth/relief.jpg',t=>{HOME.U.relief.value=t})}else if(e.img){const m=mat(e.color,{roughness:.95,map:BLANK}),L=new THREE.TextureLoader();if(e.sections&&SECTION.COATS.some(k=>e[k]))SECTION.coat(m,e);L.load('img/'+e.img+'.jpg',t=>{t.anisotropy=8;if(e.winds)t.wrapS=THREE.RepeatWrapping;m.map=t;m.color.set('#fff');m.needsUpdate=true;self.dispatchEvent(new Event('redraw'))});if(e.normal)L.load('img/'+e.img+'_n.jpg',t=>{t.anisotropy=8;m.normalMap=t;m.normalScale.set(1.6,1.6);m.needsUpdate=true});
     mesh(k,new THREE.SphereGeometry(.5,192,128),m).scale.copy(GIANT.shape(e))}else rocky(k,e.color,e.color,60,.01);
   if(e.rings)GIANT.disc(k,e);

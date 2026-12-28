@@ -111,7 +111,7 @@ ${X.body}${Y.body}${Z.body}#endif`).replace('#include <emissivemap_fragment>',`#
 totalEmissiveRadiance+=q_hot;`).replace('#include <normal_fragment_maps>',`vec3 q_flat=normal;
 #include <normal_fragment_maps>
 normal=normalize(mix(normal,q_flat,max(q_wet,q_fog)));`).replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
-roughnessFactor=mix(roughnessFactor,.34,q_wet);`)};GIANT.load(e,C);
+roughnessFactor=mix(roughnessFactor,.34,q_wet);`)};if(self.GPU_ON)GPU.coat(m);GIANT.load(e,C);
     if(e.under)new THREE.TextureLoader().load('img/'+e.under,t=>{t.anisotropy=8;C.under.value=t;redraw()});
     if(H.img)new THREE.TextureLoader().load('img/'+H.img,t=>{t.minFilter=THREE.LinearFilter;t.generateMipmaps=false;C.hmap.value=t;redraw()})},
   /* near a page about real ground there are no clouds in the way. A place with bare: 1 shows the other map of its world as well */

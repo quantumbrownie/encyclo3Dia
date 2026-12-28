@@ -131,9 +131,9 @@
 
   {"group":"Software","what":"Preview pictures for shared links","files":["img/preview/*"],"by":"Taken from this site’s own 3D views by tools/previews.mjs","licence":"The licences of the data, pictures and models that each one shows, as listed here"},
   {"group":"Software","what":"Logo and icon","files":["img/logo.svg","img/icon.svg","img/icon-180.png"],"by":"Drawn for this project, with letters from the Archivo typeface","licence":"Made for this project"},
-  {"group":"Software","what":"GLTFLoader from three.js r188, which reads ready-made 3D models","files":["vendor/gltf-loader.js"],"by":"three.js authors","licence":"MIT","url":"https://github.com/mrdoob/three.js/blob/r188/examples/jsm/loaders/GLTFLoader.js","changed":"packed into one plain script"},
+  {"group":"Software","what":"GLTFLoader from three.js r188, which reads ready-made 3D models","files":["vendor/gltf-loader.js"],"by":"three.js authors","licence":"MIT","url":"https://github.com/mrdoob/three.js/blob/r188/examples/jsm/loaders/GLTFLoader.js","changed":"packed into plain scripts, one for WebGL and one for WebGPU"},
   {"group":"Software","what":"meshopt decoder, which unpacks 3D models","files":["vendor/meshopt-decoder.js"],"by":"Arseny Kapoulkine","licence":"MIT","url":"https://github.com/zeux/meshoptimizer"},
-  {"group":"Software","what":"three.js r188","files":["vendor/three.min.js","vendor/three-LICENSE.txt"],"by":"three.js authors","licence":"MIT","url":"https://threejs.org/","changed":"packed into one plain script"},
+  {"group":"Software","what":"three.js r188","files":["vendor/three.min.js","vendor/three.webgpu.min.js","vendor/three-LICENSE.txt"],"by":"three.js authors","licence":"MIT","url":"https://threejs.org/","changed":"packed into plain scripts, one for WebGL and one for WebGPU"},
   {"group":"Software","what":"Archivo typeface","files":["vendor/archivo*"],"by":"The Archivo Project Authors","licence":"SIL Open Font License 1.1","url":"https://github.com/Omnibus-Type/Archivo"}
  ],
  "notes": [
