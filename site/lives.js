@@ -18,19 +18,26 @@
      photo   [file in img/people, what it shows, who by, licence, address], and photos {section title: the same}
      see     [page, ...] other pages worth reading */
 const LIVES={e:null,k:'',now:'',due:0,t:0,dt:0,
-  stop(e,k=this.k){const s=k&&e.sections.find(q=>q.name===k);if(!s)return null;const F=e.first||e,I=IDEAS[s.show];return{at:F.on&&F.on.slice(1),wide:I&&I.wide||F.size,...e.stops[k]}},
+  stop(e,k=this.k){const s=k&&e.sections.find(q=>q.name===k);if(!s)return null;const F=e.first||e,I=IDEAS[s.show];return{at:F.on&&F.on.slice(1),wide:I&&I.wide||F.size*(F.view||1),...e.stops[k]}},
   /* a page is about to open: start from its first view, wherever it was left */
-  home(e){if(cur===e)cur={...e};if(fl){if(fl.to===e)fl.to=cur;if(fl.from===e)fl.from=cur}this.e=e;this.k=this.now='';this.due=0;this.put(e,null);this.years()},
+  home(e){if(cur===e)cur={...e};if(fl){if(fl.to===e)fl.to=cur;if(fl.from===e)fl.from=cur}if(this.e&&this.e!==e&&this.e.first&&this.e.first.model&&this.now)this.put(this.e,null);this.e=e;this.k=this.now='';this.due=0;this.put(e,null);this.years()},
+  OWN:['micro','view','lift','exhibit','tip'],
+  /* how the page was before any section moved it */
+  first(e){if(!e.first){e.first={on:e.on,size:e.size,parent:e.parent,elev:e.elev};if(e.model!=='none'){e.first.model=e.model;for(const k of this.OWN)e.first[k]=e[k]}}return e.first},
+  /* the page has been left: its own model goes back where it was, for the pages around it */
+  tidy(){const e=this.e;if(e&&e.first&&e.first.model&&cur&&cur.id!==e.id&&!fl&&this.now){this.k=this.now='';this.put(e,null)}},
   /* move the page itself to one of its places */
-  put(e,S,idea=S?null:e.open){const F=e.first||(e.first={on:e.on,size:e.size,parent:e.parent,elev:e.elev});for(const k of['on','sunpos','sky','body','n','elev','solo','idea'])delete e[k];e.parent=F.parent;e.view=1;e.size=S?S.wide:F.size;const I=idea&&IDEAS[idea];if(I)e.idea=idea;
-    if(!S)e.on=F.on;else if(S.at==='night'){const[lo,la]=HOME.subsolar(Date.now());e.on=['earth',-la,((lo%360+720)%360)-180]}else if(S.at==='sun'){e.sunpos=1;e.parent='sun'}else if(S.at.sky){e.sky=S.at.sky;e.parent='universe'}else e.on=['earth',...S.at];
-    if(I&&I.solo){e.solo=I.solo;e.elev=.2}else if(S&&e.on)e.elev=S.wide>4e6?1.45:1.2;const up=S?S.elev:F.elev;if(up)e.elev=up;
-    locate(e);if(e.solo)e.b.addScaledVector(e.n,I.solo>1?e.size*100:.85);if(e.solo||!e.on)e.min=e.L-.6},
+  put(e,S,idea=S?null:e.open){const F=this.first(e);for(const k of['on','sunpos','sky','body','n','elev','solo','idea'])delete e[k];e.parent=F.parent;e.size=S?S.wide:F.size;const I=idea&&IDEAS[idea];if(I)e.idea=idea;
+    /* a page with a model of its own, such as DNA in its place inside the cell: the model makes way for the scenes, and comes back at the top or where a scene is built on it */
+    const own=F.model&&(!S&&!I||I&&I.model);for(const k of this.OWN)e[k]=own?F[k]:undefined;e.model=own?F.model:'none';e.view=own?F.view:1;if(own)e.size=F.size;if(F.exhibit&&!(S&&S.at))e.exhibit=F.exhibit;
+    if(!S||own)e.on=F.on;else if(!S.at)e.on=undefined;else if(S.at==='night'){const[lo,la]=HOME.subsolar(Date.now());e.on=['earth',-la,((lo%360+720)%360)-180]}else if(S.at==='sun'){e.sunpos=1;e.parent='sun'}else if(S.at.sky){e.sky=S.at.sky;e.parent='universe'}else e.on=['earth',...S.at];
+    if(I&&I.solo&&!e.exhibit){e.solo=I.solo;e.elev=.2}else if(own)e.elev=F.elev;else if(S&&e.on)e.elev=S.wide>4e6?1.45:1.2;const up=S?S.elev:F.elev;if(up)e.elev=up;
+    locate(e);if(e.exhibit){anchor();if(I)e.min=e.L-.6}if(e.solo)e.b.addScaledVector(e.n,I.solo>1?e.size*100:.85);if(e.solo||!e.on)e.min=e.L-.6},
   /* the reader has reached another section (s), or gone back above the first */
   go(s){if(cur!==this.e||!cur)return;const k=s?s.name:'';if(this.k===k)return;this.k=k;this.years();/* wait a moment, so that scrolling past several sections makes one flight */this.due=calm?1:240},
   /* the ordinary layers of Earth that this part asks for: these pages leave them off, so that places can be seen */
   layer(k){const S=this.stop(cur,this.now);return S&&(S.layers?S.layers.includes(k):S.at==='night'&&k!=='aurora')?1:0},
-  step(dt){if(cur!==this.e||!cur){this.due=0;if(!fl||!fl.from.stops)return}
+  step(dt){this.tidy();if(cur!==this.e||!cur){this.due=0;if(!fl||!fl.from.stops)return}
     if(this.due>0&&(this.due-=dt)<=0)this.move();
     const e=cur,S=e.stops&&this.stop(e,this.now);if(calm||document.hidden)return;
     if(e.idea||fl&&fl.from.idea){if(!fl||fl.e>.6)this.t+=dt/1000;this.dt=dt/1000;dirty=true}
@@ -46,7 +53,7 @@ const LIVES={e:null,k:'',now:'',due:0,t:0,dt:0,
   /* ---------- drawing ---------- */
   draw(rel,relB,s,scr,pin,lab,faces){const P=cur.stops?cur:fl&&fl.from.stops?fl.from:null;if(!P)return;const dt=this.dt;this.dt=0;
     for(const[e,a]of fl?[[fl.from,1-ss(fl.e,0,.3)],[cur,ss(fl.e,.6,.96)]]:[[cur,1]]){if(!e.stops||a<.01)continue;const I=e.idea&&IDEAS[e.idea],p=rel(e),d=e.size*s;
-      if(I&&d<30&&d>.004&&p.length()<30){let q=e.q;if(e.sky){const u=e.b.clone().normalize().negate();q=look(u,Math.abs(u.y)>.95?v3(1,0,0):UP).multiply(new THREE.Quaternion().setFromAxisAngle(v3(1,0,0),.5))}I.draw({e,p,d,q,a,scr,lab,relB,dt:e===cur?dt:0,t:calm?I.still:e===cur?this.t:e.ran||0,at:(x,y,z)=>v3(x,y,z).multiplyScalar(d).applyQuaternion(q).add(p)})}}
+      if(I&&I.draw&&d<30&&d>.004&&p.length()<30){let q=e.q;if(e.sky){const u=e.b.clone().normalize().negate();q=look(u,Math.abs(u.y)>.95?v3(1,0,0):UP).multiply(new THREE.Quaternion().setFromAxisAngle(v3(1,0,0),.5))}I.draw({e,p,d,q,a,scr,lab,relB,dt:e===cur?dt:0,t:calm?I.still:e===cur?this.t:e.ran||0,at:(x,y,z)=>v3(x,y,z).multiplyScalar(d).applyQuaternion(q).add(p)})}}
     this.path(P,relB,s,scr,pin,lab,faces)},
   /* the places they lived, joined in order. What is still to come is faint */
   path(P,relB,s,scr,pin,lab,faces){const fade=ss(L,4.4,5)*(1-ss(L,7.7,8.1));if(fade<.02||!P.life&&!P.pins)return;const E=BY.earth,R=E.size/2,C=relB(E.b),S=this.stop(P,this.now),until=S&&S.years?S.years[1]:1e9,title=this.now,pins=P.pins&&P.pins[title],X=cam.position.clone().sub(C),n=q=>onBall(q[1],q[2]).applyQuaternion(E.q),on=v=>C.clone().addScaledVector(v,R*s);
