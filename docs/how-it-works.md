@@ -23,11 +23,11 @@ When the site runs as an artifact on claude.ai, `self.claude` exists and readers
 
 ## Layout
 
-The name sits on the sky, with a line to the thing it names, and the rest of the article waits behind "Read more". `app.js` fills the parts of the panel and knows nothing of the layout. `look.js` arranges them:
+The name sits on the sky, with a line to the thing it names, and the rest of the article comes up when the reader scrolls or swipes on it. Scrolling up again from its top puts it away, and the "Scroll for more" line does the same when pressed. `app.js` fills the parts of the panel and knows nothing of the layout. `look.js` arranges them:
 
 - `LOOK.free` tells the engine how much of the window is left for the 3D view, and `LOOK.place` is called whenever that changes.
 - `#layers` holds the buttons for a page's layers, but stays hidden. The menu at the top right shows a switch for each. To put a new layer under a heading in that menu, add it to `GROUPS`; otherwise it goes under "Other".
-- `look.css` lists the parts that are hidden until "Read more" is pressed. Anything a reader needs in order to use a page, such as a slider, should stay off that list.
+- `look.css` lists the parts that are hidden until the article is opened. Anything a reader needs in order to use a page, such as a slider, should stay off that list.
 
 Blue marks what can be pressed. Yellow marks places and paths in the 3D view.
 
@@ -72,7 +72,14 @@ Satellites use `craft: [epoch ms, inclination, node, eccentricity, perigee, mean
 
 `sections.js` draws the `## Title | show` parts of a page, and works for any page with `model: "body"`. Reading down to a section, or pressing its heading, turns on what it shows:
 
-- `inside` cuts the world open. It needs `inside: [["Inner core", 1221, "#ffe9a6"], ...]` in the scene settings: each layer's name, outer radius in km and colour, from the centre out. The layer with the same name as the section is lit up.
+- `inside` cuts the world open. It needs `inside: [["Inner core", 1221, "#ffe9a6"], ...]` in the scene settings: each layer's name, outer radius in km and colour, from the centre out. Layers named after the section are lit up: "Mantle" lights "Lower mantle" and "Upper mantle".
+- `flow` shows the same cut with hot rock rising and cold plates sinking, and `provinces` shows it with the low shear provinces. Both need these scene settings, where the side is "west" or "east" of the slice's middle:
+  - `slice: [95, 80]`: the longitude at the middle of the slice, and how far it reaches to each side, in degrees. The globe turns to face it.
+  - `plumes: [["west", -38, -27], ...]`: side, then the latitude at the core and at the surface.
+  - `slabs: [["west", 38, 54, 1700], ...]`: side, latitude of the deep end, latitude at the surface, and depth in km.
+  - `provinces: [["Under Africa", "small print", "west", -44, 10, 1500], ...]`: name, small print, side, south and north edges, and height above the core in km.
+
+  Earth's plumes and plates are a simplified drawing, not a measured map. The provinces' places and heights are approximate, from the studies listed on the page. The page's small print says both.
 - `gases` draws a pie chart, and marks 100 km above the ground in the view. It needs `gases: [["Nitrogen", 78.08], ...]`, adding up to 100. `GAS` in `sections.js` gives each gas the same colour on every page.
 - Any key of `LAYERS` in `app.js`, such as `ocean`, turns that layer on for as long as the section is being read.
 

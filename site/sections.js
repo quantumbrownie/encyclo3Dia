@@ -1,13 +1,17 @@
 /* Sections of a page, such as Earth's atmosphere, oceans and mantle. Reading down to one changes the 3D view.
    A page file sets them up with "## Title | show", where show is one of:
      inside  cut the world open. The page needs inside: [[name, outer radius in km, colour], ...] from the centre out
+     flow    the same cut, showing plumes: [[side, latitude at the core, latitude at the top], ...] and
+             slabs: [[side, latitude where the plate sinks, latitude where it ends, depth in km], ...]
+     provinces  the same cut, showing provinces: [[name, small print, side, south, north, height in km], ...]
+             A side is "west" or "east". These need slice: [longitude in the middle, half the angle taken out], which fixes where the cut is
      gases   a pie chart of the air. The page needs gases: [[name, percent], ...], and the view marks 100 km up
      any key of LAYERS in app.js, which is switched on while that section is being read
    Nothing here is particular to Earth. */
 const GAS={Nitrogen:'#338ced',Oxygen:'#e76624',Argon:'#00a888','Carbon dioxide':'#d28e05'},GASES=['#e24d8b','#0aac23','#9887ef','#eb6263'];
-const SECTION={e:null,at:-1,layer:null,show:null,t:0,open:0,air:0,C:null,K:null,
+const SECTION={e:null,at:-1,layer:null,show:null,t:0,open:0,air:0,C:null,K:null,time:0,flow:.6,prov:.6,turn:null,aim:0,CUTS:['inside','flow','provinces'],get cutting(){return this.CUTS.includes(this.show)},
   WIDE:52*Math.PI/180, /* half the angle of the slice taken out */
-  html(e,link){return(e.sections||[]).map((s,i)=>`<section data-s="${i}"><h2><button type="button">${esc(s.name)}</button></h2><p>${link(s.text)}</p>${s.show==='gases'?this.pie(e.gases):s.show==='inside'?'<p class="q">The cross section is drawn to scale, so the crust is only a thin line. The colours are not real.</p>':''}</section>`).join('')},
+  html(e,link){return(e.sections||[]).map((s,i)=>`<section data-s="${i}"><h2><button type="button">${esc(s.name)}</button></h2><p>${link(s.text)}</p>${s.show==='gases'?this.pie(e.gases):s.show==='inside'?'<p class="q">The cross section is drawn to scale, so the crust is only a thin line. The colours are not real.</p>':s.show==='flow'?'<p class="q">A simplified drawing: the plumes and plates have typical shapes and places, not measured ones, and they move far faster here than in life.</p>':s.show==='provinces'?'<p class="q">Drawn from earthquake studies. The places and heights are approximate.</p>':''}</section>`).join('')},
   pie(L){let sum=0,spare=0;const col=L.map(([n])=>GAS[n]||GASES[spare++%GASES.length]),ring=(v,from,c)=>`<circle r="25" pathLength="100" stroke="${c}" stroke-dasharray="${v} 100" stroke-dashoffset="${-from}"/>`;
     return`<figure class="pie"><svg viewBox="-51 -51 102 102" aria-hidden="true"><mask id="sweep" maskUnits="userSpaceOnUse" x="-51" y="-51" width="102" height="102"><circle class="sweep" r="25" pathLength="100" stroke="#fff"/></mask><g mask="url(#sweep)">${L.map(([,v],i)=>{const s=ring(v,sum,col[i]);sum+=v;return s}).join('')}</g></svg><table><caption>Share by volume</caption><tbody>${L.map(([n,v],i)=>`<tr><th scope="row"><i style="background:${col[i]}"></i>${esc(n)}</th><td>${v}%</td></tr>`).join('')}</tbody></table></figure>`},
   /* a new article is on the page */
@@ -18,36 +22,74 @@ const SECTION={e:null,at:-1,layer:null,show:null,t:0,open:0,air:0,C:null,K:null,
     if(i===L.length-1&&i>=0&&L[i].getBoundingClientRect().bottom<top+20)i=-1;
     for(const f of $('parts').querySelectorAll('.pie')){const b=f.getBoundingClientRect();if(b.top+b.height*.4<box.bottom&&b.bottom>top)f.classList.add('on')}
     this.go(i)},
-  go(i){const s=i>=0&&cur&&cur.sections?cur.sections[i]:null;if(i===this.at&&(!s||this.e===cur))return;this.at=i;[...$('parts').children].forEach((q,k)=>q.classList.toggle('on',k===i));
+  go(i){const s=i>=0&&cur&&cur.sections?cur.sections[i]:null;if(i===this.at&&(!s||this.e===cur))return;const was=this.cutting;this.at=i;document.body.classList.toggle('cut',!!s&&this.CUTS.includes(s.show));[...$('parts').children].forEach((q,k)=>q.classList.toggle('on',k===i));
     this.show=s?s.show:null;this.layer=s&&s.show in LAYERS?s.show:null;for(const q of $('layers').children)q.setAttribute('aria-pressed',layerOn(q.dataset.l));
-    if(s){if(this.e!==cur){this.e=cur;this.t=this.open=this.air=0}if(this.show==='inside'&&!this.open)this.C=null;if(s.show&&!fl&&Math.abs(L-cur.L)>.12)ZT={L:cur.L}}dirty=true},
+    if(s){if(this.e!==cur){this.e=cur;this.t=this.open=this.air=0}if(this.cutting&&!this.open)this.C=null;if(s.show&&!this.cutting&&!was&&!fl&&Math.abs(L-cur.L)>.12)ZT={L:cur.L}}
+    /* a cut in a fixed place turns to face you, and comes closer where the view is small */
+    if(this.cutting&&!was){if(cur.slice&&roam)fly(cur);this.turn=cur.slice?this.away(cur.slice[0]):null;this.aim=1}
+    else if(was&&!this.cutting){this.aim=0;if(this.e===cur&&!roam&&!fl){if(Math.abs(L-this.near())<.03)ZT={L:cur.L};if(cur.slice&&this.turn===null&&Math.abs(yaw-this.away(cur.slice[0]))<.02||this.turn!==null)this.turn=0}}dirty=true},
+  away:lon=>{const a=(lon-(FACE[cur.id]||[8,0])[1])*rad;return Math.atan2(Math.sin(a),Math.cos(a))},
+  /* how far out to stand so that the labels fit beside the world */
+  near(){const w=W-LX,want=Math.min(V*.46,w/2-(w>560?150:104));return cl(lg(cur.size/2*V/want),cur.L-.25,cur.L+.05)},
   /* opening and closing, before each frame */
-  step(dt){if(!this.e)return;const f=(v,on)=>calm?+on:cl(v+(on?dt:-dt)/(on?1300:600)),here=this.e===cur,t=f(this.t,here&&this.show==='inside'),a=f(this.air,here&&this.show==='gases');if(t!==this.t||a!==this.air)dirty=true;this.t=t;this.air=a;this.open=ss(t,0,1);if(!here&&(cur.mission||cur.trip))this.t=this.air=this.open=0;if(!this.open&&this.e.sliced)this.whole(this.e);if(!this.t&&!this.air&&!here)this.e=null},
+  step(dt){if(!this.e)return;const f=(v,on)=>calm?+on:cl(v+(on?dt:-dt)/(on?1300:600)),here=this.e===cur,t=f(this.t,here&&this.cutting),a=f(this.air,here&&this.show==='gases');if(t!==this.t||a!==this.air)dirty=true;this.t=t;this.air=a;
+    if(drag||!here||roam&&!fl)this.turn=null;if(this.aim&&here&&!fl){this.aim=0;ZT={L:this.near()}}if(this.turn!==null&&!fl){const g=this.turn-yaw;yaw+=calm?g:g*(1-Math.exp(-dt/260));if(Math.abs(g)<.004){yaw=this.turn;this.turn=null}dirty=true}
+    if(this.open){const k=calm?1:1-Math.exp(-dt/220),F=this.show==='flow'?1:this.show==='provinces'?.3:.6,P=this.show==='provinces'?1:.6;if(Math.abs(F-this.flow)+Math.abs(P-this.prov)>.01)dirty=true;this.flow+=(F-this.flow)*k;this.prov+=(P-this.prov)*k;if(!calm&&e_moves(this.e)){this.time+=dt/1000;dirty=true}}
+    this.open=ss(t,0,1);if(!here&&(cur.mission||cur.trip))this.t=this.air=this.open=0;if(!this.open&&this.e.sliced)this.whole(this.e);if(!this.t&&!this.air&&!here)this.e=null},
   whole(e){for(const[m]of MODEL(e).userData.m)m.clippingPlanes=null;e.sliced=0;dirty=true},
   /* clip the slice out of the world's own model. p and d are its place and size in the view */
   cut(e,p,d){if(e!==this.e||!this.open)return;const M=MODEL(e).userData.m.map(m=>m[0]);
+    if(!this.C&&e.slice){this.C=onBall(0,e.slice[0]);this.K=v3(0,1,0)}
     if(!this.C){const inv=e.q.clone().invert(),k=UP.clone().applyQuaternion(cam.quaternion),c=cam.position.clone().sub(p).normalize().applyAxisAngle(k,.26);k.addScaledVector(c,-k.dot(c)).normalize();this.C=c.applyQuaternion(inv);this.K=k.applyQuaternion(inv)}
-    const C=this.C.clone().applyQuaternion(e.q),K=this.K.clone().applyQuaternion(e.q),S=K.clone().cross(C),w=Math.max(.002,this.WIDE*this.open);
+    const C=this.C.clone().applyQuaternion(e.q),K=this.K.clone().applyQuaternion(e.q),S=K.clone().cross(C),w=Math.max(.002,(e.slice?e.slice[1]*rad:this.WIDE)*this.open);
     this.sides=[1,-1].map(k=>({D:C.clone().multiplyScalar(Math.cos(w)).addScaledVector(S,k*Math.sin(w)),n:C.clone().multiplyScalar(-Math.sin(w)).addScaledVector(S,k*Math.cos(w)),K}));
     const P=this.sides.map(s=>new THREE.Plane(s.n.clone(),-s.n.dot(p)));for(const m of M){m.clippingPlanes=P;m.clipIntersection=true}e.sliced=1},
   /* the two cut faces, and the innermost layer left whole */
-  fill(e,p,d,a){if(e!==this.e||!this.open)return;const I=e.inside,R0=I[I.length-1][1],F=e.faces||(e.faces=this.build(I,R0)),name=e.sections[this.at]?.name,U=F.u;U.hi.value=I.findIndex(s=>s[0]===name);U.hk.value=this.open;
+  fill(e,p,d,a){if(e!==this.e||!this.open)return;const I=e.inside,R0=I[I.length-1][1],F=e.faces||(e.faces=this.build(I,R0,e)),U=F.u;U.h.value=I.map(s=>this.lit(e,s[0])?1:1-.2*this.open);U.t.value=this.time;U.f.value=this.flow;U.v.value=this.prov;
     /* the two faces catch the light differently, so the slice reads as a hollow */
-    this.sides.forEach((s,i)=>{U.lit.value=i?.66:1.04;put(F.face,p,d,a,0,new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(s.D,s.K,s.D.clone().cross(s.K))))});put(F.ball,p,d*I[0][1]/R0,a,0,cam.quaternion)},
-  build(I,R0){const N=I.length,u={a:{value:1},lit:{value:1},hi:{value:-1},hk:{value:0},r:{value:I.map(s=>s[1]/R0)},c:{value:I.map(s=>new THREE.Color(s[2]))}},dim='float dim(float i){return hi<-.5||abs(hi-i)<.5?1.:1.-.2*hk;}',
+    this.sides.forEach((s,i)=>{U.lit.value=i?e.slice?.86:.66:1.04;U.m.value=F.map[i];put(F.face,p,d,a,0,new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(s.D,s.K,s.D.clone().cross(s.K))))});put(F.ball,p,d*I[0][1]/R0,a,0,cam.quaternion)},
+  /* is this layer the one being read about? "Mantle" covers the upper and the lower one */
+  lit(e,name){const s=e.sections[this.at];if(!s)return true;const w=this.show==='inside'?s.name.toLowerCase():'mantle';return name.toLowerCase().includes(w)},
+  /* where the mantle starts, in km from the centre */
+  core:I=>(I[I.findIndex(s=>/mantle/i.test(s[0]))-1]||[0,0])[1],
+  /* what goes on inside the mantle, painted once for each cut face. x runs outwards from the axis and y along it.
+     Red: plume. Green: sinking plate. Blue: province. Alpha: how far along its path, from the core up */
+  paint(e,side){const w=192,h=384,A=new Uint8Array(w*h*4),I=e.inside,R0=I[I.length-1][1],rc=this.core(I),mine=(L,k)=>(L||[]).filter(q=>q[k]===side),PL=mine(e.plumes,0),SL=mine(e.slabs,0),PR=mine(e.provinces,2),deg=rad,sm=(a,b,x)=>ss(x,a,b);
+    const slab=([,from,to,deep],z)=>{const u=cl(z/deep);return from+(to-from)*(1-(1-u)**2.4)};
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++){const X=(x+.5)/w*R0,Y=((y+.5)/h*2-1)*R0,r=Math.hypot(X,Y),la=Math.atan2(Y,X)/deg,z=R0-r,t=cl((r-rc)/(R0-rc)),km=r*deg;let p=0,s=0,v=0;
+      for(const[,a,b]of PL){const c=a+(b-a)*sm(.1,1,t)+3.2*Math.sin(t*7+a)*t*(1-t)*2,hw=z>1000?340+230*(1-sm(0,.16,t)):110+230*sm(520,1000,z)+260*(1-sm(60,230,z));p=Math.max(p,1-sm(.45,1.1,Math.abs(la-c)*km/hw))}
+      for(const q of SL){const d=(slab(q,z+40)-slab(q,Math.max(0,z-40)))/80*km,hw=60+150*sm(600,1100,z)+260*sm(R0-rc-450,R0-rc,z),k=Math.abs(la-slab(q,z))*km/Math.hypot(1,d)/hw,back=(q[1]-la)*Math.sign(q[2]-q[1]);s=Math.max(s,(1-sm(.6,1.15,k))*(1-sm(q[3]-250,q[3]+60,z)),back>-1&&back<26?(1-sm(85,125,z))*(1-sm(16,26,back)):0)}
+      for(const[,,,lo,hi,H]of PR){const u=(la-lo)/(hi-lo);if(u>0&&u<1){const top=H*Math.sin(Math.PI*u)**.42*(.88+.12*Math.sin(u*11+H));v=Math.max(v,cl(.5+(top-(r-rc))/110))}}
+      const k=(y*w+x)*4;A[k]=p*255;A[k+1]=s*255;A[k+2]=v*255;A[k+3]=t*255}
+    const T1=new THREE.DataTexture(A,w,h,THREE.RGBAFormat);T1.minFilter=T1.magFilter=THREE.LinearFilter;T1.generateMipmaps=false;T1.needsUpdate=true;return T1},
+  build(I,R0,e){const N=I.length,u={a:{value:1},lit:{value:1},h:{value:I.map(()=>1)},m:{value:null},rc:{value:this.core(I)/R0},t:{value:0},f:{value:0},v:{value:0},r:{value:I.map(s=>s[1]/R0)},c:{value:I.map(s=>new THREE.Color(s[2]))}},
       face=new THREE.ShaderMaterial({uniforms:u,transparent:true,side:THREE.DoubleSide,extensions:{derivatives:true},vertexShader:'varying vec2 q;void main(){q=position.xy*2.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-        fragmentShader:`precision highp float;uniform float a,lit,hi,hk,r[${N}];uniform vec3 c[${N}];varying vec2 q;${dim}
-void main(){float x=length(q),e=fwidth(x)+1e-5,lo=0.;vec3 o=c[0];for(int i=0;i<${N};i++){float k=clamp((r[i]-x)/max(r[i]-lo,1e-4),0.,1.);vec3 s=c[i]*(.74+.36*k)*dim(float(i));o=i==0?s:mix(o,s,smoothstep(-e,e,x-lo));lo=r[i];}gl_FragColor=vec4(o*lit,a);}`}),
-      ball=new THREE.ShaderMaterial({uniforms:u,transparent:true,vertexShader:'varying vec3 n;void main(){n=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`precision highp float;uniform float a,hi,hk;uniform vec3 c[${N}];varying vec3 n;${dim}
-void main(){float l=dot(normalize(n),normalize(vec3(-.45,.5,.75)));gl_FragColor=vec4(c[0]*(.72+.34*l)*dim(0.),a);}`});
-    return{u,face:wrap(G=>mesh(G,new THREE.CircleGeometry(.5,128,-Math.PI/2,Math.PI),face)),ball:wrap(G=>mesh(G,new THREE.SphereGeometry(.5,64,40),ball))}},
+        fragmentShader:`precision highp float;uniform float a,lit,t,f,v,rc,r[${N}],h[${N}];uniform vec3 c[${N}];uniform sampler2D m;varying vec2 q;
+void main(){float x=length(q),e=fwidth(x)+1e-5,lo=0.;vec3 o=c[0];for(int i=0;i<${N};i++){float k=clamp((r[i]-x)/max(r[i]-lo,1e-4),0.,1.);vec3 s=c[i]*(.74+.36*k)*h[i];o=i==0?s:mix(o,s,smoothstep(-e,e,x-lo));lo=r[i];}
+ vec4 M=texture2D(m,vec2(q.x,q.y*.5+.5));M.rgb*=smoothstep(-e,e,x-rc);float up=.5+.5*sin((M.a*2.5-t*.22)*6.2832),dn=.5+.5*sin((M.a*3.+t*.22)*6.2832);
+ o=mix(o,vec3(.43,.17,.5)*(.85+.3*v),smoothstep(.3,.7,M.b)*(.35+.65*v));o=mix(o,mix(vec3(.93,.42,.16),vec3(1.,.76,.34),M.r*(.55+.45*up)),M.r*f);o=mix(o,mix(vec3(.2,.42,.62),vec3(.42,.66,.86),dn*.6),M.g*f);
+ gl_FragColor=vec4(o*lit,a);}`}),
+      ball=new THREE.ShaderMaterial({uniforms:u,transparent:true,vertexShader:'varying vec3 n;void main(){n=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`precision highp float;uniform float a,h[${N}];uniform vec3 c[${N}];varying vec3 n;
+void main(){float l=dot(normalize(n),normalize(vec3(-.45,.5,.75)));gl_FragColor=vec4(c[0]*(.72+.34*l)*h[0],a);}`});
+    return{u,map:['east','west'].map(s=>this.paint(e,s)),face:wrap(G=>mesh(G,new THREE.CircleGeometry(.5,128,-Math.PI/2,Math.PI),face)),ball:wrap(G=>mesh(G,new THREE.SphereGeometry(.5,64,40),ball))}},
   /* names of the layers beside the world, and the height of the air */
   marks(rel,s,scr){const e=this.e;if(!e||e!==cur||fl)return;const p=rel(e),d=e.size*s,o=scr(p),R1=d/2*V*o.k;if(!o.ok||R1<50||R1>V)return;const font=(w,z)=>{g.font=`${w} ${z}px Archivo,system-ui,sans-serif`},say=(t,x,y,c)=>{g.lineWidth=3.5;g.lineJoin='round';g.strokeStyle='#04070dcc';g.strokeText(t,x,y);g.fillStyle=c;g.fillText(t,x,y)};g.save();g.textBaseline='middle';
     if(this.air){/* a sphere's outline sits a little outside its radius when seen from close by */const D=p.distanceTo(cam.position),rim=r=>r*V*DIST/Math.sqrt(D*D-r*r),a=rim(d/2),b=rim(d/2*(1+1e5/(e.size/2))),h=g.createRadialGradient(o.x,o.y,a-1,o.x,o.y,b);h.addColorStop(0,'#bfe4ffee');h.addColorStop(1,'#7cc4ff55');g.globalAlpha=ss(this.air,0,1);g.strokeStyle=h;g.lineWidth=b-a;g.beginPath();g.arc(o.x,o.y,(a+b)/2,0,T);g.stroke();g.strokeStyle='#d6eeff';g.lineWidth=1;g.beginPath();g.arc(o.x,o.y,b,0,T);g.stroke();
       const q=-.62,x=o.x+Math.cos(q)*b,y=o.y+Math.sin(q)*b;g.beginPath();g.moveTo(x,y);g.lineTo(x+14,y-10);g.stroke();font(600,14);g.textAlign='left';say('100 km up',x+18,y-12,'#fff')}
     if(this.open>.6&&this.sides){const v=cam.position.clone().sub(p),X=v3(1,0,0).applyQuaternion(cam.quaternion),f=this.sides.filter(q=>q.n.dot(v)<-.12*v.length()).sort((a,b)=>Math.abs(b.D.dot(X))-Math.abs(a.D.dot(X)))[0];
+      if(this.show==='flow'||this.show==='provinces'){this.name(e,p,d,scr,o,R1,say,font,v,X);g.restore();return}
       if(f){const I=e.inside,n=I.length,R0=I[n-1][1],side=f.D.dot(X)<0?-1:1,x=o.x+side*(R1*1.06+10),roomy=W-LX>560;let y0=-1e9;g.globalAlpha=ss(this.open,.6,1);g.textAlign=side>0?'left':'right';
-        for(let i=n;i--;){const lo=i?I[i-1][1]:0,hi=I[i][1],up=(n>1?-.3+1.35*i/(n-1):0),r=(i?(lo+hi)/2:hi*.55)/R0/2*d,q=scr(p.clone().addScaledVector(f.D,r*Math.cos(up)).addScaledVector(f.K,r*Math.sin(up))),y=Math.max(q.y,y0+(roomy?40:25)),on=I[i][0]===e.sections[this.at]?.name;y0=y;
+        for(let i=n;i--;){const lo=i?I[i-1][1]:0,hi=I[i][1],up=(n>1?-.3+1.35*i/(n-1):0),r=(i?(lo+hi)/2:hi*.55)/R0/2*d,q=scr(p.clone().addScaledVector(f.D,r*Math.cos(up)).addScaledVector(f.K,r*Math.sin(up))),y=Math.max(q.y,y0+(roomy?40:25)),on=e.sections[this.at]&&this.lit(e,I[i][0]);y0=y;
           g.strokeStyle='#ffffffcc';g.lineWidth=1.2;g.beginPath();g.moveTo(q.x,q.y);g.lineTo(x-side*6,y);g.stroke();g.fillStyle='#fff';g.beginPath();g.arc(q.x,q.y,2.6,0,T);g.fill();
-          font(600,14);say(I[i][0],x,y,on?'#ffd84a':'#fff');if(roomy){const km=v=>(Math.round(v/10)*10).toLocaleString('en');font(400,13);say(i===n-1?`Top ${km(R0-lo)} km`:i?`${km(R0-hi)} to ${km(R0-lo)} km down`:`Below ${km(R0-hi)} km`,x,y+17,'#ffffffd0')}}}}
-    g.restore()}};
+          font(600,14);say(I[i][0],x,y,on?'#ffd84a':'#fff');if(roomy){const km=v=>(Math.round(v/10)*10).toLocaleString('en');font(400,13);say(i===n-1?`Top ${km(R0-lo)} km`:i?`${km(R0-hi)} to ${km(R0-lo)} km`:`Below ${km(R0-hi)} km`,x,y+17,'#ffffffd0')}}}}
+    g.restore()},
+  /* names of the things in the mantle, on the side where each one is */
+  name(e,p,d,scr,o,R1,say,font,v,X){const I=e.inside,R0=I[I.length-1][1],roomy=W-LX>560,room=(W-LX)/2-R1*1.06-14,L=[],rc=this.core(I),at=(t,small,side,la,r)=>L.push({t,small,s:this.sides[side==='east'?0:1],la,r});
+    if(this.show==='provinces')for(const[t,small,side,a,b,h]of e.provinces||[])at(t,small,side,(a+b)/2,rc+h*.5);
+    else{const P=(e.plumes||[])[0],S=(e.slabs||[]).find(q=>!P||q[0]!==P[0]);if(P){at('Hot spot','Volcanoes above a plume',P[0],P[2],R0*.985);at('Plume','Hot rock rising',P[0],P[1]+(P[2]-P[1])*.35,rc+(R0-rc)*.42)}if(S)at('Sinking plate','Cold rock from the surface',S[0],S[1]+(S[2]-S[1])*.93,R0-S[3]*.6)}
+    g.globalAlpha=ss(this.open,.6,1);const last={};L.sort((a,b)=>b.la*b.r-a.la*a.r);
+    for(const q of L){if(q.s.n.dot(v)>-.05*v.length())continue;const side=q.s.D.dot(X)<0?-1:1,a=q.la*rad,z=scr(p.clone().addScaledVector(q.s.D,q.r/R0/2*d*Math.cos(a)).addScaledVector(q.s.K,q.r/R0/2*d*Math.sin(a))),x=o.x+side*(R1*1.06+10);font(600,14);const w=q.t.split(' '),n=w.length>1&&g.measureText(q.t).width>room?[w.slice(0,-1).join(' '),w[w.length-1]]:[q.t],y=Math.max(z.y,(last[side]??-1e9)+(roomy?42:28));last[side]=y+(n.length-1)*16;
+      g.strokeStyle='#ffffffcc';g.lineWidth=1.2;g.beginPath();g.moveTo(z.x,z.y);g.lineTo(x-side*6,y);g.stroke();g.fillStyle='#fff';g.beginPath();g.arc(z.x,z.y,2.6,0,T);g.fill();g.textAlign=side>0?'left':'right';n.forEach((s,i)=>say(s,x,y+i*16,'#ffd84a'));
+      if(roomy&&q.small){font(400,13);const b=q.small.split(' ');let line='',k=0;for(const c of[...b,null]){if(c===null||g.measureText(line+' '+c).width>room){say(line,x,y+17+16*k++,'#ffffffd0');line=c}else line=line?line+' '+c:c}last[side]=y+16*(k-1)}}}};
+/* does anything move inside this world? */
+const e_moves=e=>!!(e.plumes||e.slabs);

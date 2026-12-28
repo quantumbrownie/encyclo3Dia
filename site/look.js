@@ -1,4 +1,4 @@
-/* The layout around the 3D view: where it sits, the name with its line, "Read more" and the layers menu.
+/* The layout around the 3D view: where it sits, the name with its line, scrolling up the full article and the layers menu.
    Loads before the engine and works from the page itself: app.js fills the panel, and this arranges it. The styles are in look.css. */
 const LOOK=(()=>{
   const el=id=>document.getElementById(id),wide=()=>innerWidth>=820,panel=el('panel'),menu=el('menu'),opener=el('mapbtn'),more=el('read');
@@ -6,16 +6,19 @@ const LOOK=(()=>{
   const own={refit:()=>{}}; // engine.js puts size() here
 
   /* ---------- the space left for the 3D view: left edge, top, bottom ---------- */
-  own.free=(W,H)=>{
-    fit();const p=panel.getBoundingClientRect();
-    const tall=reading||p.height>H*.55;document.body.classList.toggle('tall',tall); // a long article gets a side of its own, and a darker ground
+  let ease=null; // while an article opens or closes: where the view was, and how far it has got
+  const mix=(a,b)=>ease?ease.from[a]+(b-ease.from[a])*ease.k:b;
+  own.free=(W,H)=>[...space(W,H).entries()].map(([i,v])=>mix(i,v));
+  const space=(W,H)=>{
+    fit();const top=panel.offsetTop; // not its box on screen, which is still moving while an article opens
+    const tall=reading||panel.offsetHeight>H*.55;document.body.classList.toggle('tall',tall); // a long article gets a side of its own, and a darker ground
     if(wide())return[tall?Math.min(560,W*.45):Math.round(W*.2),66,H-84];
-    const low=menu.hidden?p.top:Math.min(p.top,menu.getBoundingClientRect().top+48);
+    const low=menu.hidden?top:Math.min(top,menu.getBoundingClientRect().top+48);
     return[0,el('top').getBoundingClientRect().bottom+4,low-58];
   };
-  own.zoom=()=>reading?1:1.08; // how much larger things are drawn than the frame they are measured by
+  own.zoom=()=>mix(3,reading?1:1.08); // how much larger things are drawn than the frame they are measured by
   own.place=v=>{ // called with the view's {W,H,cx,cy,V} each time it changes
-    view=v;const y=wide()?14:v.H-panel.getBoundingClientRect().top+8;
+    view=v;const y=wide()?14:v.H-panel.offsetTop+8;
     el('tools').style.bottom=el('nav').style.bottom=y+'px';beside();line();
   };
   const beside=()=>{el('nav').style.right=wide()?el('tools').offsetWidth+34+'px':''};
@@ -48,10 +51,41 @@ const LOOK=(()=>{
   function read(on){
     reading=on;document.body.classList.toggle('reading',on);
     const parts=[...document.querySelectorAll('#parts h2')].map(h=>h.textContent.toLowerCase());
-    more.textContent=on?'Show less':'Read more'+(parts.length?': '+new Intl.ListFormat('en-AU').format(parts):'');more.setAttribute('aria-expanded',on);
+    more.textContent=on?'Show less':'Scroll for more'+(parts.length?': '+new Intl.ListFormat('en-AU').format(parts):'');more.setAttribute('aria-expanded',on);
     if(!on){panel.scrollTop=0;el('cred').open=false;panel.dispatchEvent(new Event('scroll'))/* so an open section closes */}own.refit();
   }
-  more.onclick=()=>read(!reading);
+  /* the same, with the name carried from its old place to its new one and the view moving over to make room */
+  function slide(on){
+    if(on===reading)return;
+    const y=()=>el('name').getBoundingClientRect().top,W=innerWidth,H=innerHeight,still=panel.scrollTop>0||matchMedia('(prefers-reduced-motion:reduce)').matches;
+    const seen=()=>{if(on&&reading)panel.dispatchEvent(new Event('scroll'))}; // so a chart already in sight is drawn
+    slid=performance.now();if(still){read(on);return seen()}
+    const was=y(),from=[...own.free(W,H),own.zoom()],mine=ease={from,k:0};
+    panel.getAnimations().forEach(a=>a.cancel());read(on);
+    panel.animate([{transform:`translateY(${was-y()}px)`},{transform:'none'}],{duration:SLIDE,easing:'cubic-bezier(.2,.7,.3,1)'});
+    const t0=performance.now(),step=()=>{if(ease!==mine)return;const t=Math.min(1,(performance.now()-t0)/SLIDE);if(t<1){mine.k=1-(1-t)**3;requestAnimationFrame(step)}else{ease=null;seen()}own.refit()};
+    requestAnimationFrame(step);
+  }
+  more.onclick=()=>slide(!reading);
+
+  /* scrolling down on a short article brings up the rest. Scrolling up again from its top puts it away,
+     but only as a new movement, so running back up to the top doesn't close it by accident */
+  const SLIDE=320;let slid=-1e9,wheel={t:-1e9,sum:0,top:true},touch=null;
+  panel.addEventListener('wheel',e=>{
+    if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+    const now=performance.now();if(now-wheel.t>200||e.deltaY*wheel.sum<0)wheel={sum:0,top:panel.scrollTop<1};wheel.t=now;
+    if(now-slid<SLIDE){wheel.sum=0;return e.preventDefault()} // the movement that opened it shouldn't also run past the start
+    wheel.sum+=e.deltaY*(e.deltaMode?18:1);
+    if(!reading&&wheel.sum>12){e.preventDefault();slide(true)}
+    else if(reading&&wheel.top&&panel.scrollTop<1&&wheel.sum<-40)slide(false);
+  },{passive:false});
+  panel.addEventListener('touchstart',e=>{const t=e.touches[0];touch=e.touches.length>1||e.target.matches('input')?null:{x:t.clientX,y:t.clientY,top:panel.scrollTop<1}},{passive:true});
+  panel.addEventListener('touchmove',e=>{
+    if(!touch)return;const t=e.touches[0],up=touch.y-t.clientY;
+    if(e.touches.length>1||Math.abs(t.clientX-touch.x)>Math.max(12,Math.abs(up))){touch=null;return}
+    if(!reading&&up>14){touch=null;slide(true)}
+    else if(reading&&up<-40){const top=touch.top&&panel.scrollTop<1;touch=null;if(top)slide(false)}
+  },{passive:true});
   el('cred').addEventListener('toggle',()=>{if(el('cred').open&&!reading)read(true)});
 
   /* ---------- the layers menu: switches for the buttons app.js puts in #layers ---------- */
@@ -84,7 +118,7 @@ const LOOK=(()=>{
   new MutationObserver(fill).observe(el('hn'),{childList:true});
 
   /* a new page starts short, at its top */
-  let last='';new MutationObserver(()=>{const n=el('name').textContent;if(n===last)return;last=n;if(!wide())open(false);read(false)}).observe(el('name'),{childList:true});
+  let last='';new MutationObserver(()=>{const n=el('name').textContent;if(n===last)return;last=n;if(!wide())open(false);ease=null;panel.getAnimations().forEach(a=>a.cancel());read(false)}).observe(el('name'),{childList:true});
   document.fonts?.ready.then(()=>own.refit());
   read(false);
   return own;

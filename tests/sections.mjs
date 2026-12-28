@@ -15,17 +15,20 @@ await Promise.all([[390, 780], [395, 780], [1280, 800], [1600, 3000]].map(async 
   page.on('console', m => /THREE.*(error|warn)/i.test(m.text()) && say(m.text()));
   await page.goto(`http://localhost:${PORT}${BASE}`);
   await page.waitForFunction(() => ELS.length && cur && PLACES, null, { timeout: 60000 });
-  await page.click('#read'); // the sections are in the part that Read more opens
+  await page.click('#read'); // the sections are in the part that scrolling, or this button, opens
   const scrolls = await page.evaluate(() => $('panel').scrollHeight > $('panel').clientHeight + 5);
   if (scrolls) {
     // every section has its turn, in order, without jumping back and forth
     const seen = await page.evaluate(() => { const P = $('panel'), o = []; for (let y = 0; y <= P.scrollHeight - P.clientHeight; y += 8) { P.scrollTop = y; SECTION.read(); if (o.at(-1) !== SECTION.at) o.push(SECTION.at); } return o.join(); });
-    if (!/^-1,0,1,2(,-1)?$/.test(seen)) say(`sections were read in the order ${seen}`);
+    if (!/^-1,0,1,2,3,4(,-1)?$/.test(seen)) say(`sections were read in the order ${seen}`);
     await page.evaluate(() => { const P = $('panel'); P.scrollTop = 0; for (SECTION.read(); SECTION.at !== 2; SECTION.read()) P.scrollTop += 8; });
+    await until('the cross section did not open at the mantle', () => SECTION.open === 1 && BY.earth.sliced);
+    // the three sections about the mantle share one cut, which stays open from one to the next
+    if (!await page.evaluate(() => { const P = $('panel'); for (; SECTION.at !== 4 && P.scrollTop < P.scrollHeight - P.clientHeight; SECTION.read()) { P.scrollTop += 8; if (!SECTION.cutting) return false; } return SECTION.at === 4; })) say('the cross section closed between the sections about the mantle');
   } else await page.click('#parts section:last-child h2 button');
   await until('the cross section did not open', () => SECTION.open === 1 && BY.earth.sliced);
   if (scrolls) await page.evaluate(() => { $('panel').scrollTop = 0; }); else await page.click('#parts section:last-child h2 button');
-  await until('the cross section did not close', () => !SECTION.open && !BY.earth.sliced);
+  await until('the cross section did not close', () => !SECTION.open && !BY.earth.sliced && !document.body.classList.contains('cut'));
   // Show less closes it too
   await page.evaluate(() => $('parts').querySelector('section:last-child h2 button').click());
   await until('the cross section did not open from its heading', () => SECTION.open === 1);
