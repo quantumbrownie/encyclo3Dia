@@ -33,7 +33,7 @@ const BLOCKS={P:new Map(),todo:[],busy:0,mat:null,REACH:5000,
     if(CITY.list)for(const[f,,a,n,C]of CITY.list){const p=CITY.P.get(f);if(!p||!p.c)continue;C.forEach(([y,x,h],i)=>{if(p.c[i].z&&at(y,x)<h*111195*1.5+m*.5)o.push(()=>this.middle(f,i,p.c[i]))})}
     if(!o.length&&b&&d0<this.REACH*1.3)o.push(()=>this.far(b.blocks));return o},
   /* the streets rise out of the map as you come close */
-  rise(relB,s){const e=cur&&cur.blocks?cur:null,a=Math.max(3.75,e?e.L+.3:0),k=1-ss(L,a,a+.4);if(k<.01||!isHome(foc())&&!(fl&&isHome(fl.from))||cur.time||cur.globe||cur.deep)return;
+  rise(relB,s){const e=cur&&cur.blocks?cur:null,a=Math.max(3.75,e?e.L+.3:0),k=1-ss(L,a,a+.4);if(k<.01||L<2.2&&(cur.solo||fl&&fl.from.solo)||!isHome(foc())&&!(fl&&isHome(fl.from))||cur.time||cur.globe||cur.deep)return;
     for(const go of this.pick(relB)){const T=go(),now=performance.now();if(!T.G)continue;T.used=now;const p=relB(T.f.b),c=p.clone().negate().multiplyScalar(1/s).applyQuaternion(T.f.q.clone().invert());T.eye=[c.x,c.z];this.work();if(!T.S.children.length)continue;
       for(const m of T.S.children){const u=calm?1:cl((now-m.userData.t)/900,0,1);if(u<1)flowing=1;m.scale.y=.5*Math.max(.004,k*(1-(1-u)**3))}
       if(!BLD.f)R.clearDepth();BLD.f=1;const h=hemi.intensity;hemi.intensity=.5;put(T.G,p,s,1,0,T.f.q);hemi.intensity=h}}};

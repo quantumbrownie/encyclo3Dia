@@ -8,6 +8,7 @@ The site is plain JavaScript with no framework. `index.html` loads the scripts i
 - `giant.js`: what sections can show on a giant planet.
 - `sections.js`: the parts of a page that change the view as you read.
 - `ideas.js` and `lives.js`: pages about people, and the 3D scenes for their ideas.
+- `geometry.js` and `music.js`: the scenes for those two pages. `music.js` also makes the sounds.
 - `engine.js`: positions, camera flights and drawing. Knows nothing about particular subjects.
 - `streets.js`: city maps.
 - `app.js`: search, the article panel and buttons.
@@ -153,6 +154,20 @@ To make another person's page:
 6. A new idea is one more entry in `ideas.js`. Draw it to scale where you can, and put what isn't in its `note`, which appears as small print. Give it a `still` moment for readers who have asked for less movement.
 
 People aren't listed under Earth or as nearest entries, because they aren't places. Search, links and the Random button find them.
+
+## Subjects that aren't a place
+
+A page about something like electricity works the same way, with a scene for each section in place of a life. Add `stops: {}` to its scene settings, a place to stand (`on`), and `open: "scene"` for the view it opens with. Leave out `born`, `died` and `life`, and there is no line of years.
+
+- `## Title | scene` shows a scene. It appears where the page is, unless `stops` gives that section its own `at` and `wide`. `when` and `place` there are shown above the heading.
+- Each subject keeps its scenes in its own file, loaded after `ideas.js`, which says what a scene needs. `IDEA` has the helpers they share.
+- A section without a scene can still go to a place, with `pins` to mark others. `at: "night"` goes to wherever on Earth it is about midnight.
+- A diagram with no real size, such as a triangle, takes `bare: 1`. That leaves out the size rings and the width of the view.
+- `pages/geometry.md` and `pages/music.md` are finished examples.
+
+### Sounds
+
+`SOUND` in `music.js` makes every note in code, so there are no recordings to license. A song is one entry in `SONGS`: a length, and notes as [start, frequency, length, kind, loudness]. A scene lists its buttons in `listen`, and asks `SOUND.at('song')` how many seconds in it is (-1 when it isn't playing), so that the picture can follow. Nothing plays until a button is pressed, and it stops when the reader moves on. `tests/sound.mjs` checks this for the Music page.
 
 ## Small moons
 

@@ -1,28 +1,34 @@
-/* Pages about people. The view follows the article: it moves to where each part of the life happened, or to an idea at its own place and size (ideas.js).
-   A page file turns this on with these scene settings. on and size are the view it opens with.
+/* Pages about people, and about subjects that aren't a place, such as electricity. The view follows the article: it moves to where each part happened,
+   or to an idea at its own place and size (ideas.js). A page file turns this on with these scene settings. on and size are the view it opens with.
+     life, born, died and photo are for people, and the rest works on any page. Without born there is no line of years, and stops can be {}:
+     a section that isn't in it stays where the page is, as wide as its idea asks for (wide, in metres) or as the page
+     open    an idea to show in the view it opens with
      life    [[place, latitude, longitude, year], ...] where they lived, in order. Drawn as a path over the globe
      born, died  years, with decimals for months
-     stops   {section title: {at, wide, years, when, place, aged}, ...}, one for every section
-               at      [latitude, longitude], "sun", or {"sky": [right ascension in hours, declination, light-years]}
+     stops   {section title: {at, wide, years, when, place, aged}, ...}, one for every section. Only people need years
+               at      [latitude, longitude], "sun", "night" (wherever on Earth it is about midnight now), or {"sky": [right ascension in hours, declination, light-years]}
                wide    how much to show, in metres
                years   [from, to], for the line of years. when is the same in words, if "1902 to 1909" won't do
                place   shown with the years. If it is one of the places in life, that one is picked out
                aged    their age, in words
+               layers  ["night", "clouds", "aurora"], any of these to show on the globe. "night" has the first two without asking
                spin    1 turns the globe slowly, so that places on every side come past
-     pins    {section title: [[name, latitude, longitude], ...], ...} other places in a section
+     pins    {section title: [[name, latitude, longitude, page], ...], ...} other places in a section. With a page's file name at the end, pressing it opens that page
      photo   [file in img/people, what it shows, who by, licence, address], and photos {section title: the same}
      see     [page, ...] other pages worth reading */
 const LIVES={e:null,k:'',now:'',due:0,t:0,dt:0,
-  stop(e,k=this.k){return e.stops[k]||null},
+  stop(e,k=this.k){const s=k&&e.sections.find(q=>q.name===k);if(!s)return null;const F=e.first||e,I=IDEAS[s.show];return{at:F.on&&F.on.slice(1),wide:I&&I.wide||F.size,...e.stops[k]}},
   /* a page is about to open: start from its first view, wherever it was left */
   home(e){if(cur===e)cur={...e};if(fl){if(fl.to===e)fl.to=cur;if(fl.from===e)fl.from=cur}this.e=e;this.k=this.now='';this.due=0;this.put(e,null);this.years()},
   /* move the page itself to one of its places */
-  put(e,S,idea){const F=e.first||(e.first={on:e.on,size:e.size,parent:e.parent});for(const k of['on','sunpos','sky','body','n','elev','solo','idea'])delete e[k];e.parent=F.parent;e.view=1;e.size=S?S.wide:F.size;const I=idea&&IDEAS[idea];if(I)e.idea=idea;
-    if(!S)e.on=F.on;else if(S.at==='sun'){e.sunpos=1;e.parent='sun'}else if(S.at.sky){e.sky=S.at.sky;e.parent='universe'}else e.on=['earth',...S.at];
+  put(e,S,idea=S?null:e.open){const F=e.first||(e.first={on:e.on,size:e.size,parent:e.parent});for(const k of['on','sunpos','sky','body','n','elev','solo','idea'])delete e[k];e.parent=F.parent;e.view=1;e.size=S?S.wide:F.size;const I=idea&&IDEAS[idea];if(I)e.idea=idea;
+    if(!S)e.on=F.on;else if(S.at==='night'){const[lo,la]=HOME.subsolar(Date.now());e.on=['earth',-la,((lo%360+720)%360)-180]}else if(S.at==='sun'){e.sunpos=1;e.parent='sun'}else if(S.at.sky){e.sky=S.at.sky;e.parent='universe'}else e.on=['earth',...S.at];
     if(I&&I.solo){e.solo=1;e.elev=.2}else if(S&&e.on)e.elev=S.wide>4e6?1.45:1.2;
     locate(e);if(e.solo)e.b.addScaledVector(e.n,.85);if(e.solo||!e.on)e.min=e.L-.6},
   /* the reader has reached another section (s), or gone back above the first */
   go(s){if(cur!==this.e||!cur)return;const k=s?s.name:'';if(this.k===k)return;this.k=k;this.years();/* wait a moment, so that scrolling past several sections makes one flight */this.due=calm?1:240},
+  /* the ordinary layers of Earth that this part asks for: these pages leave them off, so that places can be seen */
+  layer(k){const S=this.stop(cur,this.now);return S&&(S.layers?S.layers.includes(k):S.at==='night'&&k!=='aurora')?1:0},
   step(dt){if(cur!==this.e||!cur){this.due=0;if(!fl||!fl.from.stops)return}
     if(this.due>0&&(this.due-=dt)<=0)this.move();
     const e=cur,S=e.stops&&this.stop(e,this.now);if(calm||document.hidden)return;
@@ -42,13 +48,13 @@ const LIVES={e:null,k:'',now:'',due:0,t:0,dt:0,
       if(I&&d<30&&d>.004&&p.length()<30){let q=e.q;if(e.sky){const u=e.b.clone().normalize().negate();q=look(u,Math.abs(u.y)>.95?v3(1,0,0):UP).multiply(new THREE.Quaternion().setFromAxisAngle(v3(1,0,0),.5))}I.draw({e,p,d,q,a,scr,lab,relB,dt:e===cur?dt:0,t:calm?I.still:e===cur?this.t:e.ran||0,at:(x,y,z)=>v3(x,y,z).multiplyScalar(d).applyQuaternion(q).add(p)})}}
     this.path(P,relB,s,scr,pin,lab,faces)},
   /* the places they lived, joined in order. What is still to come is faint */
-  path(P,relB,s,scr,pin,lab,faces){const fade=ss(L,4.4,5)*(1-ss(L,7.7,8.1));if(fade<.02||!P.life)return;const E=BY.earth,R=E.size/2,C=relB(E.b),S=this.stop(P,this.now),until=S?S.years[1]:1e9,title=this.now,pins=P.pins&&P.pins[title],X=cam.position.clone().sub(C),n=q=>onBall(q[1],q[2]).applyQuaternion(E.q),on=v=>C.clone().addScaledVector(v,R*s);
+  path(P,relB,s,scr,pin,lab,faces){const fade=ss(L,4.4,5)*(1-ss(L,7.7,8.1));if(fade<.02||!P.life&&!P.pins)return;const E=BY.earth,R=E.size/2,C=relB(E.b),S=this.stop(P,this.now),until=S&&S.years?S.years[1]:1e9,title=this.now,pins=P.pins&&P.pins[title],X=cam.position.clone().sub(C),n=q=>onBall(q[1],q[2]).applyQuaternion(E.q),on=v=>C.clone().addScaledVector(v,R*s);
     /* behind the globe? */const hid=p=>{const v=p.clone().sub(cam.position),l=v.length(),c=C.clone().sub(cam.position);v.divideScalar(l);const t=c.dot(v),r=R*s;return t<l&&c.lengthSq()-t*t<r*r*.995&&l>Math.sqrt(Math.max(0,X.lengthSq()-r*r))*.98};
     const arc=(A,B,c,w,a,dash)=>{const g0=A.angleTo(B),m=Math.max(6,Math.ceil(g0*40)),q=new THREE.Quaternion().setFromUnitVectors(A,B);if(g0<1e-4)return;g.save();g.globalAlpha=a*fade;g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';if(dash)g.setLineDash(dash);g.beginPath();let up=0;for(let i=0;i<=m;i++){const t=i/m,p=C.clone().addScaledVector(A.clone().applyQuaternion(ONEQ.clone().slerp(q,t)),R*s*(1+.16*g0*4*t*(1-t)));if(hid(p)){up=0;continue}const z=scr(p);if(!z.ok){up=0;continue}up?g.lineTo(z.x,z.y):g.moveTo(z.x,z.y);up=1}g.stroke();g.restore()},ONEQ=new THREE.Quaternion();
-    const O=P.life;if(!pins&&!P.idea)for(let i=1;i<O.length;i++){const past=O[i][3]<=until+.99;arc(n(O[i-1]),n(O[i]),past?'#ffd84a':'#fff',past?2.2:1.4,past?.95:.35,past?null:[2,6])}
-    if(pins&&!P.idea){const H=O.filter(q=>q[3]<=until).pop();for(const q of pins)arc(n(H),n(q),'#ffd84a',1.6,.75)}
+    const O=P.life||[];if(!pins&&!P.idea)for(let i=1;i<O.length;i++){const past=O[i][3]<=until+.99;arc(n(O[i-1]),n(O[i]),past?'#ffd84a':'#fff',past?2.2:1.4,past?.95:.35,past?null:[2,6])}
+    if(pins&&!P.idea&&O.length){const H=O.filter(q=>q[3]<=until).pop();for(const q of pins)arc(n(H),n(q),'#ffd84a',1.6,.75)}
     if(fade<.5)return;const seen=new Set();
-    if(pins)for(const q of pins){const v=n(q),p=on(v);if(faces(p,v)&&pin(p,4.5,'#ffd84a'))lab(q[0],p,17,9e4,0,'#ffe48a')}
+    if(pins)for(const q of pins){const v=n(q),p=on(v);if(faces(p,v)&&pin(p,4.5,'#ffd84a'))lab(q[0],p,17,9e4,BY[q[3]]||0,'#ffe48a')}
     else for(let i=0;i<O.length;i++){const q=O[i];if(seen.has(q[0]))continue;seen.add(q[0]);const v=n(q),p=on(v),here=S&&S.place===q[0],past=q[3]<=until+.99;if(!faces(p,v)||!pin(p,here?6:4,past?'#ffd84a':'#c9d0dc',here))continue;const k=P.sections.find(x=>(P.stops[x.name]||{}).place===q[0]);
       lab(S?q[0]:`${q[0]}, ${q[3]}`,p,here?21:16,here?1e6:(past?9e4:4e4)+i,k?{jump:()=>this.show(k.name)}:0,here?'#ffd84a':past?'#ffe48a':'#fff')}},
   /* names already on the path, so the map doesn't write them twice */
@@ -61,11 +67,11 @@ const LIVES={e:null,k:'',now:'',due:0,t:0,dt:0,
   line(P,at=P.scrollTop){const h=P.clientHeight;return .4+.6*cl((at-(P.scrollHeight-h*2))/h)},
 
   /* ---------- the article ---------- */
-  when(S){if(S.when)return S.when;const[a,b]=S.years.map(Math.floor);return a===b?String(a):`${a} to ${b}`},
+  when(S){if(S.when||!S.years)return S.when||'';const[a,b]=S.years.map(Math.floor);return a===b?String(a):`${a} to ${b}`},
   picture(q){const[f,t,by,li,u]=q;return`<figure class="shot"><button type="button" data-pic="${esc(f)}" aria-label="Enlarge the picture"><img src="img/people/${esc(f)}" alt="${esc(t)}" loading="lazy"></button><figcaption>${esc(t)}. <a href="${esc(u)}" target="_blank" rel="noopener">${esc(by)}</a>, ${esc(li.toLowerCase())}</figcaption></figure>`},
   /* what goes above and below a section's words */
-  above(e,s){const S=e.stops&&e.stops[s.name];return S?`<p class="when">${esc(this.when(S))}</p>`:''},
-  below(e,s){const I=IDEAS[s.show];return(e.photos&&e.photos[s.name]?this.picture(e.photos[s.name]):'')+(I&&I.note?`<p class="q">${esc(I.note)}</p>`:'')},
+  above(e,s){const S=e.stops&&e.stops[s.name];const w=S&&(e.born===undefined?[this.when(S),S.place].filter(Boolean).join(', '):this.when(S));return w?`<p class="when">${esc(w)}</p>`:''},
+  below(e,s){const I=IDEAS[s.show];return(e.photos&&e.photos[s.name]?this.picture(e.photos[s.name]):'')+(I&&I.note?`<p class="q">${esc(I.note)}</p>`:'')+(I&&I.more?I.more(e):'')},
   /* the strip that stays at the top while reading: the year, the place, and how far through the life this is */
-  years(e=this.e){const q=$('years');q.hidden=!e;if(!e)return;const S=this.stop(e)||{years:[e.born,e.died],place:'A life of '+Math.floor(e.died-e.born)+' years'},a=e.born,b=e.died,end=Math.max(b,...Object.values(e.stops).map(s=>s.years[1])),x=y=>y<=b?(y-a)/(b-a)*(end>b?86:100):86+(y-b)/(end-b)*14;
+  years(e=this.e){const q=$('years');document.body.classList.toggle('staged',!!e);q.hidden=!e||e.born===undefined;if(q.hidden)return;const S=this.stop(e)||{years:[e.born,e.died],place:'A life of '+Math.floor(e.died-e.born)+' years'},a=e.born,b=e.died,end=Math.max(b,...Object.values(e.stops).map(s=>s.years[1])),x=y=>y<=b?(y-a)/(b-a)*(end>b?86:100):86+(y-b)/(end-b)*14;
     q.innerHTML=`<b>${esc(this.when(S))}</b><span>${esc([S.place,S.aged&&'aged '+S.aged].filter(Boolean).join(', '))}</span><i class="line" style="--b:${x(b)}%"><i style="left:${x(S.years[0])}%;width:${x(S.years[1])-x(S.years[0])}%"></i></i>`}};

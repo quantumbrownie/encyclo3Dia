@@ -24,9 +24,11 @@ html,body,#panel{overscroll-behavior:none}/* pulling down closes the article, no
 body:not(.reading) :is(#art,#photo,#years,#hn:not(:has(.key)),#parts,#more,#wp,#src,#refs,#edit,#kh,#kids,#hh,#here){display:none}
 #layers,#hn.moved{display:none}
 #cred{margin-top:4px}
-:is(#kids,#here,#alive,#views,#trip,#fronts,#orb){gap:4px 20px}
-:is(#kids,#here,#alive,#views,#trip,#fronts,#orb) button{background:none!important;color:var(--ink);border-radius:0;padding:0;border-bottom:1px solid var(--line)}
-:is(#kids,#here,#alive,#views,#trip,#fronts,#orb) button:is(:hover,[aria-current],[aria-pressed=true]){color:var(--hot);border-color:var(--hot)}
+:is(#kids,#here,#alive,#views,#trip,#fronts,#orb,.plays){gap:4px 20px}
+:is(#kids,#here,#alive,#views,#trip,#fronts,#orb,.plays) button{background:none!important;color:var(--ink);border-radius:0;padding:0;border-bottom:1px solid var(--line)}
+:is(#kids,#here,#alive,#views,#trip,#fronts,#orb,.plays) button:is(:hover,[aria-current],[aria-pressed=true]){color:var(--hot);border-color:var(--hot)}
+/* buttons that play a sound: a triangle that becomes a square while it plays */
+.plays{display:flex;flex-wrap:wrap;margin-top:6px}.plays button{border:solid var(--line);border-width:0 0 1px;min-height:44px;font-size:15px;display:flex;align-items:center;gap:9px}.plays button::before{content:"";width:10px;height:12px;background:var(--hot);clip-path:polygon(0 0,100% 50%,0 100%)}.plays button[aria-pressed=true]::before{height:10px;clip-path:none}
 
 /* controls on the view */
 #tools,#nav{background:#071022b8}
@@ -53,7 +55,7 @@ body:not(.reading) :is(#art,#photo,#years,#hn:not(:has(.key)),#parts,#more,#wp,#
 #panel{inset:auto auto 18px 32px;width:min(500px,42vw);padding:0 8px 0 0;max-height:calc(100% - 100px)}
 body::before{inset:auto auto 0 0;width:min(900px,75vw);height:80%;background:radial-gradient(ellipse at 0 100%,#050b1ae6 30%,#050b1a00 70%)}
 .tall::before{height:100%;background:linear-gradient(90deg,#050b1af2 55%,#050b1a00)}
-.tall:is(.cut,:has(#years:not([hidden])))::before{width:calc(min(560px,45vw) + 40px);background:linear-gradient(90deg,#050b1af2 80%,#050b1a00)}/* clears the names left of a world that's cut open, or of its magnetosphere */
+.tall:is(.cut,.staged)::before{width:calc(min(560px,45vw) + 40px);background:linear-gradient(90deg,#050b1af2 80%,#050b1a00)}/* clears the names left of a world that's cut open, or of its magnetosphere */
 #tools{right:26px}
 #menu{right:26px;top:66px;width:310px;max-height:calc(100% - 140px)}
 }
