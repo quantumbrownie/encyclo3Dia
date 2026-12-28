@@ -24,6 +24,10 @@ for (const id of ids) {
     let skin; A.G.traverse(o => { if (o.isSkinnedMesh && !skin) skin = o; });
     const p = skin.geometry.attributes.position.array;
     if (p.length < 3000 || p.some(v => !Number.isFinite(v))) say('its skin is damaged');
+    // inside out, it would show the inner wall of its far half, and both eyes from one side
+    const I = skin.geometry.index.array, N = skin.geometry.attributes.normal.array; let out = 0;
+    for (let i = 0; i < I.length; i += 3) { const [a, b, c] = [I[i] * 3, I[i + 1] * 3, I[i + 2] * 3], u = [0, 1, 2].map(k => p[b + k] - p[a + k]), w = [0, 1, 2].map(k => p[c + k] - p[a + k]); if ((u[1] * w[2] - u[2] * w[1]) * N[a] + (u[2] * w[0] - u[0] * w[2]) * N[a + 1] + (u[0] * w[1] - u[1] * w[0]) * N[a + 2] > 0) out++; }
+    if (out < I.length / 3 * .97) say(`its skin is inside out: only ${Math.round(out / I.length * 300)}% of it faces outwards`);
     let lo = 9, hi = -9; for (let i = 0; i < p.length; i += 3) { lo = Math.min(lo, p[i]); hi = Math.max(hi, p[i]); }
     if (hi - lo < .6 || hi - lo > 1.5) say(`it is ${(hi - lo).toFixed(2)} times as long as its page's size`);
     const pose = () => Object.values(A.J).map(b => b.rotation.z + b.position.x).join();

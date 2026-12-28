@@ -295,7 +295,7 @@ An entry with `time` (millions of years ago) shows the time slider and swaps the
 | `legs`, `walk` | The bones of each leg from the top down, and the walk: length of a stride, seconds for one, how high the feet lift, and `phase`, which says when each foot starts |
 | `swing`, `swim`, `fly` | A trunk, a swimming tail, and beating wings |
 
-Scene settings: `coat: ["fur", "wool", "feather", "skin" or "wet", how fine, how deep]`. `person: [forwards, sideways, up]` is where a person of 1.7 m stands when asked for, and `wide` is how much wider the view gets then. `walks: 0` leaves out the walking buttons. `yaw` turns the animal.
+Scene settings: `coat: ["fur", "wool", "feather", "skin" or "wet", how fine, how deep, how much the colour varies]`. `person: [forwards, sideways, up]` is where a person of 1.7 m stands when asked for, and `wide` is how much wider the view gets then. `walks: 0` leaves out the walking buttons. `yaw` turns the animal.
 
 To make another, copy the nearest one: horse for hoofed animals, dog or cat for those on paws, blue whale for swimmers, honey bee for insects, chicken for birds that walk (it has only `h` legs), sheep for a thick fleece. Get the height, length and the places of the joints right first, from published measurements. Then look at it from the side, the front and above, and watch a whole stride. `tests/animals.mjs` checks that each has a whole skin, walks and stops.
 

@@ -2,17 +2,17 @@
    The format, and how to make another animal, is in docs/how-it-works.md, under "Living animals". */
 const ANIMAL={jobs:new Map(),t:0,
   /* fur, wrinkles or plain skin, worked out for each dot on the screen so that it stays sharp close up */
-  skin(kind,size,fine=1,deep=1){const m=new THREE.MeshStandardMaterial({color:'#fff',vertexColors:true,skinning:true,roughness:kind==='skin'?.88:kind==='wet'?.42:.78,metalness:0});m.customProgramCacheKey=()=>'animal '+kind;
-    m.onBeforeCompile=s=>{s.uniforms.fine={value:fine};s.uniforms.deep={value:deep*(kind==='wet'?.25:1)};
+  skin(kind,size,fine=1,deep=1,vary=1){const m=new THREE.MeshStandardMaterial({color:'#cdcdcd',vertexColors:true,skinning:true,roughness:kind==='skin'?.88:kind==='wet'?.42:.78,metalness:0});m.customProgramCacheKey=()=>'animal '+kind;
+    m.onBeforeCompile=s=>{s.uniforms.fine={value:fine};s.uniforms.deep={value:deep*(kind==='wet'?.25:1)};s.uniforms.vary={value:vary};
       s.vertexShader='varying vec3 rest,restN;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nrest=position*'+size.toFixed(5)+';restN=normal;');
-      s.fragmentShader=`varying vec3 rest,restN;uniform float fine,deep;uniform mat3 normalMatrix;
+      s.fragmentShader=`varying vec3 rest,restN;uniform float fine,deep,vary;uniform mat3 normalMatrix;
 float h3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
 float coat(vec3 p){${kind==='skin'?`p*=fine;vec3 q=p+.35*vec3(n3(p*4.),n3(p*4.+7.),n3(p*4.+13.));float a=abs(n3(q*vec3(13.,24.,13.))-.5),b=abs(n3(q*vec3(37.,60.,37.)+5.)-.5);return .3+.32*smoothstep(0.,.3,a)+.38*smoothstep(0.,.34,b);`:kind==='wet'?`p*=fine;return n3(p*vec3(1.5,3.,3.))*.7+n3(p*9.)*.3;`:kind==='wool'?`p*=fine;vec3 q=p+.012*vec3(n3(p*90.),n3(p*90.+7.),n3(p*90.+3.));float a=abs(n3(q*95.)-.5),b=abs(n3(q*190.+4.)-.5);return .3*n3(p*38.)+.45*smoothstep(0.,.35,a)+.15*smoothstep(0.,.35,b);`:kind==='feather'?`p*=fine;vec2 q=mix(vec2(p.x*.93-p.y*.36,p.y*.93+p.x*.36),vec2(p.x,p.z),smoothstep(.55,.85,abs(restN.y)))*vec2(62.,78.);float a=floor(q.x);vec2 c=vec2(fract(q.x),fract(q.y+.5*mod(a,2.))-.5);float d=c.x-1.+3.2*c.y*c.y;float e=smoothstep(-.35,.0,d)*(1.-smoothstep(.0,.12,d));return .75-.45*e+.12*n3(vec3(q.x*2.,q.y*14.,1.))+.1*n3(p*30.);`:`p*=fine;vec3 w=.25*vec3(n3(p*5.),n3(p*5.+9.),n3(p*5.+4.));vec3 f=normalize(vec3(-.72,-.69,0.));p+=w*.25;float u=dot(p,f);vec3 q=p-f*u;return .55*n3(q*95.+f*u*13.)+.3*n3(q*210.+f*u*26.)+.15*n3(p*9.);`}}
 `+s.fragmentShader.replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
 {float px=length(fwidth(rest))*fine,e=max(px/fine*.7,${kind==='skin'?'.004':kind==='wet'?'.02':'.0012'}/fine),k=deep*(1.-smoothstep(${kind==='skin'?'.02,.09':kind==='wet'?'.05,.3':'.006,.03'},px)),c0=coat(rest);
 vec3 g=vec3(coat(rest+vec3(e,0,0)),coat(rest+vec3(0,e,0)),coat(rest+vec3(0,0,e)))-c0;g-=restN*dot(g,restN);normal=normalize(normal-normalMatrix*g*k*${kind==='skin'?'.42':kind==='wet'?'.3':'.9'});
-diffuseColor.rgb*=mix(1.,${kind==='skin'?'.7+.5*c0':kind==='wet'?'.9+.2*c0':kind==='wool'?'.72+.5*c0':'.6+.8*c0'},.25+.75*k/max(deep,.001));}`)};return m},
+diffuseColor.rgb*=mix(1.,${kind==='skin'?'.7+.5*c0':kind==='wet'?'.9+.2*c0':kind==='wool'?'.72+.5*c0':'.6+.8*c0'},vary*(.25+.75*k/max(deep,.001)));}`)};return m},
   /* build the group: skin and bones, then the hard parts, which hang from the bones */
   fill(e,r,m){const A=e.beast_,G=new THREE.Group(),k=1/e.size,b=new THREE.BufferGeometry(),set=(n,a,c,N)=>b.setAttribute(n,new THREE.BufferAttribute(a,c,N));if(A.now){A.now.traverse(o=>{o.geometry&&![SPH,SPS].includes(o.geometry)&&o.geometry.dispose();o.skeleton?.dispose()});A.G.remove(A.now)}A.G.add(A.now=G);for(let i=0;i<m.pos.length;i++)m.pos[i]*=k;
     set('position',m.pos,3);set('normal',m.nor,3);set('color',m.col,3);set('skinIndex',m.si,4);set('skinWeight',m.sw,4);b.setIndex(new THREE.BufferAttribute(m.idx,1));
@@ -48,7 +48,7 @@ diffuseColor.rgb*=mix(1.,${kind==='skin'?'.7+.5*c0':kind==='wet'?'.9+.2*c0':kind
   person(e,on){const A=e.beast_;if(on&&!A.p){const p={id:'person',animal:'person',size:e.size,beast_:{G:new THREE.Group(),m:A.pm,mat:A.mat}};A.G.add(p.beast_.G);p.beast_.G.position.set(e.person[0]/e.size,(e.person[2]||0)/e.size,e.person[1]/e.size);A.p=p;this.need(p,e.id+'/person')}if(A.p)A.p.beast_.G.visible=!!on;A.who=!!on;ZT={L:on&&e.wide?e.L+lg(e.wide):e.L}}};
 CTL.animal={still:1,range:()=>null,get:()=>0,set:()=>['',''],rate:()=>0,views:e=>[...e.walks===0?[]:[['Standing','stand'],['Walking','walk']],...e.person?[['Beside a person','who']]:[]],view(v){const A=cur.beast_;if(!A)return;if(v[1]==='who')ANIMAL.person(cur,!A.who);else A.act=v[1];dirty=true}};
 D.animal=(G0,e)=>{const G=new THREE.Group(),M=new Map();G0.add(G);G.rotation.y=e.yaw??-.5;const c=e.coat||['fur'];
-  e.beast_={G,m:ANIMAL.skin(c[0],e.size,c[1],c[2]),pm:ANIMAL.skin('wet',e.size,3,0),wing:new THREE.MeshStandardMaterial({color:'#e8dcc0',transparent:true,opacity:.34,side:THREE.DoubleSide,roughness:.2,depthWrite:false}),mat:(c,o)=>{const k=c+o.roughness;M.has(k)||M.set(k,mat(c,o));return M.get(k)}};ANIMAL.need(e);
+  e.beast_={G,m:ANIMAL.skin(c[0],e.size,c[1],c[2],c[3]),pm:ANIMAL.skin('wet',e.size,3,0),wing:new THREE.MeshStandardMaterial({color:'#e8dcc0',transparent:true,opacity:.34,side:THREE.DoubleSide,roughness:.2,depthWrite:false}),mat:(c,o)=>{const k=c+o.roughness;M.has(k)||M.set(k,mat(c,o));return M.get(k)}};ANIMAL.need(e);
   e.beast_.shade=new THREE.MeshBasicMaterial({color:'#000',transparent:true,depthWrite:false,opacity:.75});mesh(G,SPS,e.beast_.shade).scale.setScalar(1e-6);
   for(const k of['m','pm','wing'])mesh(G,SPS,e.beast_[k]).scale.setScalar(1e-6)};
 D.animal.base=0;
