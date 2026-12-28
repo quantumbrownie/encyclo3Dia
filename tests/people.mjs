@@ -10,11 +10,12 @@ const errors = [];
 const read = async ([width, height, reducedMotion]) => {
   const page = await (await browser.newContext({ viewport: { width, height }, reducedMotion })).newPage();
   const say = why => errors.push(`${width} wide${reducedMotion === 'reduce' ? '' : ', moving'}: ${why}`);
-  const until = (what, f, arg) => page.waitForFunction(f, arg, { timeout: 60000 }).catch(async () => say(`${what} (${await page.evaluate(() => JSON.stringify({ reading: LIVES.k, shown: LIVES.now, flown: fl && fl.t, L, top: $('panel').scrollTop }))})`));
+  // a flight moves on by at most 50 ms for each picture drawn, so where a picture takes seconds to draw it can last over a minute
+  const until = (what, f, arg) => page.waitForFunction(f, arg, { timeout: 180000 }).catch(async () => say(`${what} (${await page.evaluate(() => JSON.stringify({ reading: LIVES.k, shown: LIVES.now, flown: fl && fl.t, L, top: $('panel').scrollTop }))})`));
   page.on('pageerror', e => say(e.message));
   page.on('console', m => /THREE.*(error|warn)/i.test(m.text()) && say(m.text()));
-  await page.goto(`http://localhost:${PORT}${BASE}`);
-  await page.waitForFunction(() => ELS.length && cur && PLACES, null, { timeout: 60000 });
+  await page.goto(`http://localhost:${PORT}${BASE}`, { waitUntil: 'domcontentloaded', timeout: 90000 });
+  await page.waitForFunction(() => ELS.length && cur && PLACES, null, { timeout: 90000 });
   const settled = (what, name) => until(what, name => LIVES.now === name && LIVES.k === name && !(LIVES.due > 0) && !fl && Math.abs(L - Math.log10(name ? LIVES.stop(cur, name).wide : cur.first.size * (cur.first.view || 1))) < .01, name);
   const people = await page.evaluate(() => ENT.filter(e => e.stops).map(e => e.id));
   for (const id of people) {
