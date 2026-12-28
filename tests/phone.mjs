@@ -30,7 +30,7 @@ const open = id => page.evaluate(id => visit(BY[id], true), id);
 await check('the line about unchecked pages is on the wrong pages', () => ENT.filter(e => e.written).every(e => { refs(e); return $('unsure').hidden === !!e.sources?.length }));
 
 // how much of the screen's height the 3D view gets on a page as it opens, and whether the way to the rest is in sight
-for (const [id, share] of [['horse', .55], ['mars', .6], ['eiffel-tower', .6], ['heart', .4], ['ww2', .36], ['roman-empire', .36]]) {
+for (const [id, share] of [['horse', .55], ['mars', .6], ['eiffel-tower', .6], ['heart', .4], ['everest', .5], ['ww2', .36], ['roman-empire', .36]]) {
   await open(id);
   await page.waitForTimeout(100);
   const got = await page.evaluate(() => ({ share: ($('panel').offsetTop - $('form').getBoundingClientRect().bottom) / innerHeight, more: $('read').getBoundingClientRect().bottom }));

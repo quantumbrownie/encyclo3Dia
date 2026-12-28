@@ -1,7 +1,8 @@
 /* Real ground, on other worlds and on Earth: pages with model 'land'. data/land/<id>.json: box = west, south, east and north in degrees,
    w and h = grid size, q = step in metres, z = heights from the north-west corner as base64 varints (differences, zigzag), map = the picture, a base64 WebP.
    The patch is bent to the curve of its world and drawn over the plain globe. Its edges sink to the globe's level and fade out.
-   In the page: tall = how many times to stretch heights at first, and spots = view buttons as [name, latitude, longitude, frame width in metres, turn, height of the camera in degrees]. */
+   In the page: tall = how many times to stretch heights at first, and spots = view buttons as [name, latitude, longitude, frame width in metres, turn, height of the camera in degrees].
+   A page opens turned by its own turn, and spots count from north all the same. */
 const LAND={
   need(e){if(e.ask)return;e.ask=1;const G=MODEL(e);fetch('data/land/'+e.id+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
       const{w,h,q,box:[W0,S0,E0,N0]}=d,V=BLD.nums(d.z,w*h),Z=new Float32Array(w*h);let k=0;for(let i=0;i<Z.length;i++)Z[i]=(k+=V[i])*q;
@@ -31,12 +32,14 @@ void main(){vec2 e=min(u,1.-u)/f;float k=smoothstep(0.,1.,e.x)*smoothstep(0.,1.,
   set(e){if(!e.land)return;const u=e.land.uniforms,z=e.high(e.on[1],e.on[2]);u.mid.value=z*e.up_/e.size;e.o=e.n.clone().multiplyScalar(z*e.up_);
     const az=(e.sunfrom??300)*rad,el=(e.light?e.sunup:38)*rad;u.sun.value.set(Math.sin(az)*Math.cos(el),Math.sin(el),-Math.cos(az)*Math.cos(el));u.shadow.value=e.light?1:0;u.photo.value=e.light&&!e.shot?0:1;u.grey.value=e.old?1:0;if(e.aimed&&e.pan)this.pan(e);dirty=true},
   pan(e){const[,la,lo]=e.aimed;e.pan=la===e.on[1]&&lo===e.on[2]?null:onBall(la,lo).applyQuaternion(e.body.q).multiplyScalar(e.body.size/2+(e.high?e.high(la,lo):0)*e.up_).add(e.body.b.clone().sub(e.b)).sub(e.o)},
-  go(e,v,quiet){e.aimed=v;this.pan(e);if(quiet)return;go=null;const l=lg(v[3]);yaw=v[4]*rad;tilt=rise(e,l)-v[5]*rad;ZT={L:l}},
+  go(e,v,quiet){e.aimed=v;this.pan(e);if(quiet)return;go=null;const l=lg(v[3]);yaw=(v[4]-(e.turn||0))*rad;tilt=rise(e,l)-v[5]*rad;ZT={L:l}},
   /* seen from afar, on the whole planet, heights go back to their true scale */
   tick(e){if(!e.land)return;const u=e.land.uniforms;u.up.value=1+(e.up_-1)*(1-ss(L,e.L+.2,e.L+.42));u.L.value.copy(sunL.position).normalize();u.hemi.value=hemi.intensity}};
 D.land=()=>{};
 const landInit=e=>{e.aimed=null;e.up_=e.tall||1;LAND.set(e)};
 CTL.relief={init:landInit,range:()=>[1,Math.max(6,cur.tall||1),.05],get:()=>cur.up_||1,set(v){cur.up_=v;LAND.set(cur);return[v<1.03?'True height':`Heights ×${v.toFixed(1).replace('.0','')}`,v<1.03?'Heights and distances are at the same scale.':'Heights are stretched to make slopes easier to see. Distances are not.']},rate:()=>1.3,views:e=>e.spots,view(v){LAND.go(cur,v)}};
+/* ground at its true height only: the view buttons, and no slider */
+CTL.ground={init:landInit,still:1,range:()=>null,get:()=>1,set:()=>['',''],rate:()=>0,views:e=>e.spots,view(v){LAND.go(cur,v)}};
 /* the Sun as an angle above the horizon. Below 'shot' the shadows are worked out from the height model alone */
 CTL.sunlight={init(e){landInit(e);e.shot=1;e.old=0;e.sunup=e.sun1976;e.keep=1},range:()=>[5,90,.5],get:()=>cur.sunup,
   set(v){const e=cur;if(!e.keep){e.shot=0;e.old=0}e.keep=0;e.sunup=v;LAND.set(e);return e.shot?['Photo from 2007','A sharp picture from orbit, laid over the measured shape of the hill.']:[`Sun ${Math.round(v)}° up`,v<13?'Long shadows hide most of the hill.':v<28?'Shadows fill the hollows, and they look like eyes and a mouth.':v<55?'As the Sun climbs, the shadows shrink.':'With the Sun high, there is no face, only a worn hill.']},

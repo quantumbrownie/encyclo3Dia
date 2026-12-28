@@ -75,12 +75,12 @@ async function run() {
     await settle(); for (const p of [pa(), pb()]) p.open(s);
     await settle();
     /* as many frames as fill about a seventh of a second, so that a fast scene is timed as well as a slow one */
-    const n = s[3] ? (QUICK ? 6 : 40) : QUICK ? 2 : Math.max(5, Math.min(60, Math.round(150 / Math.max(.5, pa().time(s, 5) / 5))));
-    pa().time(s, n); pb().time(s, n);
+    const n = s[3] ? (QUICK ? 6 : 40) : QUICK ? 2 : Math.max(5, Math.min(60, Math.round(150 / Math.max(.5, await pa().time(s, 5) / 5))));
+    await pa().time(s, n); await pb().time(s, n);
     const a = [], b = []; let wa = 0, wb = 0;
     for (let i = 0; i < ROUNDS; i++) {
       $('head').textContent = `${s[0]}: round ${i + 1} of ${ROUNDS}`;
-      const one = async (p, k, o) => { show(k); await wait(30); o.push(p.time(s, n) / n); };
+      const one = async (p, k, o) => { show(k); await wait(30); o.push(await p.time(s, n) / n); };
       /* take turns at going first, so that neither always runs on a warmer chip */
       if (i % 2) { await one(pb(), 1, b); await one(pa(), 0, a); } else { await one(pa(), 0, a); await one(pb(), 1, b); }
       a[i] < b[i] ? wa++ : b[i] < a[i] && wb++;
@@ -91,6 +91,8 @@ async function run() {
 }
 const oops = e => { $('head').textContent = 'Stopped'; $('say').hidden = false; $('say').textContent = String(e.message || e); };
 $('go').onclick = () => run().catch(oops);
-until(() => pa().ready() && pb().ready()).then(async () => { await settle(); $('head').textContent = `${NAMES[0]} and ${NAMES[1]}`; $('go').disabled = false; if (QUICK) run().catch(oops); }).catch(oops);
+until(() => pa().ready() && pb().ready()).then(async () => { await settle(); $('head').textContent = `${NAMES[0]} and ${NAMES[1]}`;
+  if ([[A, pa], [B, pb]].some(([f, p]) => f.contentWindow.GPU_ASKED && !p().gpu())) return oops('This browser has no WebGPU, so there is nothing to compare here. On an iPhone or iPad it needs iOS or iPadOS 26.');
+  $('go').disabled = false; if (QUICK) run().catch(oops); }).catch(oops);
 }
 </script></body></html>

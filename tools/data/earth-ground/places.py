@@ -1,10 +1,92 @@
-"""Places on Earth with real 3D ground. box: west, south, east, north. size: grid of heights. picture: size of the colour picture. step: heights are rounded to this many metres.
-squares: USGS files, named after their north-west corner. zones and days: Sentinel-2 map squares, and clear days with the satellite that passed."""
+"""Places on Earth with real 3D ground. box: west, south, east, north. size: grid of heights. picture: size of the colour picture. step: heights are rounded to this many metres. pick: which of the days' values to take, as a percentage from the darkest, 50 if left out. haze: how much of the air's glow to take off, .8 if left out. lift: lower is brighter, .8 if left out. snow: how bright the brightest snow is, up to 255.
+squares: files of heights. USGS ones are named after their north-west corner (n37w113), Copernicus ones after their south-west corner (N27_00_E086). zones and days: Sentinel-2 map squares, and clear days with the satellite that passed."""
 PLACES = {
     'grand-canyon': {
         'box': [-112.5, 35.93, -111.68, 36.4], 'size': (1280, 906), 'picture': (2560, 1812), 'step': 2,
         'squares': ['n37w113', 'n37w112', 'n36w113', 'n36w112'],
         'zones': ['12SVF', '12SUF', '12SVE', '12SUE'],
         'days': ['S2C 20260610', 'S2A 20260702', 'S2C 20260710'],
+    },
+    'everest': {
+        'box': [86.7, 27.8, 87.15, 28.17], 'size': (1040, 966), 'picture': (2080, 1932), 'step': 4,
+        'squares': ['N27_00_E086', 'N27_00_E087', 'N28_00_E086', 'N28_00_E087'],
+        'zones': ['45RVL', '45RVM', '45RWL', '45RWM'],
+        'days': ['S2B 20250401'],
+        'snow': 205,
+    },
+    'k2': {
+        'box': [76.28, 35.7, 76.75, 36.06], 'size': (1040, 984), 'picture': (2080, 1968), 'step': 4,
+        'squares': ['N35_00_E076', 'N36_00_E076'],
+        'zones': ['43SFV'],
+        'days': ['S2B 20260829', 'S2B 20260630', 'S2B 20260610'],
+        'snow': 205,
+    },
+    'fuji': {
+        'box': [138.5, 35.17, 138.96, 35.55], 'size': (1040, 1050), 'picture': (2080, 2100), 'step': 3,
+        'squares': ['N35_00_E138'],
+        'zones': ['54STE', '54SUE'],
+        'days': ['S2C 20260411', 'S2B 20260516', 'S2B 20250421'],
+        'pick': 25,
+        'lift': .62,
+        'snow': 205,
+    },
+    'kilimanjaro': {
+        'box': [36.98, -3.42, 37.73, -2.76], 'size': (1200, 1057), 'picture': (2400, 2114), 'step': 4,
+        'squares': ['S04_00_E036', 'S04_00_E037', 'S03_00_E036', 'S03_00_E037'],
+        'zones': ['37MCS', '37MBS'],
+        'days': ['S2B 20240914', 'S2B 20250221', 'S2B 20250303', 'S2B 20250929', 'S2A 20261001'],
+        'pick': 10,
+        'lift': .62,
+        'snow': 205,
+    },
+    'machu-picchu': {
+        'box': [-72.62, -13.235, -72.47, -13.09], 'size': (540, 536), 'picture': (1620, 1608), 'step': 1,
+        'squares': ['S14_00_W073'],
+        'zones': ['18LYL'],
+        'days': ['S2B 20260705'],
+        'lift': .52,
+    },
+    'niagara-falls': {
+        'box': [-79.18, 43.0, -78.96, 43.16], 'size': (600, 594), 'picture': (1800, 1782), 'step': 1,
+        'squares': ['N43_00_W080', 'N43_00_W079'],
+        'zones': ['17TPH'],
+        'days': ['S2B 20260828'],
+        'lift': 0.7,
+    },
+    'mount-rushmore': {
+        'box': [-103.53, 43.83, -103.39, 43.93], 'size': (1120, 1110), 'picture': (1400, 1388), 'step': 1,
+        'squares': ['n44w104'],
+        'zones': ['13TFJ'],
+        'days': ['S2A 20260726'],
+        'lift': 0.62,
+    },
+    'pompeii': {
+        'box': [14.35, 40.71, 14.56, 40.88], 'size': (600, 640), 'picture': (1770, 1888), 'step': 1,
+        'squares': ['N40_00_E014'],
+        'zones': ['33TVF'],
+        'days': ['S2C 20260730'],
+        'lift': 0.7,
+    },
+    'palmyra': {
+        'box': [38.2, 34.5, 38.34, 34.605], 'size': (430, 390), 'picture': (1290, 1170), 'step': 1,
+        'squares': ['N34_00_E038'],
+        'zones': ['37SDU'],
+        'days': ['S2C 20250506'],
+        'haze': 0,
+        'lift': 1.1,
+        'snow': 195,
+    },
+    'carthage': {
+        'box': [10.23, 36.78, 10.41, 36.92], 'size': (540, 520), 'picture': (1620, 1560), 'step': 1,
+        'squares': ['N36_00_E010'],
+        'zones': ['32SPF'],
+        'days': ['S2A 20260728'],
+    },
+    'hadrians-wall': {
+        'box': [-2.44, 54.965, -2.22, 55.06], 'size': (470, 352), 'picture': (1410, 1056), 'step': 1,
+        'squares': ['N54_00_W003', 'N55_00_W003'],
+        'zones': ['30UWF', '30UWG'],
+        'days': ['S2A 20260709'],
+        'lift': .5,
     },
 }
