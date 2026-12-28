@@ -1,11 +1,15 @@
 ---
 name: Burma Railway
-kind: Forced labour, 16 September 1942 to 17 October 1943
+kind: Forced labour, September 1942 to October 1943
 parent: ww2
 also: death railway, thai-burma railway, hellfire pass
 facts:
-  When: 16 September 1942 to 17 October 1943
-  Died: More than 12,000 prisoners of war and about 90,000 Asian workers
+  When: September 1942 to October 1943
+  Died: At least 12,500 prisoners of war and about 75,000 to 90,000 Asian workers
+sources:
+  - Burma-Thailand Railway, National Museum of Australia | https://www.nma.gov.au/defining-moments/resources/burma-thailand-railway
+  - Burma-Thailand Railway, Department of Veterans’ Affairs | https://www.dva.gov.au/media/media-backgrounders/burma-thailand-railway
+  - Burma Railway, Wikipedia | https://en.wikipedia.org/wiki/Burma_Railway
 scene:
   on: ["earth",14.04,99.5]
   size: 250000

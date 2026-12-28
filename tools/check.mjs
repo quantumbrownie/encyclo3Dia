@@ -33,8 +33,8 @@ for (const e of pages) {
     if (!s.text) say(f, `${t} has no text`);
     if (s.text.length > 900) say(f, `${t} is ${s.text.length} characters long; keep it under 900`);
     if (/<|&[a-z]+;/i.test(s.name + s.text)) say(f, `${t}: write plain words, without HTML`);
-    if (s.show && !['inside', 'gases', 'flow', 'provinces', ...layers].includes(s.show)) say(f, `${t} can't show "${s.show}"`);
-    for (const k of { inside: ['inside'], gases: ['gases'], flow: ['inside', 'slice', 'plumes', 'slabs'], provinces: ['inside', 'slice', 'provinces'] }[s.show] || []) if (!e[k]) say(f, `${t} needs "${k}" under scene`);
+    if (s.show && !['inside', 'gases', 'flow', 'provinces', 'heights', 'sea', 'dust', 'moons', 'around', ...layers].includes(s.show)) say(f, `${t} can't show "${s.show}"`);
+    for (const k of { inside: ['inside'], gases: ['gases'], flow: ['inside', 'slice', 'plumes', 'slabs'], provinces: ['inside', 'slice', 'provinces'], heights: ['heights'], sea: ['heights', 'sea'], dust: ['dust'], around: ['pins'] }[s.show] || []) if (!e[k]) say(f, `${t} needs "${k}" under scene`);
   }
   if (e.inside && !(Array.isArray(e.inside) && e.inside.length && e.inside.every((s, i) => typeof s[0] === 'string' && num(s[1], i ? e.inside[i - 1][1] : 0, 1e6) && /^#[0-9a-f]{6}$/i.test(s[2])))) say(f, '"inside" must be [[name, outer radius in km, "#colour"], ...] from the centre out');
   const side = s => s === 'west' || s === 'east', all = (k, ok, how) => e[k] && !(Array.isArray(e[k]) && e[k].every(ok)) && say(f, `"${k}" must be ${how}`);
@@ -43,10 +43,18 @@ for (const e of pages) {
   all('slabs', q => side(q[0]) && num(q[1], -90, 90) && num(q[2], -90, 90) && num(q[3], 1, 1e6), '[["west" or "east", latitude where it sinks, latitude where it ends, depth in km], ...]');
   all('provinces', q => typeof q[0] === 'string' && typeof q[1] === 'string' && side(q[2]) && num(q[3], -90, 90) && num(q[4], q[3], 90) && num(q[5], 1, 1e6), '[[name, small print, "west" or "east", south, north, height in km], ...]');
   if (e.gases && !(Array.isArray(e.gases) && e.gases.every(g => typeof g[0] === 'string' && num(g[1], 0, 100)) && Math.abs(e.gases.reduce((n, g) => n + g[1], 0) - 100) < 0.5)) say(f, '"gases" must be [[name, percent], ...] adding up to 100');
+  const titles = new Set((e.sections || []).map(s => s.name));
+  for (const k of ['look', 'pins']) for (const t of Object.keys(e[k] || {})) if (!titles.has(t)) say(f, `"${k}" names a section that isn't there: "${t}"`);
+  for (const [t, v] of Object.entries(e.look || {})) if (!(num(v[0], -89, 89) && num(v[1], -180, 180) && num(v[2], 0.3, 100))) say(f, `"look" for "${t}" must be [latitude, longitude, width of the view in world widths]`);
+  for (const [t, L] of Object.entries(e.pins || {})) for (const p of L) { if (!(typeof p[0] === 'string' && num(p[1], -90, 90) && num(p[2], -180, 180))) say(f, `"pins" for "${t}" must be [[name, latitude, longitude], ...]`); if (p[3] && !by.has(p[3])) say(f, `"pins" for "${t}" names a page that isn't there: "${p[3]}"`); }
+  if (e.sections?.some(s => s.show === 'moons') && !pages.some(m => m.parent === e.id && m.orbit)) say(f, 'the section with moons needs pages for them, with "orbit" and this page as their parent');
+  if (e.heights) { const K = e.heights.knots; if (!fs.existsSync(at('site/img', String(e.heights.img)))) say(f, `site/img/${e.heights.img} is missing`); if (!(Array.isArray(K) && K.length > 1 && K[0][0] === 0 && K.at(-1)[0] === 255 && K.every((q, i) => !i || q[0] > K[i - 1][0] && q[1] > K[i - 1][1]))) say(f, '"heights" needs knots: [[0, lowest height in metres], ..., [255, highest]]'); }
+  if (e.dust && !/^#[0-9a-f]{6}$/i.test(e.dust)) say(f, '"dust" must be a "#colour"');
   if (!e.noindex) { const k = e.name.toLowerCase(); if (names.has(k)) say(f, `pages/${names.get(k)}.md has the same name`); names.set(k, e.id); }
   if (e.model === 'build' && !fs.existsSync(at(`site/data/buildings/${e.id}.json`))) say(f, `site/data/buildings/${e.id}.json is missing`);
   if (e.blocks && !fs.existsSync(at(`site/data/skyline/${e.blocks}.json`))) say(f, `site/data/skyline/${e.blocks}.json is missing`);
   if (e.model === 'land' && !fs.existsSync(at(`site/data/land/${e.id}.json`))) say(f, `site/data/land/${e.id}.json is missing`);
+  if (e.shape && !fs.existsSync(at(`site/img/${e.shape}`))) say(f, `site/img/${e.shape} is missing`);
   if (e.img && !fs.existsSync(at(`site/img/${e.img}.jpg`))) say(f, `site/img/${e.img}.jpg is missing`);
 }
 

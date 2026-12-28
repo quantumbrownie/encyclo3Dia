@@ -5,6 +5,8 @@ parent: ww2
 facts:
   When: 8 November to 16 November 1942
   Landed: About 107,000 troops
+sources:
+  - Operation Torch, United States Holocaust Memorial Museum | https://encyclopedia.ushmm.org/content/en/article/operation-torch-algeria-morocco-campaign
 scene:
   on: ["earth",36.75,3.06]
   size: 250000
