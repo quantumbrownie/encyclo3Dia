@@ -16,6 +16,7 @@ The site is plain JavaScript with no framework. `index.html` loads the scripts i
 - `geometry.js` and `music.js`: the scenes for those two pages. `music.js` also makes the sounds.
 - `sun.js` and `heart.js`: the 3D scenes for the pages about the Sun and the heart.
 - `water.js` and `fire.js`: the 3D scenes for the pages about water and fire.
+- `animals.js` and `sculpt.js`: living animals.
 - `engine.js`: positions, camera flights and drawing. Knows nothing about particular subjects.
 - `streets.js`: city maps.
 - `app.js`: search, the article panel and buttons.
@@ -219,6 +220,19 @@ To make another person's page:
 
 People aren't listed under Earth or as nearest entries, because they aren't places. Search, links and the Random button find them.
 
+## Shorter pages
+
+Most subjects don't need a long page with sections. A shorter page has one good 3D model that shows what the thing is, and a few sentences that say why it matters. `pages/horse.md` is the one to copy.
+
+1. One model, drawn to its real size, that a reader would recognise without the title. Give it one or two buttons if something is worth trying, such as making it walk or standing a person beside it.
+2. Four to six sentences. Start with what makes the subject what it is, then how it fits into the wider story. Under 900 characters.
+3. Three or four facts that can be compared with other pages: size, weight, date, number.
+4. A source for every fact, two to four in all. Say what is argued over.
+5. `data` says how the model was made, and what in it is simplified or only one example.
+6. Put it where its story begins, if it has a place. The article should say so.
+
+Choose the longer kind, with sections, when the subject has parts or stages that each deserve their own view, as a planet, an organ or a life does.
+
 ## Subjects that aren't a place
 
 A page about something like electricity works the same way, with a scene for each section in place of a life. Add `stops: {}` to its scene settings, a place to stand (`on`), and `open: "scene"` for the view it opens with. Leave out `born`, `died` and `life`, and there is no line of years.
@@ -264,6 +278,27 @@ Three things on the DNA and Evolution pages are worth knowing:
 ## Earth long ago
 
 An entry with `time` (millions of years ago) shows the time slider and swaps the globe for a picture from `data/past/<n>.json` (nine ages to a file, as base64 WebP), one every 5 million years from 0 to 400. `data/past.json` has today's coastlines split by plate (`coast`), each plate's rotation every 10 million years (`q`, as x, y, z, w) and labels. `PAST` in `models.js` draws them.
+
+## Living animals
+
+`model: "animal"` draws `data/animals/<id>.json`, a short description of the animal in metres. `sculpt.js` melts its parts together into one smooth skin, in a worker, first roughly and then finely. `animals.js` adds the coat, moves the bones and draws the shadow. x points forwards, y up and z sideways, and the feet stand at y = 0. A `*` in a name means one on each side.
+
+| Field | Meaning |
+|---|---|
+| `cell`, `blend` | Size of the grid the skin is found on, and how softly the limbs melt together |
+| `tones` | Colours by name |
+| `bones` | `"name": [the bone it hangs from, x, y, z]` |
+| `flesh` | `[bone, colour, [[x, y, z, half its height, half its width], ...], options]`: a rounded limb through those points. Options: `k` is its own softness, `level` makes a flat part lie level, such as a foot, `face: [x, y, z]` makes a thin sheet, such as an ear |
+| `belly`, `marks`, `paint` | A paler underside, patches or stripes, and single areas of colour |
+| `eyes`, `lines`, `hard`, `hairs`, `wings` | Eyes, a mouth, horns or tusks, loose hairs, and thin see-through wings |
+| `legs`, `walk` | The bones of each leg from the top down, and the walk: length of a stride, seconds for one, how high the feet lift, and `phase`, which says when each foot starts |
+| `swing`, `swim`, `fly` | A trunk, a swimming tail, and beating wings |
+
+Scene settings: `coat: ["fur", "skin" or "wet", how fine, how deep]`. `person: [forwards, sideways, up]` is where a person of 1.7 m stands when asked for, and `wide` is how much wider the view gets then. `walks: 0` leaves out the walking buttons. `yaw` turns the animal.
+
+To make another, copy the nearest one: horse for hoofed animals, dog or cat for those on paws, blue whale for swimmers, honey bee for insects. Get the height, length and the places of the joints right first, from published measurements. Then look at it from the side, the front and above, and watch a whole stride. `tests/animals.mjs` checks that each has a whole skin, walks and stops.
+
+The walks move the real order of the feet, but are simplified. The honey bee's wings beat 3 times a second, about 75 times slower than life, and its page says so.
 
 ## Dinosaurs
 
