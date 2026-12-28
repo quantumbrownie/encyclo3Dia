@@ -26,7 +26,7 @@ const perpAt=(e,d,pa=e.pa)=>{if(pa==null)return perp(d);const[r,q]=e.radec||e.sk
 const ENT=[],BY={};let SUN=v3();
 const surface=(body,lat,lon)=>{const n=onBall(lat,lon).applyQuaternion(body.q),north=onBall(Math.min(89.9,lat+.05),lon).applyQuaternion(body.q).sub(n);if(lat>89.8)north.copy(onBall(80,lon+180).applyQuaternion(body.q)).sub(n);
   const z=north.addScaledVector(n,-north.dot(n)).normalize().negate(),x=n.clone().cross(z);return{n,b:body.b.clone().addScaledVector(n,body.size/2),q:new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x,n,z))}};
-const FACE={earth:[8,120],mars:[2,-70],moon:[4,0],jupiter:[-6,-54],pluto:[15,180],mercury:[10,140],sun:[6,0],heart:[6.9,0]};
+const FACE={earth:[8,120],mars:[2,-70],moon:[4,0],jupiter:[-6,-54],pluto:[15,180],mercury:[10,140],mimas:[4,-98],tethys:[18,-112],dione:[4,62],sun:[6,0],heart:[6.9,0]};
 function locate(e){
   const P=BY[e.parent];e.up=null;e.o=v3();e.q=new THREE.Quaternion();e.b=v3();
   if(e.on){const B=BY[e.on[0]],f=surface(B,e.on[1],e.on[2]);e.body=B;Object.assign(e,{n:f.n,b:f.b,q:f.q});const m=D[e.model]?.base;if(m)e.o=f.n.clone().multiplyScalar(-m*e.size)}
