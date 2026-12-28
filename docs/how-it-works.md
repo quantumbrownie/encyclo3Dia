@@ -9,7 +9,10 @@ The site is plain JavaScript with no framework. `index.html` loads the scripts i
 - `sections.js`: the parts of a page that change the view as you read.
 - `ideas.js` and `lives.js`: pages about people, and the 3D scenes for their ideas.
 - `electricity.js` and `computer.js`: the 3D scenes for those two subjects.
+- `atom.js` and `light.js`: the scenes for those two pages.
+- `orbitals.js`: the shapes of electron clouds, for the element pages and the Atom page.
 - `geometry.js` and `music.js`: the scenes for those two pages. `music.js` also makes the sounds.
+- `sun.js` and `heart.js`: the 3D scenes for the pages about the Sun and the heart.
 - `water.js` and `fire.js`: the 3D scenes for the pages about water and fire.
 - `engine.js`: positions, camera flights and drawing. Knows nothing about particular subjects.
 - `streets.js`: city maps.
@@ -59,7 +62,15 @@ Nearby galaxies are telescope pictures laid on the galaxy's tilted disc, so the 
 
 ## Elements and orbitals
 
-`data/elements.json` holds all 118 elements. Each subshell has its occupancy, 75 radial quantiles in ångströms, its energy in eV and its radial nodes, from a self-consistent local-density calculation without relativity. `D.atom` in `models.js` scatters dots from those and the real spherical harmonics.
+`data/elements.json` holds all 118 elements. Each subshell has its occupancy, 75 radial quantiles in ångströms, its energy in eV and its radial nodes, from a self-consistent local-density calculation without relativity. 
+
+`ORB` in `orbitals.js` draws them in three ways, and the buttons on an element's page switch between them:
+
+- Solid shapes, the first view: the surface that holds 90% of the electron, found by stepping along each line of sight through the real wave. Gold and blue mark its opposite signs.
+- Cut open: the same shapes with a slice taken out, so the layers inside show.
+- Cloud: dots scattered where the electron is likely to be, drawn by `D.atom` in `models.js`.
+
+Other pages can use the same shapes: `ORB.shape` draws one orbital, `ORB.shells` a whole atom, and `ORB.wave` a surface of any formula. `atom.js` has an example of each. Don't name a uniform `k` or `f` in these shaders, because `alpha` in `engine.js` sets those itself.
 
 ## Exoplanet pictures
 
@@ -90,33 +101,43 @@ Satellites use `craft: [epoch ms, inclination, node, eccentricity, perigee, mean
 - `sea` fills the low ground with water. It needs `heights`, and `sea: -2540`, the level in metres. Where the picture is slightly see-through, the ground stays dry.
 - `dust` covers the world in a storm. It needs `dust: "#c8955f"`, its colour.
 - `moons` shows the moons going round, faster the nearer they are. They are the pages with this one as their `parent` and an `orbit`.
+- `clear` thins haze or cloud away to show the ground. It needs `under: "titan_s.webp"`, a picture of the whole ground from -180 to 180 degrees. The glow of the air fades with it. It works on any world, with or without the settings for giant planets.
+- `vents` is the same cut as `inside`, with warm water rising through the layer whose name has "Ocean" in it. It needs `vents: [["west", -72], ...]`, the side of the slice and the latitude, and `slice`.
 - `around` turns the world slowly, so that pins on every side come past.
-- `winds`, `cap`, `scars`, `field`, `aurora` and `rings` are for giant planets: see below.
+- `winds`, `cap`, `storm`, `scars`, `field`, `aurora`, `rings`, `jets` and `trail` are mostly for giant planets and their moons: see below.
 - `magnetosphere` steps back to show the space Earth's magnetic field controls. It needs `field: "earth.json"`, made by `tools/data/earth/field.py`. `magnet.js` draws it. The Sun's side is where the Sun is now, seen from Earth, and the field lines are those for the nearest 5 degrees of the magnet's tilt. The edge of the field and the shock are worked out in `magnet.js`, and the solar wind's paths are only drawn to go round them. The same code would need other numbers and another field file for another planet.
 - Any key of `LAYERS` in `app.js`, such as `ocean`, turns that layer on for as long as the section is being read.
 
-Two more scene settings work with any section, even one with nothing after its title. Both are listed by section title:
+Three more scene settings work with any section, even one with nothing after its title. They are listed by section title:
 
 - `look: {"Ice caps": [68, -40, 1.15], ...}` turns the world to a latitude and longitude, and sets how wide the view is in world widths.
 - `pins: {"Search for life": [["Jezero Crater", 18.38, 77.58]], ...}` marks places. A pin opens the page with the same name, or the page whose file name comes fourth. While a section has pins, other places on the world aren't marked.
+- `say: {"The hexagon": "A real picture, in false colour."}` gives the section its own small print, in place of the usual line for its view. A section with `gases` can't have one.
 
-### Giant planets
+### Giant planets and their moons
 
-`giant.js` draws these, and `pages/jupiter.md` uses them all. The page always needs `winds`, because that setting also gets the surface ready for the others.
+`giant.js` draws these. `pages/jupiter.md` and `pages/saturn.md` use most of them, and `pages/enceladus.md` the last two. The usual small print is about Jupiter, so another planet needs `say` for most of them.
 
-- `winds` moves the clouds along and adds streaks. It needs `winds: [[23.7, 148.5], ...]`: the latitude of each jet and its speed towards the east in m/s, with smooth changes in between. Storms that turn go in `whirls: [[latitude, longitude, half the width in degrees, half the height, days to turn once], ...]`; a minus sign turns one clockwise. `GIANT.FAST` is how much faster than life it all moves; change the small print with it.
-- `cap` lays a picture over the south pole. It needs `cap: {"img": "jupiter_s.webp", "reach": 10, "whirls": [[right, up, radius], ...]}`: the picture is centred on the pole, with longitude 0 at the top and 90 east on the right, and `reach` is the degrees of latitude from its middle to its edge. The whirls are places in it that turn, where 1 is the edge.
+- `winds` moves the clouds along and adds streaks. It needs `winds: [[23.7, 148.5], ...]`: the latitude of each jet and its speed towards the east in m/s, with smooth changes in between. Storms that turn go in `whirls: [[latitude, longitude, half the width in degrees, half the height, days to turn once], ...]`; a minus sign turns one clockwise. `fast` is how much faster than life it all moves, 16,000 unless the page says otherwise; the small print has to match.
+- `cap` lays a picture over the south pole. It needs `cap: {"img": "jupiter_s.webp", "reach": 10, "whirls": [[right, down, radius], ...]}`: the picture is centred on the pole, with longitude 0 at the top and 90 east on the right, and `reach` is the degrees of latitude from its middle to its edge. The whirls are places in it that turn, where 1 is the edge; leave them out if nothing does, and add -1 to one to turn it the other way. `"pole": "north"` puts the picture over the north pole, with longitude 0 at the bottom and 90 east on the right. `"plain": 1` is for an ordinary picture or map, where the usual one glows, for heat.
+- `storm` starts a white storm that stretches until it goes all the way round. It needs `storm: [35, -60, 7.5]`: latitude, longitude where it starts, and half its width in degrees of latitude.
 - `scars` makes marks appear one by one. It needs `scars: [["G", -47.5, -26, 12500], ...]`: name, latitude, longitude and width in km.
-- `field` draws magnetic field lines, and `aurora` the light around the poles. Both need `field: "jupiter.json"`, a file in `data/field/` made by `tools/data/jupiter/make.py`. The line through Io, and the spots where it comes down, follow Io.
-- `rings` draws faint rings. It needs `faint: [["Main ring", 123000, 128940, 1, "#f0b080", 0], ...]`: name, inner and outer edge in km from the centre, brightness, colour, and where the name goes, in degrees from the right.
+- `field` draws magnetic field lines, and `aurora` the light around the poles. Both need `field: "jupiter.json"`, a file in `data/field/` made by `tools/data/jupiter/make.py`. The line through Io, and the spots where it comes down, follow Io. Another file can name its own moon in `moon`, with that moon's lines under its name, and give the lower and upper `colors` of the auroras.
+- `rings` draws faint rings. It needs `faint: [["Main ring", 123000, 128940, 1, "#f0b080", 0], ...]`: name, inner and outer edge in km from the centre, brightness, colour, and where the name goes, in degrees from the right. A seventh number is the distance where the ring is brightest, if it fades both ways.
+- `jets` sprays plumes out of the ground, which also show when the world is cut open. It needs `jets: {"at": [[latitude, longitude], ...], "tall": 190, "color": "#cfe6ff"}`, with the height in km. `lean` is how far they can tilt.
+- `trail` steps back to show the ring that a moon makes around its planet. It needs `trail`, one ring in the same form as `faint`, with the seventh number.
+
+Bright rings like Saturn's are part of the planet, in every view: `rings: ["rings.png", 74000, 141000]` is a picture of one row of colours, and the distance in km from the planet's centre at its left and right edge. How much light each ring stops is its transparency. The rings and the planet throw shadows on each other. On such a planet, a ring in `faint` with a brightness of 0 is only a name for part of the picture.
 
 `flat: 0.065` makes any world that much shorter from pole to pole. `size` stays its average width.
 
 Longitudes on Jupiter are System III, counted towards the east, so 26 west is -26. The clouds drift, so the Great Red Spot is where the picture has it, not where it is now. Jupiter's latitudes here are planetographic, as in most tables of its winds. The layers inside are rounded from models: the edge of the metallic hydrogen from the depth where the magnetic field starts (about 0.81 of the way out), and the edge of the core from models that put it at 50 to 60%. The auroras are drawn where field lines from 15 radii out come down in Juno's model, without the sheet of gas that stretches the real field, which is close to where they are seen.
 
+Saturn's rings, hexagon and field, and the maps of its moons, are made by `tools/data/saturn/make.py`. Its winds are Read and others' (2009), in planetographic latitudes and System III, read from the file that comes with NASA's EPIC model. The edge of its blurry core is from the 2021 study on the page, and the top of the metallic hydrogen is a round number between published models.
+
 ### Making a page like this
 
-`pages/mars.md` is the one to copy, or `pages/jupiter.md` for a giant planet. What it does:
+`pages/mars.md` is the one to copy, or `pages/jupiter.md` for a giant planet. `pages/heart.md` is an example for something that isn't a world. What it does:
 
 1. Eight to eleven sections of two to five sentences, each about one idea, with its own view. Start with what can be seen from outside, and finish with what people are doing there now.
 2. The view changes with every section, even if it only turns to a new place.
@@ -127,6 +148,19 @@ Longitudes on Jupiter are System III, counted towards the east, so 26 west is -2
 Height maps of other worlds are in the same open store as the Mars one: see `tools/data/mars/globe.py`.
 
 The slice is taken out with clipping planes, so a planet's own shader has to include three.js's clipping code, as `homeMat` and `rim` do.
+
+### Scenes that one page draws for itself
+
+The Sun and the heart need views that no other page would use. Each has its own file, `sun.js` and `heart.js`, loaded after `engine.js`, that calls `SECTION.add({name: view, ...})`. The page then uses `## Title | name`. What a view can have is listed above `VIEWS` in `sections.js`: the small print, the 3D part, the names over it, and where to look. `tools/check.mjs` finds the names by itself, as long as each view starts on its own line.
+
+- `look` works as for a planet. `[null, null, width]` leaves the world as it stands on its own page, for views from far away. For the heart, the second number is degrees round from the front, towards the person's left.
+- `aim` on a view looks at a spot on the surface, so the view can come close to it. The Sun's bubbling surface is seen from about 50,000 km up this way.
+- The slow swing of the view and the size rings are left out while one of these scenes is on.
+- Another star gets a plain face. Only the Sun has the detailed one, from the shader in `sun.js`.
+
+The Sun's scenes are to scale unless the small print says otherwise. The spots, the flare and the wind are made up from typical numbers, and the corona is a real picture, `img/sun_corona.webp`. If the Sun gets a new picture, its disc should be 1/1.283 of the picture's width.
+
+The heart's scenes all use the same anatomical model. Each says in `S` how solid each kind of part is, where to cut, how far it's squeezed, and where the electric wave has got to, and the scenes in view are blended. The numbers that every point needs, such as when the wave reaches it, are worked out once, in `dress`. Other organs would need their own version of that.
 
 ## People
 
@@ -168,7 +202,7 @@ A page about something like electricity works the same way, with a scene for eac
 - A section without a scene can still go to a place, with `pins` to mark others. `at: "night"` goes to wherever on Earth it is about midnight.
 - Keep the page's own `on` out of cities with a street map. The map has to load as the view leaves, which stalls the first flight.
 - `elev` in a scene does the same for something small. `lift` in `stops` looks at a point above the ground, for something tall such as a storm cloud.
-- On a phone the drawing area is wide and low. `fit` in `computer.js` draws a flat scene bigger there.
+- On a phone the drawing area is wide and low. `fit` in `ideas.js` draws a scene at one size on a wide screen and another on a phone, `turned` turns it, and `under` writes a line or two below it. (`computer.js` has its own simpler `fit`.)
 - “Learning from examples” on the computer page is a real network. `tools/data/digits/make.py` trains it, and `data/digits.json` holds its links and 16-shade digits to read.
 - A diagram with no real size, such as a triangle, takes `bare: 1`. That leaves out the size rings and the width of the view.
 - A page that already has a model keeps it as its opening view, with no `open`. `pages/dna.md` opens at its place inside the cell, and `pages/evolution.md` with the tree of life and its slider. A scene with `model: 1` works on that model, as `dying` in `evolution.js` does.
