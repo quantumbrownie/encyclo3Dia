@@ -50,6 +50,8 @@ Use `model: "none"` for a pin with no shape, or `"body"` with `img` for a planet
 
 Black holes: use `model: "hole"`, with `size` as the horizon diameter, and `disc: 1` if gas is falling in. `inc` is the disc's angle to our line of sight in degrees (0 is face-on), `pa` its direction on the sky, and `jet` draws a jet. `eht: {beam, gain, spin, knots}` swaps the disc for the radio glow seen by the Event Horizon Telescope: blur in horizon radii, exposure, direction of flow, and position angles of bright knots. Elliptical galaxies use `model: "ellip"`.
 
+Nearby galaxies are telescope pictures laid on the galaxy's tilted disc, so the opening view, from Earth, matches the picture, and turning it shows the disc from other sides. `PHOTO` in `models.js` gives each one its picture, tilt, long axis and near side. `tools/data/galaxies/` makes the pictures: north up, east left, centred on the galaxy, on black. Seen from the side the picture is stretched, so fine detail is a guess there.
+
 ## Elements and orbitals
 
 `data/elements.json` holds all 118 elements. Each subshell has its occupancy, 75 radial quantiles in ångströms, its energy in eV and its radial nodes, from a self-consistent local-density calculation without relativity. `D.atom` in `models.js` scatters dots from those and the real spherical harmonics.
