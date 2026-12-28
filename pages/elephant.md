@@ -12,14 +12,17 @@ sources:
   - African savanna elephant, National Geographic | https://www.nationalgeographic.com/animals/mammals/facts/african-savanna-elephant
   - African elephants, WWF | https://www.wwf.org.uk/node/50661
   - How many muscles an elephant’s trunk has, Bernstein Network | https://bernstein-network.de/en/newsroom/news/20230927/
-data: The model was drawn for this project from the usual proportions of the animal, not scanned from one. Its colours are one example of many, and its walk is simplified.
+  - 3D model, African Elephant Bull - Rigged & Animated, by Animal Animator | https://sketchfab.com/3d-models/436483857ce84c77bd0f6c76fb3d4d2d
+  - The model’s own page, Animal Animator | https://animalanimator.com/the-ultimate-african-elephant-for-animal-animators/
+data: The model is a bull. It was made and animated by Animal Animator (animalanimator.com) and shared for free under CC BY 4.0. It isn’t a scan of a real elephant.
 scene:
   size: 6.2
   on: ["earth",-2.65,37.26]
   model: "animal"
   lift: 0.24
   ctl: "animal"
-  coat: ["skin",1,1]
+  glb: [5.1, 1.571]
+  moves: [["Standing", "01_Idle"], ["Walking", "02_Walk"], ["Eating", "04_Eating"]]
   person: [-3.1, -0.3]
   wide: 1.25
   view: 1.05

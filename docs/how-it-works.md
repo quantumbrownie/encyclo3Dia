@@ -17,7 +17,7 @@ The site is plain JavaScript with no framework. `index.html` loads the scripts i
 - `geometry.js` and `music.js`: the scenes for those two pages. `music.js` also makes the sounds.
 - `sun.js` and `heart.js`: the 3D scenes for the pages about the Sun and the heart.
 - `water.js` and `fire.js`: the 3D scenes for the pages about water and fire.
-- `animals.js` and `sculpt.js`: living animals.
+- `animals.js`: living animals.
 - `country.js`: countries that stand out from the globe.
 - `engine.js`: positions, camera flights and drawing. Knows nothing about particular subjects.
 - `streets.js`: city maps.
@@ -320,24 +320,31 @@ Canada needs a coarser zoom level in `get.py`, or a credit for its own height da
 
 ## Living animals
 
-`model: "animal"` draws `data/animals/<id>.json`, a short description of the animal in metres. `sculpt.js` melts its parts together into one smooth skin, in a worker, first roughly and then finely. `animals.js` adds the coat, moves the bones and draws the shadow. x points forwards, y up and z sideways, and the feet stand at y = 0. A `*` in a name means one on each side.
+People judge an animal by whether it looks real, and look at its head and face first. So use a ready-made model by a skilled artist, or a scan of a real animal. `model: "animal"` shows one of two things:
 
-| Field | Meaning |
+| Scene setting | What it shows |
 |---|---|
-| `cell`, `blend` | Size of the grid the skin is found on, and how softly the limbs melt together |
-| `tones` | Colours by name |
-| `bones` | `"name": [the bone it hangs from, x, y, z]` |
-| `flesh` | `[bone, colour, [[x, y, z, half its height, half its width], ...], options]`: a rounded limb through those points. Options: `k` is its own softness, `level` makes a flat part lie level, such as a foot, `face: [x, y, z]` makes a thin sheet, such as an ear |
-| `belly`, `marks`, `paint` | A paler underside, patches or stripes, and single areas of colour |
-| `eyes`, `lines`, `hard`, `hairs`, `wings` | Eyes, a mouth, horns or tusks, loose hairs, and thin see-through wings |
-| `legs`, `walk` | The bones of each leg from the top down, and the walk: length of a stride, seconds for one, how high the feet lift, and `phase`, which says when each foot starts |
-| `swing`, `swim`, `fly` | A trunk, a swimming tail, and beating wings |
+| `glb: [length in metres, turn]` | A ready-made model, `data/animals/<id>.glb`. The page sets it to that length and puts its feet on the ground. It must face along x after the turn, in radians. `moves: [["Trotting", "Trot"], ...]` makes a button for each movement that came with the model, and the first one plays at the start |
+| `soon: [length, height, width]` | A placeholder for an animal without a good model yet: a frame of its true size, with the words "3D model still to come" |
 
-Scene settings: `coat: ["fur", "skin" or "wet", how fine, how deep]`. `person: [forwards, sideways, up]` is where a person of 1.7 m stands when asked for, and `wide` is how much wider the view gets then. `walks: 0` leaves out the walking buttons. `yaw` turns the animal.
+To add a ready-made model, check that its licence allows reuse, also commercially, and that its maker really made it: many uploads are copied from games. Then make it smaller:
 
-To make another, copy the nearest one: horse for hoofed animals, dog or cat for those on paws, blue whale for swimmers, honey bee for insects. Get the height, length and the places of the joints right first, from published measurements. Then look at it from the side, the front and above, and watch a whole stride. `tests/animals.mjs` checks that each has a whole skin, walks and stops.
+```
+npx @gltf-transform/cli optimize big.glb site/data/animals/<id>.glb --compress meshopt --texture-compress webp --texture-size 2048 --simplify-ratio 0.2 --simplify-error 0.0005
+```
 
-The walks move the real order of the feet, but are simplified. The honey bee's wings beat 3 times a second, about 75 times slower than life, and its page says so.
+Aim for 1 to 3 MB. `tools/check.mjs` refuses more than 5 MB. Credit the maker in `sources.json` and in the page's `data`. The two files in `vendor/` that read models are only fetched when such a page opens.
+
+Other scene settings: `ground: 1` is for a scan that brings its own piece of ground, so no shadow is drawn. `person: [forwards, sideways, up]` is where a person of 1.7 m (`data/animals/person.glb`) stands when asked for, in metres from the middle of the animal, and `wide` is how much wider the view gets then. `yaw` turns the animal.
+
+Before you add an animal:
+
+- Look at it from the side, from the front and close to the face, next to photos of the real animal, and watch each movement. If it doesn't look good, use `soon`.
+- Set its length from published measurements, and check that its height is right too.
+- A model can stand diagonally in its file. Then its measured length is wrong, so turn it until it faces along x.
+- Say in the page's `data` whether it is a scan, an artist's model, or made with AI. Read the maker's own description to find out.
+
+`tests/animals.mjs` checks that each model loads, has the right length, stands on the ground and moves.
 
 ## Dinosaurs
 
