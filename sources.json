@@ -125,9 +125,9 @@
   {"group":"History","what":"Albert Einstein at the patent office in Bern, about 1904","files":["img/people/einstein-patent-office.jpg"],"by":"Lucien Chavan, Historical Museum of Berne, from Wikimedia Commons","licence":"Public domain","url":"https://commons.wikimedia.org/wiki/File:Einstein_patentoffice_full.jpg","changed":"made smaller","caution":"The picture is free to use. Using a famous person’s likeness in advertising can need separate permission."},
 
   {"group":"Software","what":"Logo and icon","files":["img/logo.svg","img/icon.svg","img/icon-180.png"],"by":"Drawn for this project, with letters from the Archivo typeface","licence":"Made for this project"},
-  {"group":"Software","what":"GLTFLoader from three.js r128, which reads ready-made 3D models","files":["vendor/gltf-loader.js"],"by":"three.js authors","licence":"MIT","url":"https://github.com/mrdoob/three.js/blob/r128/examples/js/loaders/GLTFLoader.js"},
+  {"group":"Software","what":"GLTFLoader from three.js r188, which reads ready-made 3D models","files":["vendor/gltf-loader.js"],"by":"three.js authors","licence":"MIT","url":"https://github.com/mrdoob/three.js/blob/r188/examples/jsm/loaders/GLTFLoader.js","changed":"packed into one plain script"},
   {"group":"Software","what":"meshopt decoder, which unpacks 3D models","files":["vendor/meshopt-decoder.js"],"by":"Arseny Kapoulkine","licence":"MIT","url":"https://github.com/zeux/meshoptimizer"},
-  {"group":"Software","what":"three.js r128","files":["vendor/three.min.js","vendor/three-LICENSE.txt"],"by":"three.js authors","licence":"MIT","url":"https://threejs.org/"},
+  {"group":"Software","what":"three.js r188","files":["vendor/three.min.js","vendor/three-LICENSE.txt"],"by":"three.js authors","licence":"MIT","url":"https://threejs.org/","changed":"packed into one plain script"},
   {"group":"Software","what":"Archivo typeface","files":["vendor/archivo*"],"by":"The Archivo Project Authors","licence":"SIL Open Font License 1.1","url":"https://github.com/Omnibus-Type/Archivo"}
  ],
  "notes": [

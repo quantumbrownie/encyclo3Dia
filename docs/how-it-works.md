@@ -44,6 +44,25 @@ The name sits on the sky, with a line to the thing it names, and the rest of the
 
 Blue marks what can be pressed. Yellow marks places and paths in the 3D view.
 
+## three.js and the drawing engine
+
+`site/vendor/three.min.js` is three.js r188 packed into one plain script that sets `THREE`, and `vendor/gltf-loader.js` is its loader for ready-made models. Both come from `tools/data/three/make.mjs`: change the version in `package.json`, run `npm install`, then the script. It draws with WebGL 2.
+
+The pages were made with r128, which handled colour and light in an older way. Four rules in `models.js` and `engine.js` keep them looking the same:
+
+- Colours are used as written. `THREE.ColorManagement` is off, the output is `LinearSRGBColorSpace`, and pictures keep `NoColorSpace`.
+- A light's colour is multiplied by π. Do the same for any light you add.
+- See-through things are sorted by where the object is, not by the middle of its shape.
+- A picture that starts small and grows, such as a canvas filled in later, needs `texture.dispose()` before `needsUpdate`. A picture seen at a slant needs mipmaps, or its `anisotropy` does nothing.
+
+When you add to one of three.js's own shaders, the picture's place on a surface is `vMapUv`.
+
+### Comparing two versions for speed
+
+`node tools/compare/make.mjs origin/main .` puts two versions of the site in `work/compare/` and serves them at `http://localhost:8010`. Press Start on the computer or phone to test. It draws 14 scenes with each version in turn, over 16 rounds, and gives milliseconds per frame and how many rounds each version won. "Copy results" copies the numbers. Press a scene to look at it in either version.
+
+Test on real devices, plugged in and cool, with Low Power Mode off. A computer without a graphics chip, such as GitHub's, can show that a page works but not how fast it is.
+
 ## Scene settings
 
 These go under `scene:` in a page file. Required: `size` (metres) and `model`. Optional: `view` (frame width as a multiple of size). In the code, a page is called an entry.

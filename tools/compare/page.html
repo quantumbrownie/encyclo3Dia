@@ -40,7 +40,7 @@ const $ = i => document.getElementById(i), A = $('fa'), B = $('fb'), NAMES = [A.
 const SCENES = [
   ['Earth', 'earth'], ['Milky Way', 'milky-way'], ['Black hole', 'sagittarius-a'], ['Jupiter’s winds', 'jupiter', 'Bands of wind'], ['Saturn', 'saturn'],
   ['Solar system', 'solar-system'], ['Eiffel Tower and city', 'eiffel-tower'], ['Grand Canyon', 'grand-canyon'], ['Human body', 'human'], ['Plant cell', 'plant-cell'],
-  ['Tyrannosaurus', 'tyrannosaurus'], ['Flight, Earth to Paris', 'eiffel-tower', null, 'earth'], ['Flight, Milky Way to Earth', 'earth', null, 'milky-way'],
+  ['Tyrannosaurus', 'tyrannosaurus'], ['Horse', 'horse'], ['Flight, Earth to Paris', 'eiffel-tower', null, 'earth'], ['Flight, Milky Way to Earth', 'earth', null, 'milky-way'],
 ];
 const ROUNDS = QUICK ? 1 : 16, wait = ms => new Promise(r => setTimeout(r, ms)), mid = v => { const s = [...v].sort((a, b) => a - b), n = s.length; return n % 2 ? s[n >> 1] : (s[n / 2 - 1] + s[n / 2]) / 2; };
 const pa = () => A.contentWindow.probe, pb = () => B.contentWindow.probe, show = k => { A.className = k ? '' : 'on'; B.className = k ? 'on' : ''; };

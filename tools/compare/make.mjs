@@ -31,7 +31,7 @@ for (const [k, ref] of [['a', old], ['b', now]]) {
 fs.copyFileSync(at('tools', 'compare', 'probe.js'), path.join(OUT, 'probe.js'));
 fs.writeFileSync(path.join(OUT, 'index.html'), fs.readFileSync(at('tools', 'compare', 'page.html'), 'utf8').replace('NAME_A', nameOld).replace('NAME_B', nameNew));
 
-const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript', css: 'text/css', json: 'application/json', jpg: 'image/jpeg', png: 'image/png', webp: 'image/webp', woff2: 'font/woff2', svg: 'image/svg+xml' };
+const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript', css: 'text/css', json: 'application/json', jpg: 'image/jpeg', png: 'image/png', webp: 'image/webp', woff2: 'font/woff2', svg: 'image/svg+xml', glb: 'model/gltf-binary' };
 // files that aren't in work/compare come from site/, and are noted, so that the folder can be made complete
 const used = new Set();
 const server = http.createServer((q, r) => {
