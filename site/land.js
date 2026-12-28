@@ -36,7 +36,7 @@ void main(){vec2 e=min(u,1.-u)/f;float k=smoothstep(0.,1.,e.x)*smoothstep(0.,1.,
   tick(e){if(!e.land)return;const u=e.land.uniforms;u.up.value=1+(e.up_-1)*(1-ss(L,e.L+.2,e.L+.42));u.L.value.copy(sunL.position).normalize();u.hemi.value=hemi.intensity}};
 D.land=()=>{};
 const landInit=e=>{e.aimed=null;e.up_=e.tall||1;LAND.set(e)};
-CTL.relief={init:landInit,range:()=>[1,6,.05],get:()=>cur.up_||1,set(v){cur.up_=v;LAND.set(cur);return[v<1.03?'True height':`Heights ×${v.toFixed(1).replace('.0','')}`,v<1.03?'Heights and distances are at the same scale.':'Heights are stretched to make slopes easier to see. Distances are not.']},rate:()=>1.3,views:e=>e.spots,view(v){LAND.go(cur,v)}};
+CTL.relief={init:landInit,range:()=>[1,Math.max(6,cur.tall||1),.05],get:()=>cur.up_||1,set(v){cur.up_=v;LAND.set(cur);return[v<1.03?'True height':`Heights ×${v.toFixed(1).replace('.0','')}`,v<1.03?'Heights and distances are at the same scale.':'Heights are stretched to make slopes easier to see. Distances are not.']},rate:()=>1.3,views:e=>e.spots,view(v){LAND.go(cur,v)}};
 /* the Sun as an angle above the horizon. Below 'shot' the shadows are worked out from the height model alone */
 CTL.sunlight={init(e){landInit(e);e.shot=1;e.old=0;e.sunup=e.sun1976;e.keep=1},range:()=>[5,90,.5],get:()=>cur.sunup,
   set(v){const e=cur;if(!e.keep){e.shot=0;e.old=0}e.keep=0;e.sunup=v;LAND.set(e);return e.shot?['Photo from 2007','A sharp picture from orbit, laid over the measured shape of the hill.']:[`Sun ${Math.round(v)}° up`,v<13?'Long shadows hide most of the hill.':v<28?'Shadows fill the hollows, and they look like eyes and a mouth.':v<55?'As the Sun climbs, the shadows shrink.':'With the Sun high, there is no face, only a worn hill.']},

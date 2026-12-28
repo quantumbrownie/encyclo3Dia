@@ -11,6 +11,7 @@ They are working notes, not a finished tool. They were written one at a time, ex
 | `planets` | Planet and moon maps and shading maps |
 | `jupiter`, `saturn` | Magnetic field lines, polar pictures, Saturn’s rings and maps of its moons |
 | `mars` | Ground of Olympus Mons, Valles Marineris and the Face of Mars |
+| `rocky` | Maps of Mercury, Venus and the Moon, their poles, the ground of Tycho and Maat Mons, Mercury’s magnetic field, and the crash that made the Moon |
 | `earth-ground` | 3D ground of the Grand Canyon |
 | `atoms` | `elements.json`, from a density calculation for each element |
 | `earth` | Jet streams, winds, plates, earthquakes, volcanoes, ice age, magnetic field in space |

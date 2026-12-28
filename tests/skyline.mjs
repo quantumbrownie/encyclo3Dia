@@ -34,7 +34,9 @@ errors.push(...await page.evaluate(async files => {
   return bad;
 }, files));
 
-const stands = (what, key) => page.waitForFunction(k => { const T = [...BLOCKS.P].find(([n]) => n.startsWith(k)); return T && T[1].S && T[1].S.children.length > 3 && !BLOCKS.todo.length; }, key, { timeout: 60000 }).catch(() => errors.push(`no buildings ${what}`));
+// GitHub's computer draws several times slower than most, so the waits are long. If one still runs out, say how far things got
+const state = () => page.evaluate(() => JSON.stringify({ page: cur.id, waiting: BLOCKS.todo.length, ready: [...BLOCKS.P].map(([k, T]) => [k, T.S ? T.S.children.length : 'loading']) }));
+const stands = (what, key) => page.waitForFunction(k => { const T = [...BLOCKS.P].find(([n]) => n.startsWith(k)); return T && T[1].S && T[1].S.children.length > 3 && !BLOCKS.todo.length; }, key, { timeout: 150000 }).catch(async () => errors.push(`no buildings ${what}: ${await state()}`));
 await page.evaluate(() => visit(BY['tokyo-skytree'], true));
 await stands('round Tokyo Skytree', 'tokyo-skytree');
 await page.evaluate(() => { const e = cityEntry(PLACES.rows.find(r => r[0] === 'Boston')), [, , , , [[la, lo]]] = CITY.list.find(c => c[0] === 'boston'); Object.assign(e, { on: ['earth', la, lo], size: 2000 }); locate(e); visit(e, true); });
@@ -43,7 +45,8 @@ await stands('in the middle of Boston', 'boston/');
 // a model that isn't one of the detailed buildings must hide the plain buildings behind it, and stand clear of today's launch towers
 for (const [id, key] of [['saturn-v', 'kennedy-space-center/'], ['starship', 'starbase/'], ['statue-of-liberty', 'brooklyn-bridge'], ['berlin-wall', 'brandenburg-gate']]) {
   await page.evaluate(id => visit(BY[id], true), id);
-  await page.waitForFunction(k => { const T = [...BLOCKS.P].find(([n]) => n.startsWith(k)); return T && T[1].S && T[1].S.children.length && !BLOCKS.todo.length; }, key, { timeout: 60000 }).catch(() => errors.push(`no buildings round ${id}`));
+  const there = await page.waitForFunction(k => { const T = [...BLOCKS.P].find(([n]) => n.startsWith(k)); return T && T[1].S && T[1].S.children.length && !BLOCKS.todo.length; }, key, { timeout: 150000 }).catch(async () => errors.push(`no buildings round ${id}: ${await state()}`) && null);
+  if (!there) continue;
   const { over, tall } = await page.evaluate(key => {
     // clearing the depth after the model is drawn would put everything drawn later on top of it
     let model = false, over = false; const clear = R.clearDepth, render = R.render, mine = MODEL(cur);
