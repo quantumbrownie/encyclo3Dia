@@ -123,7 +123,7 @@ const GPU=(()=>{
     const buf=dev.createBuffer.bind(dev);dev.createBuffer=d=>{const b=buf(d);before(b,'destroy',flush);return b}};
   join.jobs=0;
   /* the renderer needs a moment to get hold of the graphics chip. Until then nothing is drawn */
-  const renderer=canvas=>{const R=new THREE.WebGPURenderer({canvas,antialias:true,alpha:false,forceWebGL:/gpu=webgl/.test(location.search)});R.extensions={has:()=>false};R.on=false;R.init().then(()=>{if(R.backend.isWebGPUBackend&&!/gpu=parts/.test(location.search))join(R.backend.device);R.on=true;self.dispatchEvent(new Event('redraw'))},e=>{console.error(e)});
+  const renderer=canvas=>{const R=new THREE.WebGPURenderer({canvas,antialias:true,alpha:false,forceWebGL:/gpu=webgl/.test(location.search)});R.extensions={has:()=>false};R.on=false;R.init().then(()=>{if(R.backend.isWebGPUBackend){const dev=R.backend.device;/* WebGPU doesn't give the graphics chip back by itself, so engine.js offers to reload the page */dev.lost.then(()=>{R.on=false;canvas.dispatchEvent(new Event('webglcontextlost',{cancelable:true}))});if(!/gpu=parts/.test(location.search))join(dev)}R.on=true;self.dispatchEvent(new Event('redraw'))},e=>{console.error(e)});
     const draw=R.render.bind(R),wipe=R.clearDepth.bind(R),clear=R.clear.bind(R);let fresh=false;
     /* a test browser without a graphics chip can't show a WebGPU canvas, so tests set GPU_SHOT and read the picture from memory */
     if(self.GPU_SHOT){const aim=R.setRenderTarget.bind(R),size=R.setSize.bind(R),rt=new THREE.RenderTarget(4,4,{samples:4});R.setRenderTarget=t=>aim(t||rt);R.setSize=(w,h,q)=>{size(w,h,q);rt.setSize(w,h)};aim(rt);R.shot=async()=>({w:rt.width,h:rt.height,d:await R.readRenderTargetPixelsAsync(rt,0,0,rt.width,rt.height)})}

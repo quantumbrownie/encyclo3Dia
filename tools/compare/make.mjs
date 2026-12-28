@@ -15,9 +15,9 @@ const OUT = at('work', 'compare'), git = (...a) => execFileSync('git', a, { cwd:
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 
-// each version keeps its own code in a/ or b/, and both read the pages, data and pictures of the files as they are now
-for (const [k, version] of [['a', old], ['b', now]]) {
-  const [ref, how] = version.split('?');
+// each version keeps its own code in a/ or b/, or shares a/ when only the way of drawing differs, and both read the pages, data and pictures of the files as they are now
+for (const [page, version] of [['a', old], ['b', now]]) {
+  const [ref, how] = version.split('?'), k = ref === old.split('?')[0] ? 'a' : page;
   const read = f => (ref === '.' ? fs.readFileSync(at('site', f)) : git('show', `${ref}:site/${f}`));
   const names = ref === '.' ? fs.readdirSync(at('site'), { recursive: true }).map(String) : git('ls-tree', '-r', '--name-only', ref, 'site').toString().trim().split('\n').map(f => f.slice(5));
   for (const f of names.filter(f => /^[\w-]+\.(js|css)$|^vendor\/.*\.js$/.test(f))) {
@@ -25,12 +25,12 @@ for (const [k, version] of [['a', old], ['b', now]]) {
     fs.writeFileSync(path.join(OUT, k, f), f.endsWith('.js') && !f.startsWith('vendor/') ? read(f).toString().replaceAll("'vendor/", `'${k}/vendor/`) : read(f));
   }
   fs.writeFileSync(path.join(OUT, k, 'config.js'), "self.SITE={repo:''};\n");
-  const page = read('index.html').toString()
+  const html = read('index.html').toString()
     .replace(/<script src="/g, `<script src="${k}/`).replace(/(<link rel="stylesheet" href=")(?!vendor)/g, `$1${k}/`)
     // the address isn't used, because a page inside another one may lose it on its way
-    .replace('/[?&]gpu/.test(location.search)', how === 'gpu' ? 'self.GPU_ASKED=true' : 'false')
+    .replace('/[?&]gpu/.test(location.search)', how === 'gpu' ? '(self.GPU_ASKED=true)' : 'false')
     .replace('</body>', '<script src="probe.js"></script></body>');
-  fs.writeFileSync(path.join(OUT, k + '.html'), page.includes('probe.js') ? page : page + '<script src="probe.js"></script>');
+  fs.writeFileSync(path.join(OUT, page + '.html'), html.includes('probe.js') ? html : html + '<script src="probe.js"></script>');
 }
 fs.copyFileSync(at('tools', 'compare', 'probe.js'), path.join(OUT, 'probe.js'));
 fs.writeFileSync(path.join(OUT, 'index.html'), fs.readFileSync(at('tools', 'compare', 'page.html'), 'utf8').replace('NAME_A', nameOld).replace('NAME_B', nameNew));

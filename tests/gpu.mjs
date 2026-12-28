@@ -9,7 +9,7 @@ const server = await serve(PORT, BASE);
 const browser = await chromium.launch({ ...(process.env.CHROME ? { executablePath: process.env.CHROME } : { channel: 'chromium' }), args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--enable-unsafe-webgpu', '--use-webgpu-adapter=swiftshader', ...(process.env.CI || process.getuid?.() === 0 ? ['--no-sandbox'] : [])] });
 const errors = [];
 // each program that is drawn in its own way: page, or page@section
-const VIEWS = ['earth', 'mars', 'mars@3', 'saturn', 'sun', 'milky-way', 'gaia-bh1', 'atom', 'cell', 'heart', 'dna', 'water', 'horse'];
+const VIEWS = process.env.ONLY ? process.env.ONLY.split(',') : ['earth', 'mars', 'mars@3', 'saturn', 'sun', 'milky-way', 'gaia-bh1', 'atom', 'cell', 'heart', 'dna', 'water', 'horse'];
 
 const start = async how => {
   const page = await (await browser.newContext({ viewport: { width: 390, height: 500 }, reducedMotion: 'reduce' })).newPage();
@@ -47,6 +47,11 @@ else for (const v of VIEWS) {
   if (Math.max(...a) - Math.min(...a) < 20) errors.push(`${v}: the 3D view is empty`);
   if (off > 1.5) errors.push(`${v}: ${off.toFixed(1)}% of the picture differs from the usual version`);
   else console.log(`${v}: ${off.toFixed(2)}% differs`);
+}
+// losing the graphics chip
+if (!errors.length) {
+  await gpu.evaluate(() => R.backend.device.destroy());
+  await gpu.waitForFunction(() => !$('note').hidden && /has stopped/.test($('note').textContent), null, { timeout: 20000 }).catch(() => errors.push('nothing is said when the 3D view stops'));
 }
 await browser.close();
 server.close();
