@@ -10,7 +10,7 @@ body::after{inset:0 0 auto;height:130px;background:linear-gradient(#050b1ae0 35%
 #dice,#mapbtn{height:44px;background:none;color:var(--ink);border:0;border-radius:0;padding:0 6px;font-weight:500;white-space:nowrap}#dice:focus-visible{outline-color:var(--hot)}
 #dice:hover,#mapbtn:hover,#mapbtn[aria-expanded=true]{color:var(--hot)}#mapbtn span{margin-left:10px;color:var(--soft)}
 #find,#top .ico{display:none}.ico{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.dots{stroke-width:3}#mapbtn b,#mapbtn i{font:inherit}
-#list{background:var(--sheet);border-radius:0}#list button{border-radius:0}
+#list{background:var(--sheet);border-radius:0}#list button{border-radius:0}#list a{color:var(--hot);text-underline-offset:3px}
 
 /* the article */
 #panel{background:none}
@@ -81,6 +81,7 @@ body::before{inset:auto 0 calc(var(--up,0px) - 28px);height:124px;background:lin
 #kind{font-size:16px;margin-top:5px}#facts{gap:6px 24px}
 body:not(.reading) :is(#crumb,#facts,#cred span){display:none}body:not(.reading) #read{float:left}body:not(.reading) #cred{float:right;margin:0}body:not(.reading) #cred summary{padding:0;line-height:44px}
 body:not(.reading) #text{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+body:not(.reading) #world{display:block}/* keeps "Scroll for more" on a line of its own */
 /* buttons stay on one row, which slides sideways */
 body:not(.reading) #panel>:is(#alive,#views,#trip,#fronts,#orb):not([hidden]){flex-wrap:nowrap;gap:0 20px;overflow-x:auto;scrollbar-width:none;margin-right:-20px;padding-right:20px}body:not(.reading) #panel>:is(#alive,#views,#trip,#fronts,#orb)>*{flex:none;white-space:nowrap}
 /* of the notes on a map, only what the colours mean, on one row */
