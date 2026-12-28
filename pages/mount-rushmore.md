@@ -8,6 +8,7 @@ facts:
   Carved: 1927 to 1941
 scene:
   size: 4000
+  view: 60
   on: ["earth",43.8791,-103.4591]
   model: "none"
 ---

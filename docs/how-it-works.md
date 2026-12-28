@@ -104,6 +104,20 @@ Every page's model is kept in ordinary memory once it is made. `put` in `engine.
 
 If the browser takes the graphics card away, the page says so after four seconds and offers to reload. If the card comes back first, the view is simply drawn again. `tests/memory.mjs` checks both.
 
+## Addresses, search engines and shared links
+
+Every written page has an address of its own, such as `/mars`. `tools/html.mjs`, which the build runs, makes `site/mars.html` from a copy of `site/index.html` with that page's title, description, preview picture and whole article written in. GitHub Pages shows it at `/mars`, and so does `tools/serve.mjs`. These files aren't stored in the repository.
+
+- **One place for the site's address.** It is in the `canonical` line at the top of `site/index.html`, and the build takes it from there. If the site moves, change it there and in the `og:` lines below it.
+- **Things that aren't written pages**, such as towns, most countries and exoplanets, are `#name` on the front page. They have no preview of their own. Old links to written pages, such as `/#mars`, still open them, and the address bar then shows the new address.
+- **In the browser**, `PAGE` in `app.js` keeps the address bar, the tab's name and the address that phones share in step with the open page. Use `PAGE.of(e)` for a link to an entry.
+- **The article comes before the 3D view.** It can be read while the rest loads, and `app.js` then draws the same article again with its buttons. If the browser has no 3D graphics, the article stays, opened in full, and its links lead to other articles. Search engines may see the site that way.
+- **Changing `index.html`:** the build looks for certain parts of it to fill in, and stops with a message if one is gone.
+- **For search engines**, the build lists all pages in `sitemap.xml`. Pages with `noindex` are left out. `404.html` is what a wrong address shows, and it sends an address with capitals or a stroke at the end to the right page.
+- **Preview pictures** are in `site/img/preview/`, 1200 by 630. `node tools/previews.mjs` takes the missing ones with the site itself, and `node tools/previews.mjs mars` takes one again after its 3D view has changed. A page without one shows the picture of the front page, so nothing breaks if you leave it out.
+
+`tests/addresses.mjs` checks all of this.
+
 ## Scene settings
 
 These go under `scene:` in a page file. Required: `size` (metres) and `model`. Optional: `view` (frame width as a multiple of size). In the code, a page is called an entry.
@@ -421,6 +435,15 @@ Before you add an animal:
 ## Artemis II
 
 `data/artemis.json` comes from JPL Horizons (spacecraft -1024): hours after launch, position in km and velocity in km/s from Earth's centre, already turned to this scene's axes, thinned to 132 points and joined with Hermite curves (within about 5 km of the original). `MISSION` in `models.js` moves Orion, and while the page is open it also turns Earth and places the Moon and Sun for the chosen moment. `sync` puts them back on leaving.
+
+## Space Shuttle
+`site/shuttle.js` holds the page's model (`D.shuttle`, the shuttle on its pad) and its scenes. The orbiter is the Smithsonian's scan of the real Discovery, `data/shuttle/discovery.glb`. It is in metres, with x to the nose, y up and z to the right wing.
+
+- `tools/data/shuttle/make.py` cuts the scan into parts and says how to download it and make the file again.
+- `SHUTTLE.orbiter(G, root)` puts one in a scene. The file loads once, the first time it is needed, and the rest of the scene doesn't wait for it. The answer has `wheels(true)` and `doors(0 to 1)`, which work straight away.
+- `SHUTTLE.stack(G, root)` adds the tank and the two boosters, each in a group of its own. `engines`, `boost` and `fire` make flames, `bay` is the inside of the cargo bay and `port` is the docking ring.
+- The tank, the boosters, the pad and the station's place are worked out from NASA's measurements. A place X inches back in NASA's drawings is at `(976.5 - X) * .0254` for the orbiter and `(1174.5 - X) * .0254` for the boosters.
+- The page stands on pad 39B, because the Saturn V is on 39A.
 
 ## World War II
 

@@ -10,11 +10,11 @@ body::after{inset:0 0 auto;height:130px;background:linear-gradient(#050b1ae0 35%
 #dice,#mapbtn{height:44px;background:none;color:var(--ink);border:0;border-radius:0;padding:0 6px;font-weight:500;white-space:nowrap}#dice:focus-visible{outline-color:var(--hot)}
 #dice:hover,#mapbtn:hover,#mapbtn[aria-expanded=true]{color:var(--hot)}#mapbtn span{margin-left:10px;color:var(--soft)}
 #find,#top .ico{display:none}.ico{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.dots{stroke-width:3}#mapbtn b,#mapbtn i{font:inherit}
-#list{background:var(--sheet);border-radius:0}#list button{border-radius:0}
+#list{background:var(--sheet);border-radius:0}#list button{border-radius:0}#list a{color:var(--hot);text-underline-offset:3px}
 
 /* the article */
 #panel{background:none}
-#crumb button{font-size:15px}
+#crumb :is(button,a){font-size:15px}#panel #crumb a{color:var(--soft);text-decoration:none}/* links until the page has started, then buttons */
 h1{font-weight:300;font-stretch:125%;line-height:1;letter-spacing:-.02em}
 #kind{color:var(--soft);font-weight:400;font-size:17px;margin-top:8px}
 #facts{display:flex;flex-wrap:wrap;gap:8px 32px}#facts div{max-width:220px}dd{font-weight:500}
@@ -38,6 +38,9 @@ body:not(.reading) :is(#art,#photo,#years,#hn:not(:has(.key)),#parts,#more,#wp,#
 #shots{background:none;border-radius:0}#nav #shots [aria-pressed=true]{background:none;color:var(--hot);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}#shotby{background:none;border-radius:0;align-self:center;padding:5px 8px}
 #needle path{fill:var(--ink)}#needle path:first-child{fill:var(--hot)}
 #big{left:0;z-index:6}
+
+/* no 3D graphics: the article has the page to itself */
+.flat :is(#form,#tools,#read){display:none!important}
 
 /* layers menu */
 #menu{position:absolute;z-index:4;background:color-mix(in srgb,var(--sheet) 95%,transparent);padding:22px 26px;overflow:auto}
@@ -74,10 +77,11 @@ body::before{inset:auto 0 calc(var(--up,0px) - 28px);height:124px;background:lin
 #tools,#nav{background:none;text-shadow:0 0 3px #04070d,0 0 8px #04070d}#nav svg{filter:drop-shadow(0 0 2px #04070d)}#view{color:var(--ink)}
 #tools{left:10px;right:auto;gap:0}#view{padding:0 6px 0 10px}#nav{right:8px}#front:not([hidden])~#view{display:none}#nav{max-width:120px}#nav:has(#shotby:not([hidden])){max-width:186px}#shots{background:#071022b8;margin-left:auto}
 /* the article: a name and three lines until it is opened */
-#panel{background:linear-gradient(#050b1a00,#050b1af0 28px);padding:28px 20px 6px;max-height:58%}.reading #panel{height:44%;max-height:none;background:#050b1af2;padding-top:16px}
+#panel{background:linear-gradient(#050b1a00,#050b1af0 28px);padding:28px 20px 6px;max-height:58%}.reading #panel{height:44%;max-height:none;background:#050b1af2;padding-top:16px}.flat.reading #panel{height:auto;top:130px}
 #kind{font-size:16px;margin-top:5px}#facts{gap:6px 24px}
 body:not(.reading) :is(#crumb,#facts,#cred span){display:none}body:not(.reading) #read{float:left}body:not(.reading) #cred{float:right;margin:0}body:not(.reading) #cred summary{padding:0;line-height:44px}
 body:not(.reading) #text{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+body:not(.reading) #world{display:block}/* keeps "Scroll for more" on a line of its own */
 /* buttons stay on one row, which slides sideways */
 body:not(.reading) #panel>:is(#alive,#views,#trip,#fronts,#orb):not([hidden]){flex-wrap:nowrap;gap:0 20px;overflow-x:auto;scrollbar-width:none;margin-right:-20px;padding-right:20px}body:not(.reading) #panel>:is(#alive,#views,#trip,#fronts,#orb)>*{flex:none;white-space:nowrap}
 /* of the notes on a map, only what the colours mean, on one row */

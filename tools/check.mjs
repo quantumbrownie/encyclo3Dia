@@ -9,9 +9,11 @@ for (const f of fs.readdirSync(at('pages')).sort()) {
   if (!/^[a-z0-9]+(-[a-z0-9]+)*\.md$/.test(f)) { say('pages/' + f, 'use lowercase letters, digits and single dashes, ending in .md'); continue; }
   try { pages.push(parse(fs.readFileSync(at('pages', f), 'utf8'), f)); } catch (x) { bad.push(x.message); }
 }
+// each page becomes site/<name>.html, at the address /<name>
+for (const e of pages) if (['index', '404'].includes(e.id) || fs.existsSync(at('site', e.id))) say(`pages/${e.id}.md`, 'the site needs this name itself, so pick another');
 const by = new Map(pages.map(e => [e.id, e]));
 const num = (v, a, b) => typeof v === 'number' && Number.isFinite(v) && v >= a && v <= b;
-const code = ['models', 'trips', 'globes', 'empires', 'life', 'body', 'cell', 'plant', 'buildings', 'skyline', 'land', 'country', 'animals', 'sstars', 'fusion', 'giant', 'rocky', 'sections', 'ideas', 'sun', 'heart', 'lives', 'constellations', 'engine'].map(f => fs.readFileSync(at(`site/${f}.js`), 'utf8')).join('\n');
+const code = ['models', 'trips', 'globes', 'empires', 'life', 'body', 'cell', 'plant', 'buildings', 'skyline', 'land', 'country', 'animals', 'sstars', 'fusion', 'giant', 'rocky', 'sections', 'ideas', 'sun', 'heart', 'lives', 'constellations', 'shuttle', 'engine'].map(f => fs.readFileSync(at(`site/${f}.js`), 'utf8')).join('\n');
 const drawn = m => new RegExp(`\\bD\\.${m}\\s*=|[{,\\n]\\s*${m}\\s*[(:]`).test(code);
 const layers = Object.keys(new Function('return ' + /const LAYERS=(\{.*?\});/.exec(fs.readFileSync(at('site/app.js'), 'utf8'))[1])());
 // scenes that a page draws for its own sections: the keys given to SECTION.add
@@ -137,7 +139,10 @@ for (const f of files) if (!pats.some(([, r]) => r.test(f)) && f !== 'vendor/arc
 for (const [p, r] of pats) if (!files.some(f => r.test(f))) say('sources.json', `"${p}" matches no file`);
 for (const s of S.sources) for (const k of ['group', 'what', 'by', 'licence']) if (!s[k]) say('sources.json', `"${s.what || '?'}" has no ${k}`);
 
+for (const f of fs.readdirSync(at('site/img/preview'))) if (f !== 'front.jpg' && !by.has(f.replace(/\.jpg$/, ''))) say('site/img/preview/' + f, 'there is no page with this name');
+const plain = pages.filter(e => !fs.existsSync(at('site/img/preview', e.id + '.jpg')));
+
 const without = pages.filter(e => !e.sources).length;
 if (bad.length) { console.error(bad.join('\n') + `\n\n${bad.length} problem${bad.length > 1 ? 's' : ''} found.`); process.exit(1); }
-console.log(`${pages.length} pages and ${files.length} data files are fine. ${without} pages still need sources.`);
+console.log(`${pages.length} pages and ${files.length} data files are fine. ${without} pages still need sources.${plain.length ? ` ${plain.length} have no preview picture yet: node tools/previews.mjs` : ''}`);
 if (process.argv.includes('--missing')) console.log(pages.filter(e => !e.sources).map(e => '  ' + e.id).join('\n'));

@@ -112,6 +112,7 @@ If you reuse something from this list, follow its licence and credit its makers.
 - **[Space station and Hubble orbits (numbers in their page files)](https://celestrak.org/).** CelesTrak, 27 December 2026. Licence: Free to use with credit.
 - **Electron clouds.** Calculated for this project (local density approximation, non-relativistic). Licence: Made for this project. Files: `data/elements.json`.
 - **Moving molecules of water and ice.** Simulated for this project with OpenMM and the TIP4P/2005 model of water. The ice crystal was laid out with GenIce. Licence: Made for this project. Files: `data/water/liquid.bin`, `data/water/ice.bin`.
+- **[3D model: Space Shuttle Discovery](https://3d.si.edu/object/3d/orbiter-space-shuttle-ov-103-discovery:d8c636ce-4ebc-11ea-b77f-2e728ce88125).** Smithsonian National Air and Space Museum. Licence: Public domain (CC0). Changed here: levelled and cut into parts, so that the wheels and the cargo doors can move; fewer triangles and smaller pictures. Files: `data/shuttle/discovery.glb`.
 
 ## Life
 
@@ -149,6 +150,7 @@ If you reuse something from this list, follow its licence and credit its makers.
 
 ## Software
 
+- **Preview pictures for shared links.** Taken from this site’s own 3D views by tools/previews.mjs. Licence: The licences of the data, pictures and models that each one shows, as listed here. Files: `img/preview/*`.
 - **Logo and icon.** Drawn for this project, with letters from the Archivo typeface. Licence: Made for this project. Files: `img/logo.svg`, `img/icon.svg`, `img/icon-180.png`.
 - **[GLTFLoader from three.js r188, which reads ready-made 3D models](https://github.com/mrdoob/three.js/blob/r188/examples/jsm/loaders/GLTFLoader.js).** three.js authors. Licence: MIT. Changed here: packed into plain scripts, one for WebGL and one for WebGPU. Files: `vendor/gltf-loader.js`.
 - **[meshopt decoder, which unpacks 3D models](https://github.com/zeux/meshoptimizer).** Arseny Kapoulkine. Licence: MIT. Files: `vendor/meshopt-decoder.js`.
