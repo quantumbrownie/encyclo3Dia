@@ -139,10 +139,10 @@ Saturn's rings, hexagon and field, and the maps of its moons, are made by `tools
 
 `moons.js` draws these. `pages/io.md` and `pages/europa.md` use most of them. A moon that always turns the same side to its planet needs `locked: 1`, which puts longitude 0 on that side.
 
-- `heat` turns out the light, so that lava glows. It needs `hot: [[13, 51, 3], ...]`: latitude, longitude, and size if it isn't 1.
+- `lava` turns out the light, so that lava glows. It needs `hot: [[13, 51, 3], ...]`: latitude, longitude, and size if it isn't 1.
 - `tide` stretches the moon towards its planet and lets it go, once each lap, with a small plan of the orbit. It needs `tide: 0.09`, how far it stretches in the drawing.
 - `home` puts the planet in the sky behind the moon, at its real size and distance. `look` gives the height and width of the view. Its longitude isn't used, because the view turns by itself until the planet looks out from behind the moon.
-- `laps` steps back to the planet and runs its moons round together, counting. It needs `laps: [["io", 4], ["europa", 2], ...]`: laps in the same time. The moons start from the angle in their `orbit`, so Io, Europa and Ganymede begin in the real pattern, where they never all line up.
+- `race` steps back to the planet and runs its moons round together, counting. It needs `race: [["io", 4], ["europa", 2], ...]`: laps in the same time. The moons start from the angle in their `orbit`, so Io, Europa and Ganymede begin in the real pattern, where they never all line up.
 - `echo` swings the planet's magnetic field to and fro, with the field that a salty ocean makes in answer.
 - `beside` stands other worlds next to this one, to the same scale. It needs `beside: [["mercury", 1.2], ...]`: the page, and how far to the right in widths of this world.
 

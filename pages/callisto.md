@@ -31,7 +31,7 @@ scene:
   orbit: [1882700000,5.4,0]
   color: "#8a837a"
   beside: [["mercury",1.2]]
-  laps: [["io",4],["europa",2],["ganymede",1],["callisto",0.4287]]
+  race: [["io",4],["europa",2],["ganymede",1],["callisto",0.4287]]
   inside: [["Mostly rock",600,"#8f5f43"],["Rock and ice",2160,"#93806f"],["Ocean, probably",2260,"#2f86cc"],["Ice",2410,"#dfe8ee"]]
   slice: [20,55]
   close: {"The rings of Valhalla":["valhalla.webp",16,-56,24],"A row of craters":["gipul.webp",66,-54,15],"Hills that crumble":["asgard.webp",31,-140,22]}
@@ -62,7 +62,7 @@ Gipul Catena is a line of craters about 640 km long. Chains like it were a myste
 
 In 2001 the Galileo spacecraft took very sharp pictures of the ground south of Asgard, another ringed scar. They showed bright, icy knobs about 80 to 100 m tall with dark dust between them. The ice slowly turns to gas, and the dust that was in it slides down. In the end the knobs may vanish, leaving a dark, smooth plain.
 
-## Out of step | laps
+## Out of step | race
 
 Io, Europa and Ganymede move in time with each other, which keeps their orbits slightly stretched and warms them inside. Callisto is farther out and has never joined in. Jupiter hardly kneads it at all, so it stayed cold and quiet while its neighbours melted, cracked and changed.
 

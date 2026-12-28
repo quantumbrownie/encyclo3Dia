@@ -1,11 +1,11 @@
 /* What sections.js can show on a moon: lava glowing in the dark, tall round plumes, the pull of its planet, the planet in its sky, laps in time with other moons,
    the magnetic answer of a hidden ocean, and other worlds beside it for size. Also sharper pictures of single places, and circles on the ground.
    Settings are described in docs/how-it-works.md, under "Moons" */
-const MOONS={KEYS:['heat','tide','home','laps','echo','beside'],t:0,turn:0,laps:0,
-  note:{heat:'The places are those of known hot spots. The light is imagined, and every spot is drawn far bigger than it is.',
+const MOONS={KEYS:['lava','tide','home','race','echo','beside'],t:0,turn:0,race:0,
+  note:{lava:'The places are those of known hot spots. The light is imagined, and every spot is drawn far bigger than it is.',
     tide:'The stretching is drawn about a thousand times bigger than it is, and the orbit far less round. One lap takes a few seconds here.',
     home:'The sizes and the distance are real.',
-    laps:'The distances are to scale, but the moons are drawn as dots because they would be too small to see.',
+    race:'The distances are to scale, but the moons are drawn as dots because they would be too small to see.',
     echo:'A simplified drawing. The real swing takes about 11 hours, not a few seconds.',
     beside:'Drawn to the same scale. They are really far apart.'},
   sec(){const e=SECTION.e,s=e&&e===cur&&e.sections&&e.sections[SECTION.at];return s?s.name:null},
@@ -14,7 +14,7 @@ const MOONS={KEYS:['heat','tide','home','laps','echo','beside'],t:0,turn:0,laps:
     if(e.close){Object.assign(C,{near:{value:0},spot:{value:null},mid:{value:v3(1,0,0)},east:{value:v3()},north:{value:v3()},span:{value:.2}});head+='uniform float q_near,q_span;uniform sampler2D q_spot;uniform vec3 q_mid,q_east,q_north;';
       body+=`if(q_near>0.){float la=(vUv.y-.5)*3.14159265,lo=(vUv.x-.5)*6.2831853;vec3 P=vec3(cos(la)*cos(lo),sin(la),-cos(la)*sin(lo));vec2 q=vec2(dot(P,q_east),dot(P,q_north));float l=length(q);
  if(dot(P,q_mid)>0.&&l>1e-6){q*=asin(min(l,1.))/l/q_span;float w=1.-smoothstep(.8,.99,max(abs(q.x),abs(q.y)));if(w>0.)diffuseColor.rgb=mix(diffuseColor.rgb,mapTexelToLinear(texture2D(q_spot,.5+.5*q)).rgb,w*q_near);}}\n`}
-    if(e.hot){C.heat={value:0};head+='uniform float q_heat;';body+='diffuseColor.rgb*=1.-.9*q_heat;\n'}
+    if(e.hot){C.lava={value:0};head+='uniform float q_lava;';body+='diffuseColor.rgb*=1.-.9*q_lava;\n'}
     return{head,body}},
   /* the sharper picture fades in once it has loaded, and out before the next takes its place */
   close(e,dt){const u=e.coat;if(!u||!u.near)return;const t=this.sec(),want=t&&e.close[t]||null,S=e.spots||(e.spots={}),up=want&&u.is===want&&S[want[0]];
@@ -46,24 +46,24 @@ void main(){float u=D.x,e=1.-abs(dot(normalize(n),normalize(v))),y=D.y+.012*sin(
   knead(e){const k=SECTION.mix.tide*(e.tide||0)*(.5+.5*Math.cos(this.phase()));if(k===(e.kneaded||0))return;e.kneaded=k;MODEL(e).traverse(q=>{if(q.isMesh){const b=q.userData.rest||(q.userData.rest=q.scale.clone());q.scale.set(b.x*(1+k),b.y*(1-k/2),b.z*(1-k/2))}})},
   /* before each frame */
   step(dt){const e=SECTION.e,M=SECTION.mix;if(!e||!e.coat&&!MOONS.KEYS.some(k=>M[k]))return;this.close(e,dt);if(e.tide||e.kneaded)this.knead(e);const show=SECTION.show,here=e===cur;
-    if(!M.laps)this.laps=0;if(!here||calm||document.hidden)return;
+    if(!M.race)this.race=0;if(!here||calm||document.hidden)return;
     if(this.KEYS.includes(show)&&show!=='home'&&show!=='beside'){this.t+=dt/1000;dirty=true}
-    if(show==='laps'&&!drag&&!fl&&M.laps>.9){const P=BY[e.parent],w=dt/22000;this.laps+=w;for(const[id,k]of e.laps){const m=BY[id];m.orbit[1]=(m.orbit[1]+w*k*T)%T;m.b=P.b.clone().add(onOrbit(m,P,m.orbit[1]).multiplyScalar(m.orbit[0]));if(m.locked)keep(m,P)}}},
+    if(show==='race'&&!drag&&!fl&&M.race>.9){const P=BY[e.parent],w=dt/22000;this.race+=w;for(const[id,k]of e.race){const m=BY[id];m.orbit[1]=(m.orbit[1]+w*k*T)%T;m.b=P.b.clone().add(onOrbit(m,P,m.orbit[1]).multiplyScalar(m.orbit[0]));if(m.locked)keep(m,P)}}},
   /* the view is centred on the planet while the laps are shown, and on the whole row of worlds while others stand beside the moon */
-  centre(e,at){const M=SECTION.mix;if(e!==SECTION.e)return;if(M.laps)at.lerp(BY[e.parent].b.clone().sub(e.b),ss(M.laps,0,1));
+  centre(e,at){const M=SECTION.mix;if(e!==SECTION.e)return;if(M.race)at.lerp(BY[e.parent].b.clone().sub(e.b),ss(M.race,0,1));
     if(M.beside){const ends=[-.5,.5];for(const[id,x]of e.beside)ends.push(x-BY[id].size/e.size/2,x+BY[id].size/e.size/2);at.addScaledVector(v3(1,0,0).applyQuaternion(cam.quaternion),(Math.min(...ends)+Math.max(...ends))/2*e.size*ss(M.beside,0,1))}},
   /* how far to turn so that the planet looks out from behind its moon, whatever the size of the screen */
   aside(e,wide){const P=BY[e.parent];return Math.asin(Math.min(1,e.size/2/(10**wide*DIST)))+.35*Math.atan(P.size/2/P.b.distanceTo(e.b))},
   draw(e,p,d,a){const M=SECTION.mix,on=k=>a*ss(M[k],0,1),X=v3(1,0,0).applyQuaternion(cam.quaternion);
     if(M.home){const P=BY[e.parent];put(MODEL(P),p.clone().addScaledVector(P.b.clone().sub(e.b),d/e.size),d*P.size/e.size,on('home'),0,P.q)}
-    if(M.heat){const F=this.embers(e);F.u.t.value=calm?0:this.t;put(F.G,p,d,on('heat'),0,e.q)}
+    if(M.lava){const F=this.embers(e);F.u.t.value=calm?0:this.t;put(F.G,p,d,on('lava'),0,e.q)}
     if(M.echo){const F=this.fields(e),s=this.sway();for(const[k,b]of[['his',1],['own',1]]){const u=F[k].u;u.t.value=k==='own'?(s>0?-1:1)*-this.t:(s>0?1:-1)*this.t;u.still.value=calm?1:0;u.res.value.set(W,H);u.w.value=F[k].w*cl(V/560,.6,1.2);put(F[k].G,p,d,on('echo')*Math.min(1,Math.abs(s)*1.4)*b,0,e.q)}}
     if(M.beside)for(const[id,x]of e.beside){const E=BY[id];put(MODEL(E),p.clone().addScaledVector(X,x*d),d*E.size/e.size,on('beside'),0,E.q)}},
   marks(e,p,d,scr,lab,faces){const M=SECTION.mix,show=SECTION.show,X=v3(1,0,0).applyQuaternion(cam.quaternion),D=v3(0,-1,0).applyQuaternion(cam.quaternion),P=BY[e.parent];if(roam)return;
     if(show==='home'&&M.home>.5){const s=d/e.size;lab(P.name,p.clone().addScaledVector(P.b.clone().sub(e.b),s).addScaledVector(D,-P.size*s*.4),0,9e5,P,'#fff')}
     if(show==='beside'&&M.beside>.5)for(const[id,x]of e.beside){const E=BY[id];const up=W-LX<560?-1:1;/* above on a phone, where the names would run into each other */lab(E.name,p.clone().addScaledVector(X,x*d).addScaledVector(D,up*d*E.size/e.size*.53),up*15,9e5,E,'#fff')}
     if(show==='echo'&&M.echo>.6){const at=q=>p.clone().addScaledVector(q.applyQuaternion(e.q),d);if(Math.abs(this.sway())>.35){lab('The ocean’s field',at(v3(0,1.02,0)),0,9e5,0,'#8fe9ff');lab('Jupiter’s field, swinging',at(v3(0,-1.3,0)),0,9e5,0,'#d8b8ff')}}
-    if(show==='laps'&&M.laps>.8)for(const[id,k]of e.laps){const m=BY[id],n=Math.floor(this.laps*k+1e-6);/* takes the place of the moon's own name */if(n)lab(`${m.name}: ${n} ${n>1?'laps':'lap'}`,p.clone().addScaledVector(m.b.clone().sub(e.b),d/e.size),18,2e6,m,'#ffe48a')}
+    if(show==='race'&&M.race>.8)for(const[id,k]of e.race){const m=BY[id],n=Math.floor(this.race*k+1e-6);/* takes the place of the moon's own name */if(n)lab(`${m.name}: ${n} ${n>1?'race':'lap'}`,p.clone().addScaledVector(m.b.clone().sub(e.b),d/e.size),18,2e6,m,'#ffe48a')}
     const Z=e.zones&&e.zones[this.sec()];if(Z)for(const[t,la,lo,km]of Z){const n=onBall(la,lo),x=v3(0,1,0).cross(n).normalize(),y=n.clone().cross(x),r=km*2000/e.size;let top=null,pen=0;g.save();g.beginPath();for(let i=0;i<=120;i++){const f=i/120*T,q=n.clone().multiplyScalar(Math.cos(r)).addScaledVector(x,Math.sin(r)*Math.cos(f)).addScaledVector(y,Math.sin(r)*Math.sin(f)).applyQuaternion(e.q),w=p.clone().addScaledVector(q,d*.503),z=scr(w);if(!z.ok||!faces(w,q)){pen=0;continue}pen?g.lineTo(z.x,z.y):g.moveTo(z.x,z.y);pen=1;if(!top||z.y<top.y)top={y:z.y,w}}
       g.setLineDash([7,6]);g.lineWidth=1.7;g.strokeStyle='#ffd84add';g.stroke();g.restore();if(top)lab(t,top.w,-12,9e4,0,'#ffe48a')}
     if(show==='tide'&&M.tide>.6)this.lap(e,p,d,scr)},

@@ -13,7 +13,7 @@
      clear   thins the haze or cloud away, to show the ground. The page needs under: a picture of the whole ground in site/img
      vents   the same cut as inside, with warm water rising. The page needs vents: [[side, latitude], ...] and slice
      winds, cap, storm, scars, field, aurora, rings, jets, trail  mostly for giant planets and their moons: see giant.js
-     heat, tide, home, laps, echo, beside  for moons: see moons.js
+     lava, tide, home, race, echo, beside  for moons: see moons.js
      magnetosphere  steps back to show the space that Earth's magnetic field controls: see magnet.js
      around  turns the world slowly, so that pins on every side come past
      any key of LAYERS in app.js, which is switched on while that section is being read
@@ -23,7 +23,7 @@
      pins    {title: [[name, latitude, longitude], ...], ...} marks places. One with the name of a page opens it, and a page's id at the end does the same
    Nothing here is particular to Earth. */
 const GAS={Hydrogen:'#4f9be8',Helium:'#f0b429',Nitrogen:'#338ced',Oxygen:'#e76624',Argon:'#00a888','Carbon dioxide':'#d28e05'},GASES=['#e24d8b','#0aac23','#9887ef','#eb6263'];
-const SECTION={e:null,at:-1,layer:null,show:null,t:0,open:0,air:0,C:null,K:null,time:0,flow:.6,prov:.6,turn:null,aim:0,mix:{heights:0,sea:0,dust:0,clear:0,winds:0,cap:0,storm:0,scars:0,field:0,aurora:0,rings:0,jets:0,trail:0,heat:0,tide:0,home:0,laps:0,echo:0,beside:0,magnetosphere:0},led:0,tip:null,pins:null,CUTS:['inside','flow','provinces','vents'],
+const SECTION={e:null,at:-1,layer:null,show:null,t:0,open:0,air:0,C:null,K:null,time:0,flow:.6,prov:.6,turn:null,aim:0,mix:{heights:0,sea:0,dust:0,clear:0,winds:0,cap:0,storm:0,scars:0,field:0,aurora:0,rings:0,jets:0,trail:0,lava:0,tide:0,home:0,race:0,echo:0,beside:0,magnetosphere:0},led:0,tip:null,pins:null,CUTS:['inside','flow','provinces','vents'],
   COATS:['heights','dust','under','winds','cap','storm','rings','jets','close','hot','tide'], /* settings that need the surface made ready */
   get cutting(){return this.CUTS.includes(this.show)},
   WIDE:52*Math.PI/180, /* half the angle of the slice taken out */
@@ -52,7 +52,7 @@ const SECTION={e:null,at:-1,layer:null,show:null,t:0,open:0,air:0,C:null,K:null,
     else if(was&&!this.cutting){this.aim=0;if(this.e===cur&&!roam&&!fl){if(Math.abs(L-this.near())<.03)ZT={L:cur.L};if(cur.slice&&this.turn===null&&Math.abs(yaw-this.away(cur.slice[0]))<.02||this.turn!==null)this.turn=0}}dirty=true},
   away:lon=>{const a=(lon-(FACE[cur.id]||[8,0])[1])*rad;return Math.atan2(Math.sin(a),Math.cos(a))},
   /* how far out to stand to see this many world widths, also where the view is narrow */
-  across(n){const k=V/Math.max(1,W-LX);return lg(cur.size*n*(this.show==='moons'||this.show==='laps'?cl(k,.5,2)/* orbits seen from the side are wide and low */:Math.max(1,k)))},
+  across(n){const k=V/Math.max(1,W-LX);return lg(cur.size*n*(this.show==='moons'||this.show==='race'?cl(k,.5,2)/* orbits seen from the side are wide and low */:Math.max(1,k)))},
   /* how far out to stand so that the labels fit beside the world */
   near(){const w=W-LX,want=Math.min(V*.46,w/2-(w>560?150:104));return cl(lg(cur.size/2*V/want),cur.L-.25,cur.L+.05)},
   /* opening and closing, before each frame */

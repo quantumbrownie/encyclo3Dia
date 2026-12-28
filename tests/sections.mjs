@@ -49,7 +49,7 @@ await Promise.all([[390, 780], [395, 780], [1280, 800], [1600, 3000]].map(async 
   }
 }));
 // The other worlds: every section has its turn and its own view, and leaving puts everything back
-const WORLDS = [['mars', ['sea', 'inside'], 'olympus-mons'], ['jupiter', ['winds', 'aurora', 'inside'], 'io'], ['saturn', ['storm', 'cap', 'inside'], 'mimas'], ['titan', ['clear', 'cap'], 'rhea'], ['enceladus', ['jets', 'trail', 'vents'], 'dione'], ['io', ['heat', 'tide', 'jets', 'laps'], 'europa'], ['europa', ['beside', 'echo', 'home'], 'ganymede'], ['ganymede', ['field', 'aurora'], 'callisto'], ['callisto', ['laps', 'inside'], 'io']];
+const WORLDS = [['mars', ['sea', 'inside'], 'olympus-mons'], ['jupiter', ['winds', 'aurora', 'inside'], 'io'], ['saturn', ['storm', 'cap', 'inside'], 'mimas'], ['titan', ['clear', 'cap'], 'rhea'], ['enceladus', ['jets', 'trail', 'vents'], 'dione'], ['io', ['lava', 'tide', 'jets', 'race'], 'europa'], ['europa', ['beside', 'echo', 'home'], 'ganymede'], ['ganymede', ['field', 'aurora'], 'callisto'], ['callisto', ['race', 'inside'], 'io']];
 const queue = WORLDS.flatMap(w => [[390, 780, ...w], [1280, 800, ...w]]);
 async function visitWorld(width, height, id, shows, away) {
   const context = await browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce' }), page = await context.newPage();
