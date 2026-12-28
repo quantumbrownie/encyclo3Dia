@@ -49,6 +49,7 @@ body:not(.reading) :is(#art,#hn:not(:has(.key)),#parts,#more,#wp,#src,#refs,#edi
 #panel{inset:auto auto 18px 32px;width:min(500px,42vw);padding:0 8px 0 0;max-height:calc(100% - 100px)}
 body::before{inset:auto auto 0 0;width:min(900px,75vw);height:80%;background:radial-gradient(ellipse at 0 100%,#050b1ae6 30%,#050b1a00 70%)}
 .tall::before{height:100%;background:linear-gradient(90deg,#050b1af2 55%,#050b1a00)}
+.tall.cut::before{width:calc(min(560px,45vw) + 40px);background:linear-gradient(90deg,#050b1af2 80%,#050b1a00)}/* clears the names left of a world that's cut open */
 #tools{right:26px}
 #menu{right:26px;top:66px;width:310px;max-height:calc(100% - 140px)}
 }
