@@ -14,7 +14,11 @@ Einstein is the pattern: see "People" in `how-it-works.md`. Cleopatra, Lincoln a
 
 ## 4. The 1,000 vital articles
 
-Wikipedia keeps a list of about 1,000 subjects every encyclopedia should cover (its level 3 vital articles). Each one missing here gets either a full page with sections or a shorter page: see "Shorter pages" in `how-it-works.md`. Weak areas come first: living animals, countries, people, and history beyond the world wars. Eight animals are done and are the pattern for the shorter kind.
+Wikipedia keeps a list of about 1,000 subjects every encyclopedia should cover. [vital-articles.md](vital-articles.md) says which have a page here, which kind each missing one should get, and the order: living animals, countries, people and history first. Run `node tools/vital.mjs` after adding pages. A new page counts by itself if its file is named after the subject.
+
+- Next animals: chicken, pig and sheep, then the big groups (bird, fish, insect, animal).
+- Countries need a pattern of their own first, because their pages are made from data and have no file in `pages/`.
+- Shorter pages about people need one too: Einstein's is the full kind.
 
 ## 5. Small things
 
