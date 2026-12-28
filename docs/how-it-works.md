@@ -406,6 +406,15 @@ Before you add an animal:
 
 `data/artemis.json` comes from JPL Horizons (spacecraft -1024): hours after launch, position in km and velocity in km/s from Earth's centre, already turned to this scene's axes, thinned to 132 points and joined with Hermite curves (within about 5 km of the original). `MISSION` in `models.js` moves Orion, and while the page is open it also turns Earth and places the Moon and Sun for the chosen moment. `sync` puts them back on leaving.
 
+## Space Shuttle
+`site/shuttle.js` holds the page's model (`D.shuttle`, the shuttle on its pad) and its scenes. The orbiter is the Smithsonian's scan of the real Discovery, `data/shuttle/discovery.glb`. It is in metres, with x to the nose, y up and z to the right wing.
+
+- `tools/data/shuttle/make.py` cuts the scan into parts and says how to download it and make the file again.
+- `SHUTTLE.orbiter(G, root)` puts one in a scene. The file loads once, the first time it is needed, and the rest of the scene doesn't wait for it. The answer has `wheels(true)` and `doors(0 to 1)`, which work straight away.
+- `SHUTTLE.stack(G, root)` adds the tank and the two boosters, each in a group of its own. `engines`, `boost` and `fire` make flames, `bay` is the inside of the cargo bay and `port` is the docking ring.
+- The tank, the boosters, the pad and the station's place are worked out from NASA's measurements. A place X inches back in NASA's drawings is at `(976.5 - X) * .0254` for the orbiter and `(1174.5 - X) * .0254` for the boosters.
+- The page stands on pad 39B, because the Saturn V is on 39A.
+
 ## World War II
 
 `data/ww2.json`: `rle` is a 1800 by 900 grid (0.2 degrees, from 90 N, 180 W) of 1939 territories, run-length coded against `ids`. `base` gives each territory's whole-country changes as `[days after 1 September 1939, side]`; sides are N neutral, A Allied, X Axis, S Soviet Union before June 1941, V Vichy France. `phases` are advances: `[territories, new side, only from this side, [lat, lon, day, ...]]`, with day -1 for places not reached. `WAR` in `models.js` blends those dates across the grid when the page opens. Entries with `battle: [first day, last day]` appear on the map while they happen.
