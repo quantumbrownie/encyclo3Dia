@@ -50,8 +50,9 @@ await Promise.all([[390, 780], [395, 780], [1280, 800], [1600, 3000]].map(async 
 }));
 // The other worlds: every section has its turn and its own view, and leaving puts everything back
 const WORLDS = [['mars', ['sea', 'inside'], 'olympus-mons'], ['jupiter', ['winds', 'aurora', 'inside'], 'io'], ['saturn', ['storm', 'cap', 'inside'], 'mimas'], ['titan', ['clear', 'cap'], 'rhea'], ['enceladus', ['jets', 'trail', 'vents'], 'dione'], ['uranus', ['seasons', 'field', 'inside'], 'titania'], ['neptune', ['spot', 'clear', 'rings'], 'proteus'], ['triton', ['laps', 'jets', 'inside'], 'nereid']];
-await Promise.all(WORLDS.flatMap(w => [[390, 780, ...w], [1280, 800, ...w]]).map(async ([width, height, id, shows, away]) => {
-  const page = await (await browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce' })).newPage();
+const queue = WORLDS.flatMap(w => [[390, 780, ...w], [1280, 800, ...w]]);
+async function visitWorld(width, height, id, shows, away) {
+  const context = await browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce' }), page = await context.newPage();
   const say = why => errors.push(`${id}, ${width} wide: ${why}`);
   const until = (what, f, arg) => page.waitForFunction(f, arg, { timeout: 30000 }).catch(() => say(what));
   page.on('pageerror', e => say(e.message));
@@ -81,7 +82,10 @@ await Promise.all(WORLDS.flatMap(w => [[390, 780, ...w], [1280, 800, ...w]]).map
     await page.evaluate(id => visit(BY[id], true), away);
     await until(`"${s}" stayed on at ${away}`, ([id, s, away]) => !SECTION.e && !BY[id].sliced && !BY[id].coat[s]?.value && SECTION.shows(BY[away]) === 1, [id, s, away]);
   }
-}));
+  await context.close();
+}
+// four at a time: with every world open at once, a slow computer such as GitHub's takes longer than the waits allow
+await Promise.all([1, 2, 3, 4].map(async () => { while (queue.length) await visitWorld(...queue.shift()); }));
 await browser.close();
 server.close();
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
