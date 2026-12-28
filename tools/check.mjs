@@ -11,9 +11,11 @@ for (const f of fs.readdirSync(at('pages')).sort()) {
 }
 const by = new Map(pages.map(e => [e.id, e]));
 const num = (v, a, b) => typeof v === 'number' && Number.isFinite(v) && v >= a && v <= b;
-const code = ['models', 'trips', 'globes', 'empires', 'life', 'body', 'cell', 'plant', 'buildings', 'skyline', 'land', 'sstars', 'fusion', 'giant', 'sections', 'ideas', 'lives', 'constellations', 'engine'].map(f => fs.readFileSync(at(`site/${f}.js`), 'utf8')).join('\n');
+const code = ['models', 'trips', 'globes', 'empires', 'life', 'body', 'cell', 'plant', 'buildings', 'skyline', 'land', 'sstars', 'fusion', 'giant', 'sections', 'ideas', 'sun', 'heart', 'lives', 'constellations', 'engine'].map(f => fs.readFileSync(at(`site/${f}.js`), 'utf8')).join('\n');
 const drawn = m => new RegExp(`\\bD\\.${m}\\s*=|[{,\\n]\\s*${m}\\s*[(:]`).test(code);
 const layers = Object.keys(new Function('return ' + /const LAYERS=(\{.*?\});/.exec(fs.readFileSync(at('site/app.js'), 'utf8'))[1])());
+// scenes that a page draws for its own sections: the keys given to SECTION.add
+const views = fs.readdirSync(at('site')).filter(f => f.endsWith('.js')).map(f => fs.readFileSync(at('site', f), 'utf8')).filter(s => /SECTION\.add\(\{\n/.test(s)).flatMap(s => [...s.split('SECTION.add({\n')[1].matchAll(/^    (\w+):\{/gm)].map(m => m[1]));
 // scenes are in ideas.js, and in every file that adds to IDEAS
 const ideas = [...fs.readdirSync(at('site')).filter(f => f.endsWith('.js')).map(f => fs.readFileSync(at('site', f), 'utf8')).filter(s => /IDEAS=|Object\.assign\(IDEAS,/.test(s)).join('\n').matchAll(/^  (\w+):\{(?:solo|still|build|wide|note)\b/gm)].map(m => m[1]);
 const names = new Map();
@@ -35,7 +37,7 @@ for (const e of pages) {
     if (!s.text) say(f, `${t} has no text`);
     if (s.text.length > 900) say(f, `${t} is ${s.text.length} characters long; keep it under 900`);
     if (/<|&[a-z]+;/i.test(s.name + s.text)) say(f, `${t}: write plain words, without HTML`);
-    if (s.show && !['inside', 'gases', 'flow', 'provinces', 'heights', 'sea', 'dust', 'moons', 'clear', 'vents', 'around', 'winds', 'cap', 'storm', 'scars', 'field', 'aurora', 'rings', 'jets', 'trail', 'magnetosphere', ...layers].includes(s.show) && !(e.stops && ideas.includes(s.show))) say(f, `${t} can't show "${s.show}"`);
+    if (s.show && !['inside', 'gases', 'flow', 'provinces', 'heights', 'sea', 'dust', 'moons', 'clear', 'vents', 'around', 'winds', 'cap', 'storm', 'scars', 'field', 'aurora', 'rings', 'jets', 'trail', 'magnetosphere', ...views, ...layers].includes(s.show) && !(e.stops && ideas.includes(s.show))) say(f, `${t} can't show "${s.show}"`);
     if (!e.stops) for (const k of { inside: ['inside'], gases: ['gases'], flow: ['inside', 'slice', 'plumes', 'slabs'], provinces: ['inside', 'slice', 'provinces'], heights: ['heights'], sea: ['heights', 'sea'], dust: ['dust'], clear: ['under'], vents: ['inside', 'slice', 'vents'], around: ['pins'], winds: ['winds'], cap: ['cap'], storm: ['storm'], scars: ['scars'], field: ['field'], aurora: ['field'], rings: ['faint'], jets: ['jets'], trail: ['trail'], magnetosphere: ['field'] }[s.show] || []) if (!e[k]) say(f, `${t} needs "${k}" under scene`);
   }
   if (e.inside && !(Array.isArray(e.inside) && e.inside.length && e.inside.every((s, i) => typeof s[0] === 'string' && num(s[1], i ? e.inside[i - 1][1] : 0, 1e6) && /^#[0-9a-f]{6}$/i.test(s[2])))) say(f, '"inside" must be [[name, outer radius in km, "#colour"], ...] from the centre out');
@@ -47,7 +49,7 @@ for (const e of pages) {
   if (e.gases && !(Array.isArray(e.gases) && e.gases.every(g => typeof g[0] === 'string' && num(g[1], 0, 100)) && Math.abs(e.gases.reduce((n, g) => n + g[1], 0) - 100) < 0.5)) say(f, '"gases" must be [[name, percent], ...] adding up to 100');
   const titles = new Set((e.sections || []).map(s => s.name));
   for (const k of ['look', 'pins', 'say']) for (const t of Object.keys(e[k] || {})) if (!titles.has(t)) say(f, `"${k}" names a section that isn't there: "${t}"`);
-  for (const [t, v] of Object.entries(e.look || {})) if (!(num(v[0], -89, 89) && num(v[1], -180, 180) && num(v[2], 0.3, 1e4))) say(f, `"look" for "${t}" must be [latitude, longitude, width of the view in world widths]`);
+  for (const [t, v] of Object.entries(e.look || {})) if (!((v[0] === null && v[1] === null || num(v[0], -89, 89) && num(v[1], -180, 180)) && num(v[2], 0.01, 1e4))) say(f, `"look" for "${t}" must be [latitude, longitude, width of the view in world widths], with null for both places to leave the world as it stands`);
   for (const [t, L] of Object.entries(e.pins || {})) for (const p of L) { if (!(typeof p[0] === 'string' && num(p[1], -90, 90) && num(p[2], -180, 180))) say(f, `"pins" for "${t}" must be [[name, latitude, longitude], ...]`); if (p[3] && !by.has(p[3])) say(f, `"pins" for "${t}" names a page that isn't there: "${p[3]}"`); }
   // pages about people, and about subjects that aren't a place
   if (e.stops) {
