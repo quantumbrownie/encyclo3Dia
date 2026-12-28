@@ -75,7 +75,7 @@ A trunk grows just under its bark. In places with a cold winter it makes pale, w
 
 Flowers make seeds. Pollen from the stamens has to reach the sticky top in the middle, called the stigma. There each grain grows a tube down to an egg. In maize this takes about a day. The egg becomes a seed, and the part around it becomes the fruit. About 90% of flowering plants need animals, mostly insects, to carry their pollen.
 
-## A pattern from one rule | spiral
+## A pattern from one rule | seedhead
 
 The head of a sunflower isn't one flower but a crowd of 1,000 or more small ones. Each forms about 137.5 degrees round from the one before, which packs them evenly with no gaps. Spirals then appear by themselves. Count those going each way and you usually get two neighbours in the Fibonacci numbers, such as 34 and 55, where each number is the sum of the two before.
 

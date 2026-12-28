@@ -12,6 +12,7 @@ The site is plain JavaScript with no framework. `index.html` loads the scripts i
 - `sections.js`: the parts of a page that change the view as you read.
 - `ideas.js` and `lives.js`: pages about people, and the 3D scenes for their ideas.
 - `electricity.js` and `computer.js`: the 3D scenes for those two subjects.
+- `time.js` and `energy.js`: the 3D scenes for those two subjects. `time.js` has clock wheels that mesh with the right numbers of teeth, and places on the globe with their time now. `energy.js` has `bar`, which shares out a total under a scene, and the world's energy since 1800.
 - `atom.js` and `light.js`: the scenes for those two pages.
 - `orbitals.js`: the shapes of electron clouds, for the element pages and the Atom page.
 - `geometry.js` and `music.js`: the scenes for those two pages. `music.js` also makes the sounds.
@@ -284,7 +285,7 @@ The ocean and plant pages have parts worth using again:
 - `tools/data/ocean/get.py` and `make.py` make the drained world, the flat map of one ocean, the Mariana Trench and the map of warming. `globe` in `ocean.js` draws Earth with its real sea floor and the water at any level, and `flat` unrolls it.
 - `tank` in `ocean.js` cuts a block out of the sea, with moving waves on top.
 - `pen`, `stem`, `leafGeo` and `ground` in `flora.js` draw stalks, leaves and cut-open soil. `pen` puts many still parts in one mesh. `stem` changes shape as it is drawn.
-- A scene can switch on one of Earth's own layers by setting `o.e.layer`, and off again in `end`. `drift` does this for the currents.
+- A scene can switch on one of Earth's own layers by setting `o.e.layer`, and off again in `end`. `streams` does this for the currents.
 - `site/img/earth/green.webp` holds how green the land was in each month of 2025, made by `tools/data/plant/green.py`.
 
 Three things on the DNA and Evolution pages are worth knowing:

@@ -5,7 +5,7 @@ import fs from 'fs';
 import { serve } from '../tools/serve.mjs';
 import { at } from '../tools/pages.mjs';
 
-const BASE = '/encyclo3dia/', PORT = 8128;
+const BASE = '/encyclo3dia/', PORT = 8129;
 const server = await serve(PORT, BASE);
 const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', ...(process.env.CI || process.getuid?.() === 0 ? ['--no-sandbox'] : [])] });
 const errors = [];

@@ -77,7 +77,7 @@ Wind makes most waves by dragging on the surface. A wave can cross an ocean, but
 
 The Moon's gravity pulls a little harder on the near side of Earth than on the far side. This stretches the sea into two bulges, one facing the Moon and one behind. As Earth turns, most coasts pass both, so the tide rises about twice a day. It rises about 1 m on average, but up to 16 m in the Bay of Fundy in Canada, shown by the yellow dot.
 
-## Rivers in the sea | drift
+## Rivers in the sea | streams
 
 Winds and the turning of Earth push the surface water into great loops. The Gulf Stream carries warm water up the east coast of North America at about 6 km/h. It moves more water than all the world's rivers together.
 

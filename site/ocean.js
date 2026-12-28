@@ -172,7 +172,7 @@ float metres(float v){v=v*2.-1.;return (v<0.?-11000.:9000.)*v*v;}`;
       /* the height of the tide at the yellow dot, over the last day and a half */const X=n=>-.34+n*.68,L0=[...Array(91)].map((_,i)=>{const u=i/90;return[u,hi(t+(u-1)*this.DAY*1.5)]}),low=v3(1,0,0).applyQuaternion(cam.quaternion),upw=v3(0,1,0).applyQuaternion(cam.quaternion),sc=(x,y)=>f.p.clone().addScaledVector(low,x*f.d).addScaledVector(upw,y*f.d),y0=-.4;trace(o.scr,[sc(X(0),y0),sc(X(1),y0)],'#ffffff',1,o.a*.35);trace(o.scr,L0.map(([u,v])=>sc(X(u),y0+v*.032)),'#7fd0ff',2.4,o.a);trace(o.scr,[sc(X(1),y0+h*.032),sc(X(1)+1e-4,y0+h*.032)],GOLD,9,o.a);o.lab('Sea level at the dot, over 36 hours',sc(0,y0-.062),0,8e5,0,PALE)}},
 
   /* ---------- the currents at the top of the sea: Earth's own layer, switched on while this is read ---------- */
-  drift:{still:0,note:'Measured currents, worked out from the height of the sea surface. The streaks run far faster than life.',end(e){delete e.layer},
+  streams:{still:0,note:'Measured currents, worked out from the height of the sea surface. The streaks run far faster than life.',end(e){delete e.layer},
     draw(o){if(o.e.layer!=='ocean'&&o.e===cur){o.e.layer='ocean';dirty=true}if(o.a<.9)return;const E=onEarth(o);for(const[n,la,lo]of[['Gulf Stream',38,-62],['Labrador Current',56,-54],['Canary Current',25,-19],['Brazil Current',-28,-46],['North Atlantic Drift',50,-28]])if(E.seen(la,lo,.3))o.lab(n,E.at(la,lo),0,9e5,0,'#fff')}},
 
   /* ---------- the slow conveyor, on the flat map so that all of it can be seen ---------- */
