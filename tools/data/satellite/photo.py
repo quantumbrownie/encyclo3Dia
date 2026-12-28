@@ -72,7 +72,7 @@ def find(la,lo,h,cloud,season=True):
         elif la>0:M|={(y,m) for m in range(5,10)}
         else:M|={(y-1,11),(y-1,12),(y,1),(y,2),(y,3)}
     # look a little outside the picture too: near the edge of a map zone, the square that covers it is named after its neighbour
-    g=np.linspace(-h-.3,h+.3,14);T={mgrs.MGRS().toMGRS(la+i,(lo+j/c+540)%360-180,MGRSPrecision=0) for i in g for j in g}
+    g=np.linspace(-h-.3,h+.3,50);T={mgrs.MGRS().toMGRS(la+i,(lo+j/c+540)%360-180,MGRSPrecision=0) for i in g for j in g}
     with ThreadPoolExecutor(24) as X:R=list(X.map(lambda a:month(a[0],*a[1]),[(t,m) for t in sorted(T) for m in sorted(M)]))
     def ok(f):
         d=f['properties']['datetime'][5:10]
@@ -144,7 +144,7 @@ def blend(A,V,h,q,K):
     n=A[0].shape[0];wide=n*(.07 if h>.2 else .22);W=[]
     for v in V:d=np.clip(cv2.distanceTransform(np.pad(v,0).astype(np.uint8),cv2.DIST_L2,5)/wide,0,1);W.append((d*d*(3-2*d)+1e-4).astype(np.float32)*v)
     T=even(A,V);A=[np.dstack([t[:,c][a[:,:,c]] for c in range(3)]) for a,t in zip(A,T)];S,wet=sea(A,K)
-    if S is not None:A=[np.clip(a+wet[:,:,None]*x,1,255).astype(np.uint8)*v[:,:,None] for a,x,v in zip(A,S,V)]
+    if S is not None:A=[shift(a,wet,x)*v[:,:,None] for a,x,v in zip(A,S,V)]
     out=np.zeros((n,n,3),np.uint8)
     for r in range(0,n,128):
         X=np.stack([a[r:r+128] for a in A]).astype(np.float32);w=np.stack([x[r:r+128] for x in W]);l=X.sum(3);l[w<=0]=9999;o=np.argsort(l,0);w=np.take_along_axis(w,o,0);c=(np.cumsum(w,0)-w/2)/np.maximum(w.sum(0),1e-9)
@@ -152,6 +152,7 @@ def blend(A,V,h,q,K):
         P=lambda i:np.take_along_axis(X,g(o,i)[None,:,:,None],0)[0]
         out[r:r+128]=(P(i)*(1-t)+P(j)*t)*(last>=0)[...,None]
     return(out,None) if S is None else(calm(out,wet,h),wet)
+def shift(a,wet,x):return np.clip(np.maximum(a+wet[...,None]*x,a*.5*(np.asarray(x)<0)),1,255).astype(np.uint8) # dark lakes never go below half, so they don't turn black
 def calm(o,wet,h):
     # well away from land, spread any step that is left between two days' water over a few km
     n=o.shape[0];km=n/(h*222);z=max(1,int(km*.4));m=n//z;W=((wet>.9)&o.any(2)).astype(np.uint8);d=cv2.distanceTransform(np.pad(W,1,mode='edge'),cv2.DIST_L2,5)[1:-1,1:-1]/km;f=np.clip((d-1.5)/4,0,1);f=(f*f*(3-2*f)).astype(np.float32)
@@ -192,7 +193,12 @@ def city(f,la,lo):
         # give the wide picture's water the colour it has in the close one, which uses the clearest days, so the join doesn't show
         r=round(1280*.0925/.9);c=slice(640-r,640+r);q=lambda x:cv2.resize(x,(2*r,2*r),interpolation=cv2.INTER_AREA);m=(W['a'][c,c]>.98)&(q(W['b'])>.98)
         if m.mean()>.01:
-            d=np.median(q(P['b'])[m].astype(np.float32)-P['a'][c,c][m],0);P['a']=np.clip(P['a']+W['a'][...,None]*d,1,255).astype(np.uint8)*P['a'].any(2)[...,None]
+            d=np.median(q(P['b'])[m].astype(np.float32)-P['a'][c,c][m],0);P['a']=shift(P['a'],W['a'],d)*P['a'].any(2)[...,None]
+    for k,o in P.items():
+        # Sentinel-2 skips the open sea far from land: carry the colour of the nearest water into any such gap
+        gap=cv2.dilate((~o.any(2)).astype(np.uint8),np.ones((9,9),np.uint8)).astype(bool)
+        if W[k] is None or not (~o.any(2)).any():continue
+        w=((W[k]>.98)&~gap).astype(np.float32);c=[cv2.GaussianBlur(x,(0,0),o.shape[0]*.04) for x in(*cv2.split(o.astype(np.float32)*w[...,None]),w)];P[k]=np.where(gap[...,None],np.stack(c[:3],2)/np.maximum(c[3],1e-6)[...,None],o).clip(1,255).astype(np.uint8)
     for k,o in P.items():np.save(p+f'-{k}.npy',o);cv2.imwrite(p+f'-{k}.png',tone(o)[:,:,::-1],[cv2.IMWRITE_PNG_COMPRESSION,1])
     json.dump(info,open(p+'.json','w'));print(f,round(time.time()-t),'s',info['a'][0],info['b'],flush=True)
 if __name__=='__main__':
