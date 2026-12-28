@@ -7,10 +7,15 @@ facts:
   Length: About 118 km
   Begun: AD 122
   This spot: Housesteads fort
+data: Heights from the Copernicus DEM, about 30 m apart, and colours from a Sentinel-2 satellite picture of July 2026. The smallest things it can show are about 10 m across, so the wall itself is too thin to see.
 scene:
-  size: 4000
-  view: 60
+  size: 9000
   on: ["earth",55.0132,-2.331]
-  model: "none"
+  model: "land"
+  view: 0.3
+  elev: 0.3
+  sunfrom: 160
+  ctl: "ground"
+  spots: [["Housesteads Fort",55.0132,-2.331,2700,0,17],["Along the crags",55.012,-2.345,5000,70,14],["From above",55.0132,-2.331,8500,0,88]]
 ---
 A stone and turf barrier right across northern England, begun in AD 122 on Emperor Hadrian’s orders. Soldiers from all over the empire lived in its forts. It was a border and a customs post as much as a defence.
