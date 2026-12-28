@@ -13,6 +13,7 @@
      clear   thins the haze or cloud away, to show the ground. The page needs under: a picture of the whole ground in site/img
      vents   the same cut as inside, with warm water rising. The page needs vents: [[side, latitude], ...] and slice
      winds, cap, storm, scars, field, aurora, rings, jets, trail  mostly for giant planets and their moons: see giant.js
+     heat, tide, home, laps, echo, beside  for moons: see moons.js
      magnetosphere  steps back to show the space that Earth's magnetic field controls: see magnet.js
      around  turns the world slowly, so that pins on every side come past
      any key of LAYERS in app.js, which is switched on while that section is being read
@@ -22,8 +23,8 @@
      pins    {title: [[name, latitude, longitude], ...], ...} marks places. One with the name of a page opens it, and a page's id at the end does the same
    Nothing here is particular to Earth. */
 const GAS={Hydrogen:'#4f9be8',Helium:'#f0b429',Nitrogen:'#338ced',Oxygen:'#e76624',Argon:'#00a888','Carbon dioxide':'#d28e05'},GASES=['#e24d8b','#0aac23','#9887ef','#eb6263'];
-const SECTION={e:null,at:-1,layer:null,show:null,t:0,open:0,air:0,C:null,K:null,time:0,flow:.6,prov:.6,turn:null,aim:0,mix:{heights:0,sea:0,dust:0,clear:0,winds:0,cap:0,storm:0,scars:0,field:0,aurora:0,rings:0,jets:0,trail:0,magnetosphere:0},led:0,tip:null,pins:null,CUTS:['inside','flow','provinces','vents'],
-  COATS:['heights','dust','under','winds','cap','storm','rings','jets'], /* settings that need the surface made ready */
+const SECTION={e:null,at:-1,layer:null,show:null,t:0,open:0,air:0,C:null,K:null,time:0,flow:.6,prov:.6,turn:null,aim:0,mix:{heights:0,sea:0,dust:0,clear:0,winds:0,cap:0,storm:0,scars:0,field:0,aurora:0,rings:0,jets:0,trail:0,heat:0,tide:0,home:0,laps:0,echo:0,beside:0,magnetosphere:0},led:0,tip:null,pins:null,CUTS:['inside','flow','provinces','vents'],
+  COATS:['heights','dust','under','winds','cap','storm','rings','jets','close','hot','tide'], /* settings that need the surface made ready */
   get cutting(){return this.CUTS.includes(this.show)},
   WIDE:52*Math.PI/180, /* half the angle of the slice taken out */
   html(e,link){return(e.sections||[]).map((s,i)=>`<section data-s="${i}">${LIVES.above(e,s)}<h2><button type="button">${esc(s.name)}</button></h2><p>${link(s.text)}</p>${e.stops?LIVES.below(e,s):s.show==='gases'?this.pie(e.gases):e.say&&e.say[s.name]?`<p class="q">${esc(e.say[s.name])}</p>`:s.show==='inside'?'<p class="q">The cross section is drawn to scale'+(e.inside.some(q=>q[0]==='Crust')?', so the crust is only a thin line':'')+'. The colours are not real.</p>':s.show==='flow'?'<p class="q">A simplified drawing: the plumes and plates have typical shapes and places, not measured ones, and they move far faster here than in life.</p>':s.show==='provinces'?'<p class="q">Drawn from earthquake studies. The places and heights are approximate.</p>':s.show==='heights'?this.key(e.heights.knots):s.show==='sea'?`<p class="q">An imagined sea, filling today’s ground up to ${Math.abs(e.sea).toLocaleString('en')} m ${e.sea<0?'below':'above'} the average level. The ground has changed since, so the real shores would have differed.</p>`:s.show==='dust'?'<p class="q">An imagined storm, not a picture of a real one.</p>':s.show==='moons'?'<p class="q">The distances are to scale, but the moons are drawn as dots because they would be too small to see. They move thousands of times faster here than in life.</p>':s.show==='magnetosphere'?`<p class="q">${MAGNET.note}</p>`:GIANT.note[s.show]&&s.show!==(e.sections[i-1]||{}).show?`<p class="q">${GIANT.note[s.show]}</p>`:''}</section>`).join('')},
@@ -45,18 +46,18 @@ const SECTION={e:null,at:-1,layer:null,show:null,t:0,open:0,air:0,C:null,K:null,
     if(s){if(this.e!==cur){this.e=cur;this.t=this.open=this.air=0;for(const k in this.mix)this.mix[k]=0}if(this.cutting&&!this.open)this.C=null;if(s.show&&!this.cutting&&!was&&!fl&&Math.abs(L-cur.L)>.12)ZT={L:cur.L}}
     /* a cut in a fixed place turns to face you, and comes closer where the view is small */
     const v=s&&(s.show==='magnetosphere'?[0,0,MAGNET.wide()]:cur.look&&cur.look[s.name]);if(!s)this.pins=null;
-    if(v){if(roam)fly(cur);this.turn=this.away(v[1]);this.tip=((FACE[cur.id]||[8,0])[0]-v[0])*rad;this.wide=this.across(v[2]||1.6);if(s.show==='magnetosphere')[this.turn,this.tip]=MAGNET.stand(cur,this.wide);this.aim=2;this.led=1}
+    if(v){if(roam)fly(cur);this.turn=this.away(v[1]);this.tip=((FACE[cur.id]||[8,0])[0]-v[0])*rad;this.wide=this.across(v[2]||1.6);if(s.show==='magnetosphere')[this.turn,this.tip]=MAGNET.stand(cur,this.wide);if(s.show==='home')this.turn=this.away(180-MOONS.aside(cur,this.wide)/rad);this.aim=2;this.led=1}
     else if(this.led&&!this.cutting){this.led=0;if(this.e===cur&&!roam&&!fl){this.turn=this.tip=0;this.aim=0;ZT={L:cur.L}}}
     else if(this.cutting&&!was){if(this.led)this.tip=0;if(cur.slice&&roam)fly(cur);this.turn=cur.slice?this.away(cur.slice[0]):null;this.aim=1}
     else if(was&&!this.cutting){this.aim=0;if(this.e===cur&&!roam&&!fl){if(Math.abs(L-this.near())<.03)ZT={L:cur.L};if(cur.slice&&this.turn===null&&Math.abs(yaw-this.away(cur.slice[0]))<.02||this.turn!==null)this.turn=0}}dirty=true},
   away:lon=>{const a=(lon-(FACE[cur.id]||[8,0])[1])*rad;return Math.atan2(Math.sin(a),Math.cos(a))},
   /* how far out to stand to see this many world widths, also where the view is narrow */
-  across(n){const k=V/Math.max(1,W-LX);return lg(cur.size*n*(this.show==='moons'?cl(k,.5,2)/* orbits seen from the side are wide and low */:Math.max(1,k)))},
+  across(n){const k=V/Math.max(1,W-LX);return lg(cur.size*n*(this.show==='moons'||this.show==='laps'?cl(k,.5,2)/* orbits seen from the side are wide and low */:Math.max(1,k)))},
   /* how far out to stand so that the labels fit beside the world */
   near(){const w=W-LX,want=Math.min(V*.46,w/2-(w>560?150:104));return cl(lg(cur.size/2*V/want),cur.L-.25,cur.L+.05)},
   /* opening and closing, before each frame */
   step(dt){if(!this.e)return;const f=(v,on)=>calm?+on:cl(v+(on?dt:-dt)/(on?1300:600)),here=this.e===cur,t=f(this.t,here&&this.cutting),a=f(this.air,here&&this.show==='gases');if(t!==this.t||a!==this.air)dirty=true;this.t=t;this.air=a;
-    for(const k in this.mix){const m=f(this.mix[k],here&&this.show===k);if(m!==this.mix[k])dirty=true;this.mix[k]=m}if(MAGNET.tick(dt,here&&this.show==='magnetosphere'))dirty=true;if(this.e.coat){const u=this.e.coat;for(const k in this.mix)if(u[k])u[k].value=ss(this.mix[k],0,1);if(this.e.under)u.clear.value=ss(Math.max(this.mix.clear,this.mix.cap),0,1);/* a picture over the pole is part of the ground */if(this.e.rim)this.e.rim.material.uniforms.fade.value=1-.8*u.clear.value;if(GIANT.tick(this.e,dt,here?this.show:null)||this.mix.dust&&!calm){u.time.value+=dt/1000;dirty=true}}
+    for(const k in this.mix){const m=f(this.mix[k],here&&this.show===k);if(m!==this.mix[k])dirty=true;this.mix[k]=m}MOONS.step(dt);if(MAGNET.tick(dt,here&&this.show==='magnetosphere'))dirty=true;if(this.e.coat){const u=this.e.coat;for(const k in this.mix)if(u[k])u[k].value=ss(this.mix[k],0,1);if(this.e.under)u.clear.value=ss(Math.max(this.mix.clear,this.mix.cap),0,1);/* a picture over the pole is part of the ground */if(this.e.rim)this.e.rim.material.uniforms.fade.value=1-.8*u.clear.value;if(GIANT.tick(this.e,dt,here?this.show:null)||this.mix.dust&&!calm){u.time.value+=dt/1000;dirty=true}}
     if(drag)this.led=0;if(drag||!here||roam&&!fl)this.turn=this.tip=null;if(this.aim&&here&&!fl){ZT={L:this.aim===2?this.wide:this.near()};this.aim=0}
     const k0=calm?1:1-Math.exp(-dt/260);if(this.turn!==null&&!fl){const g=Math.atan2(Math.sin(this.turn-yaw),Math.cos(this.turn-yaw));yaw+=g*k0;if(Math.abs(g)<.004)this.turn=null;dirty=true}if(this.tip!==null&&!fl){const g=this.tip-tilt;tilt+=g*k0;if(Math.abs(g)<.004)this.tip=null;dirty=true}
     if(here&&!calm&&!drag&&!fl&&!roam&&!document.hidden){if(this.show==='around'){yaw+=dt*1.3e-4;dirty=true}if(this.show==='moons')this.orbits(dt)}
@@ -65,24 +66,24 @@ const SECTION={e:null,at:-1,layer:null,show:null,t:0,open:0,air:0,C:null,K:null,
   /* how much of something on or near this world to draw: patches of real ground would cover the colours, the sea and the cut */
   shows(e){if(e.on)return this.e&&e.body===this.e?1-ss(Math.max(this.open,...Object.values(this.mix)),0,.6):1;if(!e.equator)return 1;const P=BY[e.parent];return e===cur||fl&&fl.from===e?1:ss(L,P.L+.12,P.L+.35)},
   /* moons on their way round. The nearer, the faster, as in life: the innermost takes 9 seconds */
-  orbits(dt){const M=ENT.filter(m=>m.orbit&&m.parent===cur.id),r=Math.min(...M.map(m=>m.orbit[0]));for(const m of M){m.orbit[1]+=dt/9000*T*(r/m.orbit[0])**1.5;m.b=cur.b.clone().add(onOrbit(m,cur,m.orbit[1]).multiplyScalar(m.orbit[0]));if(m.model==='moonlet')facing(m,cur)}dirty=true},
+  orbits(dt){const M=ENT.filter(m=>m.orbit&&m.parent===cur.id),r=Math.min(...M.map(m=>m.orbit[0]));for(const m of M){m.orbit[1]+=dt/9000*T*(r/m.orbit[0])**1.5;m.b=cur.b.clone().add(onOrbit(m,cur,m.orbit[1]).multiplyScalar(m.orbit[0]));if(m.model==='moonlet')facing(m,cur);if(m.locked)keep(m,cur)}dirty=true},
   /* heights, sea and dust are painted into the world's own surface, so its light and relief stay */
   coat(m,e){const H=e.heights||{},K=H.knots||[[0,-1],[255,1]],C=e.coat={heights:{value:0},sea:{value:0},dust:{value:0},clear:{value:0},winds:{value:0},cap:{value:0},storm:{value:0},scars:{value:0},field:{value:0},aurora:{value:0},rings:{value:0},jets:{value:0},time:{value:0},under:{value:null},hmap:{value:null},level:{value:e.sea??0},low:{value:K[0][1]},dusty:{value:new THREE.Color(e.dust||'#c8955f')}};
-    const X=e.winds||e.cap||e.storm||e.scars||e.field||e.faint||e.rings||e.jets?GIANT.paint(e,C):{head:'',body:''};
+    const X=e.winds||e.cap||e.storm||e.scars||e.field||e.faint||e.rings||e.jets?GIANT.paint(e,C):{head:'',body:''},Y=MOONS.paint(e,C);
     m.onBeforeCompile=s=>{for(const k in C)s.uniforms['q_'+k]=C[k];const n=v=>`(${Number(v).toFixed(4)})`,step=(L,f)=>L.slice(1).map((b,i)=>f(L[i],b)).join('');
       s.fragmentShader=s.fragmentShader.replace('void main() {',`uniform float q_heights,q_sea,q_dust,q_clear,q_time,q_level,q_low;uniform sampler2D q_hmap,q_under;uniform vec3 q_dusty;
 float q_high(float g){float h=${n(K[0][1])};${step(K,(a,b)=>`h=mix(h,${n(b[1])},clamp((g-${n(a[0]/255)})/${n((b[0]-a[0])/255)},0.,1.));`)}return h;}
 vec3 q_ramp(float h){vec3 c=vec3(${new THREE.Color(this.RAMP[0][1]).toArray().map(n)});${step(this.RAMP,(a,b)=>`c=mix(c,vec3(${new THREE.Color(b[1]).toArray().map(n)}),clamp((h-${n(a[0])})/${n(b[0]-a[0])},0.,1.));`)}return c;}
 float q_h1(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float q_noise(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(q_h1(i),q_h1(i+vec3(1,0,0)),f.x),mix(q_h1(i+vec3(0,1,0)),q_h1(i+vec3(1,1,0)),f.x),f.y),mix(mix(q_h1(i+vec3(0,0,1)),q_h1(i+vec3(1,0,1)),f.x),mix(q_h1(i+vec3(0,1,1)),q_h1(i+vec3(1,1,1)),f.x),f.y),f.z);}
-${X.head}void main() {float q_wet=0.,q_fog=0.;vec3 q_hot=vec3(0.);`).replace('#include <map_fragment>',`#include <map_fragment>
+${Y.head}${X.head}void main() {float q_wet=0.,q_fog=0.;vec3 q_hot=vec3(0.);`).replace('#include <map_fragment>',`#include <map_fragment>
 #ifdef USE_MAP
  if(q_clear>0.){float la=(vUv.y-.5)*3.14159,lo=vUv.x*6.28318,n=.6*q_noise(vec3(cos(la)*cos(lo),sin(la),cos(la)*sin(lo))*5.);diffuseColor.rgb=mix(diffuseColor.rgb,mapTexelToLinear(texture2D(q_under,vUv)).rgb,smoothstep(n,n+.4,q_clear));}
  if(q_heights+q_sea>0.){vec4 q=texture2D(q_hmap,vUv);float h=q_high(q.r);diffuseColor.rgb=mix(diffuseColor.rgb,q_ramp(h),q_heights*.94);
   float up=mix(q_low,q_level,q_sea),d=up-h;q_wet=smoothstep(-40.,40.,d)*smoothstep(.8,.9,q.a)*smoothstep(0.,.05,q_sea);diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.12,.36,.46),vec3(.015,.08,.2),smoothstep(0.,2200.,d)),q_wet*.96);}
  if(q_dust>0.){float la=(vUv.y-.5)*3.14159,lo=vUv.x*6.28318;vec3 p=vec3(cos(la)*cos(lo),sin(la),cos(la)*sin(lo));float t=q_time*.06;p+=.22*vec3(q_noise(p*3.+t),q_noise(p*3.+7.-t),q_noise(p*3.+13.+t));
   float n=q_noise(p*2.6+t*.5)*.55+q_noise(p*6.-t)*.28+q_noise(p*15.+t)*.17;q_fog=smoothstep(1.-q_dust*1.05,1.3-q_dust*1.05,n+.14)*.93;diffuseColor.rgb=mix(diffuseColor.rgb,q_dusty*(.72+.56*n),q_fog);}
-${X.body}#endif`).replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
+${Y.body}${X.body}#endif`).replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
 totalEmissiveRadiance+=q_hot;`).replace('#include <normal_fragment_maps>',`vec3 q_flat=normal;
 #include <normal_fragment_maps>
 normal=normalize(mix(normal,q_flat,max(q_wet,q_fog)));`).replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
@@ -130,7 +131,7 @@ void main(){float l=dot(normalize(n),normalize(vec3(-.45,.5,.75)));gl_FragColor=
   /* names of the layers beside the world, and the height of the air */
   marks(rel,s,scr,pin,lab,faces){const e=this.e;if(!e||e!==cur||fl)return;const p=rel(e),d=e.size*s;if(this.show==='magnetosphere'&&this.mix.magnetosphere>.6)MAGNET.marks(e,p,d,lab,scr);
     if(this.pins&&!roam)for(const[t,la,lo,id]of this.pins){const n=onBall(la,lo).applyQuaternion(e.q),q=p.clone().addScaledVector(onBall(la,lo).multiply(GIANT.shape(e)).applyQuaternion(e.q),d*.502);if(faces(q,n)&&pin(q,4.5,'#ffd84a'))lab(t,q,17,9e4,BY[id]||ENT.find(x=>x.on&&x.on[0]===e.id&&x.name===t)||0,'#ffe48a')}
-    GIANT.marks(e,p,d,this.show,lab,faces);const o=scr(p),R1=d/2*V*o.k;if(!o.ok||R1<50||R1>V)return;const font=(w,z)=>{g.font=`${w} ${z}px Archivo,system-ui,sans-serif`},say=(t,x,y,c)=>{g.lineWidth=3.5;g.lineJoin='round';g.strokeStyle='#04070dcc';g.strokeText(t,x,y);g.fillStyle=c;g.fillText(t,x,y)};g.save();g.textBaseline='middle';
+    GIANT.marks(e,p,d,this.show,lab,faces);MOONS.marks(e,p,d,scr,lab,faces);const o=scr(p),R1=d/2*V*o.k;if(!o.ok||R1<50||R1>V)return;const font=(w,z)=>{g.font=`${w} ${z}px Archivo,system-ui,sans-serif`},say=(t,x,y,c)=>{g.lineWidth=3.5;g.lineJoin='round';g.strokeStyle='#04070dcc';g.strokeText(t,x,y);g.fillStyle=c;g.fillText(t,x,y)};g.save();g.textBaseline='middle';
     if(this.air){/* a sphere's outline sits a little outside its radius when seen from close by */const D=p.distanceTo(cam.position),rim=r=>r*V*DIST/Math.sqrt(D*D-r*r),a=rim(d/2),b=rim(d/2*(1+1e5/(e.size/2)));if(b-a>1){const h=g.createRadialGradient(o.x,o.y,a-1,o.x,o.y,b);h.addColorStop(0,'#bfe4ffee');h.addColorStop(1,'#7cc4ff55');g.globalAlpha=ss(this.air,0,1);g.strokeStyle=h;g.lineWidth=b-a;g.beginPath();g.arc(o.x,o.y,(a+b)/2,0,T);g.stroke();g.strokeStyle='#d6eeff';g.lineWidth=1;g.beginPath();g.arc(o.x,o.y,b,0,T);g.stroke();
       const q=-.62,x=o.x+Math.cos(q)*b,y=o.y+Math.sin(q)*b;g.beginPath();g.moveTo(x,y);g.lineTo(x+14,y-10);g.stroke();font(600,14);g.textAlign='left';say('100 km up',x+18,y-12,'#fff')}}
     if(this.open>.6&&this.sides){const v=cam.position.clone().sub(p),X=v3(1,0,0).applyQuaternion(cam.quaternion),f=this.sides.filter(q=>q.n.dot(v)<-.12*v.length()).sort((a,b)=>Math.abs(b.D.dot(X))-Math.abs(a.D.dot(X)))[0];

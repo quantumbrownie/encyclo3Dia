@@ -6,7 +6,7 @@
 
 ## 2. More pages with sections
 
-Mars, Jupiter, Saturn, Titan and Enceladus have them: see "Making a page like this" in `how-it-works.md`. Good ones to do next are Uranus, Neptune, Triton and Jupiter's four big moons, which can reuse the views made for Saturn, the Sun, the human heart and DNA. Bodies and cells have no `look` or `pins` yet, so the last two need new code.
+Mars, Jupiter and its four big moons, Saturn, Titan and Enceladus have them: see "Making a page like this" in `how-it-works.md`. Good ones to do next are Uranus, Neptune and Triton, which can reuse the views made for Saturn and for Jupiter's moons, the Sun, the human heart and DNA. Bodies and cells have no `look` or `pins` yet, so the last two need new code.
 
 ## 3. More people
 

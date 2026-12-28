@@ -6,6 +6,7 @@ The site is plain JavaScript with no framework. `index.html` loads the scripts i
 
 - `models.js`: 3D shapes. Each is built 1 unit across and scaled to real size. Then `trips`, `globes`, `empires`, `life`, `body`, `cell`, `plant`, `buildings`, `skyline`, `sstars`, `fusion`, `constellations` and `areas` add their own subjects.
 - `giant.js`: what sections can show on a giant planet.
+- `moons.js`: what sections can show on a big moon.
 - `sections.js`: the parts of a page that change the view as you read.
 - `ideas.js` and `lives.js`: pages about people, and the 3D scenes for their ideas.
 - `electricity.js` and `computer.js`: the 3D scenes for those two subjects.
@@ -123,6 +124,25 @@ Bright rings like Saturn's are part of the planet, in every view: `rings: ["ring
 Longitudes on Jupiter are System III, counted towards the east, so 26 west is -26. The clouds drift, so the Great Red Spot is where the picture has it, not where it is now. Jupiter's latitudes here are planetographic, as in most tables of its winds. The layers inside are rounded from models: the edge of the metallic hydrogen from the depth where the magnetic field starts (about 0.81 of the way out), and the edge of the core from models that put it at 50 to 60%. The auroras are drawn where field lines from 15 radii out come down in Juno's model, without the sheet of gas that stretches the real field, which is close to where they are seen.
 
 Saturn's rings, hexagon and field, and the maps of its moons, are made by `tools/data/saturn/make.py`. Its winds are Read and others' (2009), in planetographic latitudes and System III, read from the file that comes with NASA's EPIC model. The edge of its blurry core is from the 2021 study on the page, and the top of the metallic hydrogen is a round number between published models.
+
+### Big moons
+
+`moons.js` draws these. `pages/io.md` and `pages/europa.md` use most of them. A moon that always turns the same side to its planet needs `locked: 1`, which puts longitude 0 on that side.
+
+- `heat` turns out the light, so that lava glows. It needs `hot: [[13, 51, 3], ...]`: latitude, longitude, and size if it isn't 1.
+- `tide` stretches the moon towards its planet and lets it go, once each lap, with a small plan of the orbit. It needs `tide: 0.09`, how far it stretches in the drawing.
+- `home` puts the planet in the sky behind the moon, at its real size and distance. `look` gives the height and width of the view. Its longitude isn't used, because the view turns by itself until the planet looks out from behind the moon.
+- `laps` steps back to the planet and runs its moons round together, counting. It needs `laps: [["io", 4], ["europa", 2], ...]`: laps in the same time. The moons start from the angle in their `orbit`, so Io, Europa and Ganymede begin in the real pattern, where they never all line up.
+- `echo` swings the planet's magnetic field to and fro, with the field that a salty ocean makes in answer.
+- `beside` stands other worlds next to this one, to the same scale. It needs `beside: [["mercury", 1.2], ...]`: the page, and how far to the right in widths of this world.
+
+`jets` can have `"arch": 1` for tall plumes that spread and fall back like a fountain. Each place is then `[latitude, longitude, height in km, distance in km where it lands]`.
+
+Two settings are for one section each, by its title. `close: {title: ["loki.webp", 12, 51, 15]}` lays a sharper picture from `img/close/` over one place: its latitude and longitude, and the degrees from its middle to its edge. `zones: {title: [["Ridges end", 16.5, -56.5, 950], ...]}` draws dashed circles, with their distance from the middle in km.
+
+A field file with `own` has that many lines first that come back down to the moon, in orange. The rest are blue.
+
+The maps, the sharper pictures and Ganymede's field are made by `tools/data/galilean/make.py`, from maps by the USGS. Europa, Ganymede and Callisto are grey in those maps, and are tinted here. Where two spacecraft's pictures meet, one side is sharper than the other. Io's hot spots are from Lopes and others.
 
 ### Making a page like this
 
