@@ -12,8 +12,8 @@ const MOONS={KEYS:['lava','tide','home','race','echo','beside'],t:0,turn:0,race:
   /* ---- painted into the moon's own surface: one sharper picture at a time, and darkness ---- */
   paint(e,C){let head='',body='';
     if(e.close){Object.assign(C,{near:{value:0},shot:{value:null},mid:{value:v3(1,0,0)},east:{value:v3()},north:{value:v3()},span:{value:.2}});head+='uniform float q_near,q_span;uniform sampler2D q_shot;uniform vec3 q_mid,q_east,q_north;';
-      body+=`if(q_near>0.){float la=(vUv.y-.5)*3.14159265,lo=(vUv.x-.5)*6.2831853;vec3 P=vec3(cos(la)*cos(lo),sin(la),-cos(la)*sin(lo));vec2 q=vec2(dot(P,q_east),dot(P,q_north));float l=length(q);
- if(dot(P,q_mid)>0.&&l>1e-6){q*=asin(min(l,1.))/l/q_span;float w=1.-smoothstep(.8,.99,max(abs(q.x),abs(q.y)));if(w>0.)diffuseColor.rgb=mix(diffuseColor.rgb,mapTexelToLinear(texture2D(q_shot,.5+.5*q)).rgb,w*q_near);}}\n`}
+      body+=`if(q_near>0.){float la=(vMapUv.y-.5)*3.14159265,lo=(vMapUv.x-.5)*6.2831853;vec3 P=vec3(cos(la)*cos(lo),sin(la),-cos(la)*sin(lo));vec2 q=vec2(dot(P,q_east),dot(P,q_north));float l=length(q);
+ if(dot(P,q_mid)>0.&&l>1e-6){q*=asin(min(l,1.))/l/q_span;float w=1.-smoothstep(.8,.99,max(abs(q.x),abs(q.y)));if(w>0.)diffuseColor.rgb=mix(diffuseColor.rgb,texture2D(q_shot,.5+.5*q).rgb,w*q_near);}}\n`}
     if(e.hot){C.lava={value:0};head+='uniform float q_lava;';body+='diffuseColor.rgb*=1.-.9*q_lava;\n'}
     return{head,body}},
   /* the sharper picture fades in once it has loaded, and out before the next takes its place */

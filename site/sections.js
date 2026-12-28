@@ -102,10 +102,10 @@ float q_h1(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+
 float q_noise(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(q_h1(i),q_h1(i+vec3(1,0,0)),f.x),mix(q_h1(i+vec3(0,1,0)),q_h1(i+vec3(1,1,0)),f.x),f.y),mix(mix(q_h1(i+vec3(0,0,1)),q_h1(i+vec3(1,0,1)),f.x),mix(q_h1(i+vec3(0,1,1)),q_h1(i+vec3(1,1,1)),f.x),f.y),f.z);}
 ${X.head}${Y.head}${Z.head}void main() {float q_wet=0.,q_fog=0.;vec3 q_hot=vec3(0.);`).replace('#include <map_fragment>',`#include <map_fragment>
 #ifdef USE_MAP
- if(q_clear>0.){float la=(vUv.y-.5)*3.14159,lo=vUv.x*6.28318,n=.6*q_noise(vec3(cos(la)*cos(lo),sin(la),cos(la)*sin(lo))*5.);diffuseColor.rgb=mix(diffuseColor.rgb,mapTexelToLinear(texture2D(q_under,vUv)).rgb,smoothstep(n,n+.4,q_clear));}
- if(q_heights+q_sea>0.){vec4 q=texture2D(q_hmap,vUv);float h=q_high(q.r);diffuseColor.rgb=mix(diffuseColor.rgb,q_ramp(h/${n(H.scale||1)}),q_heights*.94);
+ if(q_clear>0.){float la=(vMapUv.y-.5)*3.14159,lo=vMapUv.x*6.28318,n=.6*q_noise(vec3(cos(la)*cos(lo),sin(la),cos(la)*sin(lo))*5.);diffuseColor.rgb=mix(diffuseColor.rgb,texture2D(q_under,vMapUv).rgb,smoothstep(n,n+.4,q_clear));}
+ if(q_heights+q_sea>0.){vec4 q=texture2D(q_hmap,vMapUv);float h=q_high(q.r);diffuseColor.rgb=mix(diffuseColor.rgb,q_ramp(h/${n(H.scale||1)}),q_heights*.94);
   float up=mix(q_low,q_level,q_sea),d=up-h;q_wet=smoothstep(-40.,40.,d)*smoothstep(.8,.9,q.a)*smoothstep(0.,.05,q_sea);diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.12,.36,.46),vec3(.015,.08,.2),smoothstep(0.,2200.,d)),q_wet*.96);}
- if(q_dust>0.){float la=(vUv.y-.5)*3.14159,lo=vUv.x*6.28318;vec3 p=vec3(cos(la)*cos(lo),sin(la),cos(la)*sin(lo));float t=q_time*.06;p+=.22*vec3(q_noise(p*3.+t),q_noise(p*3.+7.-t),q_noise(p*3.+13.+t));
+ if(q_dust>0.){float la=(vMapUv.y-.5)*3.14159,lo=vMapUv.x*6.28318;vec3 p=vec3(cos(la)*cos(lo),sin(la),cos(la)*sin(lo));float t=q_time*.06;p+=.22*vec3(q_noise(p*3.+t),q_noise(p*3.+7.-t),q_noise(p*3.+13.+t));
   float n=q_noise(p*2.6+t*.5)*.55+q_noise(p*6.-t)*.28+q_noise(p*15.+t)*.17;q_fog=smoothstep(1.-q_dust*1.05,1.3-q_dust*1.05,n+.14)*.93;diffuseColor.rgb=mix(diffuseColor.rgb,q_dusty*(.72+.56*n),q_fog);}
 ${X.body}${Y.body}${Z.body}#endif`).replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
 totalEmissiveRadiance+=q_hot;`).replace('#include <normal_fragment_maps>',`vec3 q_flat=normal;

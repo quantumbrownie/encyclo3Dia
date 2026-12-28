@@ -13,5 +13,5 @@
     "missing": "node tools/check.mjs --missing",
     "test": "node tools/build.mjs && node tests/messages.mjs && node tests/scroll.mjs && node tests/sections.mjs && node tests/people.mjs && node tests/sound.mjs && node tests/skyline.mjs && node tests/animals.mjs && node tests/countries.mjs && node tests/pages.mjs"
   },
-  "devDependencies": { "playwright": "^1.50.0" }
+  "devDependencies": { "esbuild": "0.28.2", "playwright": "^1.50.0", "three": "0.188.0" }
 }

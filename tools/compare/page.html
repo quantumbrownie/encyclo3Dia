@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Compare two versions of encyclo3Dia</title>
+<meta name="claude:search" content="A speed test that draws the same encyclopedia scenes with two versions of the site in turn, over many rounds, and reports milliseconds per frame and how many rounds each version won. Also shows any scene in either version, to compare them by eye.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="vendor/archivo.css">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;height:100dvh;overflow:hidden;background:#04070d;color:#eef3fa;font:16px/1.45 Archivo,system-ui,sans-serif}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;visibility:hidden}
+iframe.on{visibility:visible}
+main{position:fixed;left:0;right:0;bottom:0;max-height:72dvh;overflow:auto;padding:16px 16px calc(16px + env(safe-area-inset-bottom));background:#060b16f2;border-top:1px solid #2a3a55}
+h1{font-size:22px;line-height:1.15;margin:0 0 6px}
+p{margin:6px 0;color:#b9c5d6;max-width:64ch}
+button{font:600 16px Archivo,system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid #6fb7ff;background:#6fb7ff;color:#04101f;cursor:pointer}
+button.plain{background:none;color:#9fd0ff}
+button:focus-visible,tr:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+table{border-collapse:collapse;width:100%;max-width:760px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:9px 6px;border-bottom:1px solid #22304a;font-size:15px}
+th{color:#b9c5d6;font-weight:500;vertical-align:bottom}
+th:first-child,td:first-child{text-align:left}
+tbody tr{cursor:pointer}
+tr.sum td{font-weight:700;border-top:2px solid #6fb7ff}
+.win{color:#9be7a8}.lose{color:#ffb38a}
+@media(min-width:900px){main{right:auto;top:0;bottom:0;width:520px;max-height:none;border-top:0;border-right:1px solid #2a3a55}}
+</style></head><body>
+<iframe id="fa" src="a.html" class="on" title="NAME_A"></iframe><iframe id="fb" src="b.html" title="NAME_B"></iframe>
+<main>
+<h1 id="head">Loading both versions</h1>
+<p id="say">Plug in and turn off Low Power Mode for a fair result. This holds two copies of the site, which can be too much for an older phone.</p>
+<div class="row"><button id="go" disabled>Start</button><button id="flip" class="plain" hidden></button><button id="copy" class="plain" hidden>Copy results</button></div>
+<table id="tab" hidden><thead><tr><th>Scene</th><th id="na"></th><th id="nb"></th><th>Change</th><th>Rounds won</th></tr></thead><tbody></tbody></table>
+<p id="more" hidden>Times are milliseconds to draw one frame, the middle value over all rounds. Under 16.7 is smooth at 60 frames a second, and under 8.3 at 120. Press a scene to see it.</p>
+</main>
+<script>
+{
+const $ = i => document.getElementById(i), A = $('fa'), B = $('fb'), NAMES = [A.title, B.title], QUICK = location.hash === '#quick';
+/* name, page, section, page to fly from */
+const SCENES = [
+  ['Earth', 'earth'], ['Milky Way', 'milky-way'], ['Black hole', 'sagittarius-a'], ['Jupiter’s winds', 'jupiter', 'Bands of wind'], ['Saturn', 'saturn'],
+  ['Solar system', 'solar-system'], ['Eiffel Tower and city', 'eiffel-tower'], ['Grand Canyon', 'grand-canyon'], ['Human body', 'human'], ['Plant cell', 'plant-cell'],
+  ['Tyrannosaurus', 'tyrannosaurus'], ['Flight, Earth to Paris', 'eiffel-tower', null, 'earth'], ['Flight, Milky Way to Earth', 'earth', null, 'milky-way'],
+];
+const ROUNDS = QUICK ? 1 : 16, wait = ms => new Promise(r => setTimeout(r, ms)), mid = v => { const s = [...v].sort((a, b) => a - b), n = s.length; return n % 2 ? s[n >> 1] : (s[n / 2 - 1] + s[n / 2]) / 2; };
+const pa = () => A.contentWindow.probe, pb = () => B.contentWindow.probe, show = k => { A.className = k ? '' : 'on'; B.className = k ? 'on' : ''; };
+const res = []; let at = null, side = 0;
+const until = async f => { for (let i = 0; i < 1200; i++) { try { if (f()) return; } catch {} await wait(100); } throw Error('A version did not finish loading'); };
+const settle = async () => { let calm = 0; for (let i = 0; i < 200 && calm < 5; i++) { await wait(60); calm = pa().busy() || pb().busy() ? 0 : calm + 1; } };
+const pct = (a, b) => Math.round((b / a - 1) * 100), words = p => p === 0 ? 'same' : `${Math.abs(p)}% ${p < 0 ? 'faster' : 'slower'}`;
+const fill = () => {
+  const T = $('tab').tBodies[0]; T.textContent = ''; $('tab').hidden = false;
+  for (const r of res) {
+    const tr = T.insertRow(), p = pct(r.a, r.b); tr.tabIndex = 0;
+    [r.scene[0], r.a.toFixed(1), r.b.toFixed(1), words(p), `${r.wa} : ${r.wb}`].forEach(t => { tr.insertCell().textContent = t; });
+    tr.cells[3].className = p < -2 ? 'win' : p > 2 ? 'lose' : '';
+    tr.onclick = () => look(r.scene); tr.onkeydown = e => { if (e.key === 'Enter') look(r.scene); };
+  }
+  if (res.length > 1) { const S = k => res.reduce((s, r) => s + r[k], 0), tr = T.insertRow(); tr.className = 'sum'; [`All ${res.length}`, (S('a') / res.length).toFixed(1), (S('b') / res.length).toFixed(1), words(pct(S('a'), S('b'))), `${S('wa')} : ${S('wb')}`].forEach(t => { tr.insertCell().textContent = t; }); }
+};
+const look = async s => { if (!window.done) return; at = s; pa().hold(true); pb().hold(true); pa().open(s); pb().open(s); await settle(); pa().open(s); pb().open(s); free(); show(side); $('head').textContent = s[0]; };
+$('na').textContent = NAMES[0]; $('nb').textContent = NAMES[1];
+/* only the copy on screen may draw by itself: frames that nobody sees pile up in memory */
+const free = () => { pa().hold(!!side); pb().hold(!side); };
+const flip = () => { side = 1 - side; free(); show(side); $('flip').textContent = `Showing ${NAMES[side]}. Switch`; };
+$('flip').onclick = flip;
+window.report = () => { const i = pa().info(), dev = `${i.chip}, ${i.size.join(' x ')} pixels, screen ${screen.width} x ${screen.height} at ${devicePixelRatio}`; return [`Compare: ${NAMES.join(' and ')}, ${ROUNDS} rounds`, dev, navigator.userAgent, ...res.map(r => `${r.scene[0]}: ${r.a.toFixed(2)} and ${r.b.toFixed(2)} ms, ${words(pct(r.a, r.b))}, rounds ${r.wa} to ${r.wb}, ${r.n} frames a round`)].join('\n'); };
+$('copy').onclick = () => navigator.clipboard.writeText(window.report()).then(() => { $('copy').textContent = 'Copied'; }, () => { $('say').textContent = window.report(); });
+async function run() {
+  $('go').hidden = true; $('more').hidden = false; pa().hold(true); pb().hold(true);
+  const list = SCENES.filter(s => pa().has(s) && pb().has(s));
+  for (const s of list) {
+    $('head').textContent = `${s[0]}: getting ready`;
+    for (const p of [pa(), pb()]) p.open(s);
+    await settle(); for (const p of [pa(), pb()]) p.open(s);
+    await settle();
+    /* as many frames as fill about a seventh of a second, so that a fast scene is timed as well as a slow one */
+    const n = s[3] ? (QUICK ? 6 : 40) : QUICK ? 2 : Math.max(5, Math.min(60, Math.round(150 / Math.max(.5, pa().time(s, 5) / 5))));
+    pa().time(s, n); pb().time(s, n);
+    const a = [], b = []; let wa = 0, wb = 0;
+    for (let i = 0; i < ROUNDS; i++) {
+      $('head').textContent = `${s[0]}: round ${i + 1} of ${ROUNDS}`;
+      const one = async (p, k, o) => { show(k); await wait(30); o.push(p.time(s, n) / n); };
+      /* take turns at going first, so that neither always runs on a warmer chip */
+      if (i % 2) { await one(pb(), 1, b); await one(pa(), 0, a); } else { await one(pa(), 0, a); await one(pb(), 1, b); }
+      a[i] < b[i] ? wa++ : b[i] < a[i] && wb++;
+    }
+    res.push({ scene: s, a: mid(a), b: mid(b), wa, wb, n }); fill();
+  }
+  window.done = true; $('head').textContent = 'Finished'; $('say').hidden = true; $('copy').hidden = $('flip').hidden = false; flip(); flip();
+}
+const oops = e => { $('head').textContent = 'Stopped'; $('say').hidden = false; $('say').textContent = String(e.message || e); };
+$('go').onclick = () => run().catch(oops);
+until(() => pa().ready() && pb().ready()).then(async () => { await settle(); $('head').textContent = `${NAMES[0]} and ${NAMES[1]}`; $('go').disabled = false; if (QUICK) run().catch(oops); }).catch(oops);
+}
+</script></body></html>

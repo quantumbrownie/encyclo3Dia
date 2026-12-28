@@ -2,7 +2,7 @@
    The format, and how to make another animal, is in docs/how-it-works.md, under "Living animals". */
 const ANIMAL={jobs:new Map(),t:0,
   /* fur, wrinkles or plain skin, worked out for each dot on the screen so that it stays sharp close up */
-  skin(kind,size,fine=1,deep=1){const m=new THREE.MeshStandardMaterial({color:'#fff',vertexColors:true,skinning:true,roughness:kind==='skin'?.88:kind==='wet'?.42:.78,metalness:0});m.customProgramCacheKey=()=>'animal '+kind;
+  skin(kind,size,fine=1,deep=1){const m=new THREE.MeshStandardMaterial({color:'#fff',vertexColors:true,roughness:kind==='skin'?.88:kind==='wet'?.42:.78,metalness:0});m.customProgramCacheKey=()=>'animal '+kind;
     m.onBeforeCompile=s=>{s.uniforms.fine={value:fine};s.uniforms.deep={value:deep*(kind==='wet'?.25:1)};
       s.vertexShader='varying vec3 rest,restN;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nrest=position*'+size.toFixed(5)+';restN=normal;');
       s.fragmentShader=`varying vec3 rest,restN;uniform float fine,deep;uniform mat3 normalMatrix;
