@@ -57,9 +57,9 @@ await Promise.all([[390, 780], [1280, 800]].map(async ([width, height]) => {
   await page.click('#read');
   const { seen, n } = await page.evaluate(() => { const P = $('panel'), o = []; for (let y = 0; y <= P.scrollHeight - P.clientHeight; y += 8) { P.scrollTop = y; SECTION.read(); if (o.at(-1) !== SECTION.at) o.push(SECTION.at); } return { seen: o.join(), n: cur.sections.length }; });
   if (seen.replace(/,-1$/, '') !== [-1, ...Array(n).keys()].join()) say(`sections were read in the order ${seen}`);
-  const settle = () => page.waitForTimeout(400); // scrolling is reported a moment later, and would choose a section by itself
-  await page.evaluate(() => { $('panel').scrollTop = 0; });
-  await settle();
+  // scrolling is reported a moment later, which on a slow computer can be long, and chooses a section by itself: wait for that report
+  await page.evaluate(() => new Promise(done => { const P = $('panel'); if (!P.scrollTop) return done(); P.addEventListener('scroll', () => requestAnimationFrame(done), { once: true }); P.scrollTop = 0; }));
+  const settle = () => page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
   const open = i => page.evaluate(i => { if (SECTION.at !== i) $('parts').children[i].querySelector('h2 button').click(); }, i);
   for (let i = 0; i < n; i++) {
     await open(i);
