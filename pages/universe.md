@@ -6,6 +6,8 @@ subject: galaxies
 facts:
   Across: 93 billion light-years
   Age: 13.8 billion years
+sources:
+  - Observable universe (Wikipedia) | https://en.wikipedia.org/wiki/Observable_universe
 scene:
   size: 8.8e+26
   model: "web"

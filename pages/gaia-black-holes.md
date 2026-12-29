@@ -7,6 +7,9 @@ facts:
   Shown here: 27
   Nearest: Gaia BH27, about 420 light-years
   Heaviest: Gaia BH15, 37 Suns
+sources:
+  - Gaia’s new data release reveals 23 dormant black holes (ESA) | https://www.esa.int/media/about-us/directorates/science/gaia/gaia-s-new-data-release-reveals-23-dormant-black-holes
+  - List of nearest known black holes (Wikipedia) | https://en.wikipedia.org/wiki/List_of_nearest_known_black_holes
 scene:
   size: 6e+19
   model: "none"

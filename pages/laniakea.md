@@ -4,8 +4,11 @@ kind: Supercluster
 parent: universe
 also: supercluster, great attractor
 facts:
-  Across: About 520 million light-years
+  Across: About 400 million light-years
   Named: 2014, from the Hawaiian for “immense heaven”
+sources:
+  - Laniakea Supercluster (Wikipedia) | https://en.wikipedia.org/wiki/Laniakea_Supercluster
+  - The Laniakea supercluster of galaxies (Nature) | https://doi.org/10.1038/nature13674
 scene:
   size: 4.9e+24
   model: "basin"

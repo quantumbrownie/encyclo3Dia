@@ -8,6 +8,10 @@ facts:
   Distance: About 27,000 light-years
   Shortest orbit: 8.7 years (S301)
 note: Real measured orbits, seen from Earth’s direction. Stars are drawn far larger than life. A few stars with disputed orbits, such as S62 and S4714, are left out.
+sources:
+  - Sagittarius A* cluster (Wikipedia) | https://en.wikipedia.org/wiki/Sagittarius_A*_cluster
+  - Sagittarius A* (Wikipedia) | https://en.wikipedia.org/wiki/Sagittarius_A*
+  - Reinhard Genzel (Wikipedia) | https://en.wikipedia.org/wiki/Reinhard_Genzel
 scene:
   size: 1.7e+15
   model: "sstars"

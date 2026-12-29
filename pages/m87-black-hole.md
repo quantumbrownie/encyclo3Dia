@@ -6,6 +6,8 @@ also: m87*, powehi
 facts:
   Mass: 6.5 billion Suns
   Horizon: About 38 billion km across
+sources:
+  - Messier 87 (Wikipedia) | https://en.wikipedia.org/wiki/Messier_87
 scene:
   size: 38392250000000
   model: "hole"

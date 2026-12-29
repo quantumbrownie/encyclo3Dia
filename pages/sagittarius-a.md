@@ -6,6 +6,8 @@ also: sgr a*, galactic centre, galactic center
 facts:
   Mass: About 4 million Suns
   Event horizon: About 25 million km across
+sources:
+  - Sagittarius A* (Wikipedia) | https://en.wikipedia.org/wiki/Sagittarius_A*
 scene:
   size: 25000000000
   model: "hole"

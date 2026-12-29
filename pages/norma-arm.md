@@ -2,6 +2,8 @@
 name: Norma Arm
 kind: Spiral arm
 parent: milky-way
+sources:
+  - Milky Way (Wikipedia) | https://en.wikipedia.org/wiki/Milky_Way
 scene:
   size: 6e+19
   model: "none"

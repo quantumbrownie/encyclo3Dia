@@ -5,6 +5,8 @@ parent: local-group
 also: m33, messier 33
 facts:
   Distance: About 2.7 million light-years
+sources:
+  - Triangulum Galaxy (Wikipedia) | https://en.wikipedia.org/wiki/Triangulum_Galaxy
 scene:
   size: 5.7e+20
   model: "tri"

@@ -8,6 +8,8 @@ facts:
   Systems: 4,877
   Listed on: 26 December 2026
 data: NASA Exoplanet Archive
+sources:
+  - Exoplanet counts (NASA Exoplanet Archive) | https://exoplanetarchive.ipac.caltech.edu/docs/counts_detail.html
 scene:
   size: 2.6e+19
   model: "none"
