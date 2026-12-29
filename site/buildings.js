@@ -3,7 +3,7 @@
 const BLD={T:{},f:0,
   nums(s,n){const b=BODY.bytes(s),o=new Int32Array(n);let i=0;for(let j=0;j<n;j++){let v=0,m=1,c;do{c=b[i++];v+=(c&127)*m;m*=128}while(c&128);o[j]=v%2?-(v+1)/2:v/2}return o},
   F:{},
-  file(id){return this.F[id]||(this.F[id]=fetch('data/buildings/'+id+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete this.F[id];throw e}))},
+  file(id){return this.F[id]||(this.F[id]=PIC.json('data/buildings/'+id+'.json').catch(e=>{delete this.F[id];throw e}))},
   /* the same stone or glass is shared between landmarks */
   tex(x,s){if(this.T[x])return this.T[x];const c=document.createElement('canvas');c.width=c.height=1;const w=c.getContext('2d');w.fillStyle='#fff';w.fillRect(0,0,1,1)/* or the landmark is black until its picture is ready */;const t=this.T[x]=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;createImageBitmap(new Blob([BODY.bytes(s)],{type:'image/webp'})).then(b=>{c.width=b.width;c.height=b.height;c.getContext('2d').drawImage(b,0,0);t.dispose()/* a texture can't change size once it is on the graphics card */;t.needsUpdate=true;dirty=true}).catch(()=>{});return t},
   arm(G){const M=new Map();G.traverse(q=>{if(q.material)M.set(q.material,[1,false])});G.userData.m=[...M];G.userData.a=-1;dirty=true},

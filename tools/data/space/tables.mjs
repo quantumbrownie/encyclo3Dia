@@ -1,4 +1,5 @@
 import fs from 'fs';import * as t from 'topojson-client';import {createRequire} from 'module';const rq=createRequire(import.meta.url);
+import {write} from './cut.mjs';
 const J=f=>JSON.parse(fs.readFileSync(f));
 // rings as flat ints: first point absolute, then deltas, in 1/q degrees
 const pack=(r,q,tol)=>{const o=[];let lx=0,ly=0;r.forEach((p,i)=>{const x=Math.round(p[0]*q),y=Math.round(p[1]*q);if(i&&i<r.length-1&&Math.hypot(x-lx,y-ly)<tol)return;if(i&&x===lx&&y===ly)return;o.push(x-(i?lx:0),y-(i?ly:0));lx=x;ly=y});return o};
@@ -11,7 +12,7 @@ const map={q:Q,land:rings(t.feature(w,w.objects.land).type==='FeatureCollection'
  lake:rings(J('tx/raw/lakes.json'),Q,6),
  river:J('tx/raw/rivers.json').features.flatMap(f=>f.geometry?line(f.geometry).map(r=>pack(r,Q,8)):[]).filter(r=>r.length>3),
  urban:rings(J('tx/raw/urban.json'),Q,8,4)};
-fs.writeFileSync('site/data/map.json',JSON.stringify(map));for(const k in map)if(k!=='q')console.log(k,map[k].length,JSON.stringify(map[k]).length);
+write(map,'site/data/map');for(const k in map)if(k!=='q')console.log(k,map[k].length,JSON.stringify(map[k]).length);
 // countries
 const C=J('node_modules/world-atlas/countries-50m.json'),M=J('tx/raw/ctry.json'),by=Object.fromEntries(M.map(m=>[m.ccn3,m]));
 const area=r=>{let a=0;for(let i=0;i<r.length-1;i++)a+=r[i][0]*r[i+1][1]-r[i+1][0]*r[i][1];return Math.abs(a/2)};const out=[];

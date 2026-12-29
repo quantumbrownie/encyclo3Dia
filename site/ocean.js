@@ -8,7 +8,7 @@ float fb(vec2 p){return .5*n2(p)+.25*n2(p*2.03+7.)+.125*n2(p*4.1+3.)+.0625*n2(p*
   const spin=(q,y,x=0)=>q.clone().multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(x,y,0)));
   const picture=f=>{const t=new THREE.TextureLoader().load('img/ocean/'+f,()=>{dirty=true});t.anisotropy=8;t.wrapS=THREE.RepeatWrapping;return t};
   /* numbers from data/ocean: whole numbers of 16 bits. get(f) is null until they have arrived */
-  const FILES={},get=f=>{if(FILES[f])return FILES[f].length?FILES[f]:null;FILES[f]=[];fetch(`data/ocean/${f}.bin`).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>{FILES[f]=new Int16Array(b);dirty=true}).catch(()=>{delete FILES[f]});return null};
+  const FILES={},get=f=>{if(FILES[f])return FILES[f].length?FILES[f]:null;FILES[f]=[];PIC.hold(fetch(`data/ocean/${f}.bin`).then(r=>r.ok?r.arrayBuffer():Promise.reject())).then(b=>{FILES[f]=new Int16Array(b);dirty=true}).catch(()=>{delete FILES[f]});return null};
   /* soft dots that move: P is [x, y, z, brightness] for each */
   const dots=(G,n,px,c)=>{const o=points(G,Array(n).fill([0,0,0,px,...hex(c),0]));return P=>{const p=o.geometry.attributes.position,q=o.geometry.attributes.c;P.forEach((v,i)=>{p.setXYZ(i,v[0],v[1],v[2]);q.setW(i,v[3])});p.needsUpdate=q.needsUpdate=true}};
 

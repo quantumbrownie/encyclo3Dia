@@ -4,7 +4,7 @@
 const MADE={};
 const BODY={P:{},
   bytes(s){const b=atob(s),o=new Uint8Array(b.length);for(let i=0;i<b.length;i++)o[i]=b.charCodeAt(i);return o},
-  need(k){let p=this.P[k];if(p)return p;p=this.P[k]={G:null,l:[]};if(MADE[k]){this.fill(k,p,...MADE[k]());return p}fetch('data/'+(k.includes('/')?k:'body/'+k)+'.json').then(r=>r.json()).then(d=>{const nums=(s,n)=>{const b=this.bytes(s),o=new Int32Array(n);let i=0;for(let j=0;j<n;j++){let v=0,m=1,c;do{c=b[i++];v+=(c&127)*m;m*=128}while(c&128);o[j]=v%2?-(v+1)/2:v/2}return o};
+  need(k){let p=this.P[k];if(p)return p;p=this.P[k]={G:null,l:[]};if(MADE[k]){this.fill(k,p,...MADE[k]());return p}PIC.json('data/'+(k.includes('/')?k:'body/'+k)+'.json').then(d=>{const nums=(s,n)=>{const b=this.bytes(s),o=new Int32Array(n);let i=0;for(let j=0;j<n;j++){let v=0,m=1,c;do{c=b[i++];v+=(c&127)*m;m*=128}while(c&128);o[j]=v%2?-(v+1)/2:v/2}return o};
       const V=nums(d.v,d.n*3),I=nums(d.i,d.t*3),P=new Float32Array(d.n*3),C=new Uint8Array(d.n*3),X=new Uint32Array(d.t*3);const at=[0,0,0];for(let j=0;j<V.length;j++){at[j%3]+=V[j];P[j]=at[j%3]*d.q}let k0=0;for(let j=0;j<I.length;j++){k0+=I[j];X[j]=k0}let o=0;for(const[n,r,g,b]of d.c){for(let j=0;j<n;j++){C[o++]=r;C[o++]=g;C[o++]=b}}
       p.parts=d.c;this.fill(k,p,P,C,X,d.l||[])}).catch(()=>{setTimeout(()=>{delete this.P[k];dirty=true},8000)});return p},
   /* points, colours and triangles into something to draw. g: 0 solid, 1 glass (edges only), 2 film (see-through, lit on both sides) */

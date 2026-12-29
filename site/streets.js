@@ -1,10 +1,10 @@
 /* street-level maps of cities, loaded when the view comes close. Each pack has nested squares: 160 km, 52 km and 16 km across, then buildings in the centre.
    A square holds outlines in fractions of a degree from its corner, packed as text: 92 printable characters, 46 per digit, the upper half meaning "more follows". */
 const CITY={list:null,on:0,P:new Map(),names:[],key:'',
-  init(){if(this.on)return;this.on=1;fetch('data/streets/index.json').then(r=>r.json()).then(d=>{this.list=d;patches.forEach(q=>q.L=99);dirty=true}).catch(()=>setTimeout(()=>{this.on=0},8000))},
+  init(){if(this.on)return;this.on=1;PIC.json('data/streets/index.json').then(d=>{this.list=d;patches.forEach(q=>q.L=99);dirty=true}).catch(()=>setTimeout(()=>{this.on=0},8000))},
   /* where a flight is going, so that its map is on the way before the view gets there */
   ahead(e){this.init();if(!e.on||e.on[0]!=='earth')return;/* it has moved on since */if(!this.list)return void setTimeout(()=>{this.ahead(e)},100);const c=Math.cos(e.on[1]*rad);for(const[f,,a,b]of this.list)if(Math.max(Math.abs(a-e.on[1]),Math.abs(((b-e.on[2]+540)%360-180)*c))<.7)this.get(f)},
-  get(f){let p=this.P.get(f);if(!p){p={at:0};this.P.set(f,p);PIC.hold(fetch('data/streets/'+f+'.json')).then(r=>r.json()).then(d=>{p.l=d.l.map(q=>this.open(q));p.n=d.n;p.c=d.c;patches.forEach(q=>q.L=99);this.key='';dirty=true}).catch(()=>{p.bad=1;setTimeout(()=>this.P.delete(f),15000)})}p.at=performance.now();
+  get(f){let p=this.P.get(f);if(!p){p={at:0};this.P.set(f,p);PIC.json('data/streets/'+f+'.json').then(d=>{p.l=d.l.map(q=>this.open(q));p.n=d.n;p.c=d.c;patches.forEach(q=>q.L=99);this.key='';dirty=true}).catch(()=>{p.bad=1;setTimeout(()=>this.P.delete(f),15000)})}p.at=performance.now();
     if(this.P.size>8){const o=[...this.P].filter(([,v])=>v.l).sort((a,b)=>a[1].at-b[1].at)[0];if(o&&o[1]!==p)this.P.delete(o[0])}return p},
   nums(s){const o=[],N=s.length;let i=0;while(i<N){let v=0,m=1,c;do{c=s.charCodeAt(i++)-33;if(c>58)c--;if(c>0)c--;const d=c%46;v+=d*m;m*=46;if(c<46)break}while(i<N);o.push(v%2?-(v+1)/2:v/2)}return o},
   /* every outline in a packed text, as points in steps from the corner */
@@ -26,7 +26,7 @@ const CITY={list:null,on:0,P:new Map(),names:[],key:'',
       const big=lv===0?.8:1;if(lv||m>.004)line('m','#e4d8bd',r(.8*big,9));line('t','#5a4a33',r(1.9*big,16));line('t','#f2dfa9',r(1.25*big,12));line('H','#5a3f22',r(2.6*big,21));line('H','#f0b75c',r(1.75*big,16));x.restore();if(soft){x.globalCompositeOperation='destination-in';for(const[a,b,c,d]of[[X,0,X+W,0],[0,Y,0,Y+T2]]){const G=x.createLinearGradient(a,b,c,d);G.addColorStop(0,'#0000');G.addColorStop(.16,'#000');G.addColorStop(.84,'#000');G.addColorStop(1,'#0000');x.fillStyle=G;x.fillRect(0,0,N,N)}x0.drawImage(this.tmp,0,0)}}},
   /* satellite photos: two squares for each place in data/photos.json, 100 km (a) and 20 km (b) tall, drawn over the map with soft edges and thin main roads on top */
   photo:0,shots:null,I:new Map(),HALF:{a:.45,b:.0925},
-  startPhotos(){try{this.photo=localStorage.getItem('city-photo')==='1'?1:0}catch{}fetch('data/photos.json').then(r=>r.json()).then(d=>{this.shots=d;this.redraw()}).catch(()=>{})},
+  startPhotos(){try{this.photo=localStorage.getItem('city-photo')==='1'?1:0}catch{}PIC.json('data/photos.json').then(d=>{this.shots=d;this.redraw()}).catch(()=>{})},
   redraw(){patches.forEach(q=>q.L=99);dirty=true},
   setPhoto(on){this.photo=on?1:0;try{localStorage.setItem('city-photo',this.photo)}catch{}this.redraw()},
   shot(f,k){const id=f+'-'+k;let p=this.I.get(id);if(!p){const i=new Image();p={i,ok:0};this.I.set(id,p);i.onload=()=>{p.ok=1;this.redraw()};i.onerror=()=>setTimeout(()=>this.I.delete(id),15000);i.src='img/photos/'+id+'.webp'}p.at=performance.now();

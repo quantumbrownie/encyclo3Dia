@@ -22,6 +22,7 @@ const PIC={on:false,busy:0,quiet:[],wait:[],done:[],calm:[],have:new Set(),low:f
   hand(){if(this.due)return;this.due=1;requestAnimationFrame(()=>{this.due=0;const f=this.done.shift();if(this.done.length)this.hand();if(f)f()})},
   plain(u,t,ok,no){new THREE.ImageLoader().load(u,i=>{t.image=i;t.needsUpdate=true;ok(t)},undefined,no)},
   /* other files that the open page needs count as well */
+  json(u){return this.hold(fetch(u).then(r=>{if(!r.ok)throw Error(u+' '+r.status);return r.json()}))},
   hold(p){this.busy++;const end=()=>{this.busy--;this.next()};p.then(end,end);return p},
   /* resolves when nothing the reader is looking at is still on its way, or after so many milliseconds */
   rest(ms){return new Promise(ok=>{setTimeout(ok,ms);requestAnimationFrame(()=>requestAnimationFrame(()=>this.busy?this.calm.push(ok):ok()))})},

@@ -3,7 +3,7 @@
 const ANIMAL={
   /* a model made or scanned by someone else. It is turned, set to its true length, and put with its feet on the ground */
   code(){return this.lib??=['gltf-loader','meshopt-decoder'].reduce((p,f)=>p.then(()=>new Promise((ok,no)=>{const s=document.createElement('script');s.src='vendor/'+f+'.js';s.onload=ok;s.onerror=()=>no(Error('vendor/'+f+'.js'));document.head.append(s)})),Promise.resolve()).catch(x=>{this.lib=null;throw x})},
-  async read(id){await this.code();const L=new THREE.GLTFLoader();L.setMeshoptDecoder(MeshoptDecoder);return new Promise((ok,no)=>L.load('data/animals/'+id+'.glb',ok,null,no))},
+  async read(id){await this.code();const L=new THREE.GLTFLoader();L.setMeshoptDecoder(MeshoptDecoder);return PIC.hold(new Promise((ok,no)=>L.load('data/animals/'+id+'.glb',ok,null,no)))},
   async load(e){try{this.stand(e,await this.read(e.id))}catch(x){console.error('animal '+e.id+': '+(x?.message||x));this.soon(e,'The 3D model couldn’t load')}this.fade(e)},
   /* let the page fade everything in and out that was added after it opened */
   fade(e){const A=e.beast_,U=A.root.userData;A.G.traverse(q=>{const m=q.material;if(m&&!U.m.some(z=>z[0]===m))U.m.push([m,[m.opacity,m.transparent]])});U.a=-1;redraw()},

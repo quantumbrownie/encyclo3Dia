@@ -4,7 +4,7 @@
    In the page: tall = how many times to stretch heights at first, and spots = view buttons as [name, latitude, longitude, frame width in metres, turn, height of the camera in degrees].
    A page opens turned by its own turn, and spots count from north all the same. */
 const LAND={
-  need(e){if(e.ask)return;e.ask=1;const G=MODEL(e);fetch('data/land/'+e.id+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+  need(e){if(e.ask)return;e.ask=1;const G=MODEL(e);PIC.json('data/land/'+e.id+'.json').then(d=>{
       const{w,h,q,box:[W0,S0,E0,N0]}=d,V=BLD.nums(d.z,w*h),Z=new Float32Array(w*h);let k=0;for(let i=0;i<Z.length;i++)Z[i]=(k+=V[i])*q;
       let edge=0,n=0;for(let i=0;i<w;i++){edge+=Z[i]+Z[(h-1)*w+i];n+=2}for(let j=0;j<h;j++){edge+=Z[j*w]+Z[j*w+w-1];n+=2}edge/=n;
       const m=e.body.size/2*rad,my=(N0-S0)*m/h,fx=Math.min(.16,.07*Math.max(1,h/w*1.2)),fy=Math.min(.16,fx*w/h);

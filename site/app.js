@@ -30,7 +30,7 @@ const planetOf=(h,pn)=>system(h).sys.find(e=>e.name===pretty(pn));
 function namedStar(q){const id='n-'+slug(q[0]);if(BY[id])return BY[id];const[n,ra,dec,ly,mag,ci,sp,lum,con]=q,Tf=tempOf(ci),R=cl(Math.sqrt(lum)*(5772/Tf)**2,.01,1500);const e={id,name:n,kind:'Star in '+(CON[con]||con),parent:'milky-way',size:R*1.391e9,sky:[ra,dec,ly],model:'star',color:heat(Tf),temp:1,quiet:2,text:`${n} is ${mag<1.5?'one of the brightest stars in the sky':mag<3.5?'a star easily seen with the naked eye':mag<6.5?'a star just visible to the naked eye from a dark place':'a star too faint to see without help'}, about ${about(ly)} light-years away.`,facts:{Distance:about(ly)+' light-years',Brightness:'Magnitude '+mag,'Light output':about(lum)+' times the Sun',Size:'Roughly '+about(R)+' times the Sun, estimated'},src:'HYG star catalogue'};BY[id]=e;return locate(e)}
 /* turn a web address like #x-k2-18-b back into an entry */
 /* every written page has an address of its own, such as /mars, made by the build. Everything else, such as a town, is #name on the front page, which is Earth. Old links to written pages, such as #mars, still work */
-const PAGE={home:new URL('.',location.href).href,title:document.title,back:false,// back: true while the browser's own Back and Forward open a page
+const PAGE={home:new URL('.',location.href).href,first:location.href.split(/[?#]/)[0],title:document.title,back:false,// back: true while the browser's own Back and Forward open a page
   of:(e,ask='')=>e.written?e.id+ask:'./'+ask+'#'+e.id,
   asked:()=>location.pathname.split('/').pop().replace(/\.html$/,'').replace(/^index$/,'')||location.hash.slice(1),
   /* put the open page in the address bar, the tab's name and the address that phones share. quiet: the reader didn't move, so there is nothing to go back to */
@@ -73,11 +73,11 @@ function suggest(){const q=$('q').value.trim();picks=q?search(q):TRY.map(i=>BY[i
   $('list').innerHTML=h;$('list').hidden=false;$('q').setAttribute('aria-expanded','true')}
 const shut=()=>{$('list').hidden=true;$('q').setAttribute('aria-expanded','false')};
 /* The files that a page needs, a famous building before the city around it */
-function fetchFor(e){const on=e.on&&e.on[0]==='earth',city=()=>{if(on&&e.L<4.8)CITY.ahead(e)};if(e.model==='build')BLD.file(e.id).then(city,city);else city();if(on||e.exhibit)loadMap()}
+function fetchFor(e){const on=e.on&&e.on[0]==='earth',city=()=>{if(on&&e.L<4.8)CITY.ahead(e)};if(e.model==='build')BLD.file(e.id).then(city,city);else city();if(on||e.exhibit)WORLD.ahead(e)}
 /* A link is being pointed at or touched, so its page will probably open: start on what it needs. Not on a connection that asks for less */
 const SOON={t:0,seen:new Set(),
   page(b){const d=b.dataset;return d.go!=null?goTo[d.go]:d.k!=null?picksOf[d.k]:d.u!=null?upOf[d.u]:d.h!=null?hereOf[d.h]:d.r!=null?relOf[d.r]:d.a!=null?BY[d.a]:d.i!=null&&picks[d.i]?picks[d.i].e:null},
-  open(e){if(!e||e.jump||e===cur||e.table||e.atom||this.seen.has(e)||navigator.connection?.saveData)return;this.seen.add(e);CODE.get(e).then(()=>prepare(e),()=>this.seen.delete(e));e.stops?loadMap():fetchFor(e)},
+  open(e){if(!e||e.jump||e===cur||e.table||e.atom||this.seen.has(e)||navigator.connection?.saveData)return;this.seen.add(e);CODE.get(e).then(()=>prepare(e),()=>this.seen.delete(e));e.stops?WORLD.world():fetchFor(e)},
   over(ev,wait){clearTimeout(this.t);const b=ev.target.closest?.('[data-go],[data-k],[data-u],[data-h],[data-r],[data-a],[data-i]');if(b)this.t=setTimeout(()=>{const e=this.page(b);if(e)this.open(e)},wait)}};
 document.addEventListener('pointerover',e=>{if(e.pointerType==='mouse')SOON.over(e,90)});document.addEventListener('pointerdown',e=>SOON.over(e,0));
 /* the spot the reader has moved the view to */
@@ -211,6 +211,9 @@ async function request(q){if(!ask||!q)return;shut();$('q').blur();$('note').text
   catch(x){$('note').textContent=x&&x.code==='not_granted'?'Claude needs your permission to write new entries.':x&&x.code==='rate_limited'?'Claude is busy. Try again in a minute.':'That entry didn’t come through. Try again.';if(x&&x.code==='not_granted')ask=null}}
 
 /* ---------- start ---------- */
+/* keep the files on this device for the next visit: sw.js. Not on your own computer, where files change all the time, unless the address has ?store */
+const KEEP=()=>{const S=navigator.serviceWorker;if(!S||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&!/[?&]store\b/.test(location.search))return;const first=!S.controller;
+  S.register(PAGE.home+'sw.js').then(()=>S.ready).then(r=>setTimeout(()=>r.active.postMessage(first?{pages:[PAGE.home,PAGE.first],keep:performance.getEntriesByType('resource').map(q=>q.name)}:{keep:[]}),1500)).catch(()=>{})};
 /* a list the page can do without for now: keep asking for it, and leave the article alone meanwhile */
 let late=false;const list=(f,wait=2000)=>fetch(`data/${f}.json`).then(r=>r.json()).catch(()=>{late=true;if(!$('list').hidden)suggest();return new Promise(ok=>setTimeout(ok,wait)).then(()=>list(f,Math.min(wait*2,30000)))});
 (async()=>{
@@ -239,6 +242,7 @@ let late=false;const list=(f,wait=2000)=>fetch(`data/${f}.json`).then(r=>r.json(
   COUNTRIES=cs.map(c=>locate({id:'c-'+c.c.toLowerCase(),name:c.n,code:c.c,country:c.c,kind:'Country or territory'+(c.r&&c.c!=='AQ'?', '+c.r:''),alias:[c.o,...c.al],parent:'earth',on:['earth',c.lat,c.lon],model:'none',size:Math.max(c.s,2e4),view:c.s>4e6?1.25:1.5,g:c.g,text:`${c.n}${c.o&&c.o!==c.n?`, officially ${c.o},`:''} is in ${c.r||'the world'}.`,facts:{...(c.cap?{Capital:c.cap}:{}),...(c.a>0?{Area:Math.round(c.a).toLocaleString('en')+' km²'}:{}),Position:pos(c.lat,c.lon)}}));
   {const q=COUNTRIES.find(c=>c.code==='AQ');if(q)Object.assign(q,{kind:'Continent',text:'The coldest, driest and windiest continent, almost all of it under ice that averages about 2 km thick. Nobody lives here permanently, and a treaty signed in 1959 sets it aside for peace and science.',facts:{Area:'About 14 million km²','Coldest reading':'−89.2 °C, at Vostok in 1983',Position:'Around the South Pole'}})}
   COUNTRIES=COUNTRIES.map(c=>{const p=ENT.find(e=>e.nation===c.code);if(p){BY[c.id]=COUNTRY.join(c,p);const x=INDEX.find(x=>x.e===p);x.keys=[p.name,...p.alias].map(norm);x.w=Math.max(x.w,24);return p}c.L=Math.min(c.L,7.28);BY[c.id]=c;indexEntry(c,24);return c});PLACES=ps;AREA.init(reh);WORDS=null;cityKey='';if(cur)article(cur);dirty=true;reh();
+  KEEP();
 })().catch(e=>{console.error(e);if(!no3D&&cur)return;/* an article is open, so the entries did load */const read=$('panel').dataset.page;/* the article is in the page already, and its links lead to other articles */
   if(no3D&&read){$('note').textContent='This browser can’t show 3D graphics, so this is the article without its 3D view.';$('note').hidden=false;document.body.classList.add('flat');if($('read').getAttribute('aria-expanded')!=='true')$('read').click();return}
   const why=no3D?'This browser can’t show 3D graphics, which the encyclopedia needs. Turn on hardware acceleration in the browser’s settings, or try another browser or device.':'The encyclopedia could not load its entries. Reload the page to try again.';

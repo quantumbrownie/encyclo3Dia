@@ -150,7 +150,7 @@ for (const e of pages) {
 
 // every data file needs a source
 const S = JSON.parse(fs.readFileSync(at('sources.json'), 'utf8'));
-const made = ['data/entries.json', 'data/credits.json', 'data/subjects.json'];
+const made = ['data/entries.json', 'data/credits.json', 'data/subjects.json', 'data/files.txt'];
 const files = ['data', 'img', 'vendor'].flatMap(d => fs.readdirSync(at('site', d), { recursive: true }).map(f => path.join(d, String(f)).split(path.sep).join('/'))).filter(f => fs.statSync(at('site', f)).isFile() && !made.includes(f));
 const pats = S.sources.flatMap(s => s.files).map(p => [p, new RegExp('^' + p.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*') + '$')]);
 for (const f of files) if (!pats.some(([, r]) => r.test(f)) && f !== 'vendor/archivo.css') say('site/' + f, 'no source or licence is listed in sources.json');

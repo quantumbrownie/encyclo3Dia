@@ -6,6 +6,7 @@ __pycache__/
 site/data/entries.json
 site/data/credits.json
 site/data/subjects.json
+site/data/files.txt
 site/config.js
 site/*.html
 !site/index.html

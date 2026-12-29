@@ -84,7 +84,7 @@ If you reuse something from this list, follow its licence and credit its makers.
 
 ## Places
 
-- **[Close-up map: coastlines, borders, rivers, lakes and urban areas](https://www.naturalearthdata.com/).** Natural Earth. Licence: Public domain. Files: `data/map.json`.
+- **[Close-up map: coastlines, borders, rivers, lakes and urban areas](https://www.naturalearthdata.com/).** Natural Earth. Licence: Public domain. Files: `data/map/*.json`.
 - **[Towns and populations](https://www.geonames.org/).** GeoNames. Licence: CC BY 4.0. Changed here: shortened. Files: `data/places.json`.
 - **[Country facts](https://github.com/mledoze/countries).** mledoze/countries. Licence: ODbL 1.0. Changed here: shortened, joined with Natural Earth outlines. Files: `data/countries.json`.
 - **[Countries in 3D](https://registry.opendata.aws/terrain-tiles/).** Heights: Terrain Tiles on AWS, from ETOPO1 (U.S. National Oceanic and Atmospheric Administration), GMTED2010 and SRTM (U.S. Geological Survey). Outlines: Natural Earth. Colour: © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. People: Kontur Population, November 2023. Licence: Public domain (heights and outlines), CC BY 4.0 (colour and people). Changed here: averaged, cut out along the borders, brightened, and people added up in larger hexagons. Files: `data/countries/*.json`.
