@@ -3,7 +3,7 @@
 import { chromium } from 'playwright';
 import { serve } from '../tools/serve.mjs';
 
-const PORT = 8147, server = await serve(PORT);
+const PORT = 8149, server = await serve(PORT);
 const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', ...(process.env.CI || process.getuid?.() === 0 ? ['--no-sandbox'] : [])] });
 const errors = [];
 for (const [width, height] of [[390, 780], [1280, 800]]) {

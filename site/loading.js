@@ -14,6 +14,9 @@ const PIC={on:false,busy:0,quiet:[],wait:[],done:[],calm:[],have:new Set(),low:f
       /* the plain way, for older browsers and for a picture that failed */
       ()=>this.plain(q.u,q.t,t=>{end();q.ok&&q.ok(t)},x=>{end();q.no&&q.no(x)}))},
   next(){if(this.busy)return;for(const f of this.calm.splice(0))f();while(this.on&&this.quiet.length&&this.wait.length<2)this.ask(this.quiet.shift())},
+  /* a page is opening whose pictures were waiting at the back of the line */
+  lift(G){const T=new Set();for(const[m]of G.userData.m||[]){for(const k in m)if(m[k]&&m[k].isTexture)T.add(m[k]);for(const k in m.uniforms){const v=m.uniforms[k].value;if(v&&v.isTexture)T.add(v)}}
+    const up=this.quiet.filter(q=>T.has(q.t));this.quiet=this.quiet.filter(q=>!T.has(q.t));for(const q of up){q.low=false;this.ask(q)}},
   /* the first page has asked for its pictures, so the others may join the line */
   begin(){if(this.on)return;this.on=true;this.next()},
   hand(){if(this.due)return;this.due=1;requestAnimationFrame(()=>{this.due=0;const f=this.done.shift();if(this.done.length)this.hand();if(f)f()})},

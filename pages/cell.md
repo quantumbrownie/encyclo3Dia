@@ -8,23 +8,23 @@ facts:
   Thickest point: About 6 µm
   Mitochondria traced: About 300
   Cells in your body: Tens of trillions
-note: This is a HeLa cell, scanned at Janelia Research Campus. HeLa cells descend from cancer cells taken from Henrietta Lacks in 1951 without her knowledge. The thin edges run past the edge of the scan. Colours are added, and the busiest parts are drawn faint. Use the buttons to see each one clearly.
+note: This is a HeLa cell, scanned at Janelia Research Campus. HeLa cells descend from cancer cells taken from Henrietta Lacks in 1951 without her knowledge. The cancer was in her cervix, so the cell is placed in the lower belly here. The thin edges run past the edge of the scan. Colours are added, and the busiest parts are drawn faint. Use the buttons to see each one clearly.
 sources:
   - Heinrich and others: Whole-cell organelle segmentation | https://doi.org/10.1038/s41586-021-03977-3
   - Sender and others: How many cells are in the body | https://doi.org/10.1371/journal.pbio.1002533
   - Embryo Project: Henrietta Lacks | https://embryo.asu.edu/pages/henrietta-lacks-1920-1951
 scene:
   size: 0.000047872
-  exhibit: [0,0,0]
+  exhibit: [0.34,0.07,-0.0225]
   micro: 1
   deep: [13,16,24]
-  at: [0,0,0]
+  at: [0.34,0.07,-0.0225]
   model: "speck"
+  see: ["cell-nucleus", "dna", "human", "plant-cell", "protein"]
   ctl: "cell"
   layers: ["cell/nucleus","cell/mito","cell/golgi","cell/sacs","cell/threads","cell/er","cell/membrane"]
   view: 0.92
   elev: 0.85
   legend: [["#7e88d8","Nucleus: holds the DNA"],["#ec6848","Mitochondria: supply energy"],["#68be78","ER: makes proteins and fats"],["#fac846","Golgi: sorts and ships"],["#96dceb","Microtubules: tracks and scaffolding"],["#ce60ce","Lysosomes: break things down"]]
-  see: ["protein","dna"]
 ---
 A real human cell, scanned slice by slice with an electron microscope. It lies flat, like a fried egg, because it was grown on glass. Tap a yellow label to go inside, or pick out one part with the buttons. To see how a leaf differs, open the plant cell.
