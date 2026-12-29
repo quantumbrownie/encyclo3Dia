@@ -62,7 +62,7 @@ diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*mix(vec3(.16,.1,.08),vec3
   span:d=>1/(d*Math.max(1,V/Math.max(1,W-LX))),
   /* before each frame. The marks appear one by one from the moment their section opens */
   tick(e,dt,show){const u=e.coat;if(!u||!u.since)return 0;if(e.disc){e.disc.up.value=((e.rings[3]||1)-1)*ss(SECTION.mix.rings,0,1);e.disc.dim.value=1-Math.max(.88*SECTION.open,.45*u.field.value,.6*u.aurora.value)}const on=['scars','storm','spot'].includes(show)||u.scars.value+u.storm.value+u.spot.value>0;u.since.value=on?calm?1e3:u.since.value+dt/1000:0;return!calm&&(this.KEYS.includes(show)&&show!=='rings'&&show!=='trail'||SECTION.open&&!!e.jets)},
-  need(e){if(e.lines||!e.field)return;e.lines=1;fetch('data/field/'+e.field).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{e.lines=d;redraw()}).catch(()=>setTimeout(()=>{e.lines=0;redraw()},8000))},
+  need(e){if(e.lines||!e.field)return;e.lines=1;PIC.json('data/field/'+e.field).then(d=>{e.lines=d;redraw()}).catch(()=>setTimeout(()=>{e.lines=0;redraw()},8000))},
   /* bands of light along lines in space. Each line: points, colour, seconds for a pulse to run along it, brightness, start of the pulse */
   ribbons(L,w,glow){const pos=[],nx=[],dat=[],col=[],idx=[];for(const[P,c,sec,b,seed]of L){const b0=pos.length/3,n=P.length;P.forEach((p,i)=>{const q=P[Math.min(i+1,n-1)].clone().sub(P[Math.max(0,i-1)]).add(p);for(const s of[-1,1]){pos.push(p.x,p.y,p.z);nx.push(q.x,q.y,q.z);dat.push(s,i/(n-1),seed,b);col.push(...c,sec)}if(i)idx.push(b0+2*i-2,b0+2*i-1,b0+2*i,b0+2*i-1,b0+2*i+1,b0+2*i)})}
     const g=new THREE.BufferGeometry(),A=(n,a,k)=>g.setAttribute(n,new THREE.Float32BufferAttribute(a,k));A('position',pos,3);A('nxt',nx,3);A('dat',dat,4);A('col',col,4);g.setIndex(idx);

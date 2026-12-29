@@ -7,13 +7,13 @@ const here = import.meta.dirname;
 // GitHub gives each group a computer of its own, so they should take about as long as each other.
 // A file name with a part, such as 1/3, runs that share of the file's checks.
 const GROUPS = [
-  ['messages', 'links', 'loading', 'photos', 'scroll', 'flights', 'phone', 'sound', 'skyline', 'animals', 'pair', 'shuttle', 'parts', 'countries'],
+  ['messages', 'links', 'loading', 'again', 'photos', 'scroll', 'flights', 'phone', 'sound', 'skyline', 'animals', 'pair', 'shuttle', 'parts', 'countries'],
   ['pages', 'memory', 'gpu'],
   ['sections 1/3'],
   ['sections 2/3'],
   ['sections 3/3'],
   ['people 1/2'],
-  ['people 2/2', 'addresses'],
+  ['people 2/2', 'addresses', 'alone'],
 ];
 
 const missed = fs.readdirSync(here).filter(f => f.endsWith('.mjs') && f !== 'run.mjs').map(f => f.slice(0, -4)).filter(f => !GROUPS.flat().some(t => t.split(' ')[0] === f));

@@ -3,7 +3,7 @@
 const NOW=2000+(Date.now()/864e5-10957)/365.25;
 const SS={R0:8277,M:4.297e6,t:NOW,D:null,
   on(e){return!!e&&(e.ss||e.id==='sagittarius-a'||e.idea==='sorbits')},
-  load(){if(this.ask)return;this.ask=1;fetch('data/sstars.json').then(r=>r.json()).then(d=>{const B=BY['sagittarius-a'],o=B.b.clone().normalize().negate(),N=perpAt(B,o,0),E=perpAt(B,o,90),Z=o.clone().negate(),mix=(n,e,z)=>N.clone().multiplyScalar(n).addScaledVector(E,e).addScaledVector(Z,z);
+  load(){if(this.ask)return;this.ask=1;PIC.json('data/sstars.json').then(d=>{const B=BY['sagittarius-a'],o=B.b.clone().normalize().negate(),N=perpAt(B,o,0),E=perpAt(B,o,90),Z=o.clone().negate(),mix=(n,e,z)=>N.clone().multiplyScalar(n).addScaledVector(E,e).addScaledVector(Z,z);
       this.D=d.map(([name,a,e,i,O,w,tp,P,sp,m])=>{i*=rad;O*=rad;w*=rad;const c=Math.cos,s=Math.sin;return{name,a:a*this.R0,e,tp,P,m,c:name==='S301'?'#ffe07a':sp==='l'?'#ffa66b':sp==='e'?'#9cc6ff':'#e4e8f2',p:mix(c(w)*c(O)-s(w)*s(O)*c(i),c(w)*s(O)+s(w)*c(O)*c(i),s(w)*s(i)),q:mix(-s(w)*c(O)-c(w)*s(O)*c(i),-s(w)*s(O)+c(w)*c(O)*c(i),c(w)*s(i))}}).sort((x,y)=>y.a-x.a);
       self.dispatchEvent(new Event('ctl'));dirty=true}).catch(()=>setTimeout(()=>{this.ask=0;dirty=true},8000))},
   /* where a star is on its ellipse: solves Kepler's equation */

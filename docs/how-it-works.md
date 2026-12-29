@@ -37,7 +37,7 @@ The site is plain JavaScript with no framework. `index.html` loads the scripts i
 Data files:
 
 - `data/entries.json`: all of `pages/`, put together by `tools/build.mjs`.
-- `data/countries.json`, `data/places.json`, `data/map.json`: countries, towns and the close-up map of Earth.
+- `data/countries.json`, `data/places.json`, `data/map/`: countries, towns and the close-up map of Earth.
 - `data/stars.json`, `data/gaia.json`, `data/exoplanets.json`: bright stars, Gaia DR4 stars and the NASA exoplanet table. Systems become pages when searched for.
 
 `config.js` holds the address of the project on GitHub, which the "About" box links to.
@@ -116,13 +116,29 @@ What the reader is looking at comes first, and nothing that arrives may stop the
 - **Pictures.** Every `THREE.TextureLoader` goes through `PIC`. A picture is unpacked away from the page's own thread and handed over one per frame. This matters: a picture 4096 dots wide took 40 to 120 ms of standing still the plain way, and about 10 ms this way.
 - **The dots are upside down, and gone after use.** An unpacked picture comes the way the graphics chip wants it, so code that draws `t.image` on a canvas has to turn it over when `t.flipY` is false, and has to do that in the loader's own callback. Set `loader.keep = true` if the page needs the picture later, as the ground colours do.
 - **Order.** `MODEL(e)` in `engine.js` marks the pictures of everything but the open page as `low`. Those wait until the open page has all of its own, then arrive two at a time. The sky picture waits too.
-- **Other files.** Wrap a download that the open page needs in `PIC.hold(...)`, so that the rest waits for it. The world map and the street maps do this.
+- **Other files.** Wrap a download that the open page needs in `PIC.hold(...)`, so that the rest waits for it. For JSON, `PIC.json(address)` does it all. Holding only the `fetch` isn't enough: that is over when the first bytes arrive.
 - **Lists.** The lists for search (places, countries, elements, exoplanets, Gaia's stars, outlines) start when the open page has its pictures, when the reader turns to the search box, or after 6 seconds. A page that is made from a list starts them at once.
 - **During a flight.** `visit()` calls `prepare(e)`, which builds the model and has the graphics chip make its drawing programs while the view is still moving: one for fading in, one for standing still. `put()` leaves the model out until they are ready, 1.2 seconds at most. `LENS.warm()` does the same for black holes, and `CITY.ahead(e)` asks for the street map.
 - **Before a flight.** Pointing at a link, or touching it, calls `SOON.open(e)` in `app.js`, which starts on what that page needs. `fetchFor(e)` puts a famous building before the city around it. `PIC.lift(G)` moves pictures up the line when their page opens.
 - **Placeholders.** A material that gets a picture later starts with `BLANK`, one white dot. Without it, the drawing program would have to be made twice.
 - **Big outlines.** `Path2D.closePath()` takes longer the more there is in the same path. Paris in one path took 3 seconds, so `CITY.open` makes it in pieces of 200 outlines and joins them with `addPath`.
 - **Taken off the graphics chip.** `texture.dispose()` is safe: `PIC` fetches the picture again, from the browser's own store, the next time that `put()` draws something it belongs to. The same happens to every picture after a lost 3D view.
+- **Code of single pages.** A script that only adds scenes (to `IDEAS` or with `SECTION.add`) isn't listed in `index.html`. `tools/code.mjs`, part of the build, finds such scripts, works out which pages show their scenes and which other scripts they borrow from, and writes that into the page's record as `js`. The page's own address has those scripts in it. From anywhere else, `visit()` waits for `CODE.get(e)`, and pointing at a link fetches them early. So a new scene file needs no list anywhere. Two things to know: code that every page loads can't use a name from such a script without checking for it first, and `visit()` returns a promise while it waits, so tests should `await` it. `tests/alone.mjs` opens each of these pages by itself, to catch a script that was missed.
+
+### The close-up map
+
+The outlines come from Natural Earth. `tools/data/space/cut.mjs` cuts them into squares of 10 by 10 degrees and writes `data/map/`: `world.json` is a light map of the whole Earth (outlines within about 2 km of the full ones, 0.5 MB compressed), and `18-13.json` has the full outlines of one square, counted from 180° west and from the South Pole. `WORLD` in `site/world.js` picks what to draw: the full squares when a dot of the drawing is less than 1.5 km wide, and the light map otherwise or until they arrive. A page close to the ground asks only for the squares around it, and the light map follows. The cuts between squares aren't coasts, so `WORLD.seam` keeps lines from being drawn along them.
+
+### Files kept on the device
+
+`site/sw.js` is a service worker: a script that the browser runs between the page and the network. It keeps the files a visitor has loaded, so the next visit downloads only the article's own page and `data/files.txt`.
+
+- **Never an old version.** `data/files.txt` lists every file with a fingerprint of what is in it. `tools/files.mjs` makes it whenever GitHub builds the site. It is asked for at every visit, and a kept file is used only if its fingerprint is the one in the list. After a change, only the files that changed are downloaded.
+- **Slow or no connection.** If the network says nothing for 4 seconds, the article and the list from the last visit are used. So the site also opens offline, with whatever was loaded before.
+- **Room.** Above 250 MB, the pictures and 3D data that were kept first are dropped. Browsers may clear it all sooner: Safari does after 7 days without a visit.
+- **Other servers** are left alone.
+- **On your own computer** it is off, because files change all the time there. Add `?store` to the address to try it, after `node tools/files.mjs`.
+- **If it ever has to go,** don't just delete `sw.js`. Publish one that calls `self.registration.unregister()`, so that browsers that have it let go of it.
 
 ## Graphics memory
 
@@ -554,7 +570,7 @@ World War I (`data/ww1.json`) works the same way, counted in days after 28 June 
 
 Below about 900 km across, the close-up map shows satellite photos from EOX's free map service, Sentinel-2 cloudless 2016 (CC BY 4.0, about 10 m to a dot). They are the only thing the site loads from elsewhere. `photos.js` fetches them as tiles, small squares of the usual web map. `drawPatch` asks `PHOTOS.plan` which tiles a patch of map needs. Until a tile comes, part of a coarser one stands in. At most six are fetched at once, the coarsest and the middle first, and what the view no longer needs is dropped. Later years from EOX are not for commercial use, and the 2017 set has no Australia.
 
-`PHOTOS.match` brings each tile to the colours of the globe. `img/earth/photo_tone.webp` says how: it is three maps of the world on top of each other, for the change to red, green and blue on land, the colour of the sea, and where there is sea. `tools/data/earth-photos/make.py` works it out by comparing a small version of the photos with `land_colour.jpg` and `relief.jpg`, so run it again after changing either of those. Water is found by its colour near coasts, and everything dark counts as water about 3 km or more from land on the drawn map.
+`PHOTOS.match` brings each tile to the colours of the globe. `img/earth/photo_tone.webp` says how: it is three maps of the world on top of each other, for the change to red, green and blue on land, the colour of the sea, and where there is sea. `tools/data/earth-photos/make.py` works it out by comparing a small version of the photos with `land_colour.jpg` and `relief.jpg`, so run it again after changing either of those. Water is found by its colour near coasts, and everything dark counts as water about 3 km or more from land on the drawn map. A tile waits for the full outlines of its squares before it is coloured, because the light map leaves out small islands. After 8 seconds it makes do with the light map.
 
 `CITY.see` decides how much of the photos shows. The reader's choice on the Map / Photo switch comes first and is remembered. Without one, photos show everywhere except on pages that colour in the land, and close to the streets of a mapped city, where the drawn map with its buildings takes over. Places with real 3D ground keep their own picture. North of about 74° and south of 58° the drawn map stays.
 

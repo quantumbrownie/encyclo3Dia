@@ -17,7 +17,7 @@ const MAGNET={time:0,
   stand(e,L){const[q,ax]=orient(e,L),D=ax.clone().cross(this.now().x.applyQuaternion(e.q)).normalize(),iq=q.clone().invert(),see=a=>D.clone().applyAxisAngle(ax,-a).applyQuaternion(iq);let best=0,h=9;
     for(let n=120,mid=0,half=Math.PI,k=0;k<4;k++){for(let i=0;i<=n;i++){const a=mid+(i/n*2-1)*half,v=see(a),x=v.z>0?Math.abs(v.x):9;if(x<h){h=x;best=a}}mid=best;half/=n/4}
     const v=see(best);return[best,Math.atan2(-v.y,v.z)]},
-  need(e){if(e.shell||!e.field)return;e.shell=1;fetch('data/field/'+e.field).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{e.shell=d;redraw()}).catch(()=>setTimeout(()=>{e.shell=0;redraw()},8000))},
+  need(e){if(e.shell||!e.field)return;e.shell=1;PIC.json('data/field/'+e.field).then(d=>{e.shell=d;redraw()}).catch(()=>setTimeout(()=>{e.shell=0;redraw()},8000))},
   at:(x,y,z)=>v3(x,y,z).multiplyScalar(.5), /* a world is 1 across, so its radius is a half */
   loops(e,tilt){const D=e.shell,k=Math.min(D.tilts.length-1,Math.round(Math.abs(tilt)/D.step))*(tilt<0?-1:1);if(e.loop&&e.loop.k===k)return e.loop;if(e.loop)e.loop.G.children[0].geometry.dispose();const T0=D.tilts[Math.abs(k)],n=T0.lines.length-T0.open;
     return e.loop={k,...GIANT.ribbons(T0.lines.map((q,i)=>{const P=[];for(let j=0;j<q.length;j+=3)P.push(this.at(q[j]/100,q[j+1]/100,(k<0?-1:1)*q[j+2]/100));const far=Math.max(...P.map(p=>p.length()))*2;return[P,i>=n?[.5,.42,1]:far>12?[.45,.6,1]:[.4,.85,1],i>=n?14:4+far*.5,i>=n?.6:.7,(i*.618)%1]}),2.1,.26)}},

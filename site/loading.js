@@ -22,6 +22,7 @@ const PIC={on:false,busy:0,quiet:[],wait:[],done:[],calm:[],have:new Set(),low:f
   hand(){if(this.due)return;this.due=1;requestAnimationFrame(()=>{this.due=0;const f=this.done.shift();if(this.done.length)this.hand();if(f)f()})},
   plain(u,t,ok,no){new THREE.ImageLoader().load(u,i=>{t.image=i;t.needsUpdate=true;ok(t)},undefined,no)},
   /* other files that the open page needs count as well */
+  json(u){return this.hold(fetch(u).then(r=>{if(!r.ok)throw Error(u+' '+r.status);return r.json()}))},
   hold(p){this.busy++;const end=()=>{this.busy--;this.next()};p.then(end,end);return p},
   /* resolves when nothing the reader is looking at is still on its way, or after so many milliseconds */
   rest(ms){return new Promise(ok=>{setTimeout(ok,ms);requestAnimationFrame(()=>requestAnimationFrame(()=>this.busy?this.calm.push(ok):ok()))})},
@@ -33,3 +34,10 @@ const PIC={on:false,busy:0,quiet:[],wait:[],done:[],calm:[],have:new Set(),low:f
   again(){for(const t of this.have)this.drop(t)}};
 /* keep: the page itself reads this picture's dots, so it has to stay a plain picture */
 THREE.TextureLoader.prototype.load=function(u,ok,on,no){const t=new THREE.Texture();u=(this.path||'')+u;if(this.keep)PIC.plain(u,t,q=>ok&&ok(q),no);else PIC.ask({u,t,ok,no,low:PIC.low||this.low});return t};
+
+/* Scenes that only a few pages show have a file each, which comes when such a page opens. The build works out which files a page needs (e.js, from tools/code.mjs),
+   and writes them into that page's own address, so there they are here from the start */
+const CODE={from:document.currentScript.src.replace(/[^/]*$/,''),here:new Map(),
+  has(e){return!e||!e.js||e.js.every(f=>this.here.get(f)===1||!this.here.has(f)&&document.querySelector(`script[data-code="${f}"]`)&&this.here.set(f,1))},
+  one(f){const w=this.here.get(f);return w||new Promise((ok,no)=>{const s=document.createElement('script');s.src=this.from+f+'.js';s.async=false;/* in the order they were asked for */s.onload=()=>{this.here.set(f,1);dirty=true;ok()};s.onerror=()=>{this.here.delete(f);s.remove();no(Error(f+'.js did not load'))};document.head.append(s)})},
+  get(e){return this.has(e)?Promise.resolve():Promise.all(e.js.map(f=>{const w=this.one(f);if(w!==1){this.here.set(f,w)}return w}))}};

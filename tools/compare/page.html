@@ -58,7 +58,7 @@ const fill = () => {
   }
   if (res.length > 1) { const S = k => res.reduce((s, r) => s + r[k], 0), tr = T.insertRow(); tr.className = 'sum'; [`All ${res.length}`, (S('a') / res.length).toFixed(1), (S('b') / res.length).toFixed(1), words(pct(S('a'), S('b'))), `${S('wa')} : ${S('wb')}`].forEach(t => { tr.insertCell().textContent = t; }); }
 };
-const look = async s => { if (!window.done) return; at = s; pa().hold(true); pb().hold(true); pa().open(s); pb().open(s); await settle(); pa().open(s); pb().open(s); free(); show(side); $('head').textContent = s[0]; };
+const look = async s => { if (!window.done) return; at = s; pa().hold(true); pb().hold(true); await pa().open(s); await pb().open(s); await settle(); await pa().open(s); await pb().open(s); free(); show(side); $('head').textContent = s[0]; };
 $('na').textContent = NAMES[0]; $('nb').textContent = NAMES[1];
 /* only the copy on screen may draw by itself: frames that nobody sees pile up in memory */
 const free = () => { pa().hold(!!side); pb().hold(!side); };
@@ -71,8 +71,8 @@ async function run() {
   const list = SCENES.filter(s => pa().has(s) && pb().has(s));
   for (const s of list) {
     $('head').textContent = `${s[0]}: getting ready`;
-    for (const p of [pa(), pb()]) p.open(s);
-    await settle(); for (const p of [pa(), pb()]) p.open(s);
+    for (const p of [pa(), pb()]) await p.open(s);
+    await settle(); for (const p of [pa(), pb()]) await p.open(s);
     await settle();
     /* as many frames as fill about a seventh of a second, so that a fast scene is timed as well as a slow one */
     const n = s[3] ? (QUICK ? 6 : 40) : QUICK ? 2 : Math.max(5, Math.min(60, Math.round(150 / Math.max(.5, await pa().time(s, 5) / 5))));

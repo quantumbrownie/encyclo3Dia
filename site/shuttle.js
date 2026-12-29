@@ -5,7 +5,7 @@
 const SHUTTLE={
   AX:-8.547/* the middle of the tank and the boosters, below the cargo bay */,SIDE:6.363/* from the tank's middle to a booster's */,TAIL:-20.7,TIP:35.43,HINGE:[.56,2.71],
   /* the scan, fetched once. Its numbers were packed small, so they are unpacked to metres here */
-  read(){return this.got??=ANIMAL.code().then(()=>new Promise((ok,no)=>{const L=new THREE.GLTFLoader();L.setMeshoptDecoder(MeshoptDecoder);L.load('data/shuttle/discovery.glb',ok,null,no)})).then(g=>{const P={};g.scene.updateMatrixWorld(true);
+  read(){return this.got??=PIC.hold(ANIMAL.code().then(()=>new Promise((ok,no)=>{const L=new THREE.GLTFLoader();L.setMeshoptDecoder(MeshoptDecoder);L.load('data/shuttle/discovery.glb',ok,null,no)}))).then(g=>{const P={};g.scene.updateMatrixWorld(true);
     g.scene.traverse(q=>{if(!q.isMesh)return;const a=q.geometry.attributes.position,p=new Float32Array(a.count*3),v=v3(),geo=q.geometry.clone();for(let i=0;i<a.count;i++)v.fromBufferAttribute(a,i).applyMatrix4(q.matrixWorld).toArray(p,i*3);geo.setAttribute('position',new THREE.BufferAttribute(p,3));geo.boundingSphere=geo.boundingBox=null;P[q.name||q.parent.name]=[geo,q.material];
       for(const t of[q.material.map,q.material.normalMap])if(t){t.colorSpace=THREE.NoColorSpace;t.anisotropy=8}});return P}).catch(x=>{this.got=null;throw x})},
   /* The scan's outside, cut into pieces that can move or be picked out: nose, cabin, middle, wingL and wingR with their front edges edgeL and edgeR, back, podL, podR, tail, engines, flap.

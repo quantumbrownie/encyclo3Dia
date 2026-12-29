@@ -5,7 +5,7 @@
    Everything packed is base64 varints (zigzag). In the page: tall = how many times to stretch the heights at first. */
 const COUNTRY={
   UP:.02,TALLEST:.24,
-  need(e){if(e.ask)return;e.ask=1;const G=MODEL(e);fetch('data/countries/'+e.id+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(async d=>{
+  need(e){if(e.ask)return;e.ask=1;const G=MODEL(e);PIC.json('data/countries/'+e.id+'.json').then(async d=>{
       const{w,h,q,box:[W0,S0,E0,N0]}=d,V=BLD.nums(d.z,w*h),Z=new Float32Array(w*h);let k=0;for(let i=0;i<Z.length;i++)Z[i]=(k+=V[i])*q;
       const bit=await createImageBitmap(new Blob([BODY.bytes(d.map)],{type:'image/webp'})),X=BLD.nums(d.edge,d.edges),rings=[];for(let i=0;i<X.length;){const n=X[i++],r=[];let x=0,y=0;for(let j=0;j<n;j++){x+=X[i++];y+=X[i++];r.push([x/1e3,y/1e3])}rings.push(r)}
       /* the outline is cut out of the picture, and says which part of the grid is drawn */

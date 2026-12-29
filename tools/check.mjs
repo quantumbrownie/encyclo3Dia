@@ -3,6 +3,7 @@ import fs from 'fs';
 import path from 'path';
 import { at, checked, parse } from './pages.mjs';
 import { GROUPS, subjectOf } from './subjects.mjs';
+import { ideasIn, scripts, viewsIn } from './code.mjs';
 
 const bad = [], say = (f, why) => bad.push(`${f}: ${why}`);
 const pages = [];
@@ -18,9 +19,9 @@ const code = ['models', 'trips', 'globes', 'empires', 'life', 'body', 'cell', 'p
 const drawn = m => new RegExp(`\\bD\\.${m}\\s*=|[{,\\n]\\s*${m}\\s*[(:]`).test(code);
 const layers = Object.keys(new Function('return ' + /const LAYERS=(\{.*?\});/.exec(fs.readFileSync(at('site/app.js'), 'utf8'))[1])());
 // scenes that a page draws for its own sections: the keys given to SECTION.add
-const views = fs.readdirSync(at('site')).filter(f => f.endsWith('.js')).map(f => fs.readFileSync(at('site', f), 'utf8')).filter(s => /SECTION\.add\(\{\n/.test(s)).flatMap(s => [...s.split('SECTION.add({\n')[1].matchAll(/^    (\w+):\{/gm)].map(m => m[1]));
+const views = scripts.flatMap(viewsIn);
 // scenes are in ideas.js, and in every file that adds to IDEAS
-const ideas = [...fs.readdirSync(at('site')).filter(f => f.endsWith('.js')).map(f => fs.readFileSync(at('site', f), 'utf8')).filter(s => /IDEAS=|Object\.assign\(IDEAS,/.test(s)).join('\n').matchAll(/^  (\w+):(?:\{(?:solo|still|build|wide|note)\b|stage\()/gm)].map(m => m[1]);
+const ideas = scripts.flatMap(ideasIn);
 // the parts that a scene lets words point at: parts:{name: ...} inside it
 const partsOf = {};
 for (const s of fs.readdirSync(at('site')).filter(f => f.endsWith('.js')).map(f => fs.readFileSync(at('site', f), 'utf8')).filter(s => /IDEAS=|Object\.assign\(IDEAS,/.test(s))) for (const m of s.matchAll(/^  (\w+):\{(?:.*,)?(?:\n +)?.*?\bparts:\{([^}]*)\}/gm)) partsOf[m[1]] = [...m[2].matchAll(/(\w+):/g)].map(q => q[1]);
@@ -149,7 +150,7 @@ for (const e of pages) {
 
 // every data file needs a source
 const S = JSON.parse(fs.readFileSync(at('sources.json'), 'utf8'));
-const made = ['data/entries.json', 'data/credits.json', 'data/subjects.json'];
+const made = ['data/entries.json', 'data/credits.json', 'data/subjects.json', 'data/files.txt'];
 const files = ['data', 'img', 'vendor'].flatMap(d => fs.readdirSync(at('site', d), { recursive: true }).map(f => path.join(d, String(f)).split(path.sep).join('/'))).filter(f => fs.statSync(at('site', f)).isFile() && !made.includes(f));
 const pats = S.sources.flatMap(s => s.files).map(p => [p, new RegExp('^' + p.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*') + '$')]);
 for (const f of files) if (!pats.some(([, r]) => r.test(f)) && f !== 'vendor/archivo.css') say('site/' + f, 'no source or licence is listed in sources.json');

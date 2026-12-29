@@ -17,8 +17,19 @@ await page.waitForFunction(() => ELS.length && cur && PLACES, null, { timeout: 6
 await page.waitForTimeout(1500);
 ok(asked === 0, `the first view asked for ${asked} photos`);
 
-const go = (la, lo, l) => page.evaluate(([la, lo, l]) => { loadMap(); wander(); place(roam, onBall(la, lo).applyQuaternion(BY.earth.q)); roam.el = 1.555; L = l; dirty = true; }, [la, lo, l]);
-const done = () => page.waitForFunction(() => MAP && PHOTOS.tone && patches[2].L !== 99 && !PHOTOS.busy && !PHOTOS.ready.length && !PHOTOS.soon && [...PHOTOS.N.values()].flat().every(t => PHOTOS.T.has(t.k)), null, { timeout: 30000 });
+// scrolling in with the mouse on the front page brings the map and the photos, though that page needed neither
+const p0 = await page.context().newPage(); let near = 0;
+p0.on('pageerror', e => errors.push(e.message));
+await p0.route(/tiles\.maps\.eox\.at/, r => { near++; return r.fulfill({ body: tile, contentType: 'image/png', headers: { 'access-control-allow-origin': '*' } }); });
+await p0.goto('http://localhost:8141/encyclo3dia/');
+await p0.waitForFunction(() => ELS.length && cur && PLACES, null, { timeout: 60000 });
+await p0.mouse.move(400, 200);
+for (let i = 0; i < 60 && await p0.evaluate(() => L > 5.2); i++) { await p0.mouse.wheel(0, -240); await p0.waitForTimeout(120); }
+await p0.waitForFunction(() => WORLD.on && patches[2].see === 1 && [...PHOTOS.T.values()].some(t => t.c), null, { timeout: 30000 }).catch(async () => errors.push(`scrolling in from the front page shows no photos (${near} asked for, L ${await p0.evaluate(() => L)})`));
+await p0.close();
+
+const go = (la, lo, l) => page.evaluate(([la, lo, l]) => { wander(); place(roam, onBall(la, lo).applyQuaternion(BY.earth.q)); roam.el = 1.555; L = l; dirty = true; }, [la, lo, l]);
+const done = () => page.waitForFunction(() => WORLD.on && PHOTOS.tone && patches[2].L !== 99 && !PHOTOS.busy && !PHOTOS.ready.length && !PHOTOS.soon && [...PHOTOS.N.values()].flat().every(t => PHOTOS.T.has(t.k)), null, { timeout: 30000 });
 const look = () => page.evaluate(() => { const x = patches[2].c.getContext('2d'), d = x.getImageData(1024, 1024, 1, 1).data; return { dot: [...d], photo: document.querySelector('#shots [data-p="1"]').getAttribute('aria-pressed'), bar: !$('shots').hidden, by: $('shotby').hidden ? '' : $('shotby').textContent, link: !!$('shotby').querySelector('a[href="https://cloudless.eox.at"]') }; });
 
 await go(25.7, 32.62, 4.9); await done(); await page.waitForTimeout(300);
@@ -57,7 +68,7 @@ await p2.route(/tiles\.maps\.eox\.at/, r => up ? r.fulfill({ body: tile, content
 await p2.goto('http://localhost:8141/encyclo3dia/');
 await p2.waitForFunction(() => ELS.length && cur && PLACES, null, { timeout: 60000 });
 await p2.evaluate(() => visit(BY.horse, true));
-await p2.waitForFunction(() => MAP && PHOTOS.tone && !PHOTOS.can(), null, { timeout: 30000 }).catch(() => errors.push('the horse page waits for photos that never come'));
+await p2.waitForFunction(() => WORLD.on && PHOTOS.tone && !PHOTOS.can(), null, { timeout: 30000 }).catch(() => errors.push('the horse page waits for photos that never come'));
 up = true;
 await p2.evaluate(() => { PHOTOS.until = 0; PHOTOS.T.clear(); CITY.redraw(); });
 await p2.waitForFunction(() => PHOTOS.can() && patches[2].see === 1 && [...PHOTOS.T.values()].some(t => t.c), null, { timeout: 30000 }).catch(() => errors.push('the photos did not come back with the service'));

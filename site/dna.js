@@ -10,7 +10,7 @@ const DNA={d:null,on:0,
   k:m=>W-LX>520?1:m,fit(o,m,y=0){const k=this.k(m);return{...o,d:o.d*k,p:o.at(0,y,0),at:(a,b,c)=>o.at(a*k,b*k+y,c*k)}},
   /* one colour for each letter, wherever it appears */
   C:{A:'#ffd23a',T:'#ff6f92',G:'#58ccff',C:'#7df39a',U:'#ff9d5c'},PAIR:{A:'T',T:'A',G:'C',C:'G'},
-  need(){if(!this.on){this.on=1;fetch('data/dna/dna.json').then(r=>r.ok?r.json():Promise.reject()).then(d=>{this.d=d;dirty=true}).catch(()=>setTimeout(()=>{this.on=0;dirty=true},8000))}return this.d},
+  need(){if(!this.on){this.on=1;PIC.json('data/dna/dna.json').then(d=>{this.d=d;dirty=true}).catch(()=>setTimeout(()=>{this.on=0;dirty=true},8000))}return this.d},
   /* a made-up run of letters that is always the same */
   letter:i=>'ATGC'[Math.floor(HN(i*.731+3,1.7,4.1)*4)&3],
   /* draws strands: each unit is a piece of backbone and a rung in the colour of its letter. set(lists) takes lists of [backbone x, y, z, tip x, y, z, letter]; null breaks the line */

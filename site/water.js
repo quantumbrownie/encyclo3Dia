@@ -12,7 +12,7 @@ Object.assign(IDEAS,(()=>{
   const dots=(G,n,px,c)=>{const o=points(G,Array(n).fill([0,0,0,px,...hex(c),0]));return P=>{const p=o.geometry.attributes.position,q=o.geometry.attributes.c;P.forEach((v,i)=>{p.setXYZ(i,v[0],v[1],v[2]);q.setW(i,v[3])});p.needsUpdate=q.needsUpdate=true}};
 
   /* ---------- molecules from the simulation ---------- */
-  const FILES={},file=f=>{if(FILES[f])return FILES[f].N?FILES[f]:null;FILES[f]={};fetch(`data/water/${f}.bin`).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>{const h=new Float32Array(b,0,7),N=h[0],F=h[1],O=new Float32Array(N*F*3),H=new Float32Array(N*F*6),D=new DataView(b,28);
+  const FILES={},file=f=>{if(FILES[f])return FILES[f].N?FILES[f]:null;FILES[f]={};PIC.hold(fetch(`data/water/${f}.bin`).then(r=>r.ok?r.arrayBuffer():Promise.reject())).then(b=>{const h=new Float32Array(b,0,7),N=h[0],F=h[1],O=new Float32Array(N*F*3),H=new Float32Array(N*F*6),D=new DataView(b,28);
       for(let i=0;i<N*F;i++){for(let k=0;k<3;k++)O[i*3+k]=D.getInt16(i*12+k*2,true)/32767*h[3];for(let k=0;k<6;k++)H[i*6+k]=D.getInt8(i*12+6+k)/127}FILES[f]={N,F,O,H,box:[h[4],h[5],h[6]]};dirty=true}).catch(()=>{delete FILES[f]});return null};
   /* a box of molecules, drawn from one of the files. at(t) puts them where they are at picture t, counting on past the end and back again, so that nothing jumps */
   const box=(G,f,big)=>{const{N,F,O,H,box:B}=f,A=new THREE.Group();G.add(A);const o=many(A,new THREE.SphereGeometry(1,16,12),mat(big?'#fff':RED,{roughness:.35}),N),h=many(A,SPS,mat(WHITE,{roughness:.35}),N*2),b=many(A,new THREE.CylinderGeometry(1,1,1,6,1),lit(BOND,{transparent:true,opacity:.5}),N*2);

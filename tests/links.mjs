@@ -10,7 +10,7 @@ const start = args => chromium.launch({ executablePath: process.env.CHROME || un
 const listed = JSON.parse(fs.readFileSync(at('site/data/subjects.json'), 'utf8')).flatMap(p => p[1]).flatMap(g => g[2]).map(p => p[0]);
 for (const e of readAll()) if (!e.noindex && !/^gaia-bh/.test(e.id) && listed.filter(i => i === e.id).length !== 1) errors.push(`${e.id} should be in the Browse box once`);
 
-let browser = await start(['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']);
+let browser = await start(['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--host-resolver-rules=MAP tiles.maps.eox.at ~NOTFOUND']);
 for (const [width, height] of [[360, 740], [820, 700], [1280, 800]]) {
   const page = await browser.newPage({ viewport: { width, height }, reducedMotion: 'reduce' }), say = why => errors.push(`${width} wide: ${why}`);
   page.on('pageerror', e => say(e.message));
@@ -18,10 +18,10 @@ for (const [width, height] of [[360, 740], [820, 700], [1280, 800]]) {
   const bar = await page.evaluate(() => { const B = ['logo', 'find', 'browsebtn', 'dice', 'mapbtn'].map(i => document.getElementById(i).getBoundingClientRect()).filter(b => b.width); return { tops: new Set(B.map(b => Math.round((b.top + b.bottom) / 2 / 12))).size, right: Math.max(...B.map(b => b.right)) }; });
   if (bar.tops > 1 || bar.right > width) say('the buttons at the top don’t fit on one row');
   if (width === 1280) {
-    for (const why of await page.evaluate(() => {
+    for (const why of await page.evaluate(async () => {
       const out = [], names = id => [...$(id).querySelectorAll('button:not([data-browse])')].map(b => b.textContent);
       for (const id of random.all) {
-        const e = BY[id]; article(e);
+        const e = BY[id]; await CODE.get(e); article(e);
         const rel = names('rel'), kids = names('kids');
         if (rel.length < 3 || !$('rel').querySelector('[data-browse]')) out.push(`${id} has only ${rel.length} related pages`);
         if (new Set(rel).size < rel.length || rel.includes(e.name)) out.push(`${id} repeats a related page`);
@@ -29,7 +29,7 @@ for (const [width, height] of [[360, 740], [820, 700], [1280, 800]]) {
         if (e.dino && (!$('kh').hidden || !rel.includes('Dinosaurs'))) out.push(`${id} should lead to other dinosaurs`);
         if (id !== 'universe' && !$('crumb').children.length) out.push(`${id} has no trail`);
       }
-      article(BY.dog); visit(BY.dog, true); visit(BY.heart, true);
+      article(BY.dog); visit(BY.dog, true); await visit(BY.heart, true);
       if (names('crumb').concat($('crumb').textContent).join().includes('Dog')) out.push('the trail of the heart shows the page before it');
       article(BY['ice-age']); if (![...$('text').querySelectorAll('a')].some(a => a.textContent === 'water')) out.push('“water” in the ice age isn’t a link');
       return out;

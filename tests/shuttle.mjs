@@ -14,6 +14,7 @@ await page.goto(`http://localhost:${PORT}${BASE}`);
 await page.waitForFunction(() => ELS.length && cur && PLACES, null, { timeout: 60000 });
 errors.push(...await page.evaluate(async () => {
   const bad = [];
+  await CODE.get(BY['space-shuttle']);
   // the two things a scene may ask for before the scan has arrived
   const root = new THREE.Group(), G = new THREE.Group(); root.add(G); root.userData.m = [];
   const S = SHUTTLE.orbiter(G, root); S.wheels(true); S.doors(1);

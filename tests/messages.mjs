@@ -6,7 +6,7 @@ import { serve } from '../tools/serve.mjs';
 const BASE = '/encyclo3dia/', NO_3D = /can’t show 3D/, NO_ENTRIES = /could not load its entries/;
 const server = await serve(8125, BASE);
 const sandbox = process.env.CI || process.getuid?.() === 0 ? ['--no-sandbox'] : [];
-const software = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'];
+const software = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--host-resolver-rules=MAP tiles.maps.eox.at ~NOTFOUND'];
 const errors = [];
 for (const [what, args, blocked, want] of [
   ['without 3D', ['--disable-3d-apis'], false, NO_3D],

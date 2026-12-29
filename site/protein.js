@@ -12,7 +12,7 @@
      caffeine                       for the page about chemical bonds
    antibody, spike, tubulin and kinesin are skins in the format of body.js */
 const PROT={d:null,on:0,
-  need(){if(!this.on){this.on=1;fetch('data/protein/protein.json').then(r=>r.ok?r.json():Promise.reject()).then(d=>{this.d=d;dirty=true}).catch(()=>setTimeout(()=>{this.on=0;dirty=true},8000))}return this.d},
+  need(){if(!this.on){this.on=1;PIC.json('data/protein/protein.json').then(d=>{this.d=d;dirty=true}).catch(()=>setTimeout(()=>{this.on=0;dirty=true},8000))}return this.d},
   /* a chain drawn as a ribbon: wide and flat where it coils or lies in a strand, with an arrow at the end of each strand, and a thin tube elsewhere.
      set(p,o) moves it. at(u) gives a point along it, u counting units from 0. r draws a plain tube of that radius instead, and k is how many units long 1 nm is */
   ribbon(G,c,k,{col=()=>'#9fc4ff',r=0,m=6,mat:opt={}}={}){const n=c.p.length/3,s=c.s||'c'.repeat(n),R=10,Wd={h:.135,e:.125,c:.03},Th={h:.032,e:.032,c:.03},N=Array.isArray(c.n)?c.n:null,cut=i=>N&&N[i+1]-N[i]>1,rows=[];
