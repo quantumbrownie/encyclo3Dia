@@ -35,7 +35,7 @@ scene:
   model: "none"
   open: "caffeine"
   elev: 0.24
-  see: ["atom","matter","protein","water","salt","dna","fire","elements"]
+  see: ["atom","matter","quantum-mechanics","protein","water","salt","dna","fire","elements"]
   stops: {"A picture of a bond":{"when":"2009"}}
 ---
 There are only about 90 kinds of atom in nature, but many millions of different substances. The difference is in how the atoms are joined. This is a molecule of caffeine: 24 atoms, held in one shape by 25 bonds. Every bond is the work of electrons. The person who did most to explain them, Linus Pauling, spent his early childhood in the small town of Condon in Oregon.

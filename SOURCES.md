@@ -77,6 +77,11 @@ If you reuse something from this list, follow its licence and credit its makers.
 - **[How green the land was in each month of 2025](https://www.ncei.noaa.gov/products/climate-data-records/normalized-difference-vegetation-index).** NOAA Climate Data Record of vegetation (NDVI), VIIRS on NOAA-20. Licence: Public domain. Changed here: the greenest of eight days in each month, made smaller. Files: `img/earth/green.webp`.
 - **[Fires on the 15th of each month of 2026](https://registry.opendata.aws/noaa-jpss/).** NOAA, VIIRS active fires from the NOAA-20 satellite. Licence: Public domain. Changed here: counted on a map of quarter degrees, with gas flares, volcanoes and other steady heat left out. Files: `img/earth/fires.png`.
 
+## Science
+
+- **[Helgoland, on the Quantum mechanics page](https://registry.opendata.aws/copernicus-dem/).** Colour: contains modified Copernicus Sentinel data 2024 to 2026. Heights: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. Licence: Free use with credit, commercial use included. Changed here: several days blended, brightness, and size. Files: `img/quantum/helgoland.webp`, `img/quantum/helgoland-height.webp`.
+- **[Half-lives of 3,084 kinds of nucleus](https://doi.org/10.1088/1674-1137/abddae).** F.G. Kondev, M. Wang, W.J. Huang, S. Naimi and G. Audi, The NUBASE2020 evaluation of nuclear physics properties, taken from the Python package mendeleev by Lukasz Mentel (MIT licence). Licence: CC BY 3.0. Changed here: cut down to the half-life and the main way of decaying. Files: `data/nuclides.json`.
+
 ## Places
 
 - **[Close-up map: coastlines, borders, rivers, lakes and urban areas](https://www.naturalearthdata.com/).** Natural Earth. Licence: Public domain. Files: `data/map.json`.
@@ -185,6 +190,8 @@ If you reuse something from this list, follow its licence and credit its makers.
 - **[Borders on the Silk Road page](https://doi.org/10.1038/s41597-025-04516-9).** Cliopatria, Bennett and others 2025, Scientific Data 12, 247. Licence: CC BY 4.0. Changed here: chosen dates, packed into a picture. Files: `img/earth/silk.png`.
 - **World war maps.** Made for this project from dated captures and liberations, on province outlines from Natural Earth. Licence: Made for this project. Files: `data/ww1.json`, `data/ww2.json`.
 - **[Portrait of Albert Einstein, 1921](https://commons.wikimedia.org/wiki/File:Einstein_1921_by_F_Schmutzer_-_restoration.jpg).** Ferdinand Schmutzer, restored by Adam Cuerden, from Wikimedia Commons. Licence: Public domain. Changed here: made smaller. **Note:** The picture is free to use. Using a famous person’s likeness in advertising can need separate permission. Files: `img/people/einstein-1921.jpg`.
+- **[Photographic plate marked by uranium, by Henri Becquerel](https://commons.wikimedia.org/wiki/File:Becquerel_plate.jpg).** Henri Becquerel, from Wikimedia Commons. Licence: Public domain. Files: `img/people/becquerel-plate.jpg`.
+- **[Portrait of Marie Curie, about 1920](https://commons.wikimedia.org/wiki/File:Marie_Curie_c1920.jpg).** Henri Manuel, from Wikimedia Commons. Licence: Public domain. Changed here: made smaller. Files: `img/people/marie-curie.jpg`.
 - **[Albert Einstein at the patent office in Bern, about 1904](https://commons.wikimedia.org/wiki/File:Einstein_patentoffice_full.jpg).** Lucien Chavan, Historical Museum of Berne, from Wikimedia Commons. Licence: Public domain. Changed here: made smaller. **Note:** The picture is free to use. Using a famous person’s likeness in advertising can need separate permission. Files: `img/people/einstein-patent-office.jpg`.
 
 ## Software

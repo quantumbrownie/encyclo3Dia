@@ -1,7 +1,7 @@
 /* Ideas shown as small moving 3D scenes, each at a real place and size. A page with stops turns one on with "## Title | idea"; see lives.js.
    Other subjects keep theirs in a file of their own: Object.assign(IDEAS,(()=>{const{parts,many,set,trace,net}=IDEA;return{...}})()).
    Every scene is built 1 unit across and y up, like the models. In each:
-     solo   1: it is something small, set down just above the ground. 2: it is about 100 m to 100 km wide, and floats with nothing behind it
+     solo   1: it is something small, set down just above the ground. 2: it is about 100 m to 100 km wide, and floats with nothing behind it. If the Earth shows below it, put it higher with high, in metres
      still  the moment to show, in seconds, where the reader has asked for less movement
      note   the small print under the section
      wide   how much to show, in metres, where the page doesn't say

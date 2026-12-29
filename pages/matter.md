@@ -35,7 +35,7 @@ scene:
   model: "none"
   open: "heating"
   elev: 0.12
-  see: ["atom","chemical-bond","water","elements","fire","energy","nuclear-fusion"]
+  see: ["atom","chemical-bond","water","elements","fire","energy","quantum-mechanics","particle-physics","nuclear-fusion"]
   stops: {}
 ---
 Matter is what things are made of: rock, air, stars, you. Almost all of it that you will ever meet is atoms, and what it does depends on how those atoms hold together. The box here holds 250 atoms of argon, a gas in the air around you. Cold, they sit in rows. Warmed, they slide past each other. Warmed more, they fly apart. Nothing has been added but heat.

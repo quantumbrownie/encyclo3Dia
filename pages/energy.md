@@ -39,7 +39,7 @@ scene:
   model: "none"
   open: "cradle"
   elev: 0.12
-  see: ["electricity","fire","nuclear-fusion","chemical-bond","matter","sun","atom","time","gravity"]
+  see: ["electricity","fire","nuclear-fusion","chemical-bond","matter","sun","atom","radioactive-decay","time","gravity"]
   stops: {"Mass is energy too":{"at":"sun","wide":4200000000},"The sunlight we don’t use":{"at":[24,11],"wide":3300000,"place":"The Sahara"},"Saving it for later":{"at":[41.67,116.53]}}
 ---
 Energy is what lets things move, warm up, shine and grow. It takes many forms, and it keeps changing from one to another. In this cradle it goes from height to speed and back with each swing. Even physicists can’t say what it is, only that the total never changes. Scroll to follow it from a falling weight to an exploding star.
