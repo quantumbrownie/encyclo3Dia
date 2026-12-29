@@ -11,6 +11,12 @@ facts:
   Dish: 3.7 m across
 data: JPL Horizons; NASA
 note: The path is NASA’s. The years before 1981 are only roughly accurate, and anything after today is a prediction. The dish points at Earth, as it really does.
+sources:
+  - NASA: Voyager fact sheet | https://science.nasa.gov/mission/voyager/fact-sheet
+  - NASA: Voyager 1 reaches one light-day | https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/
+  - NASA: The pale blue dot | https://science.nasa.gov/mission/voyager/voyager-1s-pale-blue-dot
+  - NASA JPL: Voyager 1 enters the edge of the Solar System | https://www.jpl.nasa.gov/news/voyager-spacecraft-enters-solar-systems-final-frontier/
+  - Wikipedia: Voyager 1 | https://en.wikipedia.org/wiki/Voyager_1
 scene:
   size: 3.7
   model: "voyager"

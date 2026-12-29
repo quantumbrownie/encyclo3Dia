@@ -6,9 +6,12 @@ also: megalodon shark, giant shark, otodus megalodon, prehistoric animals
 facts:
   Length: About 16 m or more, perhaps up to 24 m
   Teeth: Up to about 18 cm
-  Lived: About 20 to 3.6 million years ago
+  Lived: About 23 to 3.6 million years ago
   Found: In oceans nearly everywhere
 note: The body shape and colours are guesses.
+sources:
+  - Natural History Museum: Megalodon | https://www.nhm.ac.uk/discover/megalodon--the-truth-about-the-largest-shark-that-ever-lived.html
+  - DePaul University: The 2025 size study | https://www.depaul.edu/news/megalodon-study-2025
 scene:
   size: 16
   on: ["earth",-20,155]

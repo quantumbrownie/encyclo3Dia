@@ -4,10 +4,13 @@ kind: Space telescope
 parent: earth
 also: hubble, hst, hubble telescope
 facts:
-  Length: 13.2 m
+  Length: About 13.3 m
   Main mirror: 2.4 m across
   Launched: April 1990
   Last serviced: May 2009
+sources:
+  - NASA: Hubble facts | https://science.nasa.gov/missions/hubble/a-nasa-refresher-on-hubble-facts-for-the-25th-anniversary
+  - Starlust: NASA asks industry for help with Hubble | https://starlust.org/nasa-considers-potential-servicing-of-hubble-telescope-to-extend-its-lifespan-asks-industry-for-help/
 scene:
   size: 13.2
   model: "hubble"

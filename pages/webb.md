@@ -10,6 +10,11 @@ facts:
   Hot side and cold side: About 85 °C and −233 °C
 data: JPL Horizons; NASA
 note: The path is NASA’s, drawn turning with Earth around the Sun, which is why it looks like a loop beside us. Anything after today is a prediction.
+sources:
+  - NASA: Webb fact sheet | https://science.nasa.gov/mission/webb/fact-sheet
+  - NASA: How Webb stays cold | https://science.nasa.gov/mission/webb/science-overview/science-explainers/how-does-webb-stay-cold
+  - ESA: Webb factsheet | https://www.esa.int/Science_Exploration/Space_Science/Webb/Webb_factsheet
+  - Wikipedia: James Webb Space Telescope | https://en.wikipedia.org/wiki/JWST
 scene:
   short: "Webb"
   size: 21

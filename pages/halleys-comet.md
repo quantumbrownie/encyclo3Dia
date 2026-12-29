@@ -11,6 +11,10 @@ facts:
   Farthest: 35 times Earth’s distance
 data: JPL Horizons
 note: The orbit is JPL’s, and it goes round backwards compared with the planets. The tail is a sketch: its direction and rough length are right, but the detail isn’t. The core’s shape is only loosely based on Giotto’s pictures.
+sources:
+  - NASA: 1P/Halley | https://science.nasa.gov/solar-system/comets/1p-halley/
+  - Discover: When Halley was last seen, and will return | https://www.discovermagazine.com/when-was-halleys-comet-last-seen-and-will-it-ever-return-46612
+  - ESA: Giotto approaching Comet Halley | https://www.esa.int/media/giotto-approaching-comet-halley
 scene:
   size: 15000
   model: "comet"
