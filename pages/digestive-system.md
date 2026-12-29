@@ -14,6 +14,7 @@ scene:
   size: 0.71
   exhibit: [0.33599,0.3307,0.00605]
   model: "organ"
+  see: ["e-coli"]
   anat: 1
   parts: ["gut"]
   deep: [13,16,24]
