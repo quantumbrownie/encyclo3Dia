@@ -8,6 +8,8 @@ facts:
   At its height: AD 100s and 200s
   Zenobia’s revolt: About AD 270 to 272
 data: Heights from the Copernicus DEM, about 30 m apart, and colours from a Sentinel-2 satellite picture of May 2025. The smallest things it can show are about 10 m across.
+sources:
+  - Palmyra (Wikipedia) | https://en.wikipedia.org/wiki/Palmyra
 scene:
   size: 10000
   on: ["earth",34.5514,38.2687]

@@ -5,6 +5,8 @@ parent: elements
 also: nucleus, neutron
 facts:
   Across: About 5 fm (carbon)
+sources:
+  - Atomic nucleus (Wikipedia) | https://en.wikipedia.org/wiki/Atomic_nucleus
 scene:
   size: 5.4e-15
   exhibit: [0,0,-1.836e-15]

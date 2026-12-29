@@ -6,6 +6,8 @@ also: niagara
 facts:
   Height: About 51 m
 data: Heights from the Copernicus DEM, about 30 m apart, and colours from a Sentinel-2 satellite picture of August 2026. The smallest things it can show are about 10 m across.
+sources:
+  - Niagara Falls (Wikipedia) | https://en.wikipedia.org/wiki/Niagara_Falls
 scene:
   size: 14000
   on: ["earth",43.08,-79.071]

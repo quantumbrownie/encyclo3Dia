@@ -9,6 +9,8 @@ facts:
   Destroyed: 146 BC
   Taken by Arab armies: AD 698
 data: Heights from the Copernicus DEM, about 30 m apart, and colours from a Sentinel-2 satellite picture of July 2026. The smallest things it can show are about 10 m across.
+sources:
+  - Carthage (Wikipedia) | https://en.wikipedia.org/wiki/Carthage
 scene:
   size: 13000
   on: ["earth",36.8528,10.3233]

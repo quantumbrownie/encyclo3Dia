@@ -4,11 +4,13 @@ kind: Extinct giant marsupial, until about 40,000 years ago
 parent: earth
 also: giant wombat, australian megafauna, megafauna
 facts:
-  Length: Up to about 3.8 m
-  Weight: About 2 to 2.8 tonnes
+  Length: About 3 m
+  Weight: About 1 to 3.5 tonnes
   Closest living relatives: Wombats and koalas
   Died out: About 40,000 years ago
 note: Shown near Lake Mungo in New South Wales. Its fur and colour are guesses.
+sources:
+  - Diprotodon (Wikipedia) | https://en.wikipedia.org/wiki/Diprotodon
 scene:
   size: 3.4
   on: ["earth",-33.7,143]

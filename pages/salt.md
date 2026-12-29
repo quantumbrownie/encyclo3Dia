@@ -5,6 +5,8 @@ parent: earth
 also: salt, sodium chloride
 facts:
   Across: About 0.4 mm
+sources:
+  - Salt (Wikipedia) | https://en.wikipedia.org/wiki/Salt
 scene:
   size: 0.0004
   exhibit: [-0.00023,-0.00025,0]

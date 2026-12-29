@@ -10,6 +10,8 @@ facts:
   Atoms in a cubic centimetre: About 50 billion trillion
   Pattern: Diamond cubic
 note: Positions of the silicon atoms are real; the balls are drawn much smaller than the atoms so you can see through. Tap the last button to see one way an erbium atom can sit inside.
+sources:
+  - Silicon (Wikipedia) | https://en.wikipedia.org/wiki/Silicon
 scene:
   size: 2.2e-9
   exhibit: [3e-8,2.2e-8,0]

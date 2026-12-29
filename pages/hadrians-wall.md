@@ -9,6 +9,8 @@ facts:
   Begun: AD 122
   This spot: Housesteads fort
 data: Heights from the Copernicus DEM, about 30 m apart, and colours from a Sentinel-2 satellite picture of July 2026. The smallest things it can show are about 10 m across, so the wall itself is too thin to see.
+sources:
+  - Hadrian’s Wall (Wikipedia) | https://en.wikipedia.org/wiki/Hadrian%27s_Wall
 scene:
   size: 9000
   on: ["earth",55.0132,-2.331]

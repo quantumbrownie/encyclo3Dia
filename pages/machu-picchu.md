@@ -6,6 +6,8 @@ subject: history
 facts:
   Altitude: About 2,430 m
 data: Heights from the Copernicus DEM, about 30 m apart, and colours from a Sentinel-2 satellite picture of July 2026. The smallest things it can show are about 10 m across.
+sources:
+  - Machu Picchu (Wikipedia) | https://en.wikipedia.org/wiki/Machu_Picchu
 scene:
   size: 12000
   on: ["earth",-13.163,-72.545]
