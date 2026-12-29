@@ -116,3 +116,8 @@ body:not(.reading) #panel:has(#fronts:not([hidden])):has(#alive:not([hidden])) :
 #parts .when{color:var(--soft);font-size:15px;margin:0}
 .shot{margin:12px 0 0;max-width:420px}.shot button{display:block;width:100%;padding:0;border:0;background:none}.shot img{display:block;width:100%;height:auto}#photo .shot{max-width:240px}
 @media(max-width:819.9px){#years{top:-16px;padding-top:12px}}/* over the panel's own padding, so that no words show above it */
+
+/* words that point at a part of the 3D view (parts.js). Links to other pages are blue and underlined; these are dotted, in the yellow that a name in the view turns */
+.part{cursor:pointer;color:#ffe48a;text-decoration:underline dotted #ffd84a;text-decoration-thickness:2px;text-underline-offset:4px;-webkit-tap-highlight-color:transparent}
+.part.lit{background:#ffd84a;color:#071022;text-decoration-color:transparent;box-shadow:0 0 0 1px #ffd84a;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+@media(hover:hover){.part:not(.lit):hover{background:#ffd84a33;box-shadow:0 0 0 1px #ffd84a33}}
