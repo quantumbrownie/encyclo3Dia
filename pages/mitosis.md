@@ -2,7 +2,9 @@
 name: Mitosis
 kind: How one cell becomes two
 parent: cell
-also: mitosis, cell division, cell cycle, prophase, metaphase, anaphase, telophase, cytokinesis, mitotic spindle, spindle, centromere, chromatid, sister chromatids, kinetochore, centrosome, aneuploidy, dividing cell
+also: cell division, cell cycle, prophase, metaphase, anaphase, telophase, cytokinesis, mitotic spindle, spindle, centromere, chromatid, sister chromatids, kinetochore, centrosome, aneuploidy, dividing cell
+subject: cells
+words: mitosis, cell division, dividing cell
 facts:
   Starts with: One cell with 46 chromosomes, in people
   Ends with: Two cells with 46 each

@@ -3,6 +3,7 @@ name: Atom
 kind: What everything you can touch is made of
 parent: earth
 also: atoms, atomic structure, electron, electron cloud, electron shell, orbital, orbitals, atomic orbital, isotope, isotopes, radioactivity, half-life, nuclear fission, fission, subatomic particles, neutrons
+subject: atoms
 facts:
   Across: About 0.1 to 0.5 nanometres
   Made of: Protons, neutrons and electrons

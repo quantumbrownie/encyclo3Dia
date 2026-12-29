@@ -3,6 +3,8 @@ name: Plant
 kind: A living thing that makes its food from light
 parent: earth
 also: plants, plantae, flora, vegetation, leaf, leaves, root, roots, stem, seed, seeds, flower, flowers, tree, trees, tree rings, photosynthesis, stomata, pollen, germination, sunflower, venus flytrap, moss, fern, conifer, crop, crops, wheat, rice, maize
+subject: animals
+words: plants
 facts:
   Known kinds: About 350,000 with stems and pipes for water
   Newly named: About 2,500 each year

@@ -3,6 +3,7 @@ name: Roman Empire
 kind: Republic and empire, 509 BC to AD 1453
 parent: earth
 also: ancient rome, roman republic, byzantine empire, byzantium, eastern roman empire, western roman empire, romans, roman roads, fall of rome
+subject: history
 facts:
   Republic began: 509 BC, by tradition
   Largest: About 5 million km² in AD 117

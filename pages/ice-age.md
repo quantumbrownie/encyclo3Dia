@@ -3,6 +3,7 @@ name: The last ice age
 kind: Ice sheets and coastlines, 80,000 years ago to now
 parent: earth
 also: ice age, last glacial maximum, ice sheets, beringia, bering land bridge, doggerland, sahul, sundaland, glacial period, pleistocene
+subject: nature
 facts:
   Coldest: About 26,000 to 19,000 years ago
   Thickest ice: More than 3 km, over Canada

@@ -3,6 +3,7 @@ name: Evolution
 kind: How living things change over generations
 parent: earth
 also: evolution of life, tree of life, history of life, evolution tree, life on earth, origin of life, luca, phylogenetic tree, cambrian explosion, mass extinction, mass extinctions, natural selection, charles darwin, darwin, darwin's finches, survival of the fittest, theory of evolution, human evolution
+subject: animals
 facts:
   Shared ancestor: Perhaps about 4.2 billion years ago
   Shown here: 206 living species and 21 extinct ones or groups

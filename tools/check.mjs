@@ -2,6 +2,7 @@
 import fs from 'fs';
 import path from 'path';
 import { at, checked, parse } from './pages.mjs';
+import { GROUPS, subjectOf } from './subjects.mjs';
 
 const bad = [], say = (f, why) => bad.push(`${f}: ${why}`);
 const pages = [];
@@ -22,7 +23,7 @@ const views = fs.readdirSync(at('site')).filter(f => f.endsWith('.js')).map(f =>
 const ideas = [...fs.readdirSync(at('site')).filter(f => f.endsWith('.js')).map(f => fs.readFileSync(at('site', f), 'utf8')).filter(s => /IDEAS=|Object\.assign\(IDEAS,/.test(s)).join('\n').matchAll(/^  (\w+):(?:\{(?:solo|still|build|wide|note)\b|stage\()/gm)].map(m => m[1]);
 for (const k of new Set(ideas.filter((k, i) => ideas.indexOf(k) !== i))) say('site', `two scenes are called "${k}", and only the last one loaded is ever shown`);
 const nations = JSON.parse(fs.readFileSync(at('site/data/countries.json'), 'utf8')).map(c => c.c);
-const names = new Map();
+const names = new Map(), said = new Map();
 for (const e of pages) {
   const f = `pages/${e.id}.md`;
   for (const k of ['name', 'kind', 'text', 'model']) if (typeof e[k] !== 'string' || !e[k]) say(f, `"${k}" is missing`);
@@ -32,6 +33,9 @@ for (const e of pages) {
     if (!by.has(e.parent)) say(f, `its parent "${e.parent}" has no page`);
     else for (let p = e, n = 0; p && p.parent; p = by.get(p.parent)) if (++n > 40) { say(f, 'its parents go round in a circle'); break; }
   }
+  if (!GROUPS.has(subjectOf(e, by))) say(f, `add a line such as "subject: ideas", so that it can be found by browsing. The subjects are ${[...GROUPS.keys()].join(', ')}`);
+  for (const w of e.words || []) { if (said.has(w)) say(f, `the word "${w}" already leads to ${said.get(w)}`); said.set(w, e.id); }
+  for (const i of e.see || []) if (!by.has(i)) say(f, `"see" names a page that isn't there: "${i}"`);
   if (e.on && (!by.has(e.on[0]) || !num(e.on[1], -90, 90) || !num(e.on[2], -180, 180))) say(f, '"on" must be ["world", latitude, longitude]');
   if (e.sky && (!num(e.sky[0], 0, 24) || !num(e.sky[1], -90, 90) || !num(e.sky[2], 0, 1e11))) say(f, '"sky" must be [hours 0 to 24, degrees -90 to 90, light-years]');
   if (/<|&[a-z]+;/i.test(e.text + (e.note || '') + Object.values(e.facts).join())) say(f, 'write plain words, without HTML');
@@ -74,7 +78,6 @@ for (const e of pages) {
     }
     for (const t of Object.keys(e.photos || {})) if (!titles.has(t)) say(f, `"photos" names a section that isn't there: "${t}"`);
     [e.photo, ...Object.values(e.photos || {})].filter(Boolean).forEach(pic);
-    for (const i of e.see || []) if (!by.has(i)) say(f, `"see" names a page that isn't there: "${i}"`);
   }
   if (e.sections?.some(s => s.show === 'moons') && !pages.some(m => m.parent === e.id && m.orbit)) say(f, 'the section with moons needs pages for them, with "orbit" and this page as their parent');
   if (e.heights) { const K = e.heights.knots; if (!fs.existsSync(at('site/img', String(e.heights.img)))) say(f, `site/img/${e.heights.img} is missing`); if (!(Array.isArray(K) && K.length > 1 && K[0][0] === 0 && K.at(-1)[0] === 255 && K.every((q, i) => !i || q[0] > K[i - 1][0] && q[1] > K[i - 1][1]))) say(f, '"heights" needs knots: [[0, lowest height in metres], ..., [255, highest]]'); }
@@ -133,7 +136,7 @@ for (const e of pages) {
 
 // every data file needs a source
 const S = JSON.parse(fs.readFileSync(at('sources.json'), 'utf8'));
-const made = ['data/entries.json', 'data/credits.json'];
+const made = ['data/entries.json', 'data/credits.json', 'data/subjects.json'];
 const files = ['data', 'img', 'vendor'].flatMap(d => fs.readdirSync(at('site', d), { recursive: true }).map(f => path.join(d, String(f)).split(path.sep).join('/'))).filter(f => fs.statSync(at('site', f)).isFile() && !made.includes(f));
 const pats = S.sources.flatMap(s => s.files).map(p => [p, new RegExp('^' + p.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*') + '$')]);
 for (const f of files) if (!pats.some(([, r]) => r.test(f)) && f !== 'vendor/archivo.css') say('site/' + f, 'no source or licence is listed in sources.json');

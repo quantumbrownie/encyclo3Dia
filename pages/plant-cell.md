@@ -3,6 +3,7 @@ name: Plant cell
 kind: Building block of a leaf
 parent: earth
 also: plant cell, plant cells, leaf cell, palisade cell, mesophyll cell, chloroplast, chloroplasts, vacuole, cell wall, chlorophyll, photosynthesis
+subject: cells
 facts:
   Height: About 60 µm
   Chloroplasts: About 100

@@ -2,6 +2,7 @@
 name: Ant
 kind: Living thing
 parent: earth
+subject: animals
 facts:
   Length: About 5 mm
 scene:

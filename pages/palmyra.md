@@ -3,6 +3,7 @@ name: Palmyra
 kind: Ancient oasis city, Syria
 parent: earth
 also: zenobia
+subject: history
 facts:
   At its height: AD 100s and 200s
   Zenobia’s revolt: About AD 270 to 272

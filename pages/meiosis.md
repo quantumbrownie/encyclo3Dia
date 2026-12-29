@@ -2,7 +2,9 @@
 name: Meiosis
 kind: How cells make eggs, sperm and pollen
 parent: cell
-also: meiosis, crossing over, crossover, genetic recombination, homologous chromosomes, gamete, gametes, haploid, diploid, egg cell, sperm, sperm cell, oogenesis, spermatogenesis, polar body, nondisjunction, trisomy, down syndrome, mendel, gregor mendel, mendelian inheritance, synaptonemal complex
+also: crossing over, crossover, genetic recombination, homologous chromosomes, gamete, gametes, haploid, diploid, egg cell, sperm, sperm cell, oogenesis, spermatogenesis, polar body, nondisjunction, trisomy, down syndrome, mendel, gregor mendel, mendelian inheritance, synaptonemal complex
+subject: cells
+words: meiosis
 facts:
   Starts with: One cell with 46 chromosomes, in people
   Ends with: Cells with 23 chromosomes, four sperm or one egg

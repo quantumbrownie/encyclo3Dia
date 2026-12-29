@@ -3,6 +3,7 @@ name: Computer
 kind: Machine that follows instructions
 parent: earth
 also: computers, laptop, computer chip, microchip, microprocessor, processor, transistor, babbage, turing, eniac, artificial intelligence, internet
+words: computer, computers
 facts:
   Works by: Following a list of instructions
   Made of: Billions of tiny switches

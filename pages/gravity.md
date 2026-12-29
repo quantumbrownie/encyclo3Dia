@@ -3,6 +3,7 @@ name: Gravity
 kind: The pull between everything that has mass
 parent: earth
 also: gravitation, gravitational force, weight, weightlessness, microgravity, free fall, newton's law of gravitation, universal gravitation, newton's cannonball, escape velocity, orbit, gravity assist, slingshot, cavendish experiment, dark matter, isaac newton
+words: gravity
 facts:
   On Earth: A falling thing gains 9.8 m a second, every second
   On the Moon: A sixth of that
