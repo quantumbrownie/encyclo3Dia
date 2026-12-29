@@ -20,7 +20,7 @@ const layers = Object.keys(new Function('return ' + /const LAYERS=(\{.*?\});/.ex
 // scenes that a page draws for its own sections: the keys given to SECTION.add
 const views = fs.readdirSync(at('site')).filter(f => f.endsWith('.js')).map(f => fs.readFileSync(at('site', f), 'utf8')).filter(s => /SECTION\.add\(\{\n/.test(s)).flatMap(s => [...s.split('SECTION.add({\n')[1].matchAll(/^    (\w+):\{/gm)].map(m => m[1]));
 // scenes are in ideas.js, and in every file that adds to IDEAS
-const ideas = [...fs.readdirSync(at('site')).filter(f => f.endsWith('.js')).map(f => fs.readFileSync(at('site', f), 'utf8')).filter(s => /IDEAS=|Object\.assign\(IDEAS,/.test(s)).join('\n').matchAll(/^  (\w+):\{(?:solo|still|build|wide|note)\b/gm)].map(m => m[1]);
+const ideas = [...fs.readdirSync(at('site')).filter(f => f.endsWith('.js')).map(f => fs.readFileSync(at('site', f), 'utf8')).filter(s => /IDEAS=|Object\.assign\(IDEAS,/.test(s)).join('\n').matchAll(/^  (\w+):(?:\{(?:solo|still|build|wide|note)\b|stage\()/gm)].map(m => m[1]);
 // the parts that a scene lets words point at: parts:{name: ...} inside it
 const partsOf = {};
 for (const s of fs.readdirSync(at('site')).filter(f => f.endsWith('.js')).map(f => fs.readFileSync(at('site', f), 'utf8')).filter(s => /IDEAS=|Object\.assign\(IDEAS,/.test(s))) for (const m of s.matchAll(/^  (\w+):\{(?:.*,)?(?:\n +)?.*?\bparts:\{([^}]*)\}/gm)) partsOf[m[1]] = [...m[2].matchAll(/(\w+):/g)].map(q => q[1]);
