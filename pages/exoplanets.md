@@ -10,6 +10,7 @@ facts:
 data: NASA Exoplanet Archive
 sources:
   - Exoplanet counts (NASA Exoplanet Archive) | https://exoplanetarchive.ipac.caltech.edu/docs/counts_detail.html
+  - Kepler space telescope (Wikipedia) | https://en.wikipedia.org/wiki/Kepler_space_telescope
 scene:
   size: 2.6e+19
   model: "none"

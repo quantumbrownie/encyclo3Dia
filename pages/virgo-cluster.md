@@ -11,4 +11,4 @@ scene:
   model: "virgo"
   sky: [12.45,12.7,54000000]
 ---
-More than a thousand galaxies bound together, and the nearest large cluster to us.
+More than a thousand galaxies bound together.
