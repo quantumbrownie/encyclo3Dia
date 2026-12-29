@@ -8,6 +8,8 @@ They are working notes, not a finished tool. They were written one at a time, ex
 |---|---|
 | `space` | Milky Way and sky pictures, `gaia.json`, `exoplanets.json`, `stars.json`, places and countries |
 | `galaxies` | Pictures of Andromeda, Triangulum and the Magellanic Clouds |
+| `snow` | John Snow's cholera map of 1854 and the deaths on it, for the Statistics page |
+| `cosmos` | The oldest light, 90,000 real galaxies, the growing web of matter, and pictures for the Big Bang, cosmic microwave background and Galaxy pages |
 | `planets` | Planet and moon maps and shading maps |
 | `jupiter`, `saturn` | Magnetic field lines, polar pictures, Saturn’s rings and maps of its moons |
 | `ice-giants` | Uranus and Neptune: maps, rings and magnetic field lines, and maps of Triton and seven other moons |

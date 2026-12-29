@@ -29,7 +29,7 @@ scene:
   model: "none"
   stops: {}
   open: "nested"
-  see: ["einstein","solar-system","great-pyramid","salt","coronavirus","universe"]
+  see: ["calculus","einstein","solar-system","great-pyramid","salt","coronavirus","universe"]
 ---
 The study of shapes, sizes and space. It began as a way to measure land, and grew into a way of proving things for certain. Here a cube fits inside a twelve-sided solid, and a pyramid inside the cube, sharing the same corners.
 

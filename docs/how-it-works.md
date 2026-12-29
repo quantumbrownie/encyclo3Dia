@@ -20,6 +20,8 @@ The site is plain JavaScript with no framework. `index.html` loads the scripts i
 - `geometry.js` and `music.js`: the scenes for those two pages. `music.js` also makes the sounds.
 - `sun.js` and `heart.js`: the 3D scenes for the pages about the Sun and the heart.
 - `water.js` and `fire.js`: the 3D scenes for the pages about water and fire.
+- `bigbang.js`, `cmb.js` and `galaxy.js`: the 3D scenes for the pages about the Big Bang, the cosmic microwave background and galaxies. `bigbang.js` also has `COSMOS`, tools that all three use.
+- `calculus.js` and `statistics.js`: the 3D scenes for those two subjects. `calculus.js` lends `IDEA` drawing tools that suit diagrams: `land` (a round piece of ground from a formula, coloured by height or steepness), `ribbon` (a strip bent to a formula), `bars` (blocks that change height and colour), `wire` (a line in 3D drawn part of the way), `ink` (words that are never moved or left out) and `every` (what is showing at a moment). `statistics.js` has `crowd`, up to a thousand small standing figures.
 - `ocean.js` and `flora.js`: the 3D scenes for the pages about the ocean and plants. (`plant.js` is the plant cell.)
 - `animals.js`: living animals.
 - `country.js`: countries that stand out from the globe.
@@ -354,6 +356,17 @@ Two things on the water and fire pages come from real data:
 
 - `site/data/water/ice.bin` and `liquid.bin` are simulated molecules, made by `tools/data/water/molecules.py`.
 - `site/img/earth/fires.png` holds the fires a satellite saw on the 15th of each month of 2026, made by `tools/data/fire/spots.py`. To bring it up to date, change the year there and in the `spots` scene in `fire.js`.
+
+The Big Bang, cosmic microwave background and galaxy pages have parts worth using again. They are in `COSMOS`, at the top of `bigbang.js`:
+
+- `dots` draws a simulation of how gravity gathered matter into a web, from `site/data/cosmos/web.bin`: 40,000 lumps of matter at six moments. `go` shows any moment between. `tools/data/cosmos/web.py` makes it in about a minute.
+- `slice` draws 90,000 real galaxies, from `site/data/cosmos/desi.bin`, with us in the middle. They come from the DESI survey, by way of `tools/data/cosmos/desi.py`.
+- `ball` and `oval` draw the real map of the oldest light, round a ball or spread flat. `rip`, `dip` and `gal` turn up the ripples, the lopsidedness from our own movement and the glow of the Milky Way. `tools/data/cosmos/sky.py` makes the maps.
+- `age` gives the age of the universe when it was a given share of its present size, and `sizeAt` the other way round.
+- `cards` draws many small galaxies, `arrow` an arrow between two places, and `ink` words that are never moved or left out.
+- The two galaxies that crash in `collide`, in `galaxy.js`, are worked out as you watch.
+
+Most scenes on the calculus and statistics pages work out what they show: the planet's steps, the falling balls, the coin tosses and the samples. Where there is chance, it starts from a fixed number (`dice` in `statistics.js`), so a scene plays out the same way each time. The words under a scene are worked out too, so they stay right if you change the numbers. The deaths on John Snow's map were measured from the map itself by `tools/data/snow/map.py`, which prints the list to paste into `DEATHS`.
 
 The ocean and plant pages have parts worth using again:
 

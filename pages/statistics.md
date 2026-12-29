@@ -65,7 +65,7 @@ In September 1854 cholera killed about 500 people in ten days in one small part 
 
 ## Nightingale’s roses | rose
 
-Florence Nightingale nursed British soldiers in the Crimean War, then set out to show what had killed them. Few had died of their wounds. Most died of diseases such as cholera and typhus, in filthy camps and hospitals. She drew each month as a slice, with its area showing the deaths, so that busy politicians could see it at a glance. In March 1855 a team arrived to clean the drains and the water. In the second rose, deaths shrink to almost nothing.
+Florence Nightingale nursed British soldiers in the Crimean War, then set out to show what had killed them. Few had died of their wounds. Most died of diseases such as cholera and typhus, in filthy camps and hospitals. She drew each month as a slice, with its area showing the deaths, so that busy politicians could see it at a glance. In March 1855 a team arrived to clean the drains and the water. In the second rose, deaths shrink month by month to almost nothing.
 
 ## Luck evens out | heads
 
