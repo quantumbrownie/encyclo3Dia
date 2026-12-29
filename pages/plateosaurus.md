@@ -7,13 +7,20 @@ facts:
   Weight: Up to about 4 tonnes
   Lived: About 214 to 204 million years ago
   Shown at: A place its fossils were found
+sources:
+  - Outline, by Olof Moleman | https://www.phylopic.org/images/bc86babf-9c57-4da5-8771-4e9c04ab08bd
+data: No good 3D model of this animal is free to share yet, so this is its outline, cut out at life size, beside a person of 1.7 m. The outline was drawn by Olof Moleman and shared under CC BY 4.0.
 scene:
   on: ["earth",48.1,8.7]
   size: 8
-  view: 1.12
-  elev: 0.2
-  model: "dino"
-  dino: {"k":"long","two":1,"h":0.245,"sh":0.24,"w":0.8,"hs":1.05,"t":0.2,"n":[[0.2,0.275],[0.255,0.325],[0.3,0.365],[0.34,0.385]],"c":["#6a5b42","#bfae86","#463a29"],"stripe":0.4,"yaw":-0.5}
+  view: 1.25
+  elev: 0.06
+  model: "animal"
+  dino: 1
+  ctl: "animal"
+  cut: 7.8
+  yaw: -0.25
+  person: [-2.34, 0.6]
   lived: [214,204]
   genus: "Plateosaurus"
   t: 210

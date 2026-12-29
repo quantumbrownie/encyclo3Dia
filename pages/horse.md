@@ -14,7 +14,7 @@ sources:
   - Equus caballus, Animal Diversity Web | https://animaldiversity.org/accounts/Equus_caballus
   - Horses stand up to sleep, Scientific American | https://www.scientificamerican.com/article/horses-stand-up-to-sleep-but-lie-down-perchance-to-dream/
   - 3D model, Akhal-Teke Stallion - Rigged & Animated, by Animal Animator | https://sketchfab.com/3d-models/3d6e93ffd4154c308ee2e35cfde3bc42
-data: The model is an Akhal-Teke stallion. It was made and animated by Animal Animator (animalanimator.com) and shared for free under CC BY 4.0. It isn’t a scan of a real horse.
+data: The model is an Akhal-Teke stallion. It was made and animated by Animal Animator (animalanimator.com), who marks it as made with AI, and shared for free under CC BY 4.0. It isn’t a scan of a real horse.
 scene:
   size: 2.6
   on: ["earth",48.5,46.5]

@@ -13,7 +13,7 @@ sources:
   - Gallus gallus, Animal Diversity Web | https://animaldiversity.org/accounts/Gallus_gallus/
   - Chickens, number of birds, FAO figures for 2024 | https://statisticsoftheworld.com/series/FAO.L.HEAD.CHICKENS.A
   - 3D model, Black Australorp Hen, by Evan Beasley-Muller | https://sketchfab.com/3d-models/f1e9d1004440424383b3fe86843fc284
-data: The model is a Black Australorp hen. It was made by Evan Beasley-Muller for teaching and shared for free under CC BY 4.0. Its maker calls it a typical hen, not a scan of a real one.
+data: The model is a Black Australorp hen. It was made for teaching by Evan Beasley-Muller, who marks it as made with AI, and shared for free under CC BY 4.0. Its maker calls it a typical hen, not a scan of a real one.
 scene:
   size: 0.42
   on: ["earth",15.27,102.27]
