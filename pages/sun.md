@@ -26,6 +26,7 @@ sources:
   - Closest pass to the Sun, NASA, 2024 | https://science.nasa.gov/science-research/heliophysics/nasas-parker-solar-probe-makes-history-with-closest-pass-to-Sun
   - 30th close pass, NASA, December 2026 | https://science.nasa.gov/blogs/parker-solar-probe/2026/12/09/nasas-parker-solar-probe-marks-30th-solar-encounter/
 scene:
+  see: ["star","nuclear-fusion","magnetism"]
   size: 1391000000
   model: "star"
   color: "#ffd27a"

@@ -39,7 +39,7 @@ scene:
   model: "none"
   stops: {}
   open: "guitar"
-  see: ["voyager-1","brain","human","geometry","sydney-opera-house"]
+  see: ["voyager-1","brain","human","geometry","sydney-opera-house","sound"]
 ---
 Sound arranged in patterns of pitch and time, for people to enjoy, dance to or share. A study of 315 societies found it in every one. Many of the sections below have buttons that let you hear what they describe.
 

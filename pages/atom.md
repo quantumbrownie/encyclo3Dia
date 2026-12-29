@@ -33,7 +33,7 @@ scene:
   on: ["earth",53.4668,-2.2339]
   model: "none"
   open: "whole"
-  see: ["elements","chemical-bond","matter","quantum-mechanics","radioactive-decay","particle-physics","light","electricity","nuclear-fusion","water","einstein"]
+  see: ["elements","chemical-bond","matter","quantum-mechanics","radioactive-decay","particle-physics","light","star","electricity","nuclear-fusion","water","einstein","magnetism"]
   stops: {"A marble in Paris":{"at":[48.8584,2.2945],"wide":1050,"elev":0.24,"place":"Eiffel Tower, Paris"},"Where atoms come from":{"at":{"sky":[5.575,22.01,6500]},"wide":170000000000000000,"place":"Crab Nebula, the wreck of a star"}}
 ---
 Everything you can touch is made of atoms, and so are you. Each one has a tiny, heavy nucleus in the middle, wrapped in a cloud of electrons. This one is krypton, a gas found in the air, with a slice taken out so you can see its layers.

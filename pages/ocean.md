@@ -43,7 +43,7 @@ scene:
   on: ["earth",12,-150]
   open: "seablock"
   stops: {"The sea without water":{"at":[16,-45],"wide":15500000},"Rivers in the sea":{"at":[36,-46],"wide":13000000},"A warmer sea":{"at":[34,-58],"wide":15500000}}
-  see: ["water","pacific-ocean","atlantic-ocean","indian-ocean","blue-whale","moon","earth","plant"]
+  see: ["water","pacific-ocean","atlantic-ocean","indian-ocean","blue-whale","moon","earth","plant","sound"]
 ---
 The sea covers about 71% of Earth and is about 3,700 m deep on average. It holds more than 99% of the space that living things have to live in. This block is only about 50 m deep: even a blue whale, the largest animal ever known, is tiny beside what lies below. Scroll to go down to the bottom and back.
 

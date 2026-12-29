@@ -29,7 +29,7 @@ scene:
   model: "none"
   open: "bigbang"
   elev: 0.24
-  see: ["cosmic-microwave-background","galaxy","universe","time","atom","nuclear-fusion","einstein"]
+  see: ["cosmic-microwave-background","galaxy","universe","time","atom","nuclear-fusion","einstein","star"]
   stops: {"One second old":{"at":"sun","wide":340000000000000000,"elev":0.3}}
 ---
 About 13.8 billion years ago everything we can see was packed together, and hotter than the middle of any star. Then space itself began to stretch, and it has been stretching and cooling ever since. The Big Bang wasn’t an explosion in empty space. It happened everywhere, including where you are now. Scroll to follow it from the first instant to today.

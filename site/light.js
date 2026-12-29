@@ -10,6 +10,7 @@ Object.assign(IDEAS,(()=>{
   /* the colour of something glowing at a temperature in kelvin, from Planck's law */
   const planck=(nm,K)=>1/((nm/1000)**5*(Math.exp(14387.77/(nm/1000*K))-1));
   const heat=K=>{const s=[0,0,0];for(let n=380;n<=780;n+=10){const p=planck(n,K);xyz(n).forEach((v,i)=>s[i]+=v*p)}const c=rgb(s).map(v=>Math.max(0,v)),m=Math.max(...c);return c.map(v=>(v/m)**.4545)};
+  Object.assign(IDEA,{hue,planck});
   /* flat coloured strips: a mesh of triangles with a colour at each corner */
   const strips=(G,T3,m)=>{const g=new THREE.BufferGeometry(),P=[],C=[];for(const[p,c]of T3){P.push(...p);C.push(...c)}g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));return mesh(G,g,m||new THREE.MeshBasicMaterial({vertexColors:true,...ADD}))};
   /* bending at a surface: direction d, unit normal n against it, and the ratio of the two indexes */
