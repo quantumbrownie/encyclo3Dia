@@ -58,7 +58,7 @@ The second half of calculus is much older than the first. How much space does a 
 
 A field with straight sides is easy to measure. A river bank isn’t straight. But you can cut the field into strips, treat each one as a rectangle, and add them together. With three strips the answer is rough. With a hundred it is very close. The number they are closing in on is the true area. Finding it is called integration. Leibniz’s sign for it, ∫, is a long S, for sum.
 
-## Endless sums | halves
+## Endless sums | boxful
 
 Fill half a box, then half of what is left, then half of that. You never finish, yet you never need more than one box. Endless pieces can add up to an ordinary number. In southern India, around 1400, Madhava found sums of this kind for circles. One of them is 1 − 1/3 + 1/5 − 1/7 and so on, and it comes to a quarter of pi. With a quicker one, he worked out pi to 11 decimal places. Europe found the same sums more than 200 years later.
 

@@ -73,9 +73,9 @@ Object.assign(IDEAS,(()=>{
       under(o,i===this.N.length-1?`Endless strips: ${S.a.toFixed(1)} hectares`:`${n} strips: ${(sum*100).toFixed(1)} hectares`,PALE)}},
 
   /* ---------- a half, a quarter, an eighth… together they fill one block ---------- */
-  halves:{solo:1,bare:1,still:6.8,elev:.24,note:'Each piece is half of the space that was left.',N:14,
+  boxful:{solo:1,bare:1,still:6.8,elev:.24,note:'Each piece is half of the space that was left.',N:14,
     build(){const s={P:[]};s.G=parts(G=>{const lo=[-.29,-.29,-.29],hi=[.29,.29,.29],K=[GOLD,CORAL,BLUE,MINT,'#c79bff','#ffb45e'];for(let i=0;i<this.N;i++){const a=i%3,m=(lo[a]+hi[a])/2,p=[...lo],e=[...hi];if(a===1)e[1]=m,lo[1]=m;else e[a]=m,lo[a]=m;const z=p.map((x,k)=>Math.max(1e-4,e[k]-x-.003)),c=p.map((x,k)=>(x+e[k])/2);s.P.push({y:c[1],b:box(G,...z,mat(K[i%6],{roughness:.4}),c)})}const L0=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(.585,.585,.585)),new THREE.LineBasicMaterial({color:'#cfe4ff',transparent:true,opacity:.6}));G.add(L0)});return s},
-    draw(o){o=fit(o,.97,.88,.06);const S=get('halves',()=>this.build()),all=15,t=o.t%all,q=turned(o,-.6+.35*Math.sin(o.t*.2),.12);let n=0;S.P.forEach((p,i)=>{const t0=i<6?.5+i*1.35:8.6+(i-6)*.2,k=ss(t,t0,t0+.6);p.b.visible=k>.01;p.b.position.y=p.y+(1-k)*.22;if(t>t0+.3)n=i+1});put(S.G,o.p,o.d,o.a*ends(t,all),1,q.q);
+    draw(o){o=fit(o,.97,.88,.06);const S=get('boxful',()=>this.build()),all=15,t=o.t%all,q=turned(o,-.6+.35*Math.sin(o.t*.2),.12);let n=0;S.P.forEach((p,i)=>{const t0=i<6?.5+i*1.35:8.6+(i-6)*.2,k=ss(t,t0,t0+.6);p.b.visible=k>.01;p.b.position.y=p.y+(1-k)*.22;if(t>t0+.3)n=i+1});put(S.G,o.p,o.d,o.a*ends(t,all),1,q.q);
       const den=2**n;under(o,n<1?'An empty block':n<=6?(n>4?'1/2 + 1/4 + … + 1/'+den:[...Array(n)].map((_,i)=>'1/'+2**(i+1)).join(' + '))+(n>1?` = ${den-1}/${den}`:''):n<this.N?'Smaller and smaller…':'Endless pieces add up to exactly 1',PALE)}},
 
   /* ---------- a tap fills a tank: the flow is the slope of the level, and the level is the area under the flow ---------- */
