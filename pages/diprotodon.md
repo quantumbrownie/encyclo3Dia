@@ -20,4 +20,4 @@ scene:
   view: 1.6
   elev: 0.14
 ---
-The largest marsupial that ever lived: a plant-eater the size of a rhino, related to wombats and koalas. It roamed most of Australia and was still there when the first people arrived. Climate change, people or both may have finished it off.
+The largest marsupial that ever lived: a huge plant-eater related to wombats and koalas. It roamed most of Australia and was still there when the first people arrived. Climate change, people or both may have finished it off.

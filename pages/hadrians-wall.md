@@ -21,4 +21,4 @@ scene:
   ctl: "ground"
   spots: [["Housesteads Fort",55.0132,-2.331,2700,0,17],["Along the crags",55.012,-2.345,5000,70,14],["From above",55.0132,-2.331,8500,0,88]]
 ---
-A stone and turf barrier right across northern England, begun in AD 122 on Emperor Hadrian’s orders. Soldiers from all over the empire lived in its forts. It was a border and a customs post as much as a defence.
+A stone and turf barrier right across northern England, begun in AD 122 on Emperor Hadrian’s orders. Auxiliary soldiers drawn from the empire’s provinces guarded it. It was mainly a military barrier, and its gates may also have collected customs.

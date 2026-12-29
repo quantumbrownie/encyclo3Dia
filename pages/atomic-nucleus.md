@@ -7,6 +7,7 @@ facts:
   Across: About 5 fm (carbon)
 sources:
   - Atomic nucleus (Wikipedia) | https://en.wikipedia.org/wiki/Atomic_nucleus
+  - Charge radius of carbon nuclei (arXiv) | https://arxiv.org/abs/2311.15863
 scene:
   size: 5.4e-15
   exhibit: [0,0,-1.836e-15]
@@ -16,4 +17,4 @@ scene:
   atom: 1
   at: [0,0,-1.836e-15]
 ---
-Six protons and six neutrons packed together. They hold more than 99.9% of the atom’s mass.
+Six protons and six neutrons packed together. They hold almost all of the atom’s mass.

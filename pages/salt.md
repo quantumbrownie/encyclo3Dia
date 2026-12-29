@@ -4,7 +4,7 @@ kind: Crystal
 parent: earth
 also: salt, sodium chloride
 facts:
-  Across: About 0.4 mm
+  Shown here: A grain about 0.4 mm across
 sources:
   - Salt (Wikipedia) | https://en.wikipedia.org/wiki/Salt
 scene:
