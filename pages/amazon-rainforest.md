@@ -5,6 +5,9 @@ parent: earth
 also: amazon, amazon river
 facts:
   Area: About 5.5 million km²
+sources:
+  - Amazon rainforest (Wikipedia) | https://en.wikipedia.org/wiki/Amazon_rainforest
+  - Mapping the Amazon (NASA) | https://science.nasa.gov/earth/earth-observatory/mapping-the-amazon-145649/
 scene:
   size: 3400000
   on: ["earth",-4.5,-62]
