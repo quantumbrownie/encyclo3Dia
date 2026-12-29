@@ -382,6 +382,16 @@ Three things on the DNA and Evolution pages are worth knowing:
 - Each letter of DNA keeps one colour everywhere: `DNA.C`.
 - The moths, the beads and the bacteria in `evolution.js` really compute. Their chances start from fixed numbers, so they play out the same way each time. The moths' chances are stronger than in life, and the page says so.
 
+### Words that point at parts
+
+On the Space Shuttle page, some words name something in the 3D view. Pointing at one, or pressing it, fades everything else back. They are yellow with dots underneath, so that they don't look like links to other pages. `site/parts.js` does this, and any page with scenes can use it:
+
+1. In the scene, list the parts: `parts: {tank: 0, foam: [2.1, 4.5]}`. The numbers are for a part that is only there for some of the time. The scene winds to those seconds, and `loop` says how long it takes to start again.
+2. In its `draw`, before `put`, call `PARTS.light(o, group, {tank: [the objects it is made of], ...})`. For names in the view, `PARTS.tint` gives the colour, and `PARTS.jump` makes pressing the name do the same as pressing the word. In `shuttle.js`, `tag` does both.
+3. In the page's scene settings, say which words: `points: {"Section title": {"left wing": "wing"}}`. Only the first place the words appear in that section is marked. `tools/check.mjs` finds words or parts that don't exist.
+
+`apart` in `shuttle.js` is the view with everything pulled apart. It also moves in on what is picked out. `SHUTTLE.pieces` cuts the scan along flat planes, the first time a scene asks for it with `cut: 1`. `tests/parts.mjs` presses every such word on every page.
+
 ### Sounds
 
 `SOUND` in `music.js` makes every note in code, so there are no recordings to license. A song is one entry in `SONGS`: a length, and notes as [start, frequency, length, kind, loudness]. A scene lists its buttons in `listen`, and asks `SOUND.at('song')` how many seconds in it is (-1 when it isn't playing), so that the picture can follow. Nothing plays until a button is pressed, and it stops when the reader moves on. `tests/sound.mjs` checks this for the Music page.
@@ -464,7 +474,7 @@ Every dinosaur's page has `dino: 1`, which puts it on the timeline and gives it 
 
 - `tools/data/shuttle/make.py` cuts the scan into parts and says how to download it and make the file again.
 - `SHUTTLE.orbiter(G, root)` puts one in a scene. The file loads once, the first time it is needed, and the rest of the scene doesn't wait for it. The answer has `wheels(true)` and `doors(0 to 1)`, which work straight away.
-- `SHUTTLE.stack(G, root)` adds the tank and the two boosters, each in a group of its own. `engines`, `boost` and `fire` make flames, `bay` is the inside of the cargo bay and `port` is the docking ring.
+- `SHUTTLE.stack(G, root)` adds the tank and the two boosters, each in a group of its own. With `cut: 1`, the orbiter comes in pieces such as `part.wingL` and `part.engines`. `tankCut` and `boosterCut` are the tank and a booster in pieces. `engines`, `boost` and `fire` make flames, `bay` is the inside of the cargo bay and `port` is the docking ring.
 - The tank, the boosters, the pad and the station's place are worked out from NASA's measurements. A place X inches back in NASA's drawings is at `(976.5 - X) * .0254` for the orbiter and `(1174.5 - X) * .0254` for the boosters.
 - The page stands on pad 39B, because the Saturn V is on 39A.
 
