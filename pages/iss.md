@@ -6,11 +6,12 @@ also: iss, space station, international space station iss
 facts:
   Length: 109 m
   Mass: About 420 tonnes
-  Speed: About 27,600 km/h
+  Speed: About 28,000 km/h
   First part launched: November 1998
 sources:
   - NASA: Space station facts and figures | https://www.nasa.gov/international-space-station/space-station-facts-and-figures/
   - NASA: The first module, November 1998 | https://www.nasa.gov/history/iss20th-high-flying-construction
+  - International Space Station - Wikipedia | https://en.wikipedia.org/wiki/International_Space_Station
 scene:
   size: 109
   model: "iss"

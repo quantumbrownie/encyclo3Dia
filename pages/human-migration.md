@@ -16,6 +16,7 @@ sources:
   - Clarkson and others: 65,000 years in Australia | https://www.nature.com/nature-index/article/10.1038/nature22968
   - USGS: The White Sands footprints | https://www.usgs.gov/news/national-news-release/study-confirms-age-oldest-fossil-human-footprints-north-america
   - Te Ara: The history of New Zealand | https://teara.govt.nz/en/history/page-1
+  - Early human migrations - Wikipedia | https://en.wikipedia.org/wiki/Early_human_migrations
 scene:
   size: 11500000
   on: ["earth",12,40]

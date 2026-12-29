@@ -12,6 +12,7 @@ sources:
   - US National Park Service: Questions and answers | https://www.nps.gov/stli/faqs.htm
   - US National Park Service: Gustave Eiffel | https://home.nps.gov/stli/learn/historyculture/alexandre-gustave-eiffel.htm
   - US National Park Service: Making the statue in France | https://www.nps.gov/stli/learn/historyculture/places_creating_statue.htm
+  - Statue of Liberty - Wikipedia | https://en.wikipedia.org/wiki/Statue_of_Liberty
 scene:
   size: 93
   on: ["earth",40.689249,-74.0445]

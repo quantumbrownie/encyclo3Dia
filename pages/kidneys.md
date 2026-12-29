@@ -9,6 +9,7 @@ facts:
   Filters inside each: About a million
 sources:
   - US National Institute of Diabetes and Kidney Diseases: Your kidneys | https://www.niddk.nih.gov/health-information/kidney-disease/kidneys-how-they-work
+  - Kidney - Wikipedia | https://en.wikipedia.org/wiki/Kidney
 scene:
   size: 0.3302
   exhibit: [0.33938,0.17323,-0.00927]

@@ -17,6 +17,7 @@ sources:
   - NASA: Artemis II moonfarers back on Earth | https://www.nasa.gov/news-release/nasa-welcomes-record-setting-artemis-ii-moonfarers-back-to-earth/
   - NASA: Artemis II crew passes the distance record | https://www.nasa.gov/news-release/nasas-artemis-ii-crew-eclipses-record-for-farthest-human-spaceflight
   - NBC: The old record, and the first Moon crew since 1972 | https://www.nbcnewyork.com/news/national-international/artemis-2-astronauts-set-new-distance-record-moon-flyby/6486198/
+  - Artemis II - Wikipedia | https://en.wikipedia.org/wiki/Artemis_II
 scene:
   size: 19
   mission: 1

@@ -12,6 +12,7 @@ sources:
   - McGill University: Blood under the microscope | https://www.mcgill.ca/oss/article/health/under-microscope-blood
   - Sender and others: How many cells are in the body | https://doi.org/10.1371/journal.pbio.1002533
   - Evans and Fung: The shape of the red blood cell | https://doi.org/10.1016/0026-2862(72)90069-6
+  - Red blood cell - Wikipedia | https://en.wikipedia.org/wiki/Red_blood_cell
 scene:
   size: 0.00000782
   exhibit: [0.36210000000000003,0.48034000000000004,0.01463]

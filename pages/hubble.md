@@ -11,6 +11,8 @@ facts:
 sources:
   - NASA: Hubble facts | https://science.nasa.gov/missions/hubble/a-nasa-refresher-on-hubble-facts-for-the-25th-anniversary
   - Starlust: NASA asks industry for help with Hubble | https://starlust.org/nasa-considers-potential-servicing-of-hubble-telescope-to-extend-its-lifespan-asks-industry-for-help/
+  - Hubble Space Telescope - Wikipedia | https://en.wikipedia.org/wiki/Hubble_Space_Telescope
+  - Hubble has no propulsion of its own - Make Tech Easier | https://maketecheasier.com/hubble-no-propulsion-reboost/
 scene:
   size: 13.2
   model: "hubble"

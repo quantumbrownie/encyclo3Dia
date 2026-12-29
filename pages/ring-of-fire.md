@@ -12,6 +12,7 @@ facts:
 note: Earthquakes of magnitude 6.3 and above since 1976, with bigger circles for stronger ones, and volcanoes active in the past 12,000 years. The deeper quakes trace the sinking plates. Blue lines mark where one plate slides under another. Of the strong quakes shown, about 70% are within 700 km of the ring’s plate edges.
 sources:
   - National Geographic: The Ring of Fire | https://education.nationalgeographic.org/resource/plate-tectonics-ring-fire/
+  - Ring of Fire - Wikipedia | https://en.wikipedia.org/wiki/Ring_of_Fire
 scene:
   size: 11800000
   on: ["earth",14,-172]

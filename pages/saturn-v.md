@@ -13,6 +13,7 @@ sources:
   - NASA: What was the Saturn V? | https://www.nasa.gov/learning-resources/what-was-the-saturn-v
   - Wikipedia: Saturn V | https://en.wikipedia.org/wiki/Saturn_V
   - Space.com: Facts about the Saturn V | https://www.space.com/38720-nasa-saturn-v-rocket-surprising-facts.html
+  - Skylab 1 - Wikipedia | https://en.wikipedia.org/wiki/Skylab_1
 scene:
   size: 110.6
   on: ["earth",28.6084,-80.6043]
