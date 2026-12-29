@@ -3,6 +3,7 @@ name: Theory of relativity
 kind: How space, time and gravity fit together
 parent: earth
 also: relativity, general relativity, special relativity, einstein's theory, spacetime, space-time, curved space, length contraction, time dilation, twin paradox, equivalence principle, gravitational lens, gravitational lensing, einstein ring, gravitational wave, gravitational waves, ligo
+words: relativity
 facts:
   Worked out by: Albert Einstein, in 1905 and 1915
   First part: The speed of light is the same for everyone

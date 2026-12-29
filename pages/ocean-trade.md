@@ -3,6 +3,7 @@ name: Ocean trade routes
 kind: Shipping, 1498 to today
 parent: earth
 also: trade routes, shipping routes, shipping lanes, slave trade, atlantic slave trade, triangular trade, middle passage, spice trade, manila galleon, east india company, container shipping
+subject: history
 facts:
   Atlantic slave trade: About 12.5 million people taken, 1500s to 1860s
   Suez Canal: Opened 1869

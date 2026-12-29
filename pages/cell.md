@@ -20,6 +20,7 @@ scene:
   deep: [13,16,24]
   at: [0.34,0.07,-0.0225]
   model: "speck"
+  see: ["cell-nucleus", "dna", "human", "plant-cell"]
   ctl: "cell"
   layers: ["cell/nucleus","cell/mito","cell/golgi","cell/sacs","cell/threads","cell/er","cell/membrane"]
   view: 0.92

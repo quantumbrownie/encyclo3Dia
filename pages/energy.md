@@ -3,6 +3,7 @@ name: Energy
 kind: What makes things happen
 parent: earth
 also: joule, joules, kinetic energy, potential energy, conservation of energy, heat, power, watt, watts, horsepower, fuel, fossil fuels, coal, oil, petrol, natural gas, renewable energy, solar power, solar panel, hydropower, pumped storage, roller coaster, newton's cradle, temperature, thermodynamics, world energy, food chain
+words: energy
 facts:
   Measured in: Joules. One lifts an apple a metre
   Rule: Never made and never lost, only changed

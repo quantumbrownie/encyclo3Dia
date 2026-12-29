@@ -3,6 +3,7 @@ name: Hadrian’s Wall
 kind: Roman frontier, England
 parent: earth
 also: hadrian wall, housesteads
+subject: history
 facts:
   Length: About 118 km
   Begun: AD 122

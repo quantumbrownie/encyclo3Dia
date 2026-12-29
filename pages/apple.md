@@ -2,6 +2,7 @@
 name: Apple
 kind: Fruit
 parent: earth
+subject: animals
 facts:
   Across: About 8 cm
 scene:

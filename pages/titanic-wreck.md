@@ -3,6 +3,7 @@ name: Wreck of the Titanic
 kind: Shipwreck, about 3,800 m down
 parent: earth
 also: titanic wreck, wreck of the titanic
+subject: history
 facts:
   Depth: About 3,800 m
   Found: 1 September 1985, by Robert Ballard and Jean-Louis Michel

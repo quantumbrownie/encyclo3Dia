@@ -11,6 +11,7 @@ scene:
   size: 1e-7
   exhibit: [0.41501339,0.45750399,0.01825589]
   model: "virus"
+  see: ["air-sacs", "lungs"]
   home: "air-sacs"
   deep: [13,16,24]
   at: [0.41501339,0.45750399,0.01825589]
