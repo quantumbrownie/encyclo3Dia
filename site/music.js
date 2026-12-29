@@ -1,4 +1,4 @@
-/* The Music page: its sounds and its 3D scenes.
+/* The Music page: its sounds and its 3D scenes. The Sound page (sound.js) uses SOUND and SONGS too.
    SOUND makes every note in code, so there are no recordings. Nothing plays until a button is pressed, and it stops when the reader moves on.
    SONGS holds what each button plays: how long it lasts, and its notes as [start in seconds, frequency, length, kind, loudness].
    The scenes have the same shape as those in ideas.js. One that can be heard has "listen", a list of [button, song], and asks SOUND.at() how far the song has got. */
@@ -7,7 +7,9 @@ const SOUND={ctx:null,out:null,on:'',from:0,len:0,was:'',made:{},
   KIND:{pure:[[1,1,0]],pluck:[...Array(14)].map((_,i)=>[i+1,Math.abs(Math.sin((i+1)*.55))/(i+1),1.5/(1+i*.45)]),
     open:[[1,1,0],[2,.5,0],[3,.28,0],[4,.14,0],[5,.07,0],[6,.03,0]],closed:[[1,1,0],[3,.55,0],[5,.36,0],[7,.2,0],[9,.1,0]],
     drum:[[1,1,.16],[1.593,.75,.34],[2.135,.5,.3],[2.295,.35,.12],[2.653,.3,.22],[2.917,.2,.14]],tick:[[1,1,.03],[2.7,.6,.02]]},
-  note(f,len,kind){const k=[f,len,kind].join(),R0=this.ctx.sampleRate;if(this.made[k])return this.made[k];const n=Math.ceil(R0*len),b=this.ctx.createBuffer(1,n,R0),d=b.getChannelData(0),K=this.KIND[kind].filter(p=>p[0]*(Array.isArray(f)?f[1]:f)<R0*.45),all=K.reduce((s,p)=>s+p[1],0);
+  note(f,len,kind){const k=[f,len,kind].join(),R0=this.ctx.sampleRate;if(this.made[k])return this.made[k];const n=Math.ceil(R0*len),b=this.ctx.createBuffer(1,n,R0),d=b.getChannelData(0);
+    /* a kind can also be a function that fills in the whole sound by itself, such as a voice (sound.js) */if(typeof this.KIND[kind]==='function'){this.KIND[kind](d,R0,f);const e=Math.min(n,R0*.02);for(let i=0;i<e;i++)d[n-1-i]*=i/e;return this.made[k]=b}
+    const K=this.KIND[kind].filter(p=>p[0]*(Array.isArray(f)?f[1]:f)<R0*.45),all=K.reduce((s,p)=>s+p[1],0);
     for(const[m,a,fade]of K)if(Array.isArray(f)){let ph=0;for(let i=0;i<n;i++){ph+=T*m*f[0]*(f[1]/f[0])**(i/n)/R0;d[i]+=a/all*Math.sin(ph)}}
       /* a steady note: turn a point round a circle a little each time, which is much quicker than working out every sine */
       else{const w=T*m*f/R0,k=fade?Math.exp(-1/fade/R0):1,c=Math.cos(w)*k,s=Math.sin(w)*k;let x=a/all,y=0;for(let i=0;i<n;i++){d[i]+=y;const z=x*c-y*s;y=x*s+y*c;x=z}}

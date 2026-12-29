@@ -33,7 +33,7 @@ scene:
   model: "none"
   open: "pinwheel"
   elev: 0.62
-  see: ["milky-way","andromeda","big-bang","cosmic-microwave-background","universe","sagittarius-a","m87"]
+  see: ["milky-way","andromeda","big-bang","cosmic-microwave-background","universe","sagittarius-a","m87","star"]
   stops: {"Strung together":{"at":"sun","wide":5.6e25,"elev":1.2}}
 ---
 A galaxy is a huge crowd of stars, gas, dust and dark matter, held together by its own gravity. This one, called M74, has about 100 billion stars. We live inside another, the Milky Way, and nearly every star you can see with your own eyes belongs to it. Until the 1920s most people thought there was nothing beyond it. In fact there are hundreds of billions of others.

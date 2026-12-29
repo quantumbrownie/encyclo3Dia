@@ -20,6 +20,7 @@ The site is plain JavaScript with no framework. `index.html` loads the scripts i
 - `number.js` and `history.js`: the 3D scenes for those two subjects, with no data files. `number.js` has `block`, a box ruled into small cubes, and `ink`, words that are never moved or left out. `history.js` has tools for drawing on the globe: `way` (a path that rises between two places), `patch` (a round piece of ground of a true size) and `year` (a large line of words at the foot of the globe).
 - `atom.js` and `light.js`: the scenes for those two pages.
 - `orbitals.js`: the shapes of electron clouds, for the element pages and the Atom page.
+- `star.js`, `magnetism.js` and `sound.js`: the 3D scenes for those three subjects, with no data files. `star.js` also lends tools to any scene: `orb` (a glowing star of any temperature with a moving surface), `swarm` (thousands of points moved by a formula on the graphics card), `group` and `arrow`. `sound.js` adds its own sounds to those in `music.js`.
 - `geometry.js` and `music.js`: the scenes for those two pages. `music.js` also makes the sounds.
 - `sun.js` and `heart.js`: the 3D scenes for the pages about the Sun and the heart.
 - `water.js` and `fire.js`: the 3D scenes for the pages about water and fire.
@@ -364,7 +365,7 @@ A page about something like electricity works the same way, with a scene for eac
 - A section without a scene can still go to a place, with `pins` to mark others. `at: "night"` goes to wherever on Earth it is about midnight.
 - A subject with a small opening scene is shown right where the reader was (see “Where a page is”). Its `on` counts only when it is the first page opened.
 - Keep the page's own `on` out of cities with a street map. The map has to load as the view leaves, which stalls the first flight.
-- `"at": {"page": "sagittarius-a"}` in `stops` puts a section exactly where that page is, out in space. Scenes there can use what the site already draws at the spot: `sorbits` only moves the time for the measured stars round Sagittarius A*.
+- `"at": {"page": "sagittarius-a"}` in `stops` puts a section exactly where that page is, out in space. Scenes there can use what the site already draws at the spot: `sorbits` only moves the time for the measured stars round Sagittarius A*. A page in another galaxy keeps the usual wide view, so our own galaxy is seen from above.
 - A scene that shows a real black hole takes `lens: 1`, so that its drawing programs are made during the flight. `hole: "m87-black-hole"` has the engine draw that page's own black hole behind the scene. Others call `drawLens` in `engine.js`, whose settings are listed above it. With `boost` it draws the real sky as seen from a ship near the speed of light.
 - `elev` in a scene does the same for something small. `lift` in `stops` looks at a point above the ground, for something tall such as a storm cloud.
 - On a phone the drawing area is wide and low. `fit` in `ideas.js` draws a scene at one size on a wide screen and another on a phone, `turned` turns it, and `under` writes a line or two below it. (`computer.js` has its own simpler `fit`.)
@@ -414,7 +415,7 @@ On the Space Shuttle page, some words name something in the 3D view. Pointing at
 
 ### Sounds
 
-`SOUND` in `music.js` makes every note in code, so there are no recordings to license. A song is one entry in `SONGS`: a length, and notes as [start, frequency, length, kind, loudness]. A scene lists its buttons in `listen`, and asks `SOUND.at('song')` how many seconds in it is (-1 when it isn't playing), so that the picture can follow. Nothing plays until a button is pressed, and it stops when the reader moves on. `tests/sound.mjs` checks this for the Music page.
+`SOUND` in `music.js` makes every note in code, so there are no recordings to license. A song is one entry in `SONGS`: a length, and notes as [start, frequency, length, kind, loudness]. A scene lists its buttons in `listen`, and asks `SOUND.at('song')` how many seconds in it is (-1 when it isn't playing), so that the picture can follow. Nothing plays until a button is pressed, and it stops when the reader moves on. A new kind of sound goes in `SOUND.KIND`: a list of overtones, or a function that fills the sound sample by sample, as the siren and the bat on the Sound page do. `tests/sound.mjs` checks this for the Music and Sound pages.
 
 ## Small moons
 

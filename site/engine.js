@@ -72,7 +72,7 @@ function orient(e,L){const G=gen(L);let q,ax,a,b;
   else if(e.face){q=look(e.face,e.axis);ax=e.axis;a=e.L+.5;b=e.L+1.9}
   else if(e.axis&&(e.model==='body'||e.model==='star'&&e.look)){const f=FACE[e.id]||[8,0];q=look(onBall(...f).applyQuaternion(e.q),e.axis);ax=e.axis;a=e.L+.5;b=e.L+1.9}
   else if(e.model==='hole'){{const d=e.b.clone().normalize().negate();const up=e.eht?perpAt(e,d,0):perp(d);q=look(d,e.pa?up:e.side);ax=e.inc?up:e.axis}a=e.L+.9;b=e.L+2.6}
-  else if(e.sky&&e.id!=='milky-way'&&e.id!=='laniakea'&&e.id!=='virgo-cluster'&&!e.group){const d=e.b.clone().normalize().negate();q=look(d,Math.abs(d.y)>.95?v3(1,0,0):UP);ax=UP;a=e.L+.7;b=e.L+2.4}
+  else if(e.sky&&!e.sky.far&&e.id!=='milky-way'&&e.id!=='laniakea'&&e.id!=='virgo-cluster'&&!e.group){const d=e.b.clone().normalize().negate();q=look(d,Math.abs(d.y)>.95?v3(1,0,0):UP);ax=UP;a=e.L+.7;b=e.L+2.4}
   else return G;const t=ss(L,a,b);return[mixQ(q,G[0],t),ax.clone().lerp(G[1],t).normalize()]}
 
 /* the view drifts from an entry to its parent, and on outwards, once the gap between them is small on screen */
