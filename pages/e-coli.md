@@ -9,9 +9,11 @@ sources:
   - Wikipedia: Escherichia coli | https://en.wikipedia.org/wiki/Escherichia_coli
 scene:
   size: 0.000002
-  exhibit: [4.3e-7,0.00000154,0]
+  exhibit: [0.43026,0.18839,0.0074]
   model: "ecoli"
-  at: [4.3e-7,0.00000154,0]
+  home: "digestive-system"
+  deep: [13,16,24]
+  at: [0.43026,0.18839,0.0074]
   ext: 1.2
 ---
 A rod-shaped bacterium. Most strains live harmlessly in our gut.

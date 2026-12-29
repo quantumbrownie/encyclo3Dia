@@ -34,10 +34,10 @@ sources:
 data: Molecule shapes come from the Protein Data Bank (1BNA, 5F9R, 5FLM, 6TNY, 6XTX and 7AHL). The bands on the chromosomes come from the UCSC Genome Browser, and the places of genes from the National Center for Biotechnology Information.
 scene:
   size: 2e-9
-  exhibit: [8e-8,5.642e-7,0.000004171039999999999]
+  exhibit: [0.34000008000000004,0.0700005642,-0.02249582896]
   micro: 1
   deep: [13,16,24]
-  at: [8e-8,5.642e-7,0.000004171039999999999]
+  at: [0.34000008000000004,0.0700005642,-0.02249582896]
   model: "dna"
   ext: 5
   view: 3.2

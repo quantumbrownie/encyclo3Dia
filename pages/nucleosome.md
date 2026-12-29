@@ -12,10 +12,10 @@ sources:
   - Luger and others: Crystal structure of the nucleosome | https://doi.org/10.1038/38444
 scene:
   size: 1.72973e-8
-  exhibit: [8e-8,5.6e-7,0.000004171039999999999]
+  exhibit: [0.34000008000000004,0.07000055999999999,-0.02249582896]
   micro: 1
   deep: [13,16,24]
-  at: [8e-8,5.6e-7,0.000004171039999999999]
+  at: [0.34000008000000004,0.07000055999999999,-0.02249582896]
   model: "speck"
   within: "cell-nucleus"
   layers: ["cell/nucleosome"]
