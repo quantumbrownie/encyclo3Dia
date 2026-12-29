@@ -3,6 +3,7 @@ name: Silicon crystal
 kind: Crystal, seen atom by atom
 parent: earth
 also: silicon lattice, diamond cubic, erbium in silicon, crystal lattice, si crystal, silicon atoms
+subject: atoms
 facts:
   Repeats every: 0.543 nm
   Between neighbours: 0.235 nm

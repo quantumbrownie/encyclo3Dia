@@ -3,6 +3,7 @@ name: Artemis II
 kind: Crewed flight around the Moon, April 2026
 parent: earth
 also: artemis 2, artemis ii, artemis, artemis program, orion capsule, orion spacecraft, integrity, moon mission, reid wiseman, victor glover, christina koch, jeremy hansen
+subject: spacecraft
 facts:
   Launched: 1 April 2026, 22:35 UTC
   Splashdown: 11 April 2026, 00:07 UTC, in the Pacific off San Diego

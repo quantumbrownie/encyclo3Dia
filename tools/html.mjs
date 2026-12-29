@@ -2,6 +2,7 @@
 // Every page is a copy of site/index.html with its own article written in, so it can be read before, or without, the 3D view.
 import fs from 'fs';
 import { at } from './pages.mjs';
+import { GROUPS } from './subjects.mjs';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const put = (html, from, to) => {
@@ -25,6 +26,7 @@ const link = e => `<a href="${e.id}">${esc(e.name)}</a>`;
 function page(html, e, by, inside) {
   const site = home(html), url = site + e.id, about = brief(`${e.kind}. ${e.text}`), up = [];
   for (let p = by.get(e.parent); p; p = by.get(p.parent)) up.unshift(p);
+  const trail = e.chain ? [`<a href="#browse-${e.subject}">${esc(GROUPS.get(e.subject).name)}</a>`, ...e.chain.map(i => link(by.get(i)))] : up.map(link);
   const pic = preview(e.id), parts = [
     `<link rel="canonical" href="${url}">`,
     ...(e.noindex ? ['<meta name="robots" content="noindex">'] : []),
@@ -41,14 +43,16 @@ function page(html, e, by, inside) {
   if (e.id !== 'earth') html = put(html, /<script>\/\* without an address[^]*?<\/script>/.exec(html)[0], '');
   html = put(html, /<div id="hello">[^]*?<\/nav><\/div>/.exec(html)[0], ''); // the welcome is for the front page
   html = put(html, '<main id="panel">', `<main id="panel" data-page="${e.id}">`);
-  html = put(html, 'aria-label="Where this sits"></nav>', `aria-label="Where this sits">${up.slice(-3).map(link).join('')}</nav>`);
+  html = put(html, 'aria-label="Where this sits"></nav>', `aria-label="Where this sits">${trail.slice(-3).join('')}</nav>`);
   html = put(html, '>Earth</h1><p id="kind">Planet</p><p id="text">Loading the encyclopedia…</p>', `>${esc(e.name)}</h1><p id="kind">${esc(e.kind)}</p><p id="text">${esc(e.text)}</p>`);
   html = put(html, '<dl id="facts"></dl>', `<dl id="facts">${Object.entries(e.facts).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`);
   html = put(html, '<div id="parts"></div>', `<div id="parts">${(e.sections || []).map(s => `<section><h2>${esc(s.name)}</h2><p>${esc(s.text)}</p></section>`).join('')}</div>`);
   if (e.sources) html = put(html, '<div id="refs" class="q" hidden></div>', `<div id="refs" class="q">Sources<ul>${e.sources.map(([t, u]) => `<li>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>` : esc(t)}</li>`).join('')}</ul></div>`);
   else html = put(html, '<p id="unsure" class="q" hidden>', '<p id="unsure" class="q">');
-  const next = [...new Set([...(e.see || []).map(i => by.get(i)), ...inside])];
-  if (next.length) html = put(html, '<h2 id="kh" hidden>Inside</h2><div id="kids"></div>', `<h2 id="kh">${e.see ? 'See also' : 'Inside'}</h2><div id="kids">${next.map(link).join('')}</div>`);
+  const list = (id, title, L) => `<h2 id="${id[0]}h">${title}</h2><div id="${id}">${L.join('')}</div>`, group = GROUPS.get(e.subject);
+  const related = list('rel', 'Related', [...e.related.map(i => link(by.get(i))), ...(group ? [`<a href="#browse-${group.id}">All: ${esc(group.name)}</a>`] : [])]);
+  const own = inside.length ? list('kids', 'Inside', inside.map(link)) : '<h2 id="kh" hidden>Inside</h2><div id="kids"></div>';
+  html = put(html, '<h2 id="rh" hidden>Related</h2><div id="rel"></div><h2 id="kh" hidden>Inside</h2><div id="kids"></div>', inside.length ? own + related : related + own);
   return html;
 }
 

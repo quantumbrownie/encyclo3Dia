@@ -5,7 +5,7 @@ export const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname)
 export const at = (...p) => path.join(ROOT, ...p);
 
 const fail = (file, line, why) => { throw new Error(`pages/${file}${line ? ' line ' + line : ''}: ${why}`); };
-const PLAIN = ['name', 'kind', 'parent', 'also', 'data', 'note'];
+const PLAIN = ['name', 'kind', 'parent', 'subject', 'also', 'words', 'data', 'note'];
 const BLOCKS = ['facts', 'sources', 'scene'];
 
 /** Turn the text of a page file into the record that the site uses. */
@@ -53,6 +53,7 @@ export function parse(text, file) {
     } else if (PLAIN.includes(key)) {
       if (!value) fail(file, n, `"${key}" is empty`);
       if (key === 'also') e.alias = value.split(',').map(s => s.trim()).filter(Boolean);
+      else if (key === 'words') e.words = value.split(',').map(s => s.trim()).filter(Boolean);
       else if (key === 'data') e.src = value.trim();
       else e[key] = value.trim();
     } else fail(file, n, `"${key}" is not a field. Use ${[...PLAIN, ...BLOCKS].join(', ')}`);
@@ -74,10 +75,12 @@ export function parse(text, file) {
 
 /** The reverse: write a record as a page file. */
 export function print(e) {
-  const o = ['---'], { id, name, kind, parent, alias, facts, src, note, sources, text, sections, ...scene } = e;
+  const o = ['---'], { id, name, kind, parent, subject, alias, words, facts, src, note, sources, text, sections, ...scene } = e;
   o.push('name: ' + name, 'kind: ' + kind);
   if (parent) o.push('parent: ' + parent);
+  if (subject) o.push('subject: ' + subject);
   if (alias?.length) o.push('also: ' + alias.join(', '));
+  if (words?.length) o.push('words: ' + words.join(', '));
   if (Object.keys(facts).length) o.push('facts:', ...Object.entries(facts).map(([k, v]) => `  ${k}: ${v}`));
   if (src) o.push('data: ' + src);
   if (note) o.push('note: ' + note);

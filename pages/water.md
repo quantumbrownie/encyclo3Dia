@@ -3,6 +3,7 @@ name: Water
 kind: The liquid that covers most of Earth
 parent: earth
 also: h2o, ice, snow, rain, raindrop, snowflake, iceberg, water cycle, hydrogen bond, evaporation, steam, fresh water, drinking water
+words: water
 facts:
   Made of: Two hydrogen atoms and one oxygen atom
   Freezes: 0 °C
