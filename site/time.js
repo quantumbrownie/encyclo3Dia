@@ -26,6 +26,7 @@ Object.assign(IDEAS,(()=>{
   /* the globe the page is on: at gives a place on it in the view, h Earth's radii above the ground, and seen says if it is on this side */
   const globe=o=>{const E=BY.earth,s=1/10**L,C=o.relB(E.b),up=(la,lo)=>onBall(la,lo).applyQuaternion(E.q),at=(la,lo,h=0)=>C.clone().addScaledVector(up(la,lo),E.size/2*s*(1.001+h));return{at,seen:(la,lo)=>up(la,lo).dot(cam.position.clone().sub(at(la,lo)).normalize())>.12}};
   const box=(G,w,h,d,m,p)=>mesh(G,new THREE.BoxGeometry(w,h,d),m,p);
+  Object.assign(IDEA,{globe});
 
   return{
   /* ---------- opening view: a clock that works, and shows the reader's own time. 1 unit is 1.13 m, so the pendulum has its real length of 0.994 m ---------- */

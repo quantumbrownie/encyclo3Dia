@@ -8,13 +8,20 @@ facts:
   Weight: About 15 kg
   Lived: About 75 to 71 million years ago
   Shown at: A place its fossils were found
+sources:
+  - Outline, by Rebecca Groom | https://www.phylopic.org/images/cf3a5398-3946-4261-803c-1838d92eaeb9
+data: No good 3D model of this animal is free to share yet, so this is its outline, cut out at life size, beside a person of 1.7 m. The outline was drawn by Rebecca Groom and shared under CC BY 3.0.
 scene:
   on: ["earth",44.1,103.7]
   size: 1.8
-  view: 1.12
-  elev: 0.2
-  model: "dino"
-  dino: {"k":"rex","h":0.24,"neck":0.035,"head":0.82,"nose":1.25,"slim":0.72,"wing":1,"leg":0.042,"big":1.25,"toe":0.24,"c":["#7a5536","#d8c4a0","#3d2618"],"stripe":0.6,"yaw":-0.5}
+  view: 2.15
+  elev: 0.06
+  model: "animal"
+  dino: 1
+  ctl: "animal"
+  cut: 1.8
+  yaw: -0.25
+  person: [-0.54, 0.6]
   lived: [75,71]
   genus: "Velociraptor"
   t: 74

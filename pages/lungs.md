@@ -5,9 +5,13 @@ parent: human
 also: lung, trachea, windpipe, airways, bronchi, respiratory system
 facts:
   Air sacs: Roughly 480 million
-  Breaths: About 12 to 20 a minute at rest
+  Breaths: About 12 to 18 a minute at rest
   Lobes: 3 on the right, 2 on the left
 note: The pale outline of the lungs is estimated from the airways and vessels inside.
+sources:
+  - Ochs and others: The number of alveoli in the human lung | https://doi.org/10.1164/rccm.200308-1107OC
+  - MedlinePlus: Vital signs | https://medlineplus.gov/ency/article/002341.htm
+  - Wikipedia: Lung | https://en.wikipedia.org/wiki/Lung
 scene:
   size: 0.2723
   exhibit: [0.34509,0.47761,-0.00167]

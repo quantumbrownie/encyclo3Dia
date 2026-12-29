@@ -8,6 +8,7 @@
      elev   for something small: how high to look from, in radians above the horizon, instead of 0.2
      bare   its size means nothing, as in a diagram, so the rings and the width of the view are left out
      model  1: the page's own model stays in view, and the scene works on it
+     lens   1: it draws a black hole or the bent sky (drawLens in engine.js). hole is the page of a real one to draw behind it
      end    end(e) tidies up when the reader leaves the scene
      more   more(e) gives HTML to go under the note, such as buttons
      draw   o.p and o.d are the middle and size in the view, o.a how strongly to draw it, o.q its turn, o.t seconds since it opened, o.dt the time since the last frame,

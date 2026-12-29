@@ -13,13 +13,21 @@ sources:
   - How did Tyrannosaurus use its arms?, Natural History Museum | https://www.nhm.ac.uk/discover/how-did-tyrannosaurus-use-its-arms.html
   - How an asteroid caused the extinction of the dinosaurs, Natural History Museum | https://www.nhm.ac.uk/discover/how-an-asteroid-caused-extinction-of-dinosaurs.html
   - Tyrannosaurus rex, Smithsonian Institution | https://si.edu/es/newsdesk/factsheets/tyrannosaurus-rex
+  - 3D model, Tyrannosaurus rex – Animated, by Animal Animator | https://sketchfab.com/3d-models/3f39bdd3b5ee4e9494700c6addf51c23
+  - 3D model, the maker’s own page, animalanimator.com | https://animalanimator.com/free-3d-animated-t-rex-reference/
+data: The model was made and animated by Animal Animator (animalanimator.com), who marks it as made with AI, and shared for free under CC BY 4.0. It isn’t a scan, and nobody knows its real colours.
 scene:
   on: ["earth",46,-103.8]
   size: 12.3
   view: 1.12
-  elev: 0.2
-  model: "dino"
-  dino: {"k":"rex","h":0.3,"head":1.18,"leg":0.056,"c":["#5a4a36","#b9a27c","#3a2d20"],"yaw":-0.5}
+  elev: 0.12
+  model: "animal"
+  dino: 1
+  ctl: "animal"
+  glb: [12, 1.571]
+  moves: [["Standing", "01_Idle"], ["Walking", "02_Walk"], ["Biting", "04_Attack"]]
+  person: [7.0, 0.3]
+  wide: 1.12
   lived: [68,66]
   genus: "Tyrannosaurus"
   t: 67
