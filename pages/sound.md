@@ -18,7 +18,7 @@ sources:
   - The first studies of underwater sound, Discovery of Sound in the Sea | https://dosits.org/?p=14828
   - Making waves, Royal Society, 2024 | https://royalsociety.org/blog/2024/11/making-waves/
   - How is sound measured?, US National Institute on Deafness | https://www.nidcd.nih.gov/health/how-sound-measured
-  - How well do dogs and other animals hear?, Louisiana State University | https://www.lsu.edu/deafness/HearingRange.html
+  - How well do dogs and other animals hear?, Louisiana State University | https://www.lsu.edu/vetmed/deafness/hearingrange.php
   - What is echolocation?, Wildlife Online | https://www.wildlifeonline.me.uk/questions/answer/what-is-echolocation-how-do-bats-use-it
   - Bat echolocation, Maryland Department of Natural Resources | https://dnr.maryland.gov/wildlife/Pages/plants_wildlife/bats/batelocu.aspx
   - Basics of ultrasound, University of Minnesota | https://www.vhlab.umn.edu/atlas/echocardiography-tutorial/basics-of-ultrasound.shtml
@@ -33,6 +33,7 @@ sources:
   - The Perth to Bermuda experiment, University of Washington | https://staff.washington.edu/dushaw/heard/perth/index.shtml
   - How noise-cancelling headphones work, BBC Science Focus | https://www.sciencefocus.com/science/how-do-noise-cancelling-headphones-cancel-sounds/
   - Quietest place, Guinness World Records | https://www.guinnessworldrecords.com/world-records/quietest-place
+  - Inside the quietest place on Earth, Guinness World Records, 2024 | https://www.guinnessworldrecords.com/news/2024/8/inside-quietest-place-on-earth-where-you-can-hear-your-blood-pumping-and-eyes-blinking
 scene:
   size: 0.3
   on: ["earth",46.45,6.6]
