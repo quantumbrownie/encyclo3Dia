@@ -41,8 +41,8 @@ const LIVES={e:null,k:'',now:'',due:0,t:0,dt:0,
   layer(k){const S=this.stop(cur,this.now);return S&&(S.layers?S.layers.includes(k):S.at==='night'&&k!=='aurora')?1:0},
   step(dt){this.tidy();if(cur!==this.e||!cur){this.due=0;if(!fl||!fl.from.stops)return}
     if(this.due>0&&(this.due-=dt)<=0)this.move();
-    const e=cur,S=e.stops&&this.stop(e,this.now);if(calm||document.hidden)return;
-    if(e.idea||fl&&fl.from.idea){if(!fl||fl.e>.6)this.t+=dt/1000;this.dt=dt/1000;dirty=true}
+    const e=cur,S=e.stops&&this.stop(e,this.now);if(calm)PARTS.step(dt,0);if(calm||document.hidden)return;
+    if(e.idea||fl&&fl.from.idea){if(!fl||fl.e>.6)this.t=PARTS.step(dt,this.t);this.dt=dt/1000;dirty=true}
     if(S&&S.spin&&!fl&&!drag&&!roam&&!ZT){e.on=['earth',e.on[1],((e.on[2]-dt*.0075+540)%360)-180];const f=surface(BY.earth,e.on[1],e.on[2]);e.n=f.n;e.b=f.b;e.q=f.q;e.up=null;dirty=true}},
   move(){const e=cur,k=this.k;if(k===this.now)return;const s=e.sections.find(q=>q.name===k),was={...e};if(fl){if(fl.to===e)fl.to=was;if(fl.from===e)fl.from=was}cur=was;was.ran=this.t;was.key=this.now;const q=cam.quaternion.clone(),bg=state().bg;this.now=k;this.t=0;this.put(e,this.stop(e,k),s&&s.show);fly(e);
     /* carry on from the way the view is turned at this moment, even halfway through a flight */
@@ -55,7 +55,7 @@ const LIVES={e:null,k:'',now:'',due:0,t:0,dt:0,
   /* ---------- drawing ---------- */
   draw(rel,relB,s,scr,pin,lab,faces){const P=cur.stops?cur:fl&&fl.from.stops?fl.from:null;if(!P)return;const dt=this.dt;this.dt=0;
     for(const[e,a]of fl?[[fl.from,1-ss(fl.e,0,.3)],[cur,ss(fl.e,.6,.96)]]:[[cur,1]]){if(!e.stops||a<.01)continue;const I=e.idea&&IDEAS[e.idea],p=rel(e),d=e.size*s;
-      if(I&&I.draw&&d<30&&d>.004&&p.length()<30){let q=e.q;if(e.sky){const u=e.b.clone().normalize().negate();q=look(u,Math.abs(u.y)>.95?v3(1,0,0):UP).multiply(new THREE.Quaternion().setFromAxisAngle(v3(1,0,0),.5))}I.draw({e,p,d,q,a,scr,lab,relB,dt:e===cur?dt:0,t:calm?I.still:e===cur?this.t:e.ran||0,at:(x,y,z)=>v3(x,y,z).multiplyScalar(d).applyQuaternion(q).add(p)})}}
+      if(I&&I.draw&&d<30&&d>.004&&p.length()<30){let q=e.q;if(e.sky){const u=e.b.clone().normalize().negate();q=look(u,Math.abs(u.y)>.95?v3(1,0,0):UP).multiply(new THREE.Quaternion().setFromAxisAngle(v3(1,0,0),.5))}I.draw({e,p,d,q,a,scr,lab,relB,dt:e===cur?dt:0,t:calm?PARTS.still(I):e===cur?this.t:e.ran||0,at:(x,y,z)=>v3(x,y,z).multiplyScalar(d).applyQuaternion(q).add(p)})}}
     this.path(P,relB,s,scr,pin,lab,faces)},
   /* the places they lived, joined in order. What is still to come is faint */
   path(P,relB,s,scr,pin,lab,faces){const fade=ss(L,4.4,5)*(1-ss(L,7.7,8.1));if(fade<.02||!P.life&&!P.pins)return;const E=BY.earth,R=E.size/2,C=relB(E.b),S=this.stop(P,this.now),until=S&&S.years?S.years[1]:1e9,title=this.now,pins=P.pins&&P.pins[title],X=cam.position.clone().sub(C),n=q=>onBall(q[1],q[2]).applyQuaternion(E.q),on=v=>C.clone().addScaledVector(v,R*s);

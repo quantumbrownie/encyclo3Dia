@@ -20,6 +20,9 @@ const layers = Object.keys(new Function('return ' + /const LAYERS=(\{.*?\});/.ex
 const views = fs.readdirSync(at('site')).filter(f => f.endsWith('.js')).map(f => fs.readFileSync(at('site', f), 'utf8')).filter(s => /SECTION\.add\(\{\n/.test(s)).flatMap(s => [...s.split('SECTION.add({\n')[1].matchAll(/^    (\w+):\{/gm)].map(m => m[1]));
 // scenes are in ideas.js, and in every file that adds to IDEAS
 const ideas = [...fs.readdirSync(at('site')).filter(f => f.endsWith('.js')).map(f => fs.readFileSync(at('site', f), 'utf8')).filter(s => /IDEAS=|Object\.assign\(IDEAS,/.test(s)).join('\n').matchAll(/^  (\w+):\{(?:solo|still|build|wide|note)\b/gm)].map(m => m[1]);
+// the parts that a scene lets words point at: parts:{name: ...} inside it
+const partsOf = {};
+for (const s of fs.readdirSync(at('site')).filter(f => f.endsWith('.js')).map(f => fs.readFileSync(at('site', f), 'utf8')).filter(s => /IDEAS=|Object\.assign\(IDEAS,/.test(s))) for (const m of s.matchAll(/^  (\w+):\{(?:.*,)?(?:\n +)?.*?\bparts:\{([^}]*)\}/gm)) partsOf[m[1]] = [...m[2].matchAll(/(\w+):/g)].map(q => q[1]);
 for (const k of new Set(ideas.filter((k, i) => ideas.indexOf(k) !== i))) say('site', `two scenes are called "${k}", and only the last one loaded is ever shown`);
 const nations = JSON.parse(fs.readFileSync(at('site/data/countries.json'), 'utf8')).map(c => c.c);
 const names = new Map();
@@ -75,6 +78,15 @@ for (const e of pages) {
     for (const t of Object.keys(e.photos || {})) if (!titles.has(t)) say(f, `"photos" names a section that isn't there: "${t}"`);
     [e.photo, ...Object.values(e.photos || {})].filter(Boolean).forEach(pic);
     for (const i of e.see || []) if (!by.has(i)) say(f, `"see" names a page that isn't there: "${i}"`);
+  }
+  for (const [t, P] of Object.entries(e.points || {})) {
+    const s = (e.sections || []).find(s => s.name === t);
+    if (!s) { say(f, `"points" names a section that isn't there: "${t}"`); continue; }
+    if (!partsOf[s.show]) { say(f, `"points" for "${t}": its scene has no parts to point at`); continue; }
+    for (const [w, p] of Object.entries(P)) {
+      if (!s.text.includes(w)) say(f, `"points" for "${t}": the words "${w}" aren't in that section`);
+      if (!partsOf[s.show].includes(p)) say(f, `"points" for "${t}": the scene has no part called "${p}". It has ${partsOf[s.show].join(', ')}`);
+    }
   }
   if (e.sections?.some(s => s.show === 'moons') && !pages.some(m => m.parent === e.id && m.orbit)) say(f, 'the section with moons needs pages for them, with "orbit" and this page as their parent');
   if (e.heights) { const K = e.heights.knots; if (!fs.existsSync(at('site/img', String(e.heights.img)))) say(f, `site/img/${e.heights.img} is missing`); if (!(Array.isArray(K) && K.length > 1 && K[0][0] === 0 && K.at(-1)[0] === 255 && K.every((q, i) => !i || q[0] > K[i - 1][0] && q[1] > K[i - 1][1]))) say(f, '"heights" needs knots: [[0, lowest height in metres], ..., [255, highest]]'); }
