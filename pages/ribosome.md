@@ -14,10 +14,10 @@ sources:
   - BioNumbers: Speed of translation, measured in mice | https://bionumbers.hms.harvard.edu/bionumber.aspx?id=107952
 scene:
   size: 3.07297e-8
-  exhibit: [0.3399929062222222,0.07000176933333332,-0.02249211147111111]
+  exhibit: [1.2349929062222222,-0.04599823066666668,-0.01899211147111111]
   micro: 1
   deep: [13,16,24]
-  at: [0.3399929062222222,0.07000176933333332,-0.02249211147111111]
+  at: [1.2349929062222222,-0.04599823066666668,-0.01899211147111111]
   model: "speck"
   within: "rough-er"
   layers: ["cell/ribosome"]

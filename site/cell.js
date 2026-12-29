@@ -7,6 +7,8 @@ const CELL={
   within(e){return!!e&&(e.micro?this.top(e).parent!=='earth':!!e.home||atomic(e)&&(shown||6)===6)},
   path(e){return e.micro||e.home?this.chain(e):[...this.chain(BY.dna),BY[elId(6)]]},
   top(e){return this.path(e)[0]},
+  /* the human cell is in the woman, and so is everything in it. The rest of the body's pages are in the man */
+  hers(e){return this.within(e)&&this.top(e).id==='cell'},
   /* what the buttons on the cell page pick out */
   /* [strength, glass]: glass parts only show their edges and never hide what is behind them */
   LOOK:{nucleus:[1,0],mito:[1,0],golgi:[1,0],sacs:[.55,1],threads:[.3,1],er:[.6,1],membrane:[.8,1]},

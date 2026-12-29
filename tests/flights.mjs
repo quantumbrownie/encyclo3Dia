@@ -35,8 +35,12 @@ errors.push(...await page.evaluate(() => {
   for (const e of ENT.filter(e => e.person)) { visit(e, true); visit(BY.human, true); const h = BY.human, w = v3(e.person[0], e.person[2] || 0, e.person[1]).applyQuaternion(e.q), d = h.b.clone().sub(e.b).add(h.o).sub(w).length(); if (Math.abs(d - .85) > .02) bad.push(`human: not beside ${e.id}, but ${d.toFixed(2)} m from where the person stands`); }
 
   // what is part of the body is in it, all the way down to the proton
-  visit(BY['eiffel-tower'], true); visit(BY.human, true);
-  for (const e of ENT.filter(e => CELL.within(e) || e.anat)) if (far(e, BY.human) > .9) bad.push(`${e.id}: ${far(e, BY.human).toFixed(2)} m from the middle of the body`);
+  for (const at of ['horse', 'eiffel-tower']) {
+    visit(BY[at], true); visit(BY.human, true);
+    const H = BY.human, her = { b: H.b, o: H.o.clone().add(v3(BODY.pair(), 0, 0).applyQuaternion(H.q)) };
+    for (const e of ENT.filter(e => CELL.within(e) || e.anat)) { const d = far(e, CELL.hers(e) ? her : H); if (d > .9) bad.push(`${e.id}: ${d.toFixed(2)} m from the middle of the body, at ${at}`); }
+  }
+  if (!CELL.hers(BY.cell) || !CELL.hers(BY['carbon-atom']) || CELL.hers(BY['e-coli'])) bad.push('the human cell should be in the woman, and E. coli in the man');
   for (const e of ENT.filter(e => e.within)) if (far(e, BY[e.within]) > BY[e.within].size) bad.push(`${e.id}: not inside ${e.within}`);
   if (far(BY.proton, BY['nuc-6']) > 3e-15) bad.push('proton: not in the nucleus');
   if (far(BY['carbon-atom'], BY.dna) > 1.2e-9) bad.push('carbon-atom: not in the DNA');

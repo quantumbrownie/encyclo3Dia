@@ -52,7 +52,7 @@ const HOME_SPOT=()=>({h:BY.earth,f:surface(BY.earth,51.4779,0),body:BY.earth});
 /* The parts of an atom. The carbon atom is one of those in the twisted sides of the DNA, and the other elements are beside the reader */
 let shown=0;const atomic=e=>!!(e.atom||e.table||e.id==='proton'),atomAt=()=>{const D=BY.dna;return D&&(shown||6)===6?v3(...(D.first||D).exhibit).add(v3(.44*2e-9,0,0)):v3()};
 /* Everything is measured from the atom, because a proton's place can't be written down exactly as a distance from the middle of a person */
-function setDown(e,{h,f,body}){const c=atomAt(),o=v3(...e.exhibit);if(!atomic(e))o.sub(c);e.host=h;e.body=body;e.n=f.n;e.q=f.q;e.up=null;e.b=f.b.clone().addScaledVector(f.n,.85).add(c.add(beside(h)).applyQuaternion(f.q));e.o=o.applyQuaternion(f.q)}
+function setDown(e,{h,f,body}){const c=atomAt(),o=v3(...e.exhibit);/* the woman stands on the man's other side beside an animal, and what is in her goes along */const dna=c.x!==0,side=h.person?v3(-2*BY.human.pair,0,0):v3();if(!atomic(e)){o.sub(c);if(dna!==CELL.hers(e))o.addScaledVector(side,dna?-1:1)}if(dna)c.add(side);e.host=h;e.body=body;e.n=f.n;e.q=f.q;e.up=null;e.b=f.b.clone().addScaledVector(f.n,.85).add(c.add(beside(h)).applyQuaternion(f.q));e.o=o.applyQuaternion(f.q)}
 const add=e=>{ENT.push(e);BY[e.id]=e;return e};
 
 /* ---------- which way to look, by scale ---------- */

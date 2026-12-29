@@ -14,10 +14,10 @@ sources:
   - Wikipedia: Adenosine triphosphate | https://en.wikipedia.org/wiki/Adenosine_triphosphate
 scene:
   size: 2.3708e-8
-  exhibit: [0.3399924161610651,0.0700012615798349,-0.022489883236472254]
+  exhibit: [1.2349924161610653,-0.04599873842016511,-0.018989883236472254]
   micro: 1
   deep: [13,16,24]
-  at: [0.3399924161610651,0.0700012615798349,-0.022489883236472254]
+  at: [1.2349924161610653,-0.04599873842016511,-0.018989883236472254]
   model: "speck"
   within: "mitochondrion"
   layers: ["cell/atp-synthase"]

@@ -12,10 +12,10 @@ sources:
   - Endoplasmic reticulum (Wikipedia) | https://en.wikipedia.org/wiki/Endoplasmic_reticulum
 scene:
   size: 0.00000122647
-  exhibit: [0.339992928,0.070001696,-0.02249207712]
+  exhibit: [1.234992928,-0.045998304000000004,-0.01899207712]
   micro: 1
   deep: [13,16,24]
-  at: [0.339992928,0.070001696,-0.02249207712]
+  at: [1.234992928,-0.045998304000000004,-0.01899207712]
   model: "speck"
   within: "cell"
   show: "cell/er"
