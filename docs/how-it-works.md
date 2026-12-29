@@ -13,6 +13,7 @@ The site is plain JavaScript with no framework. `index.html` loads the scripts i
 - `ideas.js` and `lives.js`: pages about people, and the 3D scenes for their ideas.
 - `electricity.js` and `computer.js`: the 3D scenes for those two subjects.
 - `time.js` and `energy.js`: the 3D scenes for those two subjects. `time.js` has clock wheels that mesh with the right numbers of teeth, and places on the globe with their time now. `energy.js` has `bar`, which shares out a total under a scene, and the world's energy since 1800.
+- `blackhole.js`, `gravity.js` and `relativity.js`: the 3D scenes for those three subjects, with no data files. `blackhole.js` has `hole`, which draws a black hole with the light bent round it anywhere in a scene, and lends `dark` (a plain black ball for diagrams), `world` (a ball with one of the map pictures on it) and `num` to the other two. `gravity.js` has `ground`, a round piece of uneven ground.
 - `number.js` and `history.js`: the 3D scenes for those two subjects, with no data files. `number.js` has `block`, a box ruled into small cubes, and `ink`, words that are never moved or left out. `history.js` has tools for drawing on the globe: `way` (a path that rises between two places), `patch` (a round piece of ground of a true size) and `year` (a large line of words at the foot of the globe).
 - `atom.js` and `light.js`: the scenes for those two pages.
 - `orbitals.js`: the shapes of electron clouds, for the element pages and the Atom page.
@@ -340,6 +341,8 @@ A page about something like electricity works the same way, with a scene for eac
 - `elev` in `stops`, or in the scene settings for the opening view, tilts the view: 0 is level with the ground and 1.57 is straight down.
 - A section without a scene can still go to a place, with `pins` to mark others. `at: "night"` goes to wherever on Earth it is about midnight.
 - Keep the page's own `on` out of cities with a street map. The map has to load as the view leaves, which stalls the first flight.
+- `"at": {"page": "sagittarius-a"}` in `stops` puts a section exactly where that page is, out in space. Scenes there can use what the site already draws at the spot: `sorbits` only moves the time for the measured stars round Sagittarius A*.
+- A scene that shows a real black hole takes `lens: 1`, so that its drawing programs are made during the flight. `hole: "m87-black-hole"` has the engine draw that page's own black hole behind the scene. Others call `drawLens` in `engine.js`, whose settings are listed above it. With `boost` it draws the real sky as seen from a ship near the speed of light.
 - `elev` in a scene does the same for something small. `lift` in `stops` looks at a point above the ground, for something tall such as a storm cloud.
 - On a phone the drawing area is wide and low. `fit` in `ideas.js` draws a scene at one size on a wide screen and another on a phone, `turned` turns it, and `under` writes a line or two below it. (`computer.js` has its own simpler `fit`.)
 - “Learning from examples” on the computer page is a real network. `tools/data/digits/make.py` trains it, and `data/digits.json` holds its links and 16-shade digits to read.

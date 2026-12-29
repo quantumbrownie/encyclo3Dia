@@ -32,7 +32,7 @@ const read = async ([width, height, reducedMotion]) => {
       for (const [i, n] of names.entries()) {
         await page.evaluate(n => LIVES.show(n), n);
         await settled(`${id}: the view did not go to "${n}"`, n);
-        const at = await page.evaluate(n => { const S = LIVES.stop(cur, n), s = S.at, b = !s || cur.model !== 'none' ? cur.b : s === 'night' ? cur.b : Array.isArray(s) ? surface(BY.earth, ...s).b : s === 'sun' ? SUN : sky(...s.sky).multiplyScalar(s.sky[2] * LY); return { off: cur.b.distanceTo(b) / 10 ** L, spin: S.spin, year: cur.born === undefined || $('years').textContent, solo: cur.solo }; }, n);
+        const at = await page.evaluate(n => { const S = LIVES.stop(cur, n), s = S.at, b = !s || cur.model !== 'none' ? cur.b : s === 'night' ? cur.b : Array.isArray(s) ? surface(BY.earth, ...s).b : s === 'sun' ? SUN : s.page ? BY[s.page].b : sky(...s.sky).multiplyScalar(s.sky[2] * LY); return { off: cur.b.distanceTo(b) / 10 ** L, spin: S.spin, year: cur.born === undefined || $('years').textContent, solo: cur.solo }; }, n);
         if (at.off > .01 && !at.spin && !at.solo) say(`${id}: "${n}" is shown in the wrong place`);
         if (!at.year) say(`${id}: "${n}" has no year`);
         if (i % 5 === 4) { // another page and back again starts from the beginning

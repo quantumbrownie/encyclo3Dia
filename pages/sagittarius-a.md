@@ -2,7 +2,7 @@
 name: Sagittarius A*
 kind: Supermassive black hole
 parent: milky-way
-also: sgr a*, black hole, galactic centre, galactic center
+also: sgr a*, galactic centre, galactic center
 facts:
   Mass: About 4 million Suns
   Event horizon: About 25 million km across
