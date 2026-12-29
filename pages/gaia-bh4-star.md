@@ -4,8 +4,10 @@ kind: Star
 parent: gaia-bh4
 facts:
   Mass: 1.12 Suns
-  Orbit: 2 days
+  Orbit: 1.9 days
   Mean separation: 0.06 times Earth to Sun
+sources:
+  - Dormant black holes discovered in binaries (Gaia Collaboration, arXiv) | https://arxiv.org/abs/2612.04279
 scene:
   size: 1658386633.3359895
   model: "star"

@@ -6,6 +6,8 @@ facts:
   Mass: 0.71 Suns
   Orbit: 1.6 years
   Mean separation: 2.80 times Earth to Sun
+sources:
+  - Dormant black holes discovered in binaries (Gaia Collaboration, arXiv) | https://arxiv.org/abs/2612.04279
 scene:
   size: 807557077.5186639
   model: "star"

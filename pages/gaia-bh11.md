@@ -6,13 +6,15 @@ also: gaia-bh11, bh11
 facts:
   Mass: 7.9 Suns
   Horizon: 46 km across
-  Distance: About 4,000 light-years
+  Distance: About 3,700 light-years
   Companion: Every 164 days
 data: Gaia DR4
+sources:
+  - Dormant black holes discovered in binaries (Gaia Collaboration, arXiv) | https://arxiv.org/abs/2612.04279
 scene:
   size: 46477.33594575
   model: "hole"
-  sky: [19.90048,43.1164,3973]
+  sky: [19.90048,43.1164,3723]
   view: 6.5
   quiet: 1
 ---

@@ -6,13 +6,15 @@ also: gaia-bh22, bh22
 facts:
   Mass: 12.1 Suns
   Horizon: 72 km across
-  Distance: About 3,300 light-years
+  Distance: About 3,100 light-years
   Companion: Every 104 days
 data: Gaia DR4
+sources:
+  - Dormant black holes discovered in binaries (Gaia Collaboration, arXiv) | https://arxiv.org/abs/2612.04279
 scene:
   size: 71706.386625
   model: "hole"
-  sky: [8.20679,-56.88,3327]
+  sky: [8.20679,-56.88,3124]
   view: 6.5
   quiet: 1
 ---

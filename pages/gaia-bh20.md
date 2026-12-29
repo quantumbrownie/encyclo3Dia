@@ -6,13 +6,15 @@ also: gaia-bh20, bh20
 facts:
   Mass: 7.8 Suns
   Horizon: 46 km across
-  Distance: About 4,200 light-years
+  Distance: About 3,900 light-years
   Companion: Every 586 days
 data: Gaia DR4
+sources:
+  - Dormant black holes discovered in binaries (Gaia Collaboration, arXiv) | https://arxiv.org/abs/2612.04279
 scene:
   size: 46173.42761995
   model: "hole"
-  sky: [5.90693,-48.5324,4234]
+  sky: [5.90693,-48.5324,3920]
   view: 6.5
   quiet: 1
 ---

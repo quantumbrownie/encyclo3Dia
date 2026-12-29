@@ -9,6 +9,8 @@ facts:
   Distance: About 420 light-years
   Companion: Every 16.3 years
 data: El-Badry, arXiv 2612.05617
+sources:
+  - A white dwarf orbiting the nearest known black hole (El-Badry and others, arXiv) | https://arxiv.org/abs/2612.05617
 scene:
   size: 52449.72
   model: "hole"

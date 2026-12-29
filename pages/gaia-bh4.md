@@ -4,15 +4,17 @@ kind: Black hole
 parent: gaia-black-holes
 also: gaia-bh4, bh4
 facts:
-  Mass: 8.3 Suns
-  Horizon: 49 km across
-  Distance: About 2,600 light-years
+  Mass: 8.9 Suns
+  Horizon: 53 km across
+  Distance: About 2,500 light-years
   Companion: Every 1.9 days
 data: Gaia DR4
+sources:
+  - Dormant black holes discovered in binaries (Gaia Collaboration, arXiv) | https://arxiv.org/abs/2612.04279
 scene:
-  size: 48970.5375205
+  size: 52449.72
   model: "hole"
-  sky: [13.30405,-49.6459,2580]
+  sky: [13.30405,-49.6459,2458]
   view: 6.5
   quiet: 1
 ---
