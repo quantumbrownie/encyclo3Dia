@@ -105,7 +105,7 @@ A page gets a place of its own only if the thing itself is there. Everything els
 
 - Small things have `exhibit`. `setDown` places them all together, so that a cell stays in its body and a proton in its atom. Beside an animal, `beside` moves them to where the person on the animal's page stands. For an animal without a `person`, that is just past its end.
 - A subject such as light or time opens with a `solo: 1` scene, or with its own model and `deep`. `LIVES.free` finds these. They still need `on`, which is where they are when they are the first page opened. Sections with an `at` go to that place.
-- What is part of the body is in it: `CELL.within` lists it. The human cell is in the lower belly, because it comes from a cancer of the cervix, and the carbon atom is in the side of the DNA. When you zoom out from one of these, `BODY.scene` cuts away what lies in front of it.
+- What is part of the body is in it: `CELL.within` lists it. The human cell is in the woman's cervix, where this line of cells came from, and moves with her when she changes sides beside an animal (`CELL.hers`). The other pages are in the man. The carbon atom is in the side of the DNA. When you zoom out from one of these, `BODY.scene` cuts away what lies in front of it.
 
 ## Loading
 

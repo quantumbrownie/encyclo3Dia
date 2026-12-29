@@ -12,10 +12,10 @@ sources:
   - Wikipedia: Nuclear pore | https://en.wikipedia.org/wiki/Nuclear_pore
 scene:
   size: 1.60771e-7
-  exhibit: [0.33999995228086294,0.07000144012860068,-0.02249727418704827]
+  exhibit: [1.234999952280863,-0.04599855987139932,-0.01899727418704827]
   micro: 1
   deep: [13,16,24]
-  at: [0.33999995228086294,0.07000144012860068,-0.02249727418704827]
+  at: [1.234999952280863,-0.04599855987139932,-0.01899727418704827]
   model: "speck"
   within: "cell-nucleus"
   layers: ["cell/nuclear-pore"]

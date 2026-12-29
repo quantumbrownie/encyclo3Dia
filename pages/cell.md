@@ -8,17 +8,17 @@ facts:
   Thickest point: About 6 µm
   Mitochondria traced: About 300
   Cells in your body: Tens of trillions
-note: This is a HeLa cell, scanned at Janelia Research Campus. HeLa cells descend from cancer cells taken from Henrietta Lacks in 1951 without her knowledge. The cancer was in her cervix, so the cell is placed in the lower belly here. The thin edges run past the edge of the scan. Colours are added, and the busiest parts are drawn faint. Use the buttons to see each one clearly.
+note: This is a HeLa cell, scanned at Janelia Research Campus. HeLa cells descend from cancer cells taken from Henrietta Lacks in 1951 without her knowledge. The cancer was in her cervix, so the cell is placed there in the 3D body. The thin edges run past the edge of the scan. Colours are added, and the busiest parts are drawn faint. Use the buttons to see each one clearly.
 sources:
   - Heinrich and others: Whole-cell organelle segmentation | https://doi.org/10.1038/s41586-021-03977-3
   - Sender and others: How many cells are in the body | https://doi.org/10.1371/journal.pbio.1002533
   - Embryo Project: Henrietta Lacks | https://embryo.asu.edu/pages/henrietta-lacks-1920-1951
 scene:
   size: 0.000047872
-  exhibit: [0.34,0.07,-0.0225]
+  exhibit: [1.235,-0.046,-0.019]
   micro: 1
   deep: [13,16,24]
-  at: [0.34,0.07,-0.0225]
+  at: [1.235,-0.046,-0.019]
   model: "speck"
   see: ["cell-nucleus", "dna", "human", "plant-cell", "protein"]
   ctl: "cell"
