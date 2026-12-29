@@ -36,7 +36,7 @@ scene:
   on: ["earth",52.2,0.117]
   model: "none"
   open: "laptop"
-  see: ["electricity","silicon-crystal","neuron","brain","ww2"]
+  see: ["electricity","silicon-crystal","neuron","brain","ww2","calculus","statistics"]
   stops: {"A machine for sums":{"at":[51.4975,-0.1745],"wide":1.1,"when":"1821 to 1843","place":"London"},"One machine for everything":{"at":[52.2,0.117],"wide":1.02,"when":"1936","place":"Cambridge, England"},"A room full of valves":{"at":[39.9523,-75.1907],"wide":17,"when":"1945","place":"Philadelphia, United States"},"The transistor":{"at":[40.684,-74.401],"wide":1.05e-7,"when":"1947","place":"New Jersey, United States"},"Joined together":{"at":[37.6,-117.6],"wide":1750000,"when":"1969","place":"Western United States"},"The biggest computers":{"at":[22.543,114.058],"wide":21,"when":"2026","place":"Shenzhen, China"}}
 ---
 A computer is a machine that follows a list of instructions, called a program. Change the program and the same machine does something else: it can be a letter, a game, a map or a phone. A processor does the work, memory holds what it is working on, and storage keeps everything else for later.
