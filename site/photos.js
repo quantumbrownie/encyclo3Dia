@@ -1,9 +1,9 @@
 /* Satellite photos of the whole Earth, laid on the close-up map as the view comes near. They come from EOX a small square (tile) at a time,
    and each one is brought to the colours of the globe before it is shown. See "Photos of the whole Earth" in docs/how-it-works.md. */
-const PHOTOS={T:new Map(),N:new Map(),tone:null,asked:0,busy:0,bad:0,until:0,ready:[],MAX:14,AT:6,KEEP:260,
+const PHOTOS={T:new Map(),N:new Map(),tone:null,asked:0,busy:0,bad:0,until:0,away:false,got:false,ready:[],MAX:14,AT:6,KEEP:260,
   url:(z,x,y)=>`https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/${z}/${y}/${x}.jpg`,
-  /* the pages that keep their own ground. While the service can't be reached, the drawn map stays */
-  can(){return!!cur&&cur.model!=='land'&&!cur.globe&&!cur.time&&performance.now()>=this.until},
+  /* not on the pages that keep their own ground. While the service can't be reached the drawn map stays, and it goes on staying while the service is tried again (retry), until a photo comes */
+  here(){return!!cur&&cur.model!=='land'&&!cur.globe&&!cur.time},can(){return!this.away&&this.here()},retry(){return this.away&&this.here()&&performance.now()>=this.until},
   /* how to change the colours, from tools/data/earth-photos/make.py: land, sea and where there is sea, on top of each other */
   start(){if(this.asked)return;this.asked=1;fetch('img/earth/photo_tone.webp').then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>createImageBitmap(b)).then(b=>{const c=document.createElement('canvas');c.width=b.width;c.height=b.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(b,0,0);this.tone={d:x.getImageData(0,0,b.width,b.height).data,w:b.width,h:b.height/3};b.close();
       const T=this.lut=new Uint8Array(65536);for(let v=0;v<256;v++)for(let i=0;i<256;i++)T[v*256+i]=v<128?i*(1-(1-v/128)*i/255):255*(i/255)**(1-(v-128)/254);this.pump()}).catch(()=>setTimeout(()=>{this.asked=0},8000))},
@@ -20,8 +20,8 @@ const PHOTOS={T:new Map(),N:new Map(),tone:null,asked:0,busy:0,bad:0,until:0,rea
   /* ask for what the view needs now, the coarsest and the middle first. What an earlier view needed is forgotten */
   pump(){if(!this.tone||this.busy>=this.AT)return;const now=performance.now();if(now<this.until)return;const w=[...this.N.values()].flat().filter(t=>!this.T.has(t.k)).sort((a,b)=>a.z-b.z||a.far-b.far);
     for(const t of w){if(this.busy>=this.AT)break;if(this.T.has(t.k))continue;const e={at:now};this.T.set(t.k,e);this.busy++;const i=new Image();i.crossOrigin='anonymous';
-      const end=()=>{clearTimeout(late);i.onload=i.onerror=null;this.busy--},no=()=>{end();i.src='';e.no=1;setTimeout(()=>this.T.delete(t.k),20000);/* the service is away: show the drawn map, and try again in two minutes */if(++this.bad>5){this.bad=0;this.until=performance.now()+12e4;this.N.clear();CITY.redraw();setTimeout(()=>CITY.redraw(),121e3)}this.pump()},late=setTimeout(no,15000);
-      i.onload=()=>{end();this.bad=0;this.ready.push([t,e,i]);this.work();this.pump()};i.onerror=no;i.src=this.url(t.z,t.x,t.y)}
+      const end=()=>{clearTimeout(late);i.onload=i.onerror=null;this.busy--},no=()=>{end();i.src='';e.no=1;setTimeout(()=>this.T.delete(t.k),20000);/* the service is away: show the drawn map, and try again in two minutes */if((!this.got||this.away||++this.bad>5)&&performance.now()>=this.until){this.bad=0;this.away=true;this.until=performance.now()+12e4;this.N.clear();CITY.redraw();setTimeout(()=>CITY.redraw(),121e3)}this.pump()},late=setTimeout(no,15000);
+      i.onload=()=>{end();this.bad=0;this.got=true;if(this.away){this.away=false;this.until=0;CITY.redraw()}this.ready.push([t,e,i]);this.work();this.pump()};i.onerror=no;i.src=this.url(t.z,t.x,t.y)}
     if(this.T.size>this.KEEP){const old=[...this.T].filter(([,e])=>e.c).sort((a,b)=>a[1].at-b[1].at);for(const[k]of old.slice(0,this.T.size-this.KEEP))this.T.delete(k)}},
   /* colour the tiles that have arrived, a few milliseconds in each frame */
   work(){if(this.due)return;this.due=1;requestAnimationFrame(()=>{this.due=0;const t0=performance.now();while(this.ready.length&&performance.now()-t0<6){const[t,e,i]=this.ready.shift();e.c=this.match(t,i);e.at=t0;this.fresh=1}if(this.ready.length)this.work();if(this.fresh&&!this.soon)this.soon=setTimeout(()=>{this.soon=0;this.fresh=0;for(const[p,w]of this.N)if(w.some(t=>{const e=this.T.get(t.k);return e&&e.c}))p.L=99;dirty=true},this.ready.length||this.busy?220:30)})},

@@ -558,7 +558,7 @@ Below about 900 km across, the close-up map shows satellite photos from EOX's fr
 
 `CITY.see` decides how much of the photos shows. The reader's choice on the Map / Photo switch comes first and is remembered. Without one, photos show everywhere except on pages that colour in the land, and close to the streets of a mapped city, where the drawn map with its buildings takes over. Places with real 3D ground keep their own picture. North of about 74° and south of 58° the drawn map stays.
 
-The service comes with no promise. After six failures in a row the drawn map comes back for two minutes, and the site's own city photos (below) stand in where there are any. The tests never call the service: they start the browser with a rule that blocks it, and `tests/photos.mjs` answers in its place. EOX's credit has to stay on screen with the photos.
+The service comes with no promise. After six failures in a row, or one if no photo has come yet, the drawn map comes back. Every two minutes the service is tried again, and the drawn map stays until a photo really comes. Meanwhile the site's own city photos (below) stand in where there are any. The tests never call the service: they start the browser with a rule that blocks it, and `tests/photos.mjs` answers in its place. EOX's credit has to stay on screen with the photos.
 
 ## Satellite photos
 

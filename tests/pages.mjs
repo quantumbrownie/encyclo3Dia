@@ -1,4 +1,5 @@
 // Opens every page in a real browser and reports errors. Run: npm test
+// The site loads nothing from other sites, except the photos of the Earth's surface (site/photos.js), which are blocked here.
 // Set CHROME to a browser's path to use that one instead of Playwright's own.
 import { chromium } from 'playwright';
 import { serve } from '../tools/serve.mjs';
@@ -13,7 +14,7 @@ page.on('pageerror', e => errors.push(`${now}: ${e.message}`));
 // the graphics chip refused something, which leaves a hole in the picture
 page.on('console', m => /GL_INVALID/.test(m.text()) && errors.push(`${now}: ${m.text()}`));
 page.on('response', r => r.status() >= 400 && errors.push(`${now}: ${r.status()} ${r.url()}`));
-page.on('request', r => { if (/^https?:/.test(r.url()) && !r.url().startsWith('http://localhost:8124' + BASE)) outside.add(r.url()); });
+page.on('request', r => { if (/^https?:/.test(r.url()) && !r.url().startsWith('http://localhost:8124' + BASE) && !r.url().startsWith('https://tiles.maps.eox.at/wmts/')) outside.add(r.url()); });
 
 await page.goto('http://localhost:8124' + BASE);
 await page.waitForFunction(() => ELS.length && cur && PLACES, null, { timeout: 60000 });

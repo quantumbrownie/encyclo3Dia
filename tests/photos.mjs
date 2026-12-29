@@ -7,10 +7,10 @@ const browser = await chromium.launch({ executablePath: process.env.CHROME || un
 const page = await (await browser.newContext({ viewport: { width: 800, height: 700 }, reducedMotion: 'reduce' })).newPage();
 const errors = [], ok = (yes, what) => yes || errors.push(what);
 page.on('pageerror', e => errors.push(e.message));
-let asked = 0, away = false;
+let asked = 0, away = false, hang = false;
 // a plain green square, 1 dot
 const tile = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mMwaXD4DwADdQHBvjQ9ZQAAAABJRU5ErkJggg==', 'base64');
-await page.route(/tiles\.maps\.eox\.at/, r => { asked++; return away ? r.abort() : r.fulfill({ body: tile, contentType: 'image/png', headers: { 'access-control-allow-origin': '*' } }); });
+await page.route(/tiles\.maps\.eox\.at/, r => { asked++; return hang ? new Promise(() => {}) : away ? r.abort() : r.fulfill({ body: tile, contentType: 'image/png', headers: { 'access-control-allow-origin': '*' } }); });
 
 await page.goto('http://localhost:8141/encyclo3dia/');
 await page.waitForFunction(() => ELS.length && cur && PLACES, null, { timeout: 60000 });
@@ -43,6 +43,24 @@ v = await look();
 ok(asked < 20, `asked ${asked} times while the service was away`);
 ok(!v.by && !v.bar, 'the credit or the switch stayed without photos');
 ok(v.dot[3] === 255, 'the map is empty while the service is away');
+
+// trying again must not change what is shown until a photo really comes
+hang = true; asked = 0;
+await page.evaluate(() => { PHOTOS.until = 0; PHOTOS.T.clear(); CITY.redraw(); });
+await page.waitForTimeout(1500);
+ok(asked > 0, 'it never tried the service again');
+ok(String((await look()).dot) === String(v.dot), 'the map changed while it was only trying the service again');
+
+// a page that needs only a few tiles gets the drawn map too, and the photos come when the service does
+const p2 = await page.context().newPage(); let up = false;
+await p2.route(/tiles\.maps\.eox\.at/, r => up ? r.fulfill({ body: tile, contentType: 'image/png', headers: { 'access-control-allow-origin': '*' } }) : r.abort());
+await p2.goto('http://localhost:8141/encyclo3dia/');
+await p2.waitForFunction(() => ELS.length && cur && PLACES, null, { timeout: 60000 });
+await p2.evaluate(() => visit(BY.horse, true));
+await p2.waitForFunction(() => MAP && PHOTOS.tone && !PHOTOS.can(), null, { timeout: 30000 }).catch(() => errors.push('the horse page waits for photos that never come'));
+up = true;
+await p2.evaluate(() => { PHOTOS.until = 0; PHOTOS.T.clear(); CITY.redraw(); });
+await p2.waitForFunction(() => PHOTOS.can() && patches[2].see === 1 && [...PHOTOS.T.values()].some(t => t.c), null, { timeout: 30000 }).catch(() => errors.push('the photos did not come back with the service'));
 
 await browser.close(); server.close();
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
