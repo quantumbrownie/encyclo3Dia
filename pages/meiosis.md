@@ -1,7 +1,7 @@
 ---
 name: Meiosis
 kind: How cells make eggs, sperm and pollen
-parent: cell
+parent: human
 also: crossing over, crossover, genetic recombination, homologous chromosomes, gamete, gametes, haploid, diploid, egg cell, sperm, sperm cell, oogenesis, spermatogenesis, polar body, nondisjunction, trisomy, down syndrome, mendel, gregor mendel, mendelian inheritance, synaptonemal complex
 subject: cells
 words: meiosis
