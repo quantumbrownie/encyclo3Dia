@@ -29,4 +29,4 @@ scene:
   view: 1.14
   elev: 0.3
 ---
-A cell from inside a green leaf, cut open. It has three things your own cells don’t: a stiff wall, green chloroplasts that make sugar from sunlight, and a huge bag of water called a vacuole. The water presses on the wall and keeps the plant firm, which is why a thirsty plant droops.
+A cell from inside a green leaf, cut open. It has three things your own cells don’t: a stiff wall, green chloroplasts that make sugar from sunlight, and a huge bag of water called a vacuole. The water presses on the wall and keeps the plant firm, which is why a thirsty plant droops. Plant cells also divide by mitosis, but they build a new wall instead of pinching in two.

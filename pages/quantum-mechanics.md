@@ -33,7 +33,7 @@ scene:
   on: ["earth",54.1825,7.8853]
   model: "none"
   open: "waveslits"
-  see: ["particle-physics","radioactive-decay","atom","light","einstein","computer","nuclear-fusion"]
+  see: ["particle-physics","radioactive-decay","atom","chemical-bond","matter","light","einstein","computer","nuclear-fusion"]
   stops: {"An island in the North Sea":{"when":"June 1925","place":"Helgoland, Germany"},"Linked, however far apart":{"at":[31.6,98.9],"wide":2600000,"elev":1.15,"when":"2017","place":"Tibetan Plateau, China"}}
 ---
 Very small things don’t behave like tiny balls. An electron moves as a wave, spread out over many places, and can pass through two gaps at the same time. Yet whenever anyone checks, it turns up in just one spot. Quantum mechanics is the set of rules that says how the wave moves, and where the electron is likely to be found.

@@ -22,12 +22,14 @@ const BODY={P:{},
   whole(e){return Object.keys(this.A).every(k=>this.need(k).G)},
   put(k,p,d,o,q,cut,beat){const P=this.need(k);if(!P.G)return 0;if(o<.02)return 1;P.U.cut.value=cut;if(P.U.s.value){P.U.b.value=this.beat();if(!calm)flowing=1}put(P.G,p,d,o,0,q);return 1},
   /* the whole body and any single organ share one place, so moving between them is one continuous zoom */
-  scene(rel,s){const H=BY.human,from=fl&&fl.from!==cur?fl.from:null,orgs=[cur,from].filter(e=>e&&e.parts&&e.anat);let o=orgs[0],w=1,k=1;const ready=o&&o.parts.every(q=>this.need(q).G);
+  scene(rel,s){const H=BY.human,from=fl&&fl.from!==cur?fl.from:null,orgs=[cur,from].filter(e=>e&&e.parts&&e.anat);let o=orgs[0],w=1,k=1,cut=0;const ready=o&&o.parts.every(q=>this.need(q).G);
     if(o){const gap=cl(H.L-o.L,.2,.9);if(ready){w=ss(L,o.L+.06*gap,o.L+.5*gap);k=1-ss(L,o.L+.42*gap,o.L+.92*gap)}else k=0}
-    if(!cur.anat||from&&!from.anat){const T=cur.anat?from:cur;if(T.micro){const v=ss(L,T.top.L+.1,T.top.L+.55);w*=v;k*=v}}
+    if(!cur.anat||from&&!from.anat){const T=[cur.anat?from:cur,from].find(x=>CELL.within(x));if(T){/* very close up, the body is too big to be drawn steadily */const l=Math.max(CELL.top(T).L+.1,-3.6),v=ss(L,l,l+.8);w*=v;k*=v;/* and what lies in front of the place is cut away, so that it is never behind a wall */cut=T.id==='hair'?0:1-ss(L,-.6,.1)}}
     /* the layer the body shows near an organ, blending into the one chosen on its own page */
     const far=o?ss(L,o.L+.35*cl(H.L-o.L,.2,.9),H.L-.02):1,u0=H.u0??0,A=Object.keys(this.A).map(n=>[n,(o?this.at(n,o.stage)*(1-far):0)+this.at(n,u0)*far]);
+    if(cut){cam.near=.02+(DIST-.02)*cut;cam.updateProjectionMatrix()}
     if(w>.01&&(!o||cur===H||from===H||L>o.L+.02)){const p=rel(H),d=H.size*s;A.sort((x,y)=>(y[1]>.98)-(x[1]>.98));let any=0;for(const[n,v]of A)if(v>.02)any+=this.put(n,p,d,v*w,H.q,9);if(!any&&cur===H)put(MODEL(H),p,d,1,0,H.q);if(!any&&o&&ready)k=1}
+    if(cut){cam.near=.02;cam.updateProjectionMatrix()}
     if(k>.01)orgs.forEach((e,i)=>{const m=orgs.length>1?i?1-ss(fl.e,.55,1):ss(fl.e,0,.45):1;if(k*m<.02)return;if(w>.01)R.clearDepth();let q=e.q;if(e.swivel)q=q.clone().multiply(new THREE.Quaternion().setFromAxisAngle(UP,-Math.PI/2*ss(L,e.L+.03,e.L+.42)));for(const n of e.parts)this.put(n,rel(e),e.size*s,k*m,q,e.ctl==='slice'?.5-(e.s0||0)*(e.deepcut||.5):9)});
     /* fetch the close-ups quietly once the body is in, so the first zoom doesn't wait */
     if(cur===H&&!this.soon&&Object.keys(this.A).every(n=>this.need(n).G)){this.soon=1;ENT.filter(e=>e.parts).flatMap(e=>e.parts).forEach((n,i)=>setTimeout(()=>this.need(n),1200+i*500))}},

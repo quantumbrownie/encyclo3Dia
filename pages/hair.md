@@ -9,9 +9,11 @@ sources:
   - Wikipedia: Hair’s breadth | https://en.wikipedia.org/wiki/Hair%27s_breadth
 scene:
   size: 0.00008
-  exhibit: [0.000076,0,0]
+  exhibit: [0.34601825,0.86,-0.02117]
   model: "hair"
-  at: [0.000076,0,0]
+  home: "human"
+  deep: [13,16,24]
+  at: [0.34601825,0.86,-0.02117]
   ext: 6
   view: 3.4
 ---

@@ -21,7 +21,16 @@
      see     [page, ...] other pages worth reading
    A page with a model of its own, such as DNA or the tree of life, opens with that model instead of an idea. It makes way for the scenes, and comes back at the top. */
 const LIVES={e:null,k:'',now:'',due:0,t:0,dt:0,
-  stop(e,k=this.k){const s=k&&e.sections.find(q=>q.name===k);if(!s)return null;const F=e.first||e,I=IDEAS[s.show];return{at:F.on&&F.on.slice(1),wide:I&&I.wide||F.size*(F.view||1),...e.stops[k]}},
+  stop(e,k=this.k){const s=k&&e.sections.find(q=>q.name===k);if(!s)return null;const F=e.first||e,I=IDEAS[s.show];return{at:F.on&&F.on.slice(1),wide:I&&I.wide||F.size*(F.view||1),/* no place of its own */home:!(e.stops[k]||{}).at,...e.stops[k]}},
+  /* A subject that has no place, such as light or time, is shown right where the reader was. It has a small scene of its own to open with, or a model that hides the ground.
+     Its sections still go to the places they are about */
+  free(e){const I=IDEAS[e.open],F=this.first(e);return!e.born&&(F.model?!!e.deep&&!F.exhibit:!!I&&I.solo===1)},
+  /* the page is about to open from another one: remember the spot. Opened first of all, it stays at the place in its page file */
+  settle(e,h){if(!this.free(e))return;settle(h);e.first.spot=ANCH||HOME_SPOT()},
+  GUEST:['guest','host'],
+  guest(e,I){const{h,f,body}=e.first.spot,by=beside(h),m=D[e.model]?.base;e.guest=1;e.host=h;e.body=body;e.n=f.n;e.q=f.q;e.b=f.b.clone();e.o=by.applyQuaternion(f.q);if(m)e.o.addScaledVector(f.n,-m*e.size);
+    if(/^(body|exo|star)$/.test(body.model)){const u=f.n.clone().applyQuaternion(body.q.clone().invert());e.on=[body.id,Math.asin(cl(u.y,-1,1))/rad,Math.atan2(-u.z,u.x)/rad]}else delete e.on;
+    if(I&&I.solo){e.solo=I.solo;e.elev=I.elev||.2}},
   /* a page is about to open: start from its first view, wherever it was left */
   home(e){if(cur===e)cur={...e};if(fl){if(fl.to===e)fl.to=cur;if(fl.from===e)fl.from=cur}if(this.e&&this.e!==e&&this.e.first&&this.e.first.model&&this.now)this.put(this.e,null);this.e=e;this.k=this.now='';this.due=0;this.put(e,null);this.years()},
   OWN:['micro','view','lift','exhibit','tip'],
@@ -30,12 +39,13 @@ const LIVES={e:null,k:'',now:'',due:0,t:0,dt:0,
   /* the page has been left: its own model goes back where it was, for the pages around it */
   tidy(){const e=this.e;if(e&&e.first&&e.first.model&&cur&&cur.id!==e.id&&!fl&&this.now){this.k=this.now='';this.put(e,null)}},
   /* move the page itself to one of its places */
-  put(e,S,idea=S?null:e.open){const F=this.first(e),old=e.idea&&IDEAS[e.idea];if(old&&old.end&&e.idea!==idea)old.end(e);for(const k of['on','sunpos','sky','body','n','elev','solo','idea'])delete e[k];e.parent=F.parent;e.size=S?S.wide:F.size;const I=idea&&IDEAS[idea];if(I)e.idea=idea;
+  put(e,S,idea=S?null:e.open){const F=this.first(e),old=e.idea&&IDEAS[e.idea];if(old&&old.end&&e.idea!==idea)old.end(e);for(const k of['on','sunpos','sky','body','n','elev','solo','idea',...this.GUEST])delete e[k];e.parent=F.parent;e.size=S?S.wide:F.size;const I=idea&&IDEAS[idea];if(I)e.idea=idea;
     /* a page with a model of its own, such as DNA in its place inside the cell: the model makes way for the scenes, and comes back at the top or where a scene is built on it */
     const own=F.model&&(!S&&!I||I&&I.model);for(const k of this.OWN)e[k]=own?F[k]:undefined;e.model=own?F.model:'none';e.view=own?F.view:1;if(own)e.size=F.size;if(F.exhibit&&!(S&&S.at))e.exhibit=F.exhibit;
     if(!S||own)e.on=F.on;else if(!S.at)e.on=undefined;else if(S.at==='night'){const[lo,la]=HOME.subsolar(Date.now());e.on=['earth',-la,((lo%360+720)%360)-180]}else if(S.at==='sun'){e.sunpos=1;e.parent='sun'}else if(S.at.sky){e.sky=S.at.sky;e.parent='universe'}else if(S.at.page){e.sky=Object.assign([0,0,1],{spot:BY[S.at.page].b.clone()});e.parent=BY[S.at.page].parent}else e.on=['earth',...S.at];
     if(I&&I.solo&&!e.exhibit){e.solo=I.solo;e.elev=I.elev||.2}else if(own)e.elev=F.elev;else if(S&&e.on)e.elev=S.wide>4e6?1.45:1.2;const up=S?S.elev:F.elev;if(up)e.elev=up;if(S&&S.lift)e.lift=S.lift;
-    locate(e);if(e.exhibit){anchor();if(I)e.min=e.L-.6}if(e.solo)e.b.addScaledVector(e.n,I.solo>1?I.high||e.size*100:.85);if(e.solo||!e.on)e.min=e.L-.6},
+    locate(e);if(F.spot&&(!S||S.home)&&!e.exhibit){const v=e.elev;this.guest(e,I);if(up)e.elev=v}
+    if(e.exhibit){anchor();if(I)e.min=e.L-.6}if(e.solo)e.b.addScaledVector(e.n,I.solo>1?I.high||e.size*100:.85);if(e.solo||!e.on)e.min=e.L-.6},
   /* the reader has reached another section (s), or gone back above the first */
   go(s){if(cur!==this.e||!cur)return;const k=s?s.name:'';if(this.k===k)return;this.k=k;this.years();/* wait a moment, so that scrolling past several sections makes one flight */this.due=calm?1:240},
   /* the ordinary layers of Earth that this part asks for: these pages leave them off, so that places can be seen */
@@ -47,11 +57,11 @@ const LIVES={e:null,k:'',now:'',due:0,t:0,dt:0,
     if(S&&S.spin&&!fl&&!drag&&!roam&&!ZT){e.on=['earth',e.on[1],((e.on[2]-dt*.0075+540)%360)-180];const f=surface(BY.earth,e.on[1],e.on[2]);e.n=f.n;e.b=f.b;e.q=f.q;e.up=null;dirty=true}},
   move(){const e=cur,k=this.k;if(k===this.now)return;const s=e.sections.find(q=>q.name===k),was={...e};if(fl){if(fl.to===e)fl.to=was;if(fl.from===e)fl.from=was}cur=was;was.ran=this.t;was.key=this.now;const q=cam.quaternion.clone(),bg=state().bg;this.now=k;this.t=0;this.put(e,this.stop(e,k),s&&s.show);fly(e);
     /* carry on from the way the view is turned at this moment, even halfway through a flight */
-    if(fl){yaw=tilt=sway=0;fl.bg=bg;fl.off=state().q.clone().invert().multiply(q)}
+    if(fl){yaw=tilt=sway=0;fl.bg=bg;carry(q)}
     dirty=true},
 
   /* stopped by hand on the way, nearer to where it set off (was): the page goes back there */
-  back(was){const e=this.e;for(const k of['on','sunpos','sky','body','n','elev','lift','solo','idea'])delete e[k];const{key,ran,...at}=was;Object.assign(e,at);this.k=this.now=key;this.t=ran;this.years()},
+  back(was){const e=this.e;for(const k of['on','sunpos','sky','body','n','elev','lift','solo','idea',...this.GUEST])delete e[k];const{key,ran,...at}=was;Object.assign(e,at);this.k=this.now=key;this.t=ran;this.years()},
 
   /* ---------- drawing ---------- */
   draw(rel,relB,s,scr,pin,lab,faces){const P=cur.stops?cur:fl&&fl.from.stops?fl.from:null;if(!P)return;const dt=this.dt;this.dt=0;

@@ -13,8 +13,10 @@ The site is plain JavaScript with no framework. `index.html` loads the scripts i
 - `ideas.js` and `lives.js`: pages about people, and the 3D scenes for their ideas.
 - `electricity.js` and `computer.js`: the 3D scenes for those two subjects.
 - `time.js` and `energy.js`: the 3D scenes for those two subjects. `time.js` has clock wheels that mesh with the right numbers of teeth, and places on the globe with their time now. `energy.js` has `bar`, which shares out a total under a scene, and the world's energy since 1800.
+- `matter.js`, `protein.js` and `bond.js`: the 3D scenes for Matter, Protein and Chemical bond. `matter.js` has `MOL`, the tools they share, and `protein.js` has `PROT`. Both are described under "Molecules and proteins".
 - `blackhole.js`, `gravity.js` and `relativity.js`: the 3D scenes for those three subjects, with no data files. `blackhole.js` has `hole`, which draws a black hole with the light bent round it anywhere in a scene, and lends `dark` (a plain black ball for diagrams), `world` (a ball with one of the map pictures on it) and `num` to the other two. `gravity.js` has `ground`, a round piece of uneven ground.
 - `quantum.js`, `particles.js` and `decay.js`: the 3D scenes for quantum mechanics, particle physics and radioactive decay. `IDEA.sea` in `quantum.js` works out Schrödinger's equation on a flat grid as you watch, and `IDEA.sheet` draws it as a surface. `IDEA.slice` in `particles.js` makes round, layered machines cut open. `tools/data/nuclides/make.py` makes `data/nuclides.json`, with the half-life of every known nucleus, and `tools/data/quantum/island.py` makes the picture and heights of Helgoland.
+- `mitosis.js` and `meiosis.js`: the 3D scenes for those two subjects, with no data files. `mitosis.js` starts with `SPLIT`, a cell that divides in 3D from any list of chromosomes. It lines them up one by one for mitosis, or in pairs for meiosis, and `SPLIT.SIZE` has the real length of each human chromosome.
 - `number.js` and `history.js`: the 3D scenes for those two subjects, with no data files. `number.js` has `block`, a box ruled into small cubes, and `ink`, words that are never moved or left out. `history.js` has tools for drawing on the globe: `way` (a path that rises between two places), `patch` (a round piece of ground of a true size) and `year` (a large line of words at the foot of the globe).
 - `atom.js` and `light.js`: the scenes for those two pages.
 - `orbitals.js`: the shapes of electron clouds, for the element pages and the Atom page.
@@ -90,6 +92,22 @@ Add `?gpu` to the address to draw with WebGPU instead of WebGL. It's there to tr
 
 A new program should work in both. If it doesn't, look in the browser's console for "THREE.TSL" or "WGSL", and write the GLSL more simply. `node tests/gpu.mjs` compares some pages in both. To compare the speed, run `node tools/compare/make.mjs . '.?gpu' WebGL WebGPU`.
 
+## Flights
+
+`fly(e)` in `engine.js` takes the view from page to page along a path that zooms out, crosses over and zooms in. `plan` goes along that path once beforehand and adds up how much the picture will zoom and turn. The flight then spends its time where the most happens, so the view never turns faster than about 180 degrees a second. That sum also sets how long the flight takes: 1.2 to 9 seconds, and most take under 2.
+
+- On the way, `upTo` keeps each end turned as it is close by. Without it, long flights turned to the plane of the galaxy and back again.
+- `carry(q)` starts a flight from the way the view is turned at that moment. `LEFT` does the same when a flight is stopped by hand.
+- `node tests/flights.mjs` checks how fast the view turns, and where small things and subjects are set down.
+
+### Where a page is
+
+A page gets a place of its own only if the thing itself is there. Everything else is shown right where the reader was:
+
+- Small things have `exhibit`. `setDown` places them all together, so that a cell stays in its body and a proton in its atom. Beside an animal, `beside` moves them to where the person on the animal's page stands. For an animal without a `person`, that is just past its end.
+- A subject such as light or time opens with a `solo: 1` scene, or with its own model and `deep`. `LIVES.free` finds these. They still need `on`, which is where they are when they are the first page opened. Sections with an `at` go to that place.
+- What is part of the body is in it: `CELL.within` lists it. The human cell is in the lower belly, because it comes from a cancer of the cervix, and the carbon atom is in the side of the DNA. When you zoom out from one of these, `BODY.scene` cuts away what lies in front of it.
+
 ## Loading
 
 What the reader is looking at comes first, and nothing that arrives may stop the picture from moving. `site/loading.js` (`PIC`) looks after both.
@@ -100,6 +118,7 @@ What the reader is looking at comes first, and nothing that arrives may stop the
 - **Other files.** Wrap a download that the open page needs in `PIC.hold(...)`, so that the rest waits for it. The world map and the street maps do this.
 - **Lists.** The lists for search (places, countries, elements, exoplanets, Gaia's stars, outlines) start when the open page has its pictures, when the reader turns to the search box, or after 6 seconds. A page that is made from a list starts them at once.
 - **During a flight.** `visit()` calls `prepare(e)`, which builds the model and has the graphics chip make its drawing programs while the view is still moving: one for fading in, one for standing still. `put()` leaves the model out until they are ready, 1.2 seconds at most. `LENS.warm()` does the same for black holes, and `CITY.ahead(e)` asks for the street map.
+- **Before a flight.** Pointing at a link, or touching it, calls `SOON.open(e)` in `app.js`, which starts on what that page needs. `fetchFor(e)` puts a famous building before the city around it. `PIC.lift(G)` moves pictures up the line when their page opens.
 - **Placeholders.** A material that gets a picture later starts with `BLANK`, one white dot. Without it, the drawing program would have to be made twice.
 - **Big outlines.** `Path2D.closePath()` takes longer the more there is in the same path. Paris in one path took 3 seconds, so `CITY.open` makes it in pieces of 200 outlines and joins them with `addPath`.
 - **Taken off the graphics chip.** `texture.dispose()` is safe: `PIC` fetches the picture again, from the browser's own store, the next time that `put()` draws something it belongs to. The same happens to every picture after a lost 3D view.
@@ -137,7 +156,8 @@ Give one kind of position:
 | `el: [...]` | Orbital elements around the Sun |
 | `orbit: [radius m, angle, inclination, eccentricity]` | Around its parent |
 | `gal: [x, y, z]` | Parsecs from the Sun: towards the galactic centre, longitude 90, north |
-| `exhibit: [x, y, z]` | Small things, in metres, set down wherever the reader is (Greenwich by default) |
+| `exhibit: [x, y, z]` | Small things, in metres, set down wherever the reader is (Greenwich by default). x is to the right, y up and z towards the reader, measured from 0.85 m above the ground |
+| `home: page` | Goes with `exhibit`: the page this is part of, such as `"air-sacs"` for the coronavirus. Zooming out shows it there, and that page gets a label for this one |
 
 Use `model: "none"` for a pin with no shape, or `"body"` with `img` for a planet or moon.
 
@@ -343,13 +363,14 @@ A page about something like electricity works the same way, with a scene for eac
 - `solo: 2` on a scene is for something from about 100 m to 100 km wide, such as a hillside. It floats in the dark, with no ground behind it. `solo: 1` is for smaller things. If the Earth still shows below it, because the view looks down, add `high: 5e6` to put it further up, in metres.
 - `elev` in `stops`, or in the scene settings for the opening view, tilts the view: 0 is level with the ground and 1.57 is straight down.
 - A section without a scene can still go to a place, with `pins` to mark others. `at: "night"` goes to wherever on Earth it is about midnight.
+- A subject with a small opening scene is shown right where the reader was (see “Where a page is”). Its `on` counts only when it is the first page opened.
 - Keep the page's own `on` out of cities with a street map. The map has to load as the view leaves, which stalls the first flight.
 - `"at": {"page": "sagittarius-a"}` in `stops` puts a section exactly where that page is, out in space. Scenes there can use what the site already draws at the spot: `sorbits` only moves the time for the measured stars round Sagittarius A*.
 - A scene that shows a real black hole takes `lens: 1`, so that its drawing programs are made during the flight. `hole: "m87-black-hole"` has the engine draw that page's own black hole behind the scene. Others call `drawLens` in `engine.js`, whose settings are listed above it. With `boost` it draws the real sky as seen from a ship near the speed of light.
 - `elev` in a scene does the same for something small. `lift` in `stops` looks at a point above the ground, for something tall such as a storm cloud.
 - On a phone the drawing area is wide and low. `fit` in `ideas.js` draws a scene at one size on a wide screen and another on a phone, `turned` turns it, and `under` writes a line or two below it. (`computer.js` has its own simpler `fit`.)
 - “Learning from examples” on the computer page is a real network. `tools/data/digits/make.py` trains it, and `data/digits.json` holds its links and 16-shade digits to read.
-- A diagram with no real size, such as a triangle, takes `bare: 1`. That leaves out the size rings and the width of the view.
+- A diagram with no real size, such as a triangle, takes `bare: 1`. That leaves out the size rings and the width of the view. A scene with a true width that looks better without the rings takes `bare: 2`, which leaves out only the rings.
 - A page that already has a model keeps it as its opening view, with no `open`. `pages/dna.md` opens at its place inside the cell, and `pages/evolution.md` with the tree of life and its slider. A scene with `model: 1` works on that model, as `dying` in `evolution.js` does.
 - `pages/geometry.md`, `pages/music.md`, `pages/water.md` and `pages/fire.md` are finished examples.
 
@@ -380,6 +401,7 @@ The ocean and plant pages have parts worth using again:
 Three things on the DNA and Evolution pages are worth knowing:
 
 - `site/data/dna/` holds measured molecules, made by `tools/data/dna/make.py`. `dna.js` says what is in each file. `DNA.strands` draws DNA from a list of points, so it can move.
+- `site/data/protein/` holds measured proteins, made by `tools/data/protein/make.py`. `protein.js` says what is in each file.
 - Each letter of DNA keeps one colour everywhere: `DNA.C`.
 - The moths, the beads and the bacteria in `evolution.js` really compute. Their chances start from fixed numbers, so they play out the same way each time. The moths' chances are stronger than in life, and the page says so.
 
@@ -491,6 +513,21 @@ World War I (`data/ww1.json`) works the same way, counted in days after 28 June 
 
 `globes.js` holds the ice age and human migration pages. `img/earth/ice_thick.png` and `ground_shift.png` are 6 by 6 sheets of frames, newest first, one every 2,500 years: ice thickness in metres is 4500 times the square of the value, and ground movement relative to the sea is (value x 255 - 110) x 3 m. `depth.png` is height + 170 m. `SITES`, `EARLY` and `ROUTES` hold the migration dates in thousands of years ago.
 
+## Molecules and proteins
+
+`MOL`, at the top of `matter.js`, has what any page about atoms may need:
+
+- `balls` and `sticks` draw many atoms and bonds at once, each with its own colour and size, and can be moved every frame. `model` draws a ball-and-stick molecule from a list of atoms and bonds. `C` has one colour for each element, used on all three pages.
+- `fluid` is a small, real simulation of argon atoms that pull and push on each other. Set its `T` to warm or cool it.
+
+`PROT`, at the top of `protein.js`, draws proteins:
+
+- `PROT.ribbon(G, chain, k)` draws a chain as a ribbon, with coils, flat arrows and loops. `set` moves it, so a protein can change shape: `grip` and `breathing` blend two measured shapes, and `folding` plays a simulation.
+- To add a protein, give `ribbon()` in `make.py` its Protein Data Bank entry and chain. It saves the path, the way each unit faces, and which parts are coil or sheet, in about 0.05 KB for each unit.
+- `PROT.skin(name)` gives the surface of a large one, to draw many times. `surface()` in `make.py` makes it.
+
+`folding()` in `make.py` needs OpenMM. In its model each unit only pulls on those it touches in the finished shape. It folds in about half a minute of computing. Real proteins don't have that help, and the page says so.
+
 ## How pages connect
 
 `tools/subjects.mjs` works all of this out in the build, so there is no list to keep up when a page is added.
@@ -533,7 +570,7 @@ World War I (`data/ww1.json`) works the same way, counted in days after 28 June 
 `body.js` draws `data/body/*.json`, simplified and recoloured from BodyParts3D, © The Database Center for Life Science, CC BY 4.0 (the credit in `sources.json` must stay). The file format is described at the top of `body.js`. `skin`, `muscle`, `blood`, `heartin`, `organ`, `lung`, `nerve` and `bone` share one frame and make up the Human page. The rest are single organs. The lung outlines and the spinal cord aren't in the source: the first is estimated from the airways and vessels, the second drawn to fit the spine.
 
 ## Inside the cell
-`cell.js` draws every page marked `micro:1`. `within` names the page it sits inside, `layers` lists packs in `data/cell/` (same format as `data/body/`), and `at` is its real offset in metres. `CELL.scene` fades a sharper copy in as you close in, then fades its surroundings out. `ctl:'cell'` gives buttons that pick out one part; `ctl:'open'` gives a slice slider (`cut:[from,range,start]`, `cuty:1` slices from the top).
+`cell.js` draws every page marked `micro:1`. `within` names the page it sits inside, `layers` lists packs in `data/cell/` (same format as `data/body/`), and `exhibit` is its real offset in metres. `CELL.scene` fades a sharper copy in as you close in, then fades its surroundings out. `ctl:'cell'` gives buttons that pick out one part; `ctl:'open'` gives a slice slider (`cut:[from,range,start]`, `cuty:1` slices from the top).
 Real data: the cell and its parts (HeLa cell jrc_hela-2, OpenOrganelle, Janelia, CC BY 4.0); molecules (Protein Data Bank 6QZP, 1KX5, 8H9S, 7R5J, 1A3N, CC0); neuron (Tamas lab, NeuroMorpho.Org). Drawn in: the folds inside the mitochondrion, the air sacs, pores as simple rings, ribosomes as balls, all colours. Facts in the text are not yet checked against sources.
 
 `plant.js` draws the plant cell. It has no data files: `MADE['plant/<layer>']` builds each layer in code, in micrometres, and `BODY.need` uses it in place of a download. `PLANT.plan` puts every part in place the same way each time, and `PLANT.PARTS` holds the buttons and what they say. The size (a capsule about 60 by 47 µm), about 100 chloroplasts and their volume (93 µm³) come from the sources on the page. The vacuole fills about 73% of the model, against 79% measured in spinach. The wall is drawn 1 µm thick (really about 0.15 µm), with about 220 mitochondria; positions, colours and the shapes of the small parts are illustrative.

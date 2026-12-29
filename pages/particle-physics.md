@@ -33,7 +33,7 @@ scene:
   on: ["earth",46.2725,6.0665]
   model: "none"
   open: "burst"
-  see: ["quantum-mechanics","radioactive-decay","proton","atomic-nucleus","atom","theory-of-relativity","light"]
+  see: ["quantum-mechanics","radioactive-decay","proton","atomic-nucleus","atom","matter","theory-of-relativity","light"]
   stops: {"Ghosts in the water":{"when":"1998","place":"Kamioka, Japan"},"A ring 27 kilometres round":{"at":[46.2725,6.0665],"wide":12500,"place":"CERN, France and Switzerland"},"A camera as big as a building":{"place":"CERN, Switzerland"},"The Higgs boson":{"when":"4 July 2012","place":"CERN, Switzerland"}}
 ---
 Everything you can touch is built from a few kinds of tiny pieces. To find them, physicists smash protons together at almost the speed of light. Energy can turn into matter, so new particles appear that were never inside the protons. Most last far less than a second, and they are known only by the trails they leave.

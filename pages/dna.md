@@ -34,17 +34,17 @@ sources:
 data: Molecule shapes come from the Protein Data Bank (1BNA, 5F9R, 5FLM, 6TNY, 6XTX and 7AHL). The bands on the chromosomes come from the UCSC Genome Browser, and the places of genes from the National Center for Biotechnology Information.
 scene:
   size: 2e-9
-  exhibit: [8e-8,5.642e-7,0.000004171039999999999]
+  exhibit: [0.34000008000000004,0.0700005642,-0.02249582896]
   micro: 1
   deep: [13,16,24]
-  at: [8e-8,5.642e-7,0.000004171039999999999]
+  at: [0.34000008000000004,0.0700005642,-0.02249582896]
   model: "dna"
   ext: 5
   view: 3.2
   within: "nucleosome"
   stops: {"Finding the shape":{"when":"May 1952","place":"London"},"DNA from long ago":{"at":[62,20],"wide":9000000,"elev":1.2}}
   pins: {"DNA from long ago":[["Kap København",82.4,-21.2],["Siberian mammoths",68.7,153],["Denisova Cave",51.4,84.68],["Richard III",52.634,-1.136]]}
-  see: ["nucleosome", "ribosome", "cell-nucleus", "evolution", "haemoglobin"]
+  see: ["protein", "nucleosome", "ribosome", "cell-nucleus", "mitosis", "meiosis", "evolution", "haemoglobin"]
 ---
 DNA holds the instructions for building and running a living thing, written with only four chemical letters. It is a twisted ladder 2 nm wide, about 40,000 times thinner than a hair. Each of your cells packs about two metres of it into its nucleus. Scroll to see how it is copied, read and changed.
 
@@ -62,7 +62,7 @@ Most people have 23 pairs of chromosomes, with one of each pair from each parent
 
 ## Making a copy | copying
 
-Before a cell divides, it copies all its DNA. One machine unzips the ladder, and others build a new side onto each old one. In people they add about 50 letters a second. Starting from tens of thousands of places at once, they finish in about eight hours. After checking and repairs, fewer than one letter in 100 million is wrong.
+Before a cell divides by mitosis, it copies all its DNA. One machine unzips the ladder, and others build a new side onto each old one. In people they add about 50 letters a second. Starting from tens of thousands of places at once, they finish in about eight hours. After checking and repairs, fewer than one letter in 100 million is wrong.
 
 ## Reading a gene | reading
 
@@ -78,7 +78,7 @@ A single changed letter can matter. In sickle cell disease, one A in the gene fo
 
 ## Passed down | mixing
 
-You got half of your DNA from each parent, but not simply copied. When eggs and sperm form, the two chromosomes of each pair swap matching parts. This happens about 26 times in making a sperm and about 40 times in making an egg. So every child gets a new mix, unless they have an identical twin.
+You got half of your DNA from each parent, but not simply copied. When eggs and sperm form, by meiosis, the two chromosomes of each pair swap matching parts. This happens about 26 times in making a sperm and about 40 times in making an egg. So every child gets a new mix, unless they have an identical twin.
 
 ## Bigger isn't cleverer | sizes
 

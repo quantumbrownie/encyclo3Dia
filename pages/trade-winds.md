@@ -5,8 +5,11 @@ parent: earth
 also: trades, trade wind, tradewinds
 facts:
   Where: Up to about 30° from the equator
-  Typical speed: 20 to 30 km/h
+  Typical speed: About 15 to 40 km/h
 note: The average of NOAA’s wind analyses for 60 dates spread across 2026, 10 m above the ground. Green is lighter, gold is stronger. The streaks run about 75,000 times faster than life.
+sources:
+  - What are the trade winds? (NOAA) | https://oceanservice.noaa.gov/facts/tradewinds.html
+  - Tricks of the Trades (Penn State) | https://courses.ems.psu.edu/meteo3/print/l11_p7.html
 scene:
   size: 11000000
   on: ["earth",6,-38]

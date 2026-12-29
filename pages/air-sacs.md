@@ -18,6 +18,7 @@ scene:
   deep: [13,16,24]
   at: [0.41509,0.45760999999999996,0.01833]
   model: "speck"
+  see: ["coronavirus"]
   layers: ["cell/air-sacs"]
   view: 1.15
   elev: 0.15
