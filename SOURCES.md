@@ -117,7 +117,8 @@ If you reuse something from this list, follow its licence and credit its makers.
 
 ## Life
 
-- **[Human anatomy](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html).** BodyParts3D, © The Database Center for Life Science. Licence: CC BY 4.0. Changed here: simplified and recoloured; the lung outlines and spinal cord were added. Files: `data/body/*.json`.
+- **[Human anatomy](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html).** BodyParts3D, © The Database Center for Life Science. Licence: CC BY 4.0. Changed here: simplified and recoloured; the lung outlines and spinal cord were added; reshaped to fit the woman’s body where her own scan has gaps (skull, ribs, arms, feet, muscles, most blood vessels, stomach). Files: `data/body/*.json`.
+- **[The woman’s body](https://hubmapconsortium.github.io/ccf/pages/ccf-3d-reference-library.html).** Kristen Browne, Heidi Schlehlein and others, 3D Reference Organ Set for Female, Human Reference Atlas (HuBMAP), based on the Visible Human Female of the US National Library of Medicine. Licence: CC BY 4.0. Changed here: simplified and recoloured; the missing parts were filled in from BodyParts3D. Files: `data/body/f-*.json`.
 - **[The cell and its parts](https://openorganelle.janelia.org/).** HeLa cell jrc_hela-2, OpenOrganelle, Janelia Research Campus (Heinrich and others 2021, Xu and others 2021). Licence: CC BY 4.0. Changed here: simplified and recoloured; ribosomes, pores and inner folds drawn in. Files: `data/cell/*.json`.
 - **[Molecules](https://www.rcsb.org/).** Protein Data Bank entries 6QZP, 1KX5, 8H9S, 7R5J and 1A3N. Licence: CC0 1.0. Changed here: simplified and recoloured. Files: `data/cell/*.json`.
 - **[Neuron](https://neuromorpho.org/).** Tamás lab, through NeuroMorpho.Org. Licence: CC BY 4.0. Changed here: turned into a surface. Files: `data/cell/neuron.json`.

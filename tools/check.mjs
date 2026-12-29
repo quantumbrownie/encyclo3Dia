@@ -37,6 +37,7 @@ for (const e of pages) {
   for (const w of e.words || []) { if (said.has(w)) say(f, `the word "${w}" already leads to ${said.get(w)}`); said.set(w, e.id); }
   for (const i of e.see || []) if (!by.has(i)) say(f, `"see" names a page that isn't there: "${i}"`);
   if (e.on && (!by.has(e.on[0]) || !num(e.on[1], -90, 90) || !num(e.on[2], -180, 180))) say(f, '"on" must be ["world", latitude, longitude]');
+  if ('pair' in e && !num(e.pair, 0.5, 3)) say(f, '"pair" must be how far to the man’s left the woman stands, in metres');
   if (e.sky && (!num(e.sky[0], 0, 24) || !num(e.sky[1], -90, 90) || !num(e.sky[2], 0, 1e11))) say(f, '"sky" must be [hours 0 to 24, degrees -90 to 90, light-years]');
   if (/<|&[a-z]+;/i.test(e.text + (e.note || '') + Object.values(e.facts).join())) say(f, 'write plain words, without HTML');
   if ((e.text || '').length > 900) say(f, `the text is ${e.text.length} characters long; keep it under 900`);
