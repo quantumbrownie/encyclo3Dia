@@ -3,7 +3,7 @@
 const CITY={list:null,on:0,P:new Map(),names:[],key:'',
   init(){if(this.on)return;this.on=1;fetch('data/streets/index.json').then(r=>r.json()).then(d=>{this.list=d;patches.forEach(q=>q.L=99);dirty=true}).catch(()=>setTimeout(()=>{this.on=0},8000))},
   /* where a flight is going, so that its map is on the way before the view gets there */
-  ahead(e){this.init();if(!this.list)return void setTimeout(()=>{this.ahead(e)},100);const c=Math.cos(e.on[1]*rad);for(const[f,,a,b]of this.list)if(Math.max(Math.abs(a-e.on[1]),Math.abs(((b-e.on[2]+540)%360-180)*c))<.7)this.get(f)},
+  ahead(e){this.init();if(!e.on||e.on[0]!=='earth')return;/* it has moved on since */if(!this.list)return void setTimeout(()=>{this.ahead(e)},100);const c=Math.cos(e.on[1]*rad);for(const[f,,a,b]of this.list)if(Math.max(Math.abs(a-e.on[1]),Math.abs(((b-e.on[2]+540)%360-180)*c))<.7)this.get(f)},
   get(f){let p=this.P.get(f);if(!p){p={at:0};this.P.set(f,p);PIC.hold(fetch('data/streets/'+f+'.json')).then(r=>r.json()).then(d=>{p.l=d.l.map(q=>this.open(q));p.n=d.n;p.c=d.c;patches.forEach(q=>q.L=99);this.key='';dirty=true}).catch(()=>{p.bad=1;setTimeout(()=>this.P.delete(f),15000)})}p.at=performance.now();
     if(this.P.size>8){const o=[...this.P].filter(([,v])=>v.l).sort((a,b)=>a[1].at-b[1].at)[0];if(o&&o[1]!==p)this.P.delete(o[0])}return p},
   nums(s){const o=[],N=s.length;let i=0;while(i<N){let v=0,m=1,c;do{c=s.charCodeAt(i++)-33;if(c>58)c--;if(c>0)c--;const d=c%46;v+=d*m;m*=46;if(c<46)break}while(i<N);o.push(v%2?-(v+1)/2:v/2)}return o},
