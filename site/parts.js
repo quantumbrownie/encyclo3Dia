@@ -8,13 +8,13 @@
    In draw, before put, PARTS.light(o, group, {part: [the objects it is made of], ...}) fades the rest. PARTS.tint(part, colour) gives the colour for a name in the view,
    and PARTS.jump(part) makes that name press the word. shuttle.js has examples. */
 const PARTS={
-  on:null/* the part picked out, */,idea:''/* the scene it is in */,held:false,k:0/* how far the rest has faded, 0 to 1 */,w:{}/* the same for each part */,map:null/* what each part is made of, in the scene last faded */,at:0,FADE:.9,
+  on:null/* the part picked out, */,idea:''/* the scene it is in */,held:false,k:0/* how far the rest has faded, 0 to 1 */,w:{}/* the same for each part */,map:null/* what each part is made of, in the scene last faded */,n:0/* how many times this has changed */,FADE:.9,
   /* the words of a section, with the ones that name a part marked. link does the same for links */
   words(e,s,link){const P=e.points&&e.points[s.name];if(!P)return link(s.text);let t=s.text,out='';
     for(const[w,p,i]of Object.entries(P).map(([w,p])=>[w,p,s.text.indexOf(w)]).filter(q=>q[2]>=0).sort((a,b)=>a[2]-b[2])){const j=i-(s.text.length-t.length);if(j<0)continue;out+=(j?link(t.slice(0,j)):'')+`<span class="part" role="button" tabindex="0" aria-pressed="false" aria-describedby="parthint" data-part="${esc(p)}">${esc(w)}</span>`;t=t.slice(j+w.length)}
     return out+(t?link(t):'')},
   spec(){const I=cur&&cur.idea&&IDEAS[cur.idea];return I&&I.parts&&this.on in I.parts&&this.idea===cur.idea?I:null},
-  set(part,held){if(part===this.on&&held===this.held)return;this.on=part;this.held=!!part&&held;this.idea=part?cur.idea:'';this.at=performance.now();for(const q of document.querySelectorAll('.part')){const on=!!part&&q.dataset.part===part&&this.here(q);q.classList.toggle('lit',on);q.setAttribute('aria-pressed',on&&this.held)}dirty=true},
+  set(part,held){if(part===this.on&&held===this.held)return;this.on=part;this.held=!!part&&held;this.idea=part?cur.idea:'';this.n++;for(const q of document.querySelectorAll('.part')){const on=!!part&&q.dataset.part===part&&this.here(q);q.classList.toggle('lit',on);q.setAttribute('aria-pressed',on&&this.held)}dirty=true},
   clear(){if(this.on)this.set(null,false)},
   /* is this word in the section that the view is showing? */
   here:q=>+q.closest('section').dataset.s===SECTION.at&&!!cur&&LIVES.now===LIVES.k,
@@ -47,5 +47,5 @@ const PARTS={
   P.addEventListener('click',e=>{const q=word(e);if(q)PARTS.press(q)});
   P.addEventListener('keydown',e=>{const q=word(e);if(q&&(e.key==='Enter'||e.key===' ')){e.preventDefault();PARTS.press(q)}});
   addEventListener('keydown',e=>{if(e.key==='Escape')PARTS.clear()});
-  /* a press on an empty place in the view. A name there has just been dealt with */
-  let down=null;const c=document.getElementById('c');c.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});c.addEventListener('click',e=>{if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<7&&performance.now()-PARTS.at>80)PARTS.clear()})}
+  /* a press on an empty place in the view. If something changed during the press, it was on a name, which has been dealt with */
+  let down=null;const c=document.getElementById('c');c.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY,PARTS.n]});c.addEventListener('click',e=>{if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<7&&PARTS.n===down[2])PARTS.clear()})}

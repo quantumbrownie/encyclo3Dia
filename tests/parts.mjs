@@ -9,6 +9,8 @@ const PAGES = JSON.parse(fs.readFileSync(new URL('../site/data/entries.json', im
 const server = await serve(PORT, BASE);
 const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', ...(process.env.CI || process.getuid?.() === 0 ? ['--no-sandbox'] : [])] });
 const errors = [], bad = m => errors.push(m);
+// if the test itself stops, what it had already found is often why
+process.on('uncaughtException', e => { console.error([...new Set(errors), e.stack].join('\n')); process.exit(1); });
 const open = async (id, o) => {
   const page = await (await browser.newContext(o)).newPage();
   page.on('pageerror', e => bad(`${id}: ${e.message}`));
@@ -19,7 +21,7 @@ const open = async (id, o) => {
   return page;
 };
 const there = (page, name) => page.waitForFunction(n => LIVES.now === n && !fl, name, { timeout: 60000 });
-const wait = (page, f, why) => page.waitForFunction(f, null, { timeout: 20000 }).catch(() => bad(why));
+const wait = (page, f, why) => page.waitForFunction(f, null, { timeout: 20000 }).catch(() => { throw Error(why); });
 
 for (const id of PAGES) {
   const page = await open(id, { viewport: { width: 390, height: 780 }, reducedMotion: 'reduce', hasTouch: true });
@@ -64,7 +66,9 @@ await word('pods').click(); await page.mouse.move(900, 780); await wait(page, ()
 await page.keyboard.press('Escape'); await wait(page, () => !PARTS.on, 'Escape does not let go');
 await word('pods').focus(); await page.keyboard.press('Enter'); await wait(page, () => PARTS.on === 'pods' && PARTS.held, 'Enter on a word does nothing');
 await page.mouse.click(700, 740); await wait(page, () => !PARTS.on, 'pressing an empty place in the view does not let go');
-await wait(page, () => hits.length > 5, 'the names in the view cannot be pressed');
+// the word is pressed just as the mouse goes down, which is as quick as it can be
+await page.evaluate(() => $('c').addEventListener('pointerdown', () => document.querySelector('#parts .on [data-part=pods]').click(), { once: true, capture: true })); await page.mouse.click(700, 740); await wait(page, () => !PARTS.on, 'a quick press on an empty place does not let go');
+await wait(page, () => !PARTS.k && LABS.some(l => l.t === 'Crew cabin' && l.o), 'the names in the view cannot be pressed');
 const at = await page.evaluate(() => { const L = LABS.find(l => l.t === 'Crew cabin'); return [L.x, L.y]; });
 await page.mouse.click(...at); await wait(page, () => PARTS.on === 'cabin' && PARTS.held, 'pressing a name in the view does nothing');
 await page.keyboard.press('Escape');
