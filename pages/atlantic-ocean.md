@@ -5,6 +5,9 @@ parent: earth
 also: atlantic
 facts:
   Area: About 106 million km²
+sources:
+  - Atlantic Ocean basin (UNESCO) | https://oceanliteracy.unesco.org/atlantic-ocean/
+  - Understanding plate motions (USGS) | https://pubs.usgs.gov/gip/dynamic/understanding.html
 scene:
   size: 8000000
   on: ["earth",5,-30]

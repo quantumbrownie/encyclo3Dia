@@ -5,7 +5,12 @@ parent: earth
 facts:
   Area: About 30 million km²
   Countries: 54
-  People: About 1.5 billion
+  People: About 1.6 billion
+sources:
+  - Continent (Wikipedia) | https://en.wikipedia.org/wiki/Continent
+  - Africa (Wikipedia) | https://en.wikipedia.org/wiki/Africa
+  - Population by continent (StatisticsTimes, from UN figures) | https://www.statisticstimes.com/m/demographics/continents-by-population.php
+  - Introduction to human evolution (Smithsonian) | https://humanorigins.si.edu/education/introduction-human-evolution
 scene:
   size: 7900000
   on: ["earth",3,18]
@@ -14,4 +19,4 @@ scene:
   cc: ["ZW","ZM","IO","SH","UG","TN","TG","TZ","SZ","SS","SD","ZA","SO","SL","SC","SN","ST","RW","NG","NE","NA","MZ","MA","EH","MU","MR","ML","MW","MG","LY","LR","LS","KE","GW","GN","GH","GM","GA","ET","ER","GQ","EG","DJ","CI","CD","CG","KM","TD","CF","CV","CM","BI","BF","BW","BJ","AO","DZ"]
   view: 1.2
 ---
-The second-largest continent, and the place where our species began. It straddles the equator, with the Sahara across its north.
+The second-largest continent, and the place where our species began. It straddles the equator, and its northern half is mostly desert.

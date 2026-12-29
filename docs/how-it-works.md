@@ -13,7 +13,9 @@ The site is plain JavaScript with no framework. `index.html` loads the scripts i
 - `ideas.js` and `lives.js`: pages about people, and the 3D scenes for their ideas.
 - `electricity.js` and `computer.js`: the 3D scenes for those two subjects.
 - `time.js` and `energy.js`: the 3D scenes for those two subjects. `time.js` has clock wheels that mesh with the right numbers of teeth, and places on the globe with their time now. `energy.js` has `bar`, which shares out a total under a scene, and the world's energy since 1800.
+- `matter.js`, `protein.js` and `bond.js`: the 3D scenes for Matter, Protein and Chemical bond. `matter.js` has `MOL`, the tools they share, and `protein.js` has `PROT`. Both are described under "Molecules and proteins".
 - `blackhole.js`, `gravity.js` and `relativity.js`: the 3D scenes for those three subjects, with no data files. `blackhole.js` has `hole`, which draws a black hole with the light bent round it anywhere in a scene, and lends `dark` (a plain black ball for diagrams), `world` (a ball with one of the map pictures on it) and `num` to the other two. `gravity.js` has `ground`, a round piece of uneven ground.
+- `quantum.js`, `particles.js` and `decay.js`: the 3D scenes for quantum mechanics, particle physics and radioactive decay. `IDEA.sea` in `quantum.js` works out Schrödinger's equation on a flat grid as you watch, and `IDEA.sheet` draws it as a surface. `IDEA.slice` in `particles.js` makes round, layered machines cut open. `tools/data/nuclides/make.py` makes `data/nuclides.json`, with the half-life of every known nucleus, and `tools/data/quantum/island.py` makes the picture and heights of Helgoland.
 - `mitosis.js` and `meiosis.js`: the 3D scenes for those two subjects, with no data files. `mitosis.js` starts with `SPLIT`, a cell that divides in 3D from any list of chromosomes. It lines them up one by one for mitosis, or in pairs for meiosis, and `SPLIT.SIZE` has the real length of each human chromosome.
 - `number.js` and `history.js`: the 3D scenes for those two subjects, with no data files. `number.js` has `block`, a box ruled into small cubes, and `ink`, words that are never moved or left out. `history.js` has tools for drawing on the globe: `way` (a path that rises between two places), `patch` (a round piece of ground of a true size) and `year` (a large line of words at the foot of the globe).
 - `atom.js` and `light.js`: the scenes for those two pages.
@@ -339,7 +341,7 @@ A page about something like electricity works the same way, with a scene for eac
 
 - `## Title | scene` shows a scene. It appears where the page is, unless `stops` gives that section its own `at` and `wide`. `when` and `place` there are shown above the heading.
 - Each subject keeps its scenes in its own file, loaded after `ideas.js`, which says what a scene needs. `IDEA` has the helpers they share. All scenes share one list, so each needs a name no other page uses; the check tells you if it is taken.
-- `solo: 2` on a scene is for something from about 100 m to 100 km wide, such as a hillside. It floats in the dark, with no ground behind it. `solo: 1` is for smaller things.
+- `solo: 2` on a scene is for something from about 100 m to 100 km wide, such as a hillside. It floats in the dark, with no ground behind it. `solo: 1` is for smaller things. If the Earth still shows below it, because the view looks down, add `high: 5e6` to put it further up, in metres.
 - `elev` in `stops`, or in the scene settings for the opening view, tilts the view: 0 is level with the ground and 1.57 is straight down.
 - A section without a scene can still go to a place, with `pins` to mark others. `at: "night"` goes to wherever on Earth it is about midnight.
 - Keep the page's own `on` out of cities with a street map. The map has to load as the view leaves, which stalls the first flight.
@@ -377,8 +379,19 @@ The ocean and plant pages have parts worth using again:
 Three things on the DNA and Evolution pages are worth knowing:
 
 - `site/data/dna/` holds measured molecules, made by `tools/data/dna/make.py`. `dna.js` says what is in each file. `DNA.strands` draws DNA from a list of points, so it can move.
+- `site/data/protein/` holds measured proteins, made by `tools/data/protein/make.py`. `protein.js` says what is in each file.
 - Each letter of DNA keeps one colour everywhere: `DNA.C`.
 - The moths, the beads and the bacteria in `evolution.js` really compute. Their chances start from fixed numbers, so they play out the same way each time. The moths' chances are stronger than in life, and the page says so.
+
+### Words that point at parts
+
+On the Space Shuttle page, some words name something in the 3D view. Pointing at one, or pressing it, fades everything else back. They are yellow with dots underneath, so that they don't look like links to other pages. `site/parts.js` does this, and any page with scenes can use it:
+
+1. In the scene, list the parts: `parts: {tank: 0, foam: [2.1, 4.5]}`. The numbers are for a part that is only there for some of the time. The scene winds to those seconds, and `loop` says how long it takes to start again.
+2. In its `draw`, before `put`, call `PARTS.light(o, group, {tank: [the objects it is made of], ...})`. For names in the view, `PARTS.tint` gives the colour, and `PARTS.jump` makes pressing the name do the same as pressing the word. In `shuttle.js`, `tag` does both.
+3. In the page's scene settings, say which words: `points: {"Section title": {"left wing": "wing"}}`. Only the first place the words appear in that section is marked. `tools/check.mjs` finds words or parts that don't exist.
+
+`apart` in `shuttle.js` is the view with everything pulled apart. It also moves in on what is picked out. `SHUTTLE.pieces` cuts the scan along flat planes, the first time a scene asks for it with `cut: 1`. `tests/parts.mjs` presses every such word on every page.
 
 ### Sounds
 
@@ -462,7 +475,7 @@ Every dinosaur's page has `dino: 1`, which puts it on the timeline and gives it 
 
 - `tools/data/shuttle/make.py` cuts the scan into parts and says how to download it and make the file again.
 - `SHUTTLE.orbiter(G, root)` puts one in a scene. The file loads once, the first time it is needed, and the rest of the scene doesn't wait for it. The answer has `wheels(true)` and `doors(0 to 1)`, which work straight away.
-- `SHUTTLE.stack(G, root)` adds the tank and the two boosters, each in a group of its own. `engines`, `boost` and `fire` make flames, `bay` is the inside of the cargo bay and `port` is the docking ring.
+- `SHUTTLE.stack(G, root)` adds the tank and the two boosters, each in a group of its own. With `cut: 1`, the orbiter comes in pieces such as `part.wingL` and `part.engines`. `tankCut` and `boosterCut` are the tank and a booster in pieces. `engines`, `boost` and `fire` make flames, `bay` is the inside of the cargo bay and `port` is the docking ring.
 - The tank, the boosters, the pad and the station's place are worked out from NASA's measurements. A place X inches back in NASA's drawings is at `(976.5 - X) * .0254` for the orbiter and `(1174.5 - X) * .0254` for the boosters.
 - The page stands on pad 39B, because the Saturn V is on 39A.
 
@@ -477,6 +490,21 @@ An entry with `ctl` uses the shared slider: `CTL[name]` in `trips.js` gives the 
 World War I (`data/ww1.json`) works the same way, counted in days after 28 June 1914.
 
 `globes.js` holds the ice age and human migration pages. `img/earth/ice_thick.png` and `ground_shift.png` are 6 by 6 sheets of frames, newest first, one every 2,500 years: ice thickness in metres is 4500 times the square of the value, and ground movement relative to the sea is (value x 255 - 110) x 3 m. `depth.png` is height + 170 m. `SITES`, `EARLY` and `ROUTES` hold the migration dates in thousands of years ago.
+
+## Molecules and proteins
+
+`MOL`, at the top of `matter.js`, has what any page about atoms may need:
+
+- `balls` and `sticks` draw many atoms and bonds at once, each with its own colour and size, and can be moved every frame. `model` draws a ball-and-stick molecule from a list of atoms and bonds. `C` has one colour for each element, used on all three pages.
+- `fluid` is a small, real simulation of argon atoms that pull and push on each other. Set its `T` to warm or cool it.
+
+`PROT`, at the top of `protein.js`, draws proteins:
+
+- `PROT.ribbon(G, chain, k)` draws a chain as a ribbon, with coils, flat arrows and loops. `set` moves it, so a protein can change shape: `grip` and `breathing` blend two measured shapes, and `folding` plays a simulation.
+- To add a protein, give `ribbon()` in `make.py` its Protein Data Bank entry and chain. It saves the path, the way each unit faces, and which parts are coil or sheet, in about 0.05 KB for each unit.
+- `PROT.skin(name)` gives the surface of a large one, to draw many times. `surface()` in `make.py` makes it.
+
+`folding()` in `make.py` needs OpenMM. In its model each unit only pulls on those it touches in the finished shape. It folds in about half a minute of computing. Real proteins don't have that help, and the page says so.
 
 ## How pages connect
 
