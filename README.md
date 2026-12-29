@@ -1,6 +1,6 @@
 # encyclo3Dia
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="site/img/logo.svg"><img src="docs/logo-light.svg" alt="encyclo3Dia" width="420"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="site/img/logo.svg"><img src="docs/logo-light.svg" alt="encyclo3Dia" width="220"></picture>
 
 A 3D encyclopedia of everything, and you fly through it. Type a planet, a city, a dinosaur or an atom, and the view travels there at true scale and opens a short article.
 

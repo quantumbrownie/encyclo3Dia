@@ -67,7 +67,7 @@ body:not(.reading):has(#hello) #text,.reading:not(.flat) #hello{display:none!imp
 
 @media(min-width:820px){
 #top{width:auto;right:0;display:flex;align-items:start;gap:18px;padding:14px 26px 0 32px;pointer-events:none}#top>*{pointer-events:auto}
-#logo{margin:10px auto 0 0}#logo img{height:20px}#form{width:340px;gap:18px;order:2}#mapbtn{order:3}
+#logo{margin:3px auto 0 0}#logo img{height:34px}#form{width:340px;gap:18px;order:2}#mapbtn{order:3}
 #list,#note{position:absolute;right:26px;top:62px}#list{width:380px;margin:0}#note{max-width:380px;margin:0}
 #panel{inset:auto auto 18px 32px;width:min(500px,42vw);padding:0 8px 0 0;max-height:calc(100% - 100px)}
 body::before{inset:auto auto 0 0;width:min(900px,75vw);height:80%;background:radial-gradient(ellipse at 0 100%,#050b1ae6 30%,#050b1a00 70%)}
@@ -79,7 +79,7 @@ body::before{inset:auto auto 0 0;width:min(900px,75vw);height:80%;background:rad
 @media(max-width:819.9px){
 /* one row at the top: the logo, then icons. Search takes the whole row while it is in use; look.js */
 #top{display:flex;flex-wrap:wrap;align-items:center;padding:4px 6px 0 14px}body::after{height:84px}
-#logo{margin:0 auto 0 0;height:44px;padding:0;display:flex;align-items:center}@media(max-width:379.9px){#logo img{height:14px}}
+#logo{margin:0 auto 0 0;height:44px;padding:0;display:flex;align-items:center}
 #top :is(#find,#browsebtn,#dice,#mapbtn){display:flex;align-items:center;justify-content:center;gap:4px;min-width:44px;height:44px;padding:0;border:0;background:none;color:var(--ink);flex:none}
 #top .ico{display:block}#browsebtn span,#dice span,#mapbtn b,#mapbtn i{display:none}#mapbtn{order:1;padding:0 4px!important}#mapbtn span{margin:0;font-size:14px}
 #form{order:2;gap:0;position:relative}#list{order:3}#note{order:4}#list,#note{flex:0 0 100%}
