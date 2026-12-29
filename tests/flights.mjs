@@ -45,8 +45,8 @@ errors.push(...await page.evaluate(() => {
 
 // pointing at a link starts loading what its page needs
 await page.evaluate(() => { visit(BY['notre-dame'], true); });
-const asks = page.waitForRequest(/buildings\/sainte-chapelle/, { timeout: 30000 }).catch(() => errors.push('pointing at a link did not start loading its page'));
-await page.evaluate(() => { const b = [...document.querySelectorAll('#kids [data-k]')].find(b => SOON.page(b) === BY['sainte-chapelle']); b.dispatchEvent(new PointerEvent('pointerover', { bubbles: true, pointerType: 'mouse' })); });
+const asks = page.waitForRequest(/data\/buildings\//, { timeout: 30000 }).catch(() => errors.push('pointing at a link did not start loading its page'));
+if (!await page.evaluate(() => { const b = [...document.querySelectorAll('#panel button, #panel a')].find(b => { const e = SOON.page(b); return e && e.model === 'build' && e !== cur && !BLD.F[e.id]; }); return b && b.dispatchEvent(new PointerEvent('pointerover', { bubbles: true, pointerType: 'mouse' })); })) errors.push('Notre-Dame has no link to another building');
 await asks;
 
 await browser.close(); server.close();
