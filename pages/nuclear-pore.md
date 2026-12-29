@@ -7,6 +7,9 @@ facts:
   Across: About 120 nm or more
   Built from: About 1,000 proteins of some 30 kinds
 note: Measured shape of the human version in its wider, open form: Protein Data Bank 7R5J. The loose threads that fill the hole aren’t shown.
+sources:
+  - Mosalaganti and others: Structure of the human nuclear pore | https://doi.org/10.1126/science.abm9506
+  - Wikipedia: Nuclear pore | https://en.wikipedia.org/wiki/Nuclear_pore
 scene:
   size: 1.60771e-7
   exhibit: [-4.771913710737499e-8,0.0000014401286006828754,0.000002725812951727472]
