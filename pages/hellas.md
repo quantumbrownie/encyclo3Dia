@@ -5,6 +5,8 @@ parent: mars
 also: hellas basin
 facts:
   Across: About 2,300 km
+sources:
+  - Hellas Planitia (Wikipedia) | https://en.wikipedia.org/wiki/Hellas_Planitia
 scene:
   size: 2300000
   on: ["mars",-42.4,70.5]

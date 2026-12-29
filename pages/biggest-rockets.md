@@ -9,6 +9,11 @@ facts:
   Saturn V: 110.6 m
   Space Launch System: 98 m
   Starship: 124.4 m
+sources:
+  - Statue of Liberty (Wikipedia) | https://en.wikipedia.org/wiki/Statue_of_Liberty
+  - Saturn V (Wikipedia) | https://en.wikipedia.org/wiki/Saturn_V
+  - Space Launch System (Wikipedia) | https://en.wikipedia.org/wiki/Space_Launch_System
+  - SpaceX Starship (Wikipedia) | https://en.wikipedia.org/wiki/SpaceX_Starship
 scene:
   size: 124.4
   on: ["earth",28.573,-80.649]

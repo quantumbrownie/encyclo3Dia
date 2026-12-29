@@ -7,6 +7,8 @@ subject: planets
 facts:
   Neptune’s orbit: 9 billion km across
   Planets: 8
+sources:
+  - Solar System (Wikipedia) | https://en.wikipedia.org/wiki/Solar_System
 scene:
   size: 9000000000000
   model: "none"

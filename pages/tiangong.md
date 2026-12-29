@@ -4,10 +4,12 @@ kind: Space station, China
 parent: earth
 also: tiangong, chinese space station, china space station, tianhe
 facts:
-  Mass: About 90 tonnes
+  Mass: About 100 tonnes
   Modules: 3
   Core launched: April 2021
   Finished: Late 2022
+sources:
+  - Tiangong space station (Wikipedia) | https://en.wikipedia.org/wiki/Tiangong_space_station
 scene:
   size: 56
   model: "tiangong"

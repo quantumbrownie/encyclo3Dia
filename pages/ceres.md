@@ -4,6 +4,8 @@ kind: Dwarf planet
 parent: solar-system
 facts:
   Across: 939 km
+sources:
+  - Ceres (Wikipedia) | https://en.wikipedia.org/wiki/Ceres_(dwarf_planet)
 scene:
   size: 939000
   model: "body"

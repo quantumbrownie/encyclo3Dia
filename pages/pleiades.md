@@ -6,6 +6,8 @@ also: seven sisters, m45, subaru
 facts:
   Distance: 444 light-years
   Age: About 100 million years
+sources:
+  - Pleiades (Wikipedia) | https://en.wikipedia.org/wiki/Pleiades
 scene:
   size: 1.6e+17
   model: "cluster"

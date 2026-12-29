@@ -5,6 +5,8 @@ parent: milky-way
 facts:
   Distance: 36.7 light-years
   Size: 25 times the Sun
+sources:
+  - Arcturus (Wikipedia) | https://en.wikipedia.org/wiki/Arcturus
 scene:
   size: 35000000000
   model: "star"

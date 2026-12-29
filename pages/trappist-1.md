@@ -7,6 +7,8 @@ facts:
   Distance: 40.7 light-years
   Planets: 7 known
   Size: About 12% of the Sun
+sources:
+  - TRAPPIST-1 (Wikipedia) | https://en.wikipedia.org/wiki/TRAPPIST-1
 scene:
   size: 166000000
   model: "star"

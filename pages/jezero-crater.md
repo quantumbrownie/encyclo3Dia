@@ -5,6 +5,8 @@ parent: mars
 also: perseverance, perseverance rover
 facts:
   Across: About 45 km
+sources:
+  - Jezero crater (Wikipedia) | https://en.wikipedia.org/wiki/Jezero_(crater)
 scene:
   size: 120000
   on: ["mars",18.38,77.58]
