@@ -2,7 +2,7 @@
 name: Atom
 kind: What everything you can touch is made of
 parent: earth
-also: atoms, atomic structure, electron, electron cloud, electron shell, orbital, orbitals, atomic orbital, isotope, isotopes, radioactivity, half-life, nuclear fission, fission, subatomic particles, neutrons
+also: atoms, atomic structure, electron, electron cloud, electron shell, orbital, orbitals, atomic orbital, nuclear fission, fission, subatomic particles, neutrons
 subject: atoms
 facts:
   Across: About 0.1 to 0.5 nanometres
@@ -33,7 +33,7 @@ scene:
   on: ["earth",53.4668,-2.2339]
   model: "none"
   open: "whole"
-  see: ["elements","light","electricity","nuclear-fusion","water","einstein"]
+  see: ["elements","quantum-mechanics","radioactive-decay","particle-physics","light","electricity","nuclear-fusion","water","einstein"]
   stops: {"A marble in Paris":{"at":[48.8584,2.2945],"wide":1050,"elev":0.24,"place":"Eiffel Tower, Paris"},"Where atoms come from":{"at":{"sky":[5.575,22.01,6500]},"wide":170000000000000000,"place":"Crab Nebula, the wreck of a star"}}
 ---
 Everything you can touch is made of atoms, and so are you. Each one has a tiny, heavy nucleus in the middle, wrapped in a cloud of electrons. This one is krypton, a gas found in the air, with a slice taken out so you can see its layers.

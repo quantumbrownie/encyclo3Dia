@@ -2,7 +2,7 @@
 name: Proton
 kind: Particle
 parent: atomic-nucleus
-also: quark, gluon
+also: protons
 facts:
   Across: 1.7 fm
 scene:

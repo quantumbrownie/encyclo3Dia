@@ -35,7 +35,7 @@ const LIVES={e:null,k:'',now:'',due:0,t:0,dt:0,
     const own=F.model&&(!S&&!I||I&&I.model);for(const k of this.OWN)e[k]=own?F[k]:undefined;e.model=own?F.model:'none';e.view=own?F.view:1;if(own)e.size=F.size;if(F.exhibit&&!(S&&S.at))e.exhibit=F.exhibit;
     if(!S||own)e.on=F.on;else if(!S.at)e.on=undefined;else if(S.at==='night'){const[lo,la]=HOME.subsolar(Date.now());e.on=['earth',-la,((lo%360+720)%360)-180]}else if(S.at==='sun'){e.sunpos=1;e.parent='sun'}else if(S.at.sky){e.sky=S.at.sky;e.parent='universe'}else if(S.at.page){e.sky=Object.assign([0,0,1],{spot:BY[S.at.page].b.clone()});e.parent=BY[S.at.page].parent}else e.on=['earth',...S.at];
     if(I&&I.solo&&!e.exhibit){e.solo=I.solo;e.elev=I.elev||.2}else if(own)e.elev=F.elev;else if(S&&e.on)e.elev=S.wide>4e6?1.45:1.2;const up=S?S.elev:F.elev;if(up)e.elev=up;if(S&&S.lift)e.lift=S.lift;
-    locate(e);if(e.exhibit){anchor();if(I)e.min=e.L-.6}if(e.solo)e.b.addScaledVector(e.n,I.solo>1?e.size*100:.85);if(e.solo||!e.on)e.min=e.L-.6},
+    locate(e);if(e.exhibit){anchor();if(I)e.min=e.L-.6}if(e.solo)e.b.addScaledVector(e.n,I.solo>1?I.high||e.size*100:.85);if(e.solo||!e.on)e.min=e.L-.6},
   /* the reader has reached another section (s), or gone back above the first */
   go(s){if(cur!==this.e||!cur)return;const k=s?s.name:'';if(this.k===k)return;this.k=k;this.years();/* wait a moment, so that scrolling past several sections makes one flight */this.due=calm?1:240},
   /* the ordinary layers of Earth that this part asks for: these pages leave them off, so that places can be seen */
