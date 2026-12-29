@@ -37,7 +37,21 @@ let v = await look();
 ok(asked > 20 && asked < 220, `one view asked for ${asked} photos`);
 ok(v.bar && v.photo === 'true', 'the switch is not on Photo');
 ok(/EOX/.test(v.by) && v.link, 'the credit is missing');
-const green = v.dot;
+// at every width of a computer window, the credits and the buttons are whole and clear of each other
+for (const w of [820, 860, 900, 901, 960, 1000, 1060, 1120, 1121, 1200, 1300, 1301, 1440]) {
+  await page.setViewportSize({ width: w, height: 700 }); await page.waitForTimeout(250);
+  const bad = await page.evaluate(() => {
+    const B = {}, words = (k, e) => { const r = document.createRange(); r.selectNodeContents(e); B[k] = r.getBoundingClientRect(); };
+    words('photo credit', $('shotby')); words('map credit', document.querySelector('#panel summary'));
+    for (const id of ['mapbtn', 'shots', 'compass', 'lean', 'tools', 'read']) if ($(id).getClientRects().length) B[id] = $(id).getBoundingClientRect();
+    const k = Object.keys(B), out = k.filter(i => B[i].left < 0 || B[i].right > innerWidth).map(i => i + ' is cut off');
+    k.forEach((i, n) => k.slice(n + 1).forEach(j => { const a = B[i], b = B[j]; if (a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1) out.push(i + ' lies on ' + j); }));
+    return out;
+  });
+  ok(!bad.length, `${w} wide: ${bad.join(', ')}`);
+}
+await page.setViewportSize({ width: 800, height: 700 }); await done(); await page.waitForTimeout(300);
+const green = (await look()).dot;
 await page.click('#shots [data-p="0"]'); await page.waitForTimeout(700);
 v = await look();
 ok(v.photo === 'false' && !v.by, 'Map does not switch the photos off');
