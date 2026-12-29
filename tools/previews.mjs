@@ -1,5 +1,6 @@
 // Takes the preview pictures that show when someone shares a link to a page. Run: node tools/previews.mjs
 // That makes the ones that are missing. Name pages to take theirs again: node tools/previews.mjs mars jupiter
+// After a change to all of them, such as a new logo: node tools/previews.mjs --all
 // "front" is the picture for the front page, and for any page without one of its own.
 // Set CHROME to a browser's path to use that one instead of Playwright's own.
 import { chromium } from 'playwright';
@@ -8,7 +9,7 @@ import path from 'path';
 import { at, readAll } from './pages.mjs';
 import { serve } from './serve.mjs';
 
-const OUT = process.env.OUT || at('site/img/preview'), asked = process.argv.slice(2), pages = readAll(), all = ['front', ...pages.map(e => e.id)];
+const OUT = process.env.OUT || at('site/img/preview'), pages = readAll(), all = ['front', ...pages.map(e => e.id)], args = process.argv.slice(2), asked = args[0] === '--all' ? all : args;
 const wrong = asked.filter(i => !all.includes(i));
 if (wrong.length) { console.error('No page is called ' + wrong.join(', ')); process.exit(1); }
 const todo = asked.length ? asked : all.filter(i => !fs.existsSync(path.join(OUT, i + '.jpg')));
@@ -39,7 +40,7 @@ await Promise.all([...Array(Math.min(3, todo.length))].map(async () => {
       await page.waitForTimeout(2000);
       // a whole journey is mostly dark, so show the ship: of the views on offer, the closest
       if (await page.evaluate(() => { const V = cur.trip?.views || [], b = cur.mission ? $('trip').querySelector('[data-v="ride"]') : V.length && $('views').children[V.indexOf(V.reduce((a, v) => v[2] < a[2] ? v : a))]; if (b) b.click(); return !!b; })) await page.waitForTimeout(6000);
-      if (id === 'front') await page.evaluate(() => { $('name').textContent = 'A 3D encyclopedia of everything'; $('kind').textContent = 'From an atom to the edge of the universe, at true scale'; });
+      if (id === 'front') await page.evaluate(() => { $('name').textContent = 'encyclo3Dia'; $('kind').textContent = 'A 3D encyclopedia of everything'; });
       await page.screenshot({ path: path.join(OUT, id + '.jpg'), type: 'jpeg', quality: 78, timeout: 120000 });
       console.log(`${++done} of ${todo.length}: ${id}`);
     } catch (e) { console.error(`${id}: ${e.message.split('\n')[0]}`); process.exitCode = 1; }
