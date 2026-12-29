@@ -36,7 +36,7 @@ scene:
   on: ["earth",24,-100]
   open: "waterball"
   stops: {"Where Earth's water is":{"at":[33,-98],"wide":3300000,"elev":0.62},"Carving the land":{"at":[36.1,-112.1],"wide":46000,"elev":0.5},"Water on other worlds":{"wide":25000000}}
-  see: ["earth","ocean","plant","pacific-ocean","grand-canyon","niagara-falls","plant-cell","europa","enceladus","mars"]
+  see: ["earth","ocean","chemical-bond","matter","plant","pacific-ocean","grand-canyon","niagara-falls","plant-cell","europa","enceladus","mars"]
 ---
 The ball on the globe holds all the water on Earth: the oceans, ice, lakes, rivers, ground and air. It is only 1,385 km wide, because the oceans are very shallow compared with the planet. Every living thing we know of needs it. Scroll to go inside a drop, and back out to other worlds.
 

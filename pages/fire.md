@@ -33,7 +33,7 @@ scene:
   open: "campfire"
   stops: {"Fires seen from space":{"at":[6,14],"wide":13500000,"spin":1},"The first hearths":{"at":[14,24],"wide":12500000},"The Sun isn't burning":{"at":"sun","wide":3000000000}}
   pins: {"The first hearths":[["Wonderwerk Cave",-27.85,23.55],["Gesher Benot Ya’aqov",33.01,35.63],["Barnham",52.37,0.74]]}
-  see: ["sun","nuclear-fusion","earth","plant-cell","water"]
+  see: ["chemical-bond","matter","sun","nuclear-fusion","earth","plant-cell","water"]
 ---
 Fire isn't a thing but something that happens: fuel joining with oxygen from the air, so fast that it gives off heat and light. People have used it to keep warm, cook and see in the dark for hundreds of thousands of years. Scroll to look inside a flame, and to watch the world burn for a year.
 

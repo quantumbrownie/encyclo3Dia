@@ -45,7 +45,7 @@ scene:
   ctl: "life"
   stops: {"New species":{"at":[-0.75,-90.35],"wide":330000,"elev":1.2},"Where we came from":{"at":[18,22],"wide":9500000,"elev":1.35}}
   pins: {"New species":[["Daphne Major",-0.4225,-90.3725],["Española",-1.375,-89.675]],"Where we came from":[["Toumaï, 6 to 7 million years",16.25,17.49],["Lucy, 3.2 million years",11.13,40.58],["Laetoli footprints, 3.7 million",-2.996,35.352],["Turkana Boy, 1.6 million",4.13,35.88],["Dmanisi, 1.8 million",41.336,44.344],["Jebel Irhoud, 300,000 years",31.855,-8.873]]}
-  see: ["dna", "human-migration", "dinosaurs", "human", "eye", "e-coli"]
+  see: ["dna", "protein", "human-migration", "dinosaurs", "human", "eye", "e-coli"]
 ---
 Every living thing is part of one family tree. The centre of this one is the last ancestor shared by all life today. Time runs outwards, and each tip on the outside is alive now. Branches that stop early died out. Move the slider or press Play to watch it grow, or scroll to see how evolution works.
 

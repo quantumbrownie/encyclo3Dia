@@ -42,6 +42,9 @@ void main(){float y=q.y/(1.-.75*low)/(.93+.05*sin(t*7.)*n1(vec2(t*1.3,2.))),x=q.
   /* when the front gets to x, in seconds: twice as fast for every 10 degrees of slope */
   const REACH=(()=>{const T1=[0];for(let i=1;i<=100;i++)T1.push(T1[i-1]+.01/(.055*2**(steep(-.5+i/100)/10)));return x=>{const u=cl((x+.5)*100,0,99.99),i=u|0;return T1[i]+(T1[i+1]-T1[i])*(u-i)}})();
 
+  /* other pages burn things too */
+  Object.assign(IDEA,{flame,candle,blaze,right});
+
   const MONTHS='January,February,March,April,May,June,July,August,September,October,November,December'.split(',');
 
   return{

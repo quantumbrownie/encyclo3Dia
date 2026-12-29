@@ -13,6 +13,7 @@ The site is plain JavaScript with no framework. `index.html` loads the scripts i
 - `ideas.js` and `lives.js`: pages about people, and the 3D scenes for their ideas.
 - `electricity.js` and `computer.js`: the 3D scenes for those two subjects.
 - `time.js` and `energy.js`: the 3D scenes for those two subjects. `time.js` has clock wheels that mesh with the right numbers of teeth, and places on the globe with their time now. `energy.js` has `bar`, which shares out a total under a scene, and the world's energy since 1800.
+- `matter.js`, `protein.js` and `bond.js`: the 3D scenes for Matter, Protein and Chemical bond. `matter.js` has `MOL`, the tools they share, and `protein.js` has `PROT`. Both are described under "Molecules and proteins".
 - `blackhole.js`, `gravity.js` and `relativity.js`: the 3D scenes for those three subjects, with no data files. `blackhole.js` has `hole`, which draws a black hole with the light bent round it anywhere in a scene, and lends `dark` (a plain black ball for diagrams), `world` (a ball with one of the map pictures on it) and `num` to the other two. `gravity.js` has `ground`, a round piece of uneven ground.
 - `quantum.js`, `particles.js` and `decay.js`: the 3D scenes for quantum mechanics, particle physics and radioactive decay. `IDEA.sea` in `quantum.js` works out Schrödinger's equation on a flat grid as you watch, and `IDEA.sheet` draws it as a surface. `IDEA.slice` in `particles.js` makes round, layered machines cut open. `tools/data/nuclides/make.py` makes `data/nuclides.json`, with the half-life of every known nucleus, and `tools/data/quantum/island.py` makes the picture and heights of Helgoland.
 - `number.js` and `history.js`: the 3D scenes for those two subjects, with no data files. `number.js` has `block`, a box ruled into small cubes, and `ink`, words that are never moved or left out. `history.js` has tools for drawing on the globe: `way` (a path that rises between two places), `patch` (a round piece of ground of a true size) and `year` (a large line of words at the foot of the globe).
@@ -377,6 +378,7 @@ The ocean and plant pages have parts worth using again:
 Three things on the DNA and Evolution pages are worth knowing:
 
 - `site/data/dna/` holds measured molecules, made by `tools/data/dna/make.py`. `dna.js` says what is in each file. `DNA.strands` draws DNA from a list of points, so it can move.
+- `site/data/protein/` holds measured proteins, made by `tools/data/protein/make.py`. `protein.js` says what is in each file.
 - Each letter of DNA keeps one colour everywhere: `DNA.C`.
 - The moths, the beads and the bacteria in `evolution.js` really compute. Their chances start from fixed numbers, so they play out the same way each time. The moths' chances are stronger than in life, and the page says so.
 
@@ -487,6 +489,21 @@ An entry with `ctl` uses the shared slider: `CTL[name]` in `trips.js` gives the 
 World War I (`data/ww1.json`) works the same way, counted in days after 28 June 1914.
 
 `globes.js` holds the ice age and human migration pages. `img/earth/ice_thick.png` and `ground_shift.png` are 6 by 6 sheets of frames, newest first, one every 2,500 years: ice thickness in metres is 4500 times the square of the value, and ground movement relative to the sea is (value x 255 - 110) x 3 m. `depth.png` is height + 170 m. `SITES`, `EARLY` and `ROUTES` hold the migration dates in thousands of years ago.
+
+## Molecules and proteins
+
+`MOL`, at the top of `matter.js`, has what any page about atoms may need:
+
+- `balls` and `sticks` draw many atoms and bonds at once, each with its own colour and size, and can be moved every frame. `model` draws a ball-and-stick molecule from a list of atoms and bonds. `C` has one colour for each element, used on all three pages.
+- `fluid` is a small, real simulation of argon atoms that pull and push on each other. Set its `T` to warm or cool it.
+
+`PROT`, at the top of `protein.js`, draws proteins:
+
+- `PROT.ribbon(G, chain, k)` draws a chain as a ribbon, with coils, flat arrows and loops. `set` moves it, so a protein can change shape: `grip` and `breathing` blend two measured shapes, and `folding` plays a simulation.
+- To add a protein, give `ribbon()` in `make.py` its Protein Data Bank entry and chain. It saves the path, the way each unit faces, and which parts are coil or sheet, in about 0.05 KB for each unit.
+- `PROT.skin(name)` gives the surface of a large one, to draw many times. `surface()` in `make.py` makes it.
+
+`folding()` in `make.py` needs OpenMM. In its model each unit only pulls on those it touches in the finished shape. It folds in about half a minute of computing. Real proteins don't have that help, and the page says so.
 
 ## How pages connect
 

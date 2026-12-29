@@ -8,5 +8,6 @@ scene:
   exhibit: [0,0,0]
   model: "none"
   table: 1
+  see: ["atom","matter","chemical-bond"]
 ---
 Everything on Earth is made from about 90 natural elements, and people have made others up to number 118. Pick one to see the real shape of its electron cloud.
