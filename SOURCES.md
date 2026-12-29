@@ -77,6 +77,10 @@ If you reuse something from this list, follow its licence and credit its makers.
 - **[How green the land was in each month of 2025](https://www.ncei.noaa.gov/products/climate-data-records/normalized-difference-vegetation-index).** NOAA Climate Data Record of vegetation (NDVI), VIIRS on NOAA-20. Licence: Public domain. Changed here: the greenest of eight days in each month, made smaller. Files: `img/earth/green.webp`.
 - **[Fires on the 15th of each month of 2026](https://registry.opendata.aws/noaa-jpss/).** NOAA, VIIRS active fires from the NOAA-20 satellite. Licence: Public domain. Changed here: counted on a map of quarter degrees, with gas flares, volcanoes and other steady heat left out. Files: `img/earth/fires.png`.
 
+## Science
+
+- **[Helgoland, on the Quantum mechanics page](https://registry.opendata.aws/copernicus-dem/).** Colour: contains modified Copernicus Sentinel data 2024 to 2026. Heights: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. Licence: Free use with credit, commercial use included. Changed here: several days blended, brightness, and size. Files: `img/quantum/helgoland.webp`, `img/quantum/helgoland-height.webp`.
+
 ## Places
 
 - **[Close-up map: coastlines, borders, rivers, lakes and urban areas](https://www.naturalearthdata.com/).** Natural Earth. Licence: Public domain. Files: `data/map.json`.

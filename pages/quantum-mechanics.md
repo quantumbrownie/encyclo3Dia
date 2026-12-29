@@ -33,7 +33,7 @@ scene:
   model: "none"
   open: "waveslits"
   see: ["particle-physics","radioactive-decay","atom","light","einstein","computer","nuclear-fusion"]
-  stops: {"An island in the North Sea":{"at":[54.1825,7.8853],"wide":3600,"when":"June 1925","place":"Helgoland, Germany"},"Linked, however far apart":{"at":[31.6,98.9],"wide":2600000,"elev":0.62,"when":"2017","place":"Tibetan Plateau, China"}}
+  stops: {"An island in the North Sea":{"when":"June 1925","place":"Helgoland, Germany"},"Linked, however far apart":{"at":[31.6,98.9],"wide":2600000,"elev":1.15,"when":"2017","place":"Tibetan Plateau, China"}}
 ---
 Very small things don’t behave like tiny balls. An electron moves as a wave, spread out over many places, and can pass through two gaps at the same time. Yet whenever anyone checks, it turns up in just one spot. Quantum mechanics is the set of rules that says how the wave moves, and where the electron is likely to be found.
 
@@ -45,7 +45,7 @@ In 1900, physicists couldn’t explain the colours of a glowing oven. Their best
 
 If waves of light can act like particles, can particles act like waves? In 1989, Akira Tonomura’s team at Hitachi fired electrons at a screen, past a fine wire that split their path in two. Only about ten electrons left each second, so each one crossed alone. Every electron made a single dot. The first dots looked random, but after 20 minutes they had built up into stripes, the pattern that two overlapping waves make. Each electron must have gone both ways.
 
-## An island in the North Sea
+## An island in the North Sea | heligo
 
 In June 1925, Werner Heisenberg came to this treeless island to escape his hay fever. He was 23, and was trying to build a theory of the atom that used only what could be measured. He later wrote that the answer came to him here one night. Historians think he did much of the work before and after the trip, and that many others did as much to finish the theory. Even so, physicists met here in 2025 to mark its first hundred years.
 
