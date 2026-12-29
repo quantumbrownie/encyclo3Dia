@@ -12,6 +12,9 @@ note: The drifting streaks show which way each plate moves, sped up enormously. 
 sources:
   - USGS: How fast do plates move? | https://www.usgs.gov/faqs/how-fast-do-tectonic-plates-move
   - Physical Geology: Plates and their motions | https://opentextbc.ca/physicalgeology2ed/chapter/10-4-plate-plate-motions-and-plate-boundary-processes/
+  - Plate tectonics - Wikipedia | https://en.wikipedia.org/wiki/Plate_tectonics
+  - Australian plate - Wikipedia | https://en.wikipedia.org/wiki/Australian_plate
+  - Pacific plate - Wikipedia | https://en.wikipedia.org/wiki/Pacific_plate
 scene:
   size: 11200000
   on: ["earth",18,-140]

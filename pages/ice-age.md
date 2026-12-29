@@ -15,6 +15,8 @@ sources:
   - Clark and others: The Last Glacial Maximum (USGS record) | https://pubs.usgs.gov/publication/70036965
   - AntarcticGlaciers: The ice sheet over Canada | https://www.antarcticglaciers.org/?p=18347
   - University of Arizona: How cold was the ice age? | https://news.arizona.edu/story/how-cold-was-ice-age-researchers-now-know
+  - Last Glacial Maximum - Wikipedia | https://en.wikipedia.org/wiki/Last_Glacial_Maximum
+  - Beringia - Wikipedia | https://en.wikipedia.org/wiki/Beringia
 scene:
   size: 11500000
   on: ["earth",46,-60]

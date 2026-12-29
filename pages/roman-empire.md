@@ -15,6 +15,7 @@ sources:
   - Wikipedia: Roman Empire | https://en.wikipedia.org/wiki/Roman_Empire
   - Live Science: Ancient Rome | https://www.livescience.com/ancient-rome
   - Sci.News: A new map of Roman roads | https://www.sci.news/archaeology/roman-empire-road-system-map-14337.html
+  - Roman Republic - Wikipedia | https://en.wikipedia.org/wiki/Roman_Republic
 scene:
   size: 11500000
   on: ["earth",41,18]

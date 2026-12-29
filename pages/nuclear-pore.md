@@ -10,6 +10,7 @@ note: Measured shape of the human version in its wider, open form: Protein Data 
 sources:
   - Mosalaganti and others: Structure of the human nuclear pore | https://doi.org/10.1126/science.abm9506
   - Wikipedia: Nuclear pore | https://en.wikipedia.org/wiki/Nuclear_pore
+  - The nuclear pore complex, review - PMC | https://pmc.ncbi.nlm.nih.gov/articles/PMC9100368
 scene:
   size: 1.60771e-7
   exhibit: [1.234999952280863,-0.04599855987139932,-0.01899727418704827]

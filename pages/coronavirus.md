@@ -7,6 +7,7 @@ facts:
   Across: About 100 nm
 sources:
   - Wikipedia: Coronavirus | https://en.wikipedia.org/wiki/Coronavirus
+  - Abbe limit - Wikipedia | https://en.wikipedia.org/wiki/Abbe_limit
 scene:
   size: 1e-7
   exhibit: [0.41501339,0.45750399,0.01825589]
