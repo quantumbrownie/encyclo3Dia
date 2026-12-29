@@ -5,10 +5,13 @@ parent: earth
 also: silk route, silk roads, silk rd, maritime silk road, spice route, incense route, trans-saharan trade, marco polo, caravan routes, amber road
 facts:
   Name: Coined by a German geographer in the 1800s
-  Chang’an to Antioch: About 7,000 km by caravan
-  Whole trip: A year or more, though few people made it
+  Length by land: More than 6,400 km
+  Whole trip: Few people made it, and goods passed from trader to trader
   Also carried: Buddhism, Islam, paper, gunpowder and the plague
 note: Routes are simplified and their dates are rough. Borders are estimates based on Historical Basemaps (GPL-3.0), corrected and blended between about 30 dates. Many states aren’t shown.
+sources:
+  - Silk Road (Wikipedia) | https://en.wikipedia.org/wiki/Silk_Road
+  - How long did it take to travel the Silk Road? (ARH Foundation) | https://www.arhfoundation.org/how-long-travel-silk-road
 scene:
   size: 11500000
   on: ["earth",36,70]

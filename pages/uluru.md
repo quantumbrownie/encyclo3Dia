@@ -6,6 +6,9 @@ also: ayers rock
 facts:
   Height: 348 m above the plain
   Around: 9.4 km
+sources:
+  - Amazing facts (Uluṟu-Kata Tjuṯa National Park) | https://uluru.gov.au/discover/highlights/amazing-facts/
+  - Uluru (Wikipedia) | https://en.wikipedia.org/wiki/Uluru
 scene:
   size: 3600
   on: ["earth",-25.344,131.037]

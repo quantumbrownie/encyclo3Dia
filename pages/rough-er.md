@@ -8,6 +8,8 @@ facts:
   Ribosomes in view: 2,573
   On the ER: 944
 note: The ER and every ribosome’s position are from the scan. Ribosomes are drawn as simple balls at this size.
+sources:
+  - Endoplasmic reticulum (Wikipedia) | https://en.wikipedia.org/wiki/Endoplasmic_reticulum
 scene:
   size: 0.00000122647
   exhibit: [-0.000007072,0.0000016960000000000002,0.00000792288]

@@ -5,7 +5,12 @@ parent: earth
 facts:
   Area: About 30 million km²
   Countries: 54
-  People: About 1.5 billion
+  People: About 1.6 billion
+sources:
+  - Continent (Wikipedia) | https://en.wikipedia.org/wiki/Continent
+  - Africa (Wikipedia) | https://en.wikipedia.org/wiki/Africa
+  - Population by continent (StatisticsTimes, from UN figures) | https://www.statisticstimes.com/m/demographics/continents-by-population.php
+  - Introduction to human evolution (Smithsonian) | https://humanorigins.si.edu/education/introduction-human-evolution
 scene:
   size: 7900000
   on: ["earth",3,18]

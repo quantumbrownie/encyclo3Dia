@@ -8,6 +8,9 @@ facts:
   Surrounded by: The Panthalassa Ocean
   Idea: Alfred Wegener, 1912
 note: Land heights and sea depths are scientists’ best estimates, from the PALEOMAP project, and get less certain further back. Yellow lines are today’s coastlines, carried back on their plates, and cities mark the ground they now stand on. Ice sheets aren’t shown.
+sources:
+  - Pangaea (Wikipedia) | https://en.wikipedia.org/wiki/Pangaea
+  - Historical perspective (USGS) | https://pubs.usgs.gov/gip/dynamic/historical.html
 scene:
   size: 11500000
   on: ["earth",2,8]

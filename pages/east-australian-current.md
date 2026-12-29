@@ -4,9 +4,12 @@ kind: Ocean current, South Pacific
 parent: earth
 also: eac, east australia current
 facts:
-  Top speed: About 7 km/h
+  Eddies spin at: Up to about 7 km/h
   Strongest: In summer
 note: Currents worked out from sea-surface height in NOAA’s RTOFS model for 19 December 2026, over that day’s sea temperature (red is warm, blue is cold). This leaves out water pushed directly by the wind, and the flow close to shore is missing. The streaks run a few hundred thousand times faster than life.
+sources:
+  - East Australian Current on science watch (CSIRO) | https://csiropedia.csiro.au/east-australian-current-on-science-watch/
+  - East Australian Current (Wikipedia) | https://en.wikipedia.org/wiki/East_Australian_Current
 scene:
   size: 3000000
   on: ["earth",-33,156]

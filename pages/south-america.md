@@ -4,7 +4,11 @@ kind: Continent
 parent: earth
 facts:
   Area: About 18 million km²
-  People: About 430 million
+  People: About 440 million
+sources:
+  - Continent (Wikipedia) | https://en.wikipedia.org/wiki/Continent
+  - Population by continent (StatisticsTimes, from UN figures) | https://www.statisticstimes.com/m/demographics/continents-by-population.php
+  - Andes (Wikipedia) | https://en.wikipedia.org/wiki/Andes
 scene:
   size: 7600000
   on: ["earth",-18,-60]

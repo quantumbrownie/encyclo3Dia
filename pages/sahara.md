@@ -5,6 +5,8 @@ parent: earth
 also: sahara desert
 facts:
   Area: About 9 million km²
+sources:
+  - Sahara (Wikipedia) | https://en.wikipedia.org/wiki/Sahara
 scene:
   size: 4600000
   on: ["earth",23,12]

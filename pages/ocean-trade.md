@@ -10,6 +10,12 @@ facts:
   First container ship: 1956
   Today: About 80% of world trade by volume goes by sea
 note: Simplified main routes with rough dates. Slave trade numbers are from the SlaveVoyages database.
+sources:
+  - SlaveVoyages database (Wikipedia) | https://en.wikipedia.org/wiki/Voyages:_The_Trans-Atlantic_Slave_Trade_Database
+  - Suez Canal (Wikipedia) | https://en.wikipedia.org/wiki/Suez_Canal
+  - Panama Canal (Wikipedia) | https://en.wikipedia.org/wiki/Panama_Canal
+  - The first container ship (Royal Museums Greenwich) | https://www.rmg.co.uk/stories/ocean/unexpected-history-shipping-container
+  - Shipping and world trade (UN News) | https://news.un.org/en/story/2025/09/1165939
 scene:
   size: 11500000
   on: ["earth",10,-25]
