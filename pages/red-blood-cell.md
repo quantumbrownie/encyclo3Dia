@@ -8,6 +8,10 @@ facts:
   Haemoglobin inside: About 270 million
   In your body: Around 25 trillion
 note: The shape follows the average measured by Evans and Fung in 1972.
+sources:
+  - McGill University: Blood under the microscope | https://www.mcgill.ca/oss/article/health/under-microscope-blood
+  - Sender and others: How many cells are in the body | https://doi.org/10.1371/journal.pbio.1002533
+  - Evans and Fung: The shape of the red blood cell | https://doi.org/10.1016/0026-2862(72)90069-6
 scene:
   size: 0.00000782
   exhibit: [0.36210000000000003,0.48034000000000004,0.01463]

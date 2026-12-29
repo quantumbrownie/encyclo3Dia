@@ -5,6 +5,8 @@ parent: earth
 also: bacteria, bacterium, escherichia coli
 facts:
   Length: About 2 µm
+sources:
+  - Wikipedia: Escherichia coli | https://en.wikipedia.org/wiki/Escherichia_coli
 scene:
   size: 0.000002
   exhibit: [4.3e-7,0.00000154,0]

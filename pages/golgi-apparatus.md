@@ -6,6 +6,8 @@ also: golgi, golgi body
 facts:
   Across: About 10 µm here
   Named after: Camillo Golgi, who saw it in 1898
+sources:
+  - Fabene and Bentivoglio: Camillo Golgi and the Golgi | https://doi.org/10.1016/s0361-9230(98)00079-3
 scene:
   size: 0.00000980259
   exhibit: [0.000001020571371363425,0.0000022115067476403183,0.000001133385295096112]

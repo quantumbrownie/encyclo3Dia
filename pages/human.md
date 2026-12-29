@@ -9,6 +9,11 @@ facts:
   Muscles: About 600
   Atoms: Roughly seven billion billion billion
 note: A few large muscles are missing from the source, including the six-pack, the broad back muscle and the main jaw muscle. The lung outlines are estimated from the airways and vessels inside, and the spinal cord is drawn to fit the spine.
+sources:
+  - Wikipedia: Human skeleton | https://en.wikipedia.org/wiki/Human_skeleton
+  - Better Health Channel: Muscles | https://www.betterhealth.vic.gov.au/health/ConditionsAndTreatments/muscles
+  - Jefferson Lab: Atoms in the body | https://education.jlab.org/qa/mathatom_04.html
+  - Sender and others: How many cells are in the body | https://doi.org/10.1371/journal.pbio.1002533
 scene:
   size: 1.7195
   exhibit: [0.34,0,0]
