@@ -3,6 +3,7 @@ name: Pangaea
 kind: Supercontinent, about 335 to 200 million years ago
 parent: earth
 also: pangea, supercontinent, gondwana, gondwanaland, laurasia, panthalassa, tethys ocean, ancient earth
+subject: nature
 facts:
   Name means: “All the Earth”, in Greek
   Surrounded by: The Panthalassa Ocean

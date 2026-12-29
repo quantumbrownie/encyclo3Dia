@@ -3,6 +3,7 @@ name: Fire
 kind: Burning, which gives off heat and light
 parent: earth
 also: flame, flames, burning, combustion, campfire, candle, wildfire, forest fire, bushfire, smoke, engine, internal combustion engine
+words: a fire
 facts:
   Needs: Fuel, heat and oxygen
   Candle flame: Up to about 1,400 °C

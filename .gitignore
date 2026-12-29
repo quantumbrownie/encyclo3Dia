@@ -5,6 +5,7 @@ __pycache__/
 # made by tools/build.mjs
 site/data/entries.json
 site/data/credits.json
+site/data/subjects.json
 site/config.js
 site/*.html
 !site/index.html
