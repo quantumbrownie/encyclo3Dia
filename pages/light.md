@@ -36,7 +36,7 @@ scene:
   on: ["earth",52.2067,0.1158]
   model: "none"
   open: "prism"
-  see: ["atom","sun","eye","electricity","fire","einstein","theory-of-relativity"]
+  see: ["atom","sun","quantum-mechanics","eye","electricity","fire","einstein","theory-of-relativity"]
   stops: {"Looking into the past":{"at":{"sky":[0.712,41.27,2540000]},"wide":2200000000000000000000,"place":"Andromeda Galaxy, as it was 2.5 million years ago"}}
 ---
 Light is how we know almost everything about the world and the sky. Sunlight looks white, but it is every colour at once, and glass can pull the colours apart. It also comes in kinds that no eye can see.

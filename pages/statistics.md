@@ -38,7 +38,7 @@ scene:
   model: "none"
   open: "pegboard"
   elev: 0.08
-  see: ["number","calculus","evolution","human","computer"]
+  see: ["number","calculus","quantum-mechanics","evolution","human","computer"]
   stops: {"A hundred Londoners":{"when":"1662","place":"London"},"A map of deaths":{"when":"1854","place":"London"},"Nightingale’s roses":{"when":"1854 to 1856","place":"Crimea"},"Pulled towards the middle":{"when":"1886","place":"London"},"The lady and the tea":{"when":"Early 1920s","place":"Rothamsted, England"},"The planes that didn’t come back":{"when":"1943","place":"New York"}}
 ---
 Statistics is how we learn from numbers when there is luck in them. Each bead here bounces left or right at every peg, purely by chance. No one can say where a single bead will end up. Yet all of them together make the same bell shape every time. That is the heart of it: one case is a guess, but many cases have a pattern.
