@@ -8,6 +8,7 @@ facts:
 sources:
   - Continent (Wikipedia) | https://en.wikipedia.org/wiki/Continent
   - Population by continent (StatisticsTimes, from UN figures) | https://www.statisticstimes.com/m/demographics/continents-by-population.php
+  - North America (Wikipedia) | https://en.wikipedia.org/wiki/North_America
 scene:
   size: 8200000
   on: ["earth",48,-98]

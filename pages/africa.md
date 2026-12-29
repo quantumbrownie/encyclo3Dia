@@ -19,4 +19,4 @@ scene:
   cc: ["ZW","ZM","IO","SH","UG","TN","TG","TZ","SZ","SS","SD","ZA","SO","SL","SC","SN","ST","RW","NG","NE","NA","MZ","MA","EH","MU","MR","ML","MW","MG","LY","LR","LS","KE","GW","GN","GH","GM","GA","ET","ER","GQ","EG","DJ","CI","CD","CG","KM","TD","CF","CV","CM","BI","BF","BW","BJ","AO","DZ"]
   view: 1.2
 ---
-The second-largest continent, and the place where our species began. It straddles the equator, with the Sahara across its north.
+The second-largest continent, and the place where our species began. It straddles the equator, and its northern half is mostly desert.

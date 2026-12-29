@@ -20,4 +20,4 @@ scene:
   marks: [["East Australian Current",-31.5,155]]
   fine: {"from":0.25,"lo":0.15,"hi":0.55}
 ---
-A warm current that carries tropical water south from the Coral Sea, past Brisbane and Sydney. Much of it then turns east towards New Zealand, and the rest breaks up into large eddies that wander down the Tasman Sea.
+A warm current that carries tropical water south from the Coral Sea, down Australia’s east coast past Sydney. Much of it then turns east towards New Zealand, and the rest breaks up into large eddies that wander down the Tasman Sea.

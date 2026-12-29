@@ -16,6 +16,8 @@ sources:
   - Panama Canal (Wikipedia) | https://en.wikipedia.org/wiki/Panama_Canal
   - The first container ship (Royal Museums Greenwich) | https://www.rmg.co.uk/stories/ocean/unexpected-history-shipping-container
   - Shipping and world trade (UN News) | https://news.un.org/en/story/2025/09/1165939
+  - The largest forced migration in history (PBS) | https://www.pbs.org/newshour/rundown/digital-archive-slave-voyages-details-largest-forced-migration-history/
+  - Vasco da Gama (Wikipedia) | https://en.wikipedia.org/wiki/Vasco_da_Gama
 scene:
   size: 11500000
   on: ["earth",10,-25]

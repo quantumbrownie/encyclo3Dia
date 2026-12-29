@@ -23,4 +23,4 @@ scene:
   set: {"night":0,"clouds":0,"ice":0,"aurora":0,"sst":0,"photo":0}
   legend: [["#ffd84a","Main routes by land"],["#7be4ff","Main routes by sea"],["#cc3d33","Chinese dynasties"],["#dc942e","Steppe empires (Xiongnu, Turks, Mongols) and Kushans"],["#338f54","Persian empires, then Muslim-ruled states"],["#8c52bd","Rome and Byzantium"]]
 ---
-Not one road but a web of them, across deserts, mountains and seas from China to the Mediterranean and Africa. Silk was only part of it. Horses, spices, paper, glass, religions and diseases travelled too. Move the slider or press Play to see routes open and close as empires rise and fall.
+Not one road but a web of them, across deserts, mountains and seas from China to the Mediterranean. Silk was only part of it. Horses, spices, paper, religions and diseases travelled too. Move the slider or press Play to see routes open and close as empires rise and fall.

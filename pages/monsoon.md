@@ -18,4 +18,4 @@ scene:
   view: 1.1
   set: {"jul":1,"jan":0,"night":0,"clouds":0,"ice":0,"aurora":0}
 ---
-A wind that turns around with the seasons. In summer the land heats up faster than the sea and draws in moist ocean air, bringing most of South Asia’s yearly rain. In winter the wind reverses and blows dry from the land. Northern Australia gets its own monsoon in the southern summer.
+A wind that turns around with the seasons. In summer it blows moist ocean air over South Asia, bringing nearly 80% of India’s yearly rain. In winter the wind reverses and blows dry from the land. Northern Australia gets its own monsoon in the southern summer.
