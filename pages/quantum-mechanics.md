@@ -3,6 +3,7 @@ name: Quantum mechanics
 kind: The rules that very small things follow
 parent: earth
 also: quantum, quantum physics, quantum theory, quanta, wave function, wavefunction, schrodinger, schrodinger equation, schrodinger’s cat, schrodingers cat, uncertainty principle, heisenberg, superposition, entanglement, quantum entanglement, quantum tunnelling, tunnelling, tunneling, spin, quantum dots, quantum computer, quantum computing, qubit, qubits, laser, lasers, superconductor, superconductivity, double slit, pauli exclusion principle, many worlds
+words: quantum mechanics, quantum physics, quantum theory, quantum computers, quantum computer
 facts:
   Began: 1900, with Max Planck
   Worked out: Mostly 1925 to 1927

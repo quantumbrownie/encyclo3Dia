@@ -3,6 +3,7 @@ name: Radioactive decay
 kind: How unstable atoms fall apart
 parent: earth
 also: radioactivity, radioactive, radiation, ionising radiation, ionizing radiation, half-life, half life, halflife, alpha decay, beta decay, alpha particle, beta particle, alpha radiation, beta radiation, gamma radiation, gamma decay, isotope, isotopes, radioisotope, decay chain, becquerel, henri becquerel, marie curie, pierre curie, curie, radium, radon, polonium, geiger counter, cloud chamber, radiometric dating, uranium dating, chernobyl, pripyat, radiotherapy, nuclear medicine, nuclear waste, onkalo, jachymov
+words: radioactive, radioactivity, radioactive decay, half-life
 facts:
   Found by: Henri Becquerel, 1896
   Main kinds: Alpha, beta and gamma
@@ -19,6 +20,8 @@ sources:
   - Radiation basics, US Nuclear Regulatory Commission | https://www.nrc.gov/about-nrc/radiation/health-effects/radiation-basics.html
   - Tracks in a cloud chamber, University of Colorado | https://physicslabs.colorado.edu/demos/modern-physics/nuclear-physics/particle-detectors/diffusion-cloud-chamber/
   - Xenon-124, the slowest decay measured, University of Chicago | https://news.uchicago.edu/story/scientists-measure-half-life-element-thats-longer-age-universe
+  - Where helium comes from, Geology.com | https://geology.com/articles/helium
+  - Are our bodies naturally radioactive? Health Physics Society | https://hps.org/ate_faq/faqradbods/
   - What keeps the Earth cooking? Lawrence Berkeley National Laboratory | https://newscenter.lbl.gov/?p=16772
   - The oldest crystals on Earth, NPR | https://www.npr.org/2014/02/24/280888059/at-4-4-billion-years-old-oz-crystals-confirmed-as-worlds-oldest
   - Radiometric time scale, US Geological Survey | https://pubs.usgs.gov/gip/geotime/radiometric.html
@@ -30,6 +33,7 @@ sources:
   - Radioisotope power systems, NASA | https://science.nasa.gov/planetary-science/programs/radioisotope-power-systems/faq
   - Keeping the Voyagers going, NASA, August 2026 | https://science.nasa.gov/blogs/voyager/2026/08/04/nasa-engineers-help-prolong-voyager-2s-science-mission/
   - Finland licenses the first store for spent fuel, Andra | https://international.andra.fr/finland-grants-operating-licence-worlds-first-spent-fuel-repository
+  - The rock round Finland’s store, PBS News, 2026 | https://www.pbs.org/newshour/science/this-1-9-billion-year-old-bedrock-will-soon-house-the-worlds-1st-permanent-nuclear-waste-site
   - Finland’s store for nuclear waste, Al Jazeera, October 2026 | https://www.aljazeera.com/news/2026/10/23/finland-nearing-opening-of-worlds-first-permanent-nuclear-waste-repository
 scene:
   size: 1
@@ -76,7 +80,7 @@ Uranium-238 doesn’t become stable in one go. It takes 14 steps, some of which 
 
 ## A warm Earth | embers
 
-About 44 trillion watts of heat flow out of the Earth, more than twice as much as people use. About half comes from uranium, thorium and potassium, which decay slowly in the rock. The rest is left over from when the Earth formed. This heat drives volcanoes, builds mountains and moves the continents. You carry some of it too: the potassium in your body gives off thousands of rays a second.
+About 44 trillion watts of heat flow out of the Earth, more than twice as much as people use. About half comes from uranium, thorium and potassium, which decay slowly in the rock. The rest is left over from when the Earth formed. This heat drives volcanoes, builds mountains and moves the continents. You carry some of it too: the potassium in your body gives off more than 4,000 rays a second.
 
 ## The oldest clock | zircon
 

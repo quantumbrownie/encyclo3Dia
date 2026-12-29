@@ -3,6 +3,7 @@ name: Particle physics
 kind: The search for what everything is made of
 parent: earth
 also: particle, particles, elementary particle, fundamental particle, subatomic particle, standard model, quark, quarks, up quark, down quark, lepton, muon, tau, boson, fermion, higgs, higgs boson, higgs field, god particle, neutrino, neutrinos, antimatter, positron, gluon, w boson, z boson, strong force, weak force, fundamental forces, cern, lhc, large hadron collider, hadron collider, particle accelerator, collider, atlas detector, super-kamiokande, cosmic ray, cosmic rays, dark matter, dark energy
+words: quark, quarks, neutrino, neutrinos, muons, antimatter, Large Hadron Collider, Higgs boson
 facts:
   Known particles: 17 kinds
   Newest: Higgs boson, 2012

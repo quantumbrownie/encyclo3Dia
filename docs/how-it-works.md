@@ -14,6 +14,7 @@ The site is plain JavaScript with no framework. `index.html` loads the scripts i
 - `electricity.js` and `computer.js`: the 3D scenes for those two subjects.
 - `time.js` and `energy.js`: the 3D scenes for those two subjects. `time.js` has clock wheels that mesh with the right numbers of teeth, and places on the globe with their time now. `energy.js` has `bar`, which shares out a total under a scene, and the world's energy since 1800.
 - `blackhole.js`, `gravity.js` and `relativity.js`: the 3D scenes for those three subjects, with no data files. `blackhole.js` has `hole`, which draws a black hole with the light bent round it anywhere in a scene, and lends `dark` (a plain black ball for diagrams), `world` (a ball with one of the map pictures on it) and `num` to the other two. `gravity.js` has `ground`, a round piece of uneven ground.
+- `quantum.js`, `particles.js` and `decay.js`: the 3D scenes for quantum mechanics, particle physics and radioactive decay. `IDEA.sea` in `quantum.js` works out Schrödinger's equation on a flat grid as you watch, and `IDEA.sheet` draws it as a surface. `IDEA.slice` in `particles.js` makes round, layered machines cut open. `tools/data/nuclides/make.py` makes `data/nuclides.json`, with the half-life of every known nucleus, and `tools/data/quantum/island.py` makes the picture and heights of Helgoland.
 - `number.js` and `history.js`: the 3D scenes for those two subjects, with no data files. `number.js` has `block`, a box ruled into small cubes, and `ink`, words that are never moved or left out. `history.js` has tools for drawing on the globe: `way` (a path that rises between two places), `patch` (a round piece of ground of a true size) and `year` (a large line of words at the foot of the globe).
 - `atom.js` and `light.js`: the scenes for those two pages.
 - `orbitals.js`: the shapes of electron clouds, for the element pages and the Atom page.
@@ -337,7 +338,7 @@ A page about something like electricity works the same way, with a scene for eac
 
 - `## Title | scene` shows a scene. It appears where the page is, unless `stops` gives that section its own `at` and `wide`. `when` and `place` there are shown above the heading.
 - Each subject keeps its scenes in its own file, loaded after `ideas.js`, which says what a scene needs. `IDEA` has the helpers they share. All scenes share one list, so each needs a name no other page uses; the check tells you if it is taken.
-- `solo: 2` on a scene is for something from about 100 m to 100 km wide, such as a hillside. It floats in the dark, with no ground behind it. `solo: 1` is for smaller things.
+- `solo: 2` on a scene is for something from about 100 m to 100 km wide, such as a hillside. It floats in the dark, with no ground behind it. `solo: 1` is for smaller things. If the Earth still shows below it, because the view looks down, add `high: 5e6` to put it further up, in metres.
 - `elev` in `stops`, or in the scene settings for the opening view, tilts the view: 0 is level with the ground and 1.57 is straight down.
 - A section without a scene can still go to a place, with `pins` to mark others. `at: "night"` goes to wherever on Earth it is about midnight.
 - Keep the page's own `on` out of cities with a street map. The map has to load as the view leaves, which stalls the first flight.
