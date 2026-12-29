@@ -33,7 +33,7 @@ scene:
   on: ["earth",37.53,27.278]
   model: "none"
   open: "plasma"
-  see: ["computer","neuron","brain","sun","proton","einstein"]
+  see: ["computer","neuron","brain","sun","proton","einstein","magnetism"]
   stops: {"Lightning":{"at":[9.75,-71.55],"wide":17000,"elev":0.2,"lift":0.37,"place":"Lake Maracaibo, Venezuela"},"The first battery":{"at":[45.187,9.156],"wide":0.42,"when":"1800","place":"Pavia, Italy"},"Magnetism joins in":{"at":[55.68,12.572],"wide":0.95,"when":"1820","place":"Copenhagen"},"Making it with motion":{"at":[51.5099,-0.1425],"wide":0.8,"when":"1831","place":"London"},"Sending it far away":{"at":[37.5,104],"wide":5200000,"place":"China"},"The world at night":{"at":"night","wide":15500000,"place":"Where it is about midnight now"}}
 ---
 Electricity is what electric charge does, whether it stays put or flows. It makes lightning, carries messages along your nerves, and runs almost everything with a plug or a battery. In this glass ball, a high voltage at the centre tears electrons off atoms of gas, and the gas glows where the current runs.

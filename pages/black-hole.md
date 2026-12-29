@@ -34,7 +34,7 @@ scene:
   model: "none"
   open: "horizon"
   elev: 0.12
-  see: ["sagittarius-a","m87-black-hole","ton-618","cygnus-x-1","gaia-black-holes","theory-of-relativity","gravity"]
+  see: ["sagittarius-a","m87-black-hole","ton-618","cygnus-x-1","gaia-black-holes","theory-of-relativity","gravity","star"]
   stops: {"The first picture":{"at":{"page":"m87-black-hole"},"wide":300000000000000,"when":"10 April 2019","place":"The galaxy M87"},"The giant in our galaxy":{"at":{"page":"sagittarius-a"},"wide":360000000000000,"place":"The middle of the Milky Way"},"The quiet ones":{"place":"About 1,560 light-years away"},"When two collide":{"at":{"sky":[7.5,-70,1300000000]},"wide":2400000,"when":"14 September 2015","place":"Over a billion light-years away"}}
 ---
 A black hole is a place where so much mass is packed into so little space that nothing can get out, not even light. The hole itself is dark. What glows here is hot gas swirling round it, and the arch over the top is the far side of the same flat disc, seen by light that the hole has bent round. Scroll to see how they form, how we find them, and what falling into one would be like.

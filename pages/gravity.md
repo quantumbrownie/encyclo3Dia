@@ -32,7 +32,7 @@ scene:
   model: "none"
   open: "windfall"
   elev: 0.08
-  see: ["theory-of-relativity","black-hole","earth","moon","solar-system","voyager-2","sun"]
+  see: ["theory-of-relativity","black-hole","earth","moon","solar-system","voyager-2","sun","star"]
   stops: {"A hammer and a feather":{"when":"2 August 1971"},"Weighing the world":{"when":"1797 to 1798","place":"London"},"Why the sea rises":{"at":[20,-40],"wide":26000000},"A push from Jupiter":{"when":"July 1979"}}
 ---
 Gravity pulls everything towards everything else. It keeps your feet on the floor, the Moon by Earth and Earth by the Sun. In 1665 a plague closed the University of Cambridge, and Isaac Newton went home to Woolsthorpe, where he saw an apple fall and wondered how far up that pull could reach. An apple tree still grows there. Scroll to follow the idea from the garden to the edge of a galaxy.

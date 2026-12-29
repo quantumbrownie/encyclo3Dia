@@ -17,9 +17,11 @@ The site is plain JavaScript with no framework. `index.html` loads the scripts i
 - `number.js` and `history.js`: the 3D scenes for those two subjects, with no data files. `number.js` has `block`, a box ruled into small cubes, and `ink`, words that are never moved or left out. `history.js` has tools for drawing on the globe: `way` (a path that rises between two places), `patch` (a round piece of ground of a true size) and `year` (a large line of words at the foot of the globe).
 - `atom.js` and `light.js`: the scenes for those two pages.
 - `orbitals.js`: the shapes of electron clouds, for the element pages and the Atom page.
+- `star.js`, `magnetism.js` and `sound.js`: the 3D scenes for those three subjects, with no data files. `star.js` also lends tools to any scene: `orb` (a glowing star of any temperature with a moving surface), `swarm` (thousands of points moved by a formula on the graphics card), `group` and `arrow`. `sound.js` adds its own sounds to those in `music.js`.
 - `geometry.js` and `music.js`: the scenes for those two pages. `music.js` also makes the sounds.
 - `sun.js` and `heart.js`: the 3D scenes for the pages about the Sun and the heart.
 - `water.js` and `fire.js`: the 3D scenes for the pages about water and fire.
+- `bigbang.js`, `cmb.js` and `galaxy.js`: the 3D scenes for the pages about the Big Bang, the cosmic microwave background and galaxies. `bigbang.js` also has `COSMOS`, tools that all three use.
 - `ocean.js` and `flora.js`: the 3D scenes for the pages about the ocean and plants. (`plant.js` is the plant cell.)
 - `animals.js`: living animals.
 - `country.js`: countries that stand out from the globe.
@@ -341,7 +343,7 @@ A page about something like electricity works the same way, with a scene for eac
 - `elev` in `stops`, or in the scene settings for the opening view, tilts the view: 0 is level with the ground and 1.57 is straight down.
 - A section without a scene can still go to a place, with `pins` to mark others. `at: "night"` goes to wherever on Earth it is about midnight.
 - Keep the page's own `on` out of cities with a street map. The map has to load as the view leaves, which stalls the first flight.
-- `"at": {"page": "sagittarius-a"}` in `stops` puts a section exactly where that page is, out in space. Scenes there can use what the site already draws at the spot: `sorbits` only moves the time for the measured stars round Sagittarius A*.
+- `"at": {"page": "sagittarius-a"}` in `stops` puts a section exactly where that page is, out in space. Scenes there can use what the site already draws at the spot: `sorbits` only moves the time for the measured stars round Sagittarius A*. A page in another galaxy keeps the usual wide view, so our own galaxy is seen from above.
 - A scene that shows a real black hole takes `lens: 1`, so that its drawing programs are made during the flight. `hole: "m87-black-hole"` has the engine draw that page's own black hole behind the scene. Others call `drawLens` in `engine.js`, whose settings are listed above it. With `boost` it draws the real sky as seen from a ship near the speed of light.
 - `elev` in a scene does the same for something small. `lift` in `stops` looks at a point above the ground, for something tall such as a storm cloud.
 - On a phone the drawing area is wide and low. `fit` in `ideas.js` draws a scene at one size on a wide screen and another on a phone, `turned` turns it, and `under` writes a line or two below it. (`computer.js` has its own simpler `fit`.)
@@ -354,6 +356,15 @@ Two things on the water and fire pages come from real data:
 
 - `site/data/water/ice.bin` and `liquid.bin` are simulated molecules, made by `tools/data/water/molecules.py`.
 - `site/img/earth/fires.png` holds the fires a satellite saw on the 15th of each month of 2026, made by `tools/data/fire/spots.py`. To bring it up to date, change the year there and in the `spots` scene in `fire.js`.
+
+The Big Bang, cosmic microwave background and galaxy pages have parts worth using again. They are in `COSMOS`, at the top of `bigbang.js`:
+
+- `dots` draws a simulation of how gravity gathered matter into a web, from `site/data/cosmos/web.bin`: 40,000 lumps of matter at six moments. `go` shows any moment between. `tools/data/cosmos/web.py` makes it in about a minute.
+- `slice` draws 90,000 real galaxies, from `site/data/cosmos/desi.bin`, with us in the middle. They come from the DESI survey, by way of `tools/data/cosmos/desi.py`.
+- `ball` and `oval` draw the real map of the oldest light, round a ball or spread flat. `rip`, `dip` and `gal` turn up the ripples, the lopsidedness from our own movement and the glow of the Milky Way. `tools/data/cosmos/sky.py` makes the maps.
+- `age` gives the age of the universe when it was a given share of its present size, and `sizeAt` the other way round.
+- `cards` draws many small galaxies, `arrow` an arrow between two places, and `ink` words that are never moved or left out.
+- The two galaxies that crash in `collide`, in `galaxy.js`, are worked out as you watch.
 
 The ocean and plant pages have parts worth using again:
 
@@ -371,7 +382,7 @@ Three things on the DNA and Evolution pages are worth knowing:
 
 ### Sounds
 
-`SOUND` in `music.js` makes every note in code, so there are no recordings to license. A song is one entry in `SONGS`: a length, and notes as [start, frequency, length, kind, loudness]. A scene lists its buttons in `listen`, and asks `SOUND.at('song')` how many seconds in it is (-1 when it isn't playing), so that the picture can follow. Nothing plays until a button is pressed, and it stops when the reader moves on. `tests/sound.mjs` checks this for the Music page.
+`SOUND` in `music.js` makes every note in code, so there are no recordings to license. A song is one entry in `SONGS`: a length, and notes as [start, frequency, length, kind, loudness]. A scene lists its buttons in `listen`, and asks `SOUND.at('song')` how many seconds in it is (-1 when it isn't playing), so that the picture can follow. Nothing plays until a button is pressed, and it stops when the reader moves on. A new kind of sound goes in `SOUND.KIND`: a list of overtones, or a function that fills the sound sample by sample, as the siren and the bat on the Sound page do. `tests/sound.mjs` checks this for the Music and Sound pages.
 
 ## Small moons
 

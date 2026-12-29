@@ -17,6 +17,7 @@ sources:
   - Proton–proton chain, Wikipedia | https://en.wikipedia.org/wiki/Proton%E2%80%93proton_chain
 note: Sizes are to scale, but colours, paths and timing are not. Real protons and neutrons are fuzzy, not hard balls. This is the most common of several routes from hydrogen to helium in the Sun. Sources differ on the waits: 9 to 14 billion years for the first step, and 400 to a million years for the last.
 scene:
+  see: ["star","sun"]
   size: 1391000000
   sunpos: 1
   model: "fusion"

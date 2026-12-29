@@ -4,7 +4,7 @@ kind: A squeeze that travels through air, water or anything solid
 parent: earth
 also: sound wave, sound waves, acoustics, speed of sound, noise, loudness, decibel, decibels, frequency, hertz, echo, echolocation, ultrasound, sonar, doppler effect, sonic boom, supersonic, voice, vowels, hearing range, krakatoa, sofar channel, chladni figures, noise cancelling, silence
 subject: ideas
-words: sound waves
+words: sound waves, speed of sound
 facts:
   In air: About 340 metres a second
   In sea water: About 1,500 metres a second

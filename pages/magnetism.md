@@ -4,7 +4,7 @@ kind: The push and pull of magnets and moving charge
 parent: earth
 also: magnet, magnets, magnetic field, magnetic pole, bar magnet, electromagnet, electromagnetism, lodestone, compass, ferrofluid, electric motor, curie temperature, magnetic domain, north magnetic pole, geomagnetic reversal, mri, mri scanner, superconductor, levitation, maglev, magnetar, monopole
 subject: ideas
-words: magnetism, magnets
+words: magnetism, magnet, magnets, magnetic field, magnetic fields
 facts:
   Comes from: Moving electric charge, and the spin of electrons
   Every magnet has: Two ends, north and south
