@@ -7,9 +7,9 @@ body::after{inset:0 0 auto;height:130px;background:linear-gradient(#050b1ae0 35%
 
 /* top bar */
 #q{background:none;border-radius:0;color:var(--ink);padding:0 4px;height:44px;border-bottom:1px solid var(--line)}#q::placeholder{color:var(--soft)}
-#browsebtn,#dice,#mapbtn{height:44px;background:none;color:var(--ink);border:0;border-radius:0;padding:0 6px;font-weight:500;white-space:nowrap}#dice:focus-visible{outline-color:var(--hot)}
-#browsebtn:hover,#dice:hover,#mapbtn:hover,#mapbtn[aria-expanded=true]{color:var(--hot)}#mapbtn span{margin-left:10px;color:var(--soft)}
-#find,#top .ico{display:none}.ico{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.dots{stroke-width:3}#mapbtn b,#mapbtn i{font:inherit}
+#browsebtn,#dice{height:44px;background:none;color:var(--ink);border:0;border-radius:0;padding:0 6px;font-weight:500;white-space:nowrap}#dice:focus-visible{outline-color:var(--hot)}
+#browsebtn:hover,#dice:hover,#mapbtn:hover,#mapbtn[aria-expanded=true]{color:var(--hot)}
+#find,#top .ico,#mapbtn .ico{display:none}.ico{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.dots{stroke-width:3}#mapbtn b,#mapbtn i{font:inherit}
 #list{background:var(--sheet);border-radius:0}#list button{border-radius:0}#list a{color:var(--hot);text-underline-offset:3px}
 
 /* the article */
@@ -24,7 +24,7 @@ body:not(.reading) #panel{touch-action:pan-x pinch-zoom}/* the first swipe only 
 html,body,#panel{overscroll-behavior:none}/* pulling down closes the article, not reloads the page */
 body:not(.reading) :is(#art,#photo,#years,#hn:not(:has(.key)),#parts,#more,#wp,#src,#refs,#unsure,#aboutlink,#rh,#rel,#kh,#kids,#hh,#here){display:none}
 #layers,#hn.moved{display:none}
-#cred{margin-top:4px}
+#cred{margin-top:4px}#cred:not([open]){width:fit-content}
 :is(#kids,#rel,#here,#alive,#views,#trip,#fronts,#orb,.plays){gap:4px 20px}
 :is(#kids,#rel,#here,#alive,#views,#trip,#fronts,#orb,.plays) button{background:none!important;color:var(--ink);border-radius:0;padding:0;border-bottom:1px solid var(--line)}
 :is(#kids,#rel,#here,#alive,#views,#trip,#fronts,#orb,.plays) button:is(:hover,[aria-current],[aria-pressed=true]){color:var(--hot);border-color:var(--hot)}
@@ -45,7 +45,8 @@ body:not(.reading):has(#hello) #text,.reading:not(.flat) #hello{display:none!imp
 
 @media(max-width:819.9px){#browse{padding:22px 20px}#browse form{margin:16px -20px -22px;padding:0 20px}#browse ul{columns:2;column-gap:16px}}
 /* controls on the view */
-#tools,#nav{background:#071022b8}
+#tools,#nav,#mapbtn{background:#071022b8}
+#mapbtn{position:absolute;z-index:1;height:44px;border:0;border-radius:0;padding:0 8px;font-weight:500;white-space:nowrap}#mapbtn span{margin-left:6px;color:var(--soft)}
 #nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
 #tools button,#nav button,#view{background:none;font-weight:500;padding:0 8px}#tools button:hover,#nav button:hover{color:var(--hot)}
 #shots{background:none;border-radius:0}#nav #shots [aria-pressed=true]{background:none;color:var(--hot);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}#shotby a{color:inherit}#shotby{background:#071022b8;border-radius:0;align-self:center;padding:5px 8px}
@@ -53,7 +54,7 @@ body:not(.reading):has(#hello) #text,.reading:not(.flat) #hello{display:none!imp
 #big{left:0;z-index:6}
 
 /* no 3D graphics: the article has the page to itself */
-.flat :is(#form,#tools,#read){display:none!important}
+.flat :is(#form,#tools,#mapbtn,#read){display:none!important}
 
 /* layers menu */
 #menu{position:absolute;z-index:4;background:color-mix(in srgb,var(--sheet) 95%,transparent);padding:22px 26px;overflow:auto}
@@ -67,27 +68,27 @@ body:not(.reading):has(#hello) #text,.reading:not(.flat) #hello{display:none!imp
 
 @media(min-width:820px){
 #top{width:auto;right:0;display:flex;align-items:start;gap:18px;padding:14px 26px 0 32px;pointer-events:none}#top>*{pointer-events:auto}
-#logo{margin:3px auto 0 0}#logo img{height:34px}#form{width:340px;gap:18px;order:2}#mapbtn{order:3}
+#logo{margin:3px auto 0 0}#logo img{height:34px}#form{width:340px;gap:18px;order:2}
 #list,#note{position:absolute;right:26px;top:62px}#list{width:380px;margin:0}#note{max-width:380px;margin:0}
 #panel{inset:auto auto 18px 32px;width:min(500px,42vw);padding:0 8px 0 0;max-height:calc(100% - 100px)}
 body::before{inset:auto auto 0 0;width:min(900px,75vw);height:80%;background:radial-gradient(ellipse at 0 100%,#050b1ae6 30%,#050b1a00 70%)}
 .tall::before{height:100%;background:linear-gradient(90deg,#050b1af2 55%,#050b1a00)}
 .tall:is(.cut,.staged)::before{width:calc(min(560px,45vw) + 40px);background:linear-gradient(90deg,#050b1af2 80%,#050b1a00)}/* clears the names left of a world that's cut open, or of its magnetosphere */
 #tools{right:26px}
-#menu{right:26px;top:66px;width:310px;max-height:calc(100% - 140px)}
+#menu{right:26px;bottom:66px;width:310px;max-height:calc(100% - 140px)}
 }
 @media(max-width:819.9px){
 /* one row at the top: the logo, then icons. Search takes the whole row while it is in use; look.js */
 #top{display:flex;flex-wrap:wrap;align-items:center;padding:4px 6px 0 14px}body::after{height:84px}
 #logo{margin:0 auto 0 0;height:44px;padding:0;display:flex;align-items:center}
-#top :is(#find,#browsebtn,#dice,#mapbtn){display:flex;align-items:center;justify-content:center;gap:4px;min-width:44px;height:44px;padding:0;border:0;background:none;color:var(--ink);flex:none}
-#top .ico{display:block}#browsebtn span,#dice span,#mapbtn b,#mapbtn i{display:none}#mapbtn{order:1;padding:0 4px!important}#mapbtn span{margin:0;font-size:14px}
+#top :is(#find,#browsebtn,#dice){display:flex;align-items:center;justify-content:center;gap:4px;min-width:44px;height:44px;padding:0;border:0;background:none;color:var(--ink);flex:none}
+#top .ico,#mapbtn .ico{display:block}#browsebtn span,#dice span,#mapbtn b,#mapbtn i{display:none}
 #form{order:2;gap:0;position:relative}#list{order:3}#note{order:4}#list,#note{flex:0 0 100%}
 body:not(.seeking) #q{position:absolute;inset:0 auto auto 0;width:44px;opacity:0;pointer-events:none}body:not(.seeking) .cross,.seeking .glass{display:none!important}
-.seeking :is(#logo,#mapbtn,#browsebtn,#dice){display:none!important}.seeking #form{flex:1 1 100%}.seeking #find{order:1}#q:focus-visible{outline-offset:-3px}#q::-webkit-search-cancel-button{display:none}/* the cross beside it does this */
+.seeking :is(#logo,#browsebtn,#dice){display:none!important}.seeking #form{flex:1 1 100%}.seeking #find{order:1}#q:focus-visible{outline-offset:-3px}#q::-webkit-search-cancel-button{display:none}/* the cross beside it does this */
 /* the buttons lie on the view, over a shade that keeps them readable on snow and cloud */
 body::before{inset:auto 0 calc(var(--up,0px) - 28px);height:124px;background:linear-gradient(#050b1a00,#050b1ab8 84px)}
-#tools,#nav{background:none;text-shadow:0 0 3px #04070d,0 0 8px #04070d}#nav svg{filter:drop-shadow(0 0 2px #04070d)}#view{color:var(--ink)}
+#tools,#nav,#mapbtn{background:none;text-shadow:0 0 3px #04070d,0 0 8px #04070d}#mapbtn{right:8px;display:flex;align-items:center;justify-content:center;gap:4px;min-width:44px;padding:0 4px}#mapbtn span{margin:0;font-size:14px}#mapbtn[aria-expanded=true]{z-index:5}:is(#nav,#mapbtn) svg{filter:drop-shadow(0 0 2px #04070d)}#view{color:var(--ink)}
 #tools{left:10px;right:auto;gap:0}#view{padding:0 6px 0 10px}#nav{right:8px}#front:not([hidden])~#view{display:none}#nav{max-width:120px}#nav:has(#shotby:not([hidden])){max-width:186px}#shots{background:#071022b8;margin-left:auto}
 /* the article: a name and three lines until it is opened */
 #panel{background:linear-gradient(#050b1a00,#050b1af0 28px);padding:28px 20px 6px;max-height:58%}.reading #panel{height:44%;max-height:none;background:#050b1af2;padding-top:16px}.flat.reading #panel{height:auto;top:130px}
@@ -123,4 +124,4 @@ body:not(.reading) #panel:has(#fronts:not([hidden])):has(#alive:not([hidden])) :
 @media(hover:hover){.part:not(.lit):hover{background:#ffd84a33;box-shadow:0 0 0 1px #ffd84a33}}
 /* in a narrower window the photo credit goes above the buttons, and the coordinates go, or they would lie on the map credit */
 @media(min-width:820px) and (max-width:1300px){#nav #shotby{position:absolute;left:0;bottom:100%;max-width:none;width:max-content;text-align:left}}
-@media(min-width:820px) and (max-width:1020px){#view:has(b){font-size:0}#view b{font-size:14px;vertical-align:middle}}
+@media(min-width:820px) and (max-width:1020px){#front:not([hidden])~#view{display:none}/* or the row would reach the article */#view:has(b){font-size:0}#view b{font-size:14px;vertical-align:middle}}

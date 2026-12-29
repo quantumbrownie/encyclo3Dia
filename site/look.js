@@ -22,8 +22,12 @@ const LOOK=(()=>{
     view=v;const up=v.H-panel.offsetTop,y=wide()?14:up;document.body.style.setProperty('--up',up+'px');
     el('tools').style.bottom=el('nav').style.bottom=y+'px';beside();line();
   };
-  const beside=()=>{el('nav').style.right=wide()?el('tools').offsetWidth+34+'px':''};
-  new ResizeObserver(beside).observe(el('tools'));
+  /* the layers button stands left of the other buttons, or above them on a phone, where it rides on the menu while that is open so that it can close it */
+  const beside=()=>{
+    const nav=el('nav'),right=el('tools').offsetWidth+34,foot=parseFloat(el('tools').style.bottom)||0;nav.style.right=wide()?right+'px':'';
+    opener.style.right=wide()?right+(nav.offsetWidth&&nav.offsetWidth+8)+'px':'';opener.style.bottom=(wide()?foot:menu.hidden?foot+nav.offsetHeight:menu.offsetHeight+4)+'px';
+  };
+  {const o=new ResizeObserver(beside);['tools','nav','menu'].forEach(i=>o.observe(el(i)))}
 
   /* ---------- the name: as large as fits on two lines, or three for long ones ---------- */
   function fit(){

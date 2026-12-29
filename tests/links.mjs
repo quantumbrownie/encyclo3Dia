@@ -15,8 +15,17 @@ for (const [width, height] of [[360, 740], [820, 700], [1280, 800]]) {
   const page = await browser.newPage({ viewport: { width, height }, reducedMotion: 'reduce' }), say = why => errors.push(`${width} wide: ${why}`);
   page.on('pageerror', e => say(e.message));
   await page.goto(site); await page.waitForFunction(() => cur && ELS.length && PLACES && COUNTRIES.length, null, { timeout: 90000 });
-  const bar = await page.evaluate(() => { const B = ['logo', 'find', 'browsebtn', 'dice', 'mapbtn'].map(i => document.getElementById(i).getBoundingClientRect()).filter(b => b.width); return { tops: new Set(B.map(b => Math.round((b.top + b.bottom) / 2 / 12))).size, right: Math.max(...B.map(b => b.right)) }; });
+  const bar = await page.evaluate(() => { const B = ['logo', 'find', 'browsebtn', 'dice'].map(i => document.getElementById(i).getBoundingClientRect()).filter(b => b.width); return { tops: new Set(B.map(b => Math.round((b.top + b.bottom) / 2 / 12))).size, right: Math.max(...B.map(b => b.right)) }; });
   if (bar.tops > 1 || bar.right > width) say('the buttons at the top don’t fit on one row');
+  // the layers button sits with the map controls, clear of them and of the article, also once the view has been moved
+  for (const moved of [false, true]) for (const why of await page.evaluate(async moved => {
+    $('front').hidden = !moved; await new Promise(r => setTimeout(r, 100)); // before the engine sets it back
+    const box = i => $(i).getBoundingClientRect(), m = box('mapbtn'), out = [];
+    if (!m.width || m.top < innerHeight / 3 || m.left < innerWidth / 3) out.push('the layers button isn’t at the bottom right');
+    for (const i of ['tools', 'nav', 'cred', 'name']) { const b = box(i); if (b.width && b.left < m.right && b.right > m.left && b.top < m.bottom && b.bottom > m.top) out.push(`the layers button lies on #${i}`); }
+    if (!moved) { $('mapbtn').click(); await new Promise(r => setTimeout(r, 100)); const o = box('mapbtn'); if (!document.elementFromPoint(o.left + o.width / 2, o.top + o.height / 2)?.closest('#mapbtn')) out.push('the open layers menu covers its button'); $('mapbtn').click(); if (!$('menu').hidden) out.push('the layers button doesn’t close its menu'); }
+    return out;
+  }, moved)) say(why);
   if (width === 1280) {
     for (const why of await page.evaluate(async () => {
       const out = [], names = id => [...$(id).querySelectorAll('button:not([data-browse])')].map(b => b.textContent);
