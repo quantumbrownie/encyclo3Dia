@@ -8,6 +8,8 @@ facts:
   Across: About 6 nm
   Contains: 4 iron atoms
 note: Measured shape: Protein Data Bank 1A3N.
+sources:
+  - PDB-101: Haemoglobin | https://pdb101.rcsb.org/motm/41
 scene:
   size: 6.87448e-9
   exhibit: [0.36210260000000005,0.48034000000000004,0.01463]

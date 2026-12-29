@@ -7,13 +7,20 @@ facts:
   Weight: About 20 kg
   Lived: About 215 to 201 million years ago
   Shown at: A place its fossils were found
+sources:
+  - Outline, by Scott Hartman | https://www.phylopic.org/images/9ffcedbd-9948-468c-b80e-9a9414407af9
+data: No good 3D model of this animal is free to share yet, so this is its outline, cut out at life size, beside a person of 1.7 m. The outline was drawn by Scott Hartman and shared under CC BY 3.0.
 scene:
   on: ["earth",36.3,-106.4]
   size: 3
-  view: 1.12
-  elev: 0.2
-  model: "dino"
-  dino: {"k":"rex","h":0.235,"neck":0.05,"head":0.72,"nose":1.35,"slim":0.66,"arm":0.8,"leg":0.038,"big":1.2,"c":["#8a7440","#d8c899","#4b3b1d"],"stripe":0.6,"yaw":-0.5}
+  view: 1.45
+  elev: 0.06
+  model: "animal"
+  dino: 1
+  ctl: "animal"
+  cut: 3
+  yaw: -0.25
+  person: [-0.9, 0.6]
   lived: [215,201]
   genus: "Coelophysis"
   t: 205

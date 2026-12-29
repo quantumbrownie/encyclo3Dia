@@ -8,6 +8,8 @@ facts:
   DNA on each: About 147 letter pairs
   Turns: About 1.7
 note: Measured shape: Protein Data Bank 1KX5. The threads sticking out are the ends of the histones.
+sources:
+  - Luger and others: Crystal structure of the nucleosome | https://doi.org/10.1038/38444
 scene:
   size: 1.72973e-8
   exhibit: [8e-8,5.6e-7,0.000004171039999999999]

@@ -2,7 +2,7 @@
 name: Time
 kind: What clocks measure
 parent: earth
-also: clock, clocks, second, seconds, minute, hour, day, year, leap year, leap day, calendar, sundial, pendulum, pendulum clock, escapement, time zone, time zones, longitude, atomic clock, body clock, circadian rhythm, arrow of time, entropy, cosmic calendar, time dilation, watch
+also: clock, clocks, second, seconds, minute, hour, day, year, leap year, leap day, calendar, sundial, pendulum, pendulum clock, escapement, time zone, time zones, longitude, atomic clock, body clock, circadian rhythm, arrow of time, entropy, cosmic calendar, watch
 facts:
   Counted by: The second, set by caesium atoms
   Best clock, 2026: Would be out by about a second in 300 billion years
@@ -36,7 +36,7 @@ scene:
   model: "none"
   open: "clock"
   elev: 0.1
-  see: ["einstein","universe","atom","evolution","stonehenge","energy"]
+  see: ["einstein","theory-of-relativity","universe","atom","evolution","stonehenge","energy"]
   stops: {"Shadows":{"at":[25.7402,32.6014],"wide":0.34,"when":"About 1250 BC","place":"Valley of the Kings, Egypt"},"Finding your place at sea":{"at":[27,-38],"wide":10500000,"when":"1761","place":"The Atlantic"},"What time is it there?":{"at":[18,10],"wide":12800000,"spin":1,"layers":["night"]}}
 ---
 Nobody can say exactly what time is, but we measure it better than anything else. This clock is showing yours. A pendulum swings once a second, and with each swing the wheels are let on by one small step. Scroll to see how people learned to count time, and how strange it turns out to be.

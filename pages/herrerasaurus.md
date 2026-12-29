@@ -8,13 +8,20 @@ facts:
   Weight: About 200 kg
   Lived: About 233 to 229 million years ago
   Shown at: A place its fossils were found
+sources:
+  - Outline, by Scott Hartman | https://www.phylopic.org/images/3f609fbb-2cae-4e32-aa59-43d2cf6a8446
+data: No good 3D model of this animal is free to share yet, so this is its outline, cut out at life size, beside a person of 1.7 m. The outline was drawn by Scott Hartman and shared under CC BY 3.0.
 scene:
   on: ["earth",-29.2,-68.7]
   size: 4.5
-  view: 1.12
-  elev: 0.2
-  model: "dino"
-  dino: {"k":"rex","h":0.24,"neck":0.02,"head":0.88,"nose":1.1,"slim":0.76,"arm":0.85,"leg":0.042,"c":["#6a4d34","#c6aa80","#3d2a1a"],"stripe":0.6,"yaw":-0.5}
+  view: 1.3
+  elev: 0.06
+  model: "animal"
+  dino: 1
+  ctl: "animal"
+  cut: 4.45
+  yaw: -0.25
+  person: [-1.33, 0.6]
   lived: [233,229]
   genus: "Herrerasaurus"
   t: 230
