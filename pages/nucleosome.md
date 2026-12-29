@@ -10,6 +10,7 @@ facts:
 note: Measured shape: Protein Data Bank 1KX5. The threads sticking out are the ends of the histones.
 sources:
   - Luger and others: Crystal structure of the nucleosome | https://doi.org/10.1038/38444
+  - Nucleosome - Wikipedia | https://en.wikipedia.org/wiki/Nucleosome
 scene:
   size: 1.72973e-8
   exhibit: [1.23500008,-0.045999440000000016,-0.01899582896]

@@ -10,6 +10,7 @@ facts:
 sources:
   - IQWiG (NCBI Bookshelf): How does the intestine work? | https://www.ncbi.nlm.nih.gov/books/NBK279303/
   - Mayo Clinic: How long does digestion take? | https://www.mayoclinic.org/digestive-system/expert-answers/faq-20058340
+  - Human digestive system - Wikipedia | https://en.wikipedia.org/wiki/Human_digestive_system
 scene:
   size: 0.71
   exhibit: [0.33599,0.3307,0.00605]

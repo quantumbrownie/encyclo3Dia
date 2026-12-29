@@ -9,6 +9,7 @@ facts:
 sources:
   - Wikipedia: Skull | https://en.wikipedia.org/wiki/Skull
   - Wikipedia: Human tooth | https://en.wikipedia.org/wiki/Human_tooth
+  - Fontanelle - Wikipedia | https://en.wikipedia.org/wiki/Fontanelle
 scene:
   size: 0.2147
   exhibit: [0.33998,0.74731,-0.01435]

@@ -12,6 +12,7 @@ sources:
   - Ochs and others: The number of alveoli in the human lung | https://doi.org/10.1164/rccm.200308-1107OC
   - MedlinePlus: Vital signs | https://medlineplus.gov/ency/article/002341.htm
   - Wikipedia: Lung | https://en.wikipedia.org/wiki/Lung
+  - Bronchiole - Wikipedia | https://en.wikipedia.org/wiki/Bronchiole
 scene:
   size: 0.2723
   exhibit: [0.34509,0.47761,-0.00167]

@@ -7,6 +7,7 @@ facts:
   Width: About 80 µm
 sources:
   - Wikipedia: Hair’s breadth | https://en.wikipedia.org/wiki/Hair%27s_breadth
+  - Naked eye - Wikipedia | https://en.wikipedia.org/wiki/Naked_eye
 scene:
   size: 0.00008
   exhibit: [0.34601825,0.86,-0.02117]

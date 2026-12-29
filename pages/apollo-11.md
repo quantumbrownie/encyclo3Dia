@@ -14,6 +14,7 @@ data: NASA, Apollo by the Numbers; JPL Horizons for the Moon and Sun
 note: No full record of the path is easy to come by, so this one is worked out. It starts from NASA’s recorded speed and position when the engine cut off, follows gravity, and is adjusted slightly to arrive when the real ship did. It should be right to within a few thousand km. The orbits around the Moon are simplified to circles. The slider covers 2.8 to 195 hours after launch.
 sources:
   - NASA: Apollo 11 by the numbers | https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11a_Summary.htm
+  - Apollo 11 - Wikipedia | https://en.wikipedia.org/wiki/Apollo_11
 scene:
   size: 19
   mission: 1

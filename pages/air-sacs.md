@@ -4,7 +4,7 @@ kind: Lung tissue
 parent: lungs
 also: alveoli, alveolus, lung tissue, capillaries
 facts:
-  Each: About 0.2 mm across
+  Each: About 0.2 to 0.5 mm across
   Total: Roughly 480 million
   Wall: Under a thousandth of a millimetre in places
 note: A drawing at about life size, not a scan. The front is cut away to show the hollow inside.

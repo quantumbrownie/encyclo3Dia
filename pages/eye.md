@@ -5,7 +5,7 @@ parent: human
 also: eyeball, human eye, retina, iris, lens, optic nerve, vision
 facts:
   Across: About 24 mm
-  Light-sensing cells: Roughly 100 to 130 million in each
+  Light-sensing cells: About 100 million in each
   Muscles moving it: 6
 sources:
   - Curcio and others: Human photoreceptor topography | https://doi.org/10.1002/cne.902920402

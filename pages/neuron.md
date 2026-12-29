@@ -11,6 +11,7 @@ note: A pyramidal cell from the outer layers of the human cortex (Tamás lab, Ne
 sources:
   - Azevedo and others: Counting the cells of the human brain | https://doi.org/10.1002/cne.21974
   - Wikipedia: Nerve conduction velocity | https://en.wikipedia.org/wiki/Nerve_conduction_velocity
+  - Neuron - Wikipedia | https://en.wikipedia.org/wiki/Neuron
 scene:
   size: 0.00128447
   exhibit: [0.38512,0.8109500000000001,0.00896]

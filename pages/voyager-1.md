@@ -17,6 +17,7 @@ sources:
   - NASA: The pale blue dot | https://science.nasa.gov/mission/voyager/voyager-1s-pale-blue-dot
   - NASA JPL: Voyager 1 enters the edge of the Solar System | https://www.jpl.nasa.gov/news/voyager-spacecraft-enters-solar-systems-final-frontier/
   - Wikipedia: Voyager 1 | https://en.wikipedia.org/wiki/Voyager_1
+  - Voyager Golden Record - Wikipedia | https://en.wikipedia.org/wiki/Voyager_Golden_Record
 scene:
   size: 3.7
   model: "voyager"

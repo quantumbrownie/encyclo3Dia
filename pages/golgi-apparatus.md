@@ -8,6 +8,7 @@ facts:
   Named after: Camillo Golgi, who saw it in 1898
 sources:
   - Fabene and Bentivoglio: Camillo Golgi and the Golgi | https://doi.org/10.1016/s0361-9230(98)00079-3
+  - Golgi apparatus - Wikipedia | https://en.wikipedia.org/wiki/Golgi_apparatus
 scene:
   size: 0.00000980259
   exhibit: [1.2350010205713713,-0.04599778849325237,-0.018998866614704905]
