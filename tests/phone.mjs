@@ -26,8 +26,8 @@ const open = id => page.evaluate(id => visit(BY[id], true), id);
   await check('the welcome stays after the first page is opened', () => cur.id !== 'earth' && !$('hello'));
 }
 
-// a page without sources says that nobody has checked it, and a page with sources doesn't
-await check('the line about unchecked pages is on the wrong pages', () => ENT.filter(e => e.written).every(e => { refs(e); return $('unsure').hidden === !!e.sources?.length }));
+// a page without sources for its facts says that nobody has checked it, also when it only says who made its model, and a page with sources doesn't
+await check('the line about unchecked pages is on the wrong pages', () => ENT.filter(e => e.written).every(e => { refs(e); return $('unsure').hidden === !!e.sources?.some(([t]) => !t.startsWith('3D model, ') && !t.startsWith('Outline, ')) }));
 
 // how much of the screen's height the 3D view gets on a page as it opens, and whether the way to the rest is in sight
 for (const [id, share] of [['horse', .55], ['mars', .6], ['eiffel-tower', .6], ['heart', .4], ['everest', .5], ['ww2', .36], ['roman-empire', .36]]) {

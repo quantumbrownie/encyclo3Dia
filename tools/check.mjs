@@ -1,7 +1,7 @@
 // Checks every page and source before a change goes in. Run: node tools/check.mjs
 import fs from 'fs';
 import path from 'path';
-import { at, parse } from './pages.mjs';
+import { at, checked, parse } from './pages.mjs';
 
 const bad = [], say = (f, why) => bad.push(`${f}: ${why}`);
 const pages = [];
@@ -71,7 +71,7 @@ for (const e of pages) {
     for (const t of titles) if (person && !e.stops[t]) say(f, `"stops" has nothing for the section "${t}"`);
     for (const [t, v] of Object.entries(e.stops)) {
       if (!titles.has(t)) say(f, `"stops" names a section that isn't there: "${t}"`);
-      if (!(where(v.at) || v.at === 'sun' || v.at === 'night' || !person && !v.at || Array.isArray(v.at?.sky))) say(f, `"stops" for "${t}": "at" must be [latitude, longitude], "sun", "night" or {"sky": [hours, degrees, light-years]}`);
+      if (!(where(v.at) || v.at === 'sun' || v.at === 'night' || !person && !v.at || Array.isArray(v.at?.sky) || by.has(v.at?.page))) say(f, `"stops" for "${t}": "at" must be [latitude, longitude], "sun", "night", {"sky": [hours, degrees, light-years]} or {"page": a page out in space}`);
       if (!num(v.wide, 1e-15, 1e27) && (person || 'wide' in v)) say(f, `"stops" for "${t}": "wide" must be a number of metres`);
       if (person && !(Array.isArray(v.years) && num(v.years[0], e.born - 1, 2200) && num(v.years[1], v.years[0], 2200))) say(f, `"stops" for "${t}": "years" must be [from, to]`);
     }
@@ -128,7 +128,8 @@ for (const e of pages) {
   if (e.model === 'land' && !fs.existsSync(at(`site/data/land/${e.id}.json`))) say(f, `site/data/land/${e.id}.json is missing`);
   if (e.model === 'country') { const j = `site/data/countries/${e.id}.json`; if (!fs.existsSync(at(j))) say(f, `${j} is missing`); if (!nations.includes(e.nation)) say(f, `"nation" must be a two-letter code from site/data/countries.json, not "${e.nation}"`); if (!num(e.tall, 1, 200)) say(f, '"tall" must say how many times to stretch the heights, from 1 to 200'); }
   if (e.model === 'animal') {
-    if (!e.glb === !e.soon) say(f, 'an animal needs either "glb" or "soon", and not both');
+    if ([e.glb, e.cut, e.soon].filter(Boolean).length !== 1) say(f, 'an animal needs one of "glb", "cut" and "soon"');
+    if (e.cut) { const j = `site/data/animals/${e.id}.json`; if (!num(e.cut, 0.001, 100)) say(f, '"cut" must be the length of the outline in metres'); if (!fs.existsSync(at(j))) say(f, `${j} is missing`); else if (!JSON.parse(fs.readFileSync(at(j), 'utf8')).every(q => q.length > 5 && q.length % 2 === 0 && q.every(v => num(v, 0, 4000)))) say(j, 'an outline must be [[along, up, along, up, ...], holes...], with 4000 for the whole length'); }
     if (e.glb && !(Array.isArray(e.glb) && num(e.glb[0], 0.001, 100) && (e.glb[1] === undefined || num(e.glb[1], -7, 7)))) say(f, '"glb" must be [length in metres, turn in radians]');
     if (e.glb) { const j = `site/data/animals/${e.id}.glb`; if (!fs.existsSync(at(j))) say(f, `${j} is missing`); else { const b = fs.readFileSync(at(j)), g = b.toString('latin1', 0, 4) === 'glTF' && JSON.parse(b.toString('utf8', 20, 20 + b.readUInt32LE(12))), has = (g?.animations || []).map(a => a.name);
       if (!g) say(j, 'this is not a .glb file');
@@ -154,7 +155,7 @@ for (const s of S.sources) for (const k of ['group', 'what', 'by', 'licence']) i
 for (const f of fs.readdirSync(at('site/img/preview'))) if (f !== 'front.jpg' && !by.has(f.replace(/\.jpg$/, ''))) say('site/img/preview/' + f, 'there is no page with this name');
 const plain = pages.filter(e => !fs.existsSync(at('site/img/preview', e.id + '.jpg')));
 
-const without = pages.filter(e => !e.sources).length;
+const without = pages.filter(e => !checked(e)).length;
 if (bad.length) { console.error(bad.join('\n') + `\n\n${bad.length} problem${bad.length > 1 ? 's' : ''} found.`); process.exit(1); }
 console.log(`${pages.length} pages and ${files.length} data files are fine. ${without} pages still need sources.${plain.length ? ` ${plain.length} have no preview picture yet: node tools/previews.mjs` : ''}`);
-if (process.argv.includes('--missing')) console.log(pages.filter(e => !e.sources).map(e => '  ' + e.id).join('\n'));
+if (process.argv.includes('--missing')) console.log(pages.filter(e => !checked(e)).map(e => '  ' + e.id).join('\n'));

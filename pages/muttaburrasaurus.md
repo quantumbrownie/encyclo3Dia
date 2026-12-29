@@ -8,13 +8,20 @@ facts:
   Weight: About 2.8 tonnes
   Lived: About 104 to 101 million years ago
   Shown at: A place its fossils were found
+sources:
+  - Outline, by Slate Weasel | https://commons.wikimedia.org/wiki/File:Muttaburrasaurus_Scale.svg
+data: No good 3D model of this animal is free to share yet, so this is its outline, cut out at life size, beside a person of 1.7 m. The outline was drawn by Slate Weasel and given to the public domain.
 scene:
   on: ["earth",-20.9,143.8]
   size: 8
-  view: 1.12
-  elev: 0.2
-  model: "dino"
-  dino: {"k":"duck","h":0.27,"bump":1,"c":["#7a5a3c","#cbb084","#a8663a"],"yaw":-0.5}
+  view: 1.25
+  elev: 0.06
+  model: "animal"
+  dino: 1
+  ctl: "animal"
+  cut: 7.9
+  yaw: -0.25
+  person: [-2.37, 0.6]
   lived: [104,101]
   genus: "Muttaburrasaurus"
   t: 103

@@ -7,6 +7,10 @@ facts:
   Nerve cells: About 86 billion
   Share of your energy: About 20% at rest
   Weight: About 1.3 to 1.4 kg
+sources:
+  - Azevedo and others: Counting the cells of the human brain | https://doi.org/10.1002/cne.21974
+  - Herculano-Houzel: The human brain in numbers | https://pubmed.ncbi.nlm.nih.gov/22723358/
+  - US National Institute of Neurological Disorders: Brain basics | https://www.ninds.nih.gov/health-information/public-education/brain-basics
 scene:
   size: 0.1801
   exhibit: [0.34012,0.76595,-0.02104]

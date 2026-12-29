@@ -7,6 +7,9 @@ facts:
   Length: About 2.2 µm
   Own genes: 37
 note: The outer shape is from the scan. The folds inside are drawn in, because the scan didn’t trace them clearly.
+sources:
+  - MedlinePlus: Mitochondrial DNA | https://medlineplus.gov/genetics/chromosome/mitochondrial-dna
+  - Wikipedia: Mitochondrion | https://en.wikipedia.org/wiki/Mitochondrion
 scene:
   size: 0.00000220763
   exhibit: [-0.000007655844451294219,0.0000012879974332160496,0.000010133368329097765]

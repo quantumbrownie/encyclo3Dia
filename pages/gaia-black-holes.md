@@ -2,7 +2,7 @@
 name: Gaia’s black holes
 kind: Group of black holes
 parent: milky-way
-also: gaia black holes, black holes, gaia bh, dormant black holes
+also: gaia black holes, gaia bh, dormant black holes
 facts:
   Shown here: 27
   Nearest: Gaia BH27, about 420 light-years
