@@ -66,8 +66,8 @@ await word('pods').click(); await page.mouse.move(900, 780); await wait(page, ()
 await page.keyboard.press('Escape'); await wait(page, () => !PARTS.on, 'Escape does not let go');
 await word('pods').focus(); await page.keyboard.press('Enter'); await wait(page, () => PARTS.on === 'pods' && PARTS.held, 'Enter on a word does nothing');
 await page.mouse.click(700, 740); await wait(page, () => !PARTS.on, 'pressing an empty place in the view does not let go');
-// the word is pressed just as the mouse goes down, which is as quick as it can be
-await page.evaluate(() => $('c').addEventListener('pointerdown', () => document.querySelector('#parts .on [data-part=pods]').click(), { once: true, capture: true })); await page.mouse.click(700, 740); await wait(page, () => !PARTS.on, 'a quick press on an empty place does not let go');
+// the word is pressed just as the mouse goes down, which is as quick as it can be. In another place, because twice in the same one is a double click, which zooms in
+await page.evaluate(() => $('c').addEventListener('pointerdown', () => document.querySelector('#parts .on [data-part=pods]').click(), { once: true, capture: true })); await page.mouse.click(780, 740); await wait(page, () => !PARTS.on, 'a quick press on an empty place does not let go');
 await wait(page, () => !PARTS.k && LABS.some(l => l.t === 'Crew cabin' && l.o), 'the names in the view cannot be pressed');
 const at = await page.evaluate(() => { const L = LABS.find(l => l.t === 'Crew cabin'); return [L.x, L.y]; });
 await page.mouse.click(...at); await wait(page, () => PARTS.on === 'cabin' && PARTS.held, 'pressing a name in the view does nothing');
