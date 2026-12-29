@@ -18,4 +18,4 @@ scene:
   view: 6.5
   quiet: 1
 ---
-Found early in the work for Gaia’s fourth data release. Its mass has since been revised from 33 to 31 Suns. Nothing is falling in, so the only sign of it is the starlight it bends.
+Found early in the work for Gaia’s fourth data release. Its mass has since been revised from 33 to 31 Suns. Nothing is falling in, so it gives off almost no light.

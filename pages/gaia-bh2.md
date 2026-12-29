@@ -18,4 +18,4 @@ scene:
   view: 6.5
   quiet: 1
 ---
-Found in Gaia’s third data release. A red giant circles it in a wide orbit. Nothing is falling in, so the only sign of it is the starlight it bends.
+Found in Gaia’s third data release. A red giant circles it in a wide orbit. Nothing is falling in, so it gives off almost no light.

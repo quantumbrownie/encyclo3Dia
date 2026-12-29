@@ -18,4 +18,4 @@ scene:
   view: 6.5
   quiet: 1
 ---
-The nearest known black hole. It is paired with a magnetic white dwarf that may itself be two white dwarfs merged into one. Nothing is falling in, so the only sign of it is the starlight it bends.
+The nearest known black hole. It is paired with a magnetic white dwarf that may itself be two white dwarfs merged into one. Nothing is falling in, so it gives off almost no light.

@@ -18,4 +18,4 @@ scene:
   view: 6.5
   quiet: 1
 ---
-Its companion star goes round in under two days. ESA reports unexplained X-rays from this one. Nothing is falling in, so the only sign of it is the starlight it bends.
+Its companion star goes round in under two days. Nothing is falling in, so it gives off almost no light.

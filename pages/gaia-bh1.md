@@ -18,4 +18,4 @@ scene:
   view: 6.5
   quiet: 1
 ---
-The first black hole Gaia found, announced in 2022. A star much like the Sun circles it. Nothing is falling in, so the only sign of it is the starlight it bends.
+The first black hole Gaia found, announced in 2022. A star much like the Sun circles it. Nothing is falling in, so it gives off almost no light.

@@ -18,4 +18,4 @@ scene:
   view: 6.5
   quiet: 1
 ---
-A dormant black hole, given away by the wobble of a companion star. New in Gaia’s fourth data release. Nothing is falling in, so the only sign of it is the starlight it bends.
+A dormant black hole, given away by the wobble of a companion star. New in Gaia’s fourth data release. Nothing is falling in, so it gives off almost no light.

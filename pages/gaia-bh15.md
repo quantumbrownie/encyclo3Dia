@@ -18,4 +18,4 @@ scene:
   view: 6.5
   quiet: 1
 ---
-The heaviest black hole of stellar origin known in the Milky Way. A red giant circles it about every 7 years. Nothing is falling in, so the only sign of it is the starlight it bends.
+The heaviest black hole of stellar origin known in the Milky Way. A red giant circles it about every 7 years. Nothing is falling in, so it gives off almost no light.
