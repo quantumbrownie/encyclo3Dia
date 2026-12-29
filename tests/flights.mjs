@@ -10,7 +10,8 @@ page.on('pageerror', e => errors.push(e.message));
 await page.goto(URL, { waitUntil: 'domcontentloaded' });
 await page.waitForFunction(() => ELS.length && cur && PLACES, null, { timeout: 90000 });
 
-errors.push(...await page.evaluate(() => {
+errors.push(...await page.evaluate(async () => {
+  await Promise.all(ENT.map(e => CODE.get(e))); // flights here start at once
   const bad = [], move = step, far = (a, b) => a.b.clone().sub(b.b).add(a.o).sub(b.o).length();
   step = () => {}; // this test moves the flights along by itself
   const fly = (from, to) => {

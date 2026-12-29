@@ -20,8 +20,8 @@ await page.waitForFunction(() => ELS.length && cur && PLACES, null, { timeout: 6
 const ids = await page.evaluate(() => random.all);
 for (const id of ids) {
   now = id;
-  const wrong = await page.evaluate(id => {
-    try { visit(BY[id], true); return cur.id === id || cur.atom ? '' : `opened ${cur.id} instead`; } catch (e) { return String(e); }
+  const wrong = await page.evaluate(async id => {
+    try { await visit(BY[id], true); return cur.id === id || cur.atom ? '' : `opened ${cur.id} instead`; } catch (e) { return String(e); }
   }, id);
   if (wrong) errors.push(`${id}: ${wrong}`);
   await page.waitForTimeout(60);

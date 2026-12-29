@@ -28,7 +28,7 @@ const start = async how => {
       x.drawImage(from, 0, 0, 78, 100); return [...x.getImageData(0, 0, 78, 100).data].filter((_, i) => i % 4 < 3);
     };
     self.picture = async view => {
-      const [id, part, word] = view.split('@'); visit(BY[id], true); if (part) SECTION.go(+part); if (word) document.querySelector(`#parts section[data-s="${part}"] [data-part="${word}"]`).click();
+      const [id, part, word] = view.split('@'); await visit(BY[id], true); if (part) SECTION.go(+part); if (word) document.querySelector(`#parts section[data-s="${part}"] [data-part="${word}"]`).click();
       let was = await take(), same = 0;
       for (let i = 0; i < 40 && same < 4; i++) { await new Promise(r => setTimeout(r, 300)); const now = await take(); same = !PIC.busy && now.every((v, k) => Math.abs(v - was[k]) < 3) ? same + 1 : 0; was = now; }
       return was;

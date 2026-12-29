@@ -2,10 +2,12 @@
 import fs from 'fs';
 import { at, readAll } from './pages.mjs';
 import { writePages } from './html.mjs';
+import { needs } from './code.mjs';
 import { browse, connect, GROUPS } from './subjects.mjs';
 
 const write = (file, text) => fs.writeFileSync(at(file), text);
 const pages = connect(readAll());
+for (const e of pages) { const js = needs(e); if (js.length) e.js = js; }
 write('site/data/entries.json', '[\n' + pages.map(e => JSON.stringify(e)).join(',\n') + '\n]\n');
 write('site/data/subjects.json', JSON.stringify(browse(pages)) + '\n');
 writePages(pages);

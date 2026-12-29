@@ -47,6 +47,7 @@ function page(html, e, by, inside) {
   html = put(html, '>Earth</h1><p id="kind">Planet</p><p id="text">Loading the encyclopedia…</p>', `>${esc(e.name)}</h1><p id="kind">${esc(e.kind)}</p><p id="text">${esc(e.text)}</p>`);
   html = put(html, '<dl id="facts"></dl>', `<dl id="facts">${Object.entries(e.facts).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`);
   html = put(html, '<div id="parts"></div>', `<div id="parts">${(e.sections || []).map(s => `<section><h2>${esc(s.name)}</h2><p>${esc(s.text)}</p></section>`).join('')}</div>`);
+  html = put(html, /<!-- the open page's own code[^]*?-->/.exec(html)[0], (e.js || []).map(f => `<script src="${f}.js" data-code="${f}"></script>`).join(''));
   if (e.sources) html = put(html, '<div id="refs" class="q" hidden></div>', `<div id="refs" class="q">Sources<ul>${e.sources.map(([t, u]) => `<li>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>` : esc(t)}</li>`).join('')}</ul></div>`);
   if (!checked(e)) html = put(html, '<p id="unsure" class="q" hidden>', '<p id="unsure" class="q">');
   const list = (id, title, L) => `<h2 id="${id[0]}h">${title}</h2><div id="${id}">${L.join('')}</div>`, group = GROUPS.get(e.subject);

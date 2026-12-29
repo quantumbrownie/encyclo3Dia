@@ -74,6 +74,25 @@ for (const [address, id] of [['#c-pt', 'c-pt'], ['#k-lyra', 'k-lyra'], ['#a-au-w
   await page.waitForFunction(id => cur.id === id, id, { timeout: 30000 }).catch(async () => errors.push(`${address} opened ${await page.evaluate(() => cur.id)}`));
   await page.close(); }
 
+// a page's own code comes when it is wanted, and not before
+{ const { page, asked, let_go } = await start('', 'music.js');
+  if (asked.includes('sound.js') || asked.includes('music.js')) errors.push('the front page asked for the code of other pages');
+  await page.evaluate(() => { visit(BY.sound, true); });
+  await page.waitForTimeout(500);
+  if (await page.evaluate(() => cur.id) !== 'earth') errors.push('Sound opened before its code was here');
+  let_go();
+  await page.waitForFunction(() => cur.id === 'sound', null, { timeout: 20000 }).catch(() => errors.push('Sound never opened'));
+  // the last page asked for is the one that opens
+  await page.evaluate(() => { visit(BY.water, true); visit(BY.mars, true); });
+  await page.waitForFunction(() => IDEAS.waterball, null, { timeout: 20000 }).catch(() => errors.push("Water's code never came"));
+  if (await page.evaluate(() => cur.id) !== 'mars') errors.push('a page opened after the reader had gone elsewhere');
+  // without a connection the reader is told, and can try again
+  await page.route('**/fire.js', r => r.abort());
+  if (!await page.evaluate(async () => { await visit(BY.fire, true); return cur.id === 'mars' && !$('note').hidden; })) errors.push('nothing was said when Fire could not load');
+  await page.unroute('**/fire.js');
+  if (await page.evaluate(async () => { await visit(BY.fire, true); return cur.id; }) !== 'fire') errors.push('Fire did not open at the second try');
+  await page.close(); }
+
 await browser.close();
 server.close();
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }

@@ -24,11 +24,11 @@
     busy: () => busy > 0,
     hold(on) { held = on; },
     /* scene: [name, page, section or null, page to fly from] */
-    open([, id, part]) { visit(BY[id], true); yaw = 0; if (part != null) SECTION.go(cur.sections.findIndex(s => s.name === part)); skip(90); frame(); },
+    async open([, id, part]) { await visit(BY[id], true); yaw = 0; if (part != null) SECTION.go(cur.sections.findIndex(s => s.name === part)); skip(90); frame(); },
     has: ([, id, part]) => !!BY[id] && (part == null || !!BY[id].sections?.some(s => s.name === part)),
     /* total milliseconds for n frames */
     async time([, id, , from], n) {
-      if (from) { visit(BY[from], true); frame(); visit(BY[id]); }
+      if (from) { if (typeof CODE !== 'undefined') await CODE.get(BY[id]); await visit(BY[from], true); frame(); visit(BY[id]); }
       await caught();
       const t = performance.now();
       /* catching up after every frame would time the wait as well, and never doing so would pile up frames */

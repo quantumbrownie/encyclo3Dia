@@ -46,7 +46,7 @@ await Promise.all([[390, 780], [395, 780], [1280, 800], [1600, 3000]].filter((_,
     if (await page.getAttribute('#read', 'aria-expanded') === 'false') await page.click('#read');
     await page.evaluate(() => $('parts').querySelector('section:last-child h2 button').click());
     await until('the cross section did not open again', () => SECTION.open === 1 && BY.earth.sliced);
-    if (!await page.evaluate(id => { if (BY[id]) visit(BY[id], true); return !!BY[id]; }, id)) say(`there is no page called ${id}`);
+    if (!await page.evaluate(async id => { if (BY[id]) await visit(BY[id], true); return !!BY[id]; }, id)) say(`there is no page called ${id}`);
     await until(`the globe stayed cut on ${id}`, () => !SECTION.open && !BY.earth.sliced && !SECTION.e);
   }
 }));
@@ -77,7 +77,7 @@ async function visitWorld(width, height, id, shows, away) {
   await page.evaluate(() => { $('panel').scrollTop = 0; SECTION.go(-1); });
   await until('the first view did not come back', () => Math.abs(L - cur.L) < .01 && Math.abs(Math.sin(yaw / 2)) < .01 && Math.abs(tilt) < .01 && !SECTION.open);
   for (const s of shows) {
-    await page.evaluate(id => { visit(BY[id], true); if (!document.body.classList.contains('reading')) $('read').click(); }, id);
+    await page.evaluate(async id => { await visit(BY[id], true); if (!document.body.classList.contains('reading')) $('read').click(); }, id);
     await settle();
     await page.evaluate(s => SECTION.go(cur.sections.findIndex(q => q.show === s)), s);
     await until(`"${s}" did not show again`, s => SECTION.CUTS.includes(s) ? SECTION.open === 1 : SECTION.mix[s] === 1, s);

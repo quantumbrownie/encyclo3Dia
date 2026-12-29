@@ -123,7 +123,8 @@ const hostLayer=S=>{HOSTS=wrap(G=>points(G,S.filter(s=>s[3]).map(s=>{const p=sky
 const DOT=wrap(G=>glow(G,'#fff',1,1)),dot=(p,px,a,c)=>{DOT.userData.m[0][0].color.set(c);put(DOT,p,px/V,a,0)};
 const loop3=pts=>wrap(G=>{const b=new THREE.BufferGeometry();b.setAttribute('position',new THREE.Float32BufferAttribute(pts.flatMap(p=>[p.x,p.y,p.z]),3));const l=new THREE.Line(b,new THREE.LineBasicMaterial({color:'#fff',depthWrite:false}));l.frustumCulled=false;G.add(l)});
 const orbitOf=e=>e.ring||(e.ring=loop3([...Array(1801)].map((_,i)=>{const t=i/1800*T;if(e.el){const[a,x,I,,om,O]=e.el;return plane(1,x,I,om,O,t)}return onOrbit(e,BY[e.parent],t)})));
-/* pictures of anything but the page that is open wait their turn */const MODEL=e=>{if(!e.G){PIC.low=!!cur&&e!==cur&&!(cur.on&&cur.on[0]===e.id);try{e.G=wrap(G=>D[e.model](G,e))}finally{PIC.low=false}}return e.G};
+/* stands in for a model whose code is on its way */const NOTHING=wrap(()=>{});
+/* pictures of anything but the page that is open wait their turn */const MODEL=e=>{if(!e.G){if(!D[e.model]&&!CODE.has(e)){CODE.get(e).catch(()=>{});return NOTHING}PIC.low=!!cur&&e!==cur&&!(cur.on&&cur.on[0]===e.id);try{e.G=wrap(G=>D[e.model](G,e))}finally{PIC.low=false}}return e.G};
 
 /* background colour of each realm, small to large */
 const COL=[[-15,6,30,38],[-10.5,4,24,32],[-8.6,5,28,36],[-7.5,64,20,62],[-5,112,28,52],[-3,96,58,34],[-.5,24,104,146],[3,30,104,150],[6,14,44,92],[8,7,12,30],[14,5,6,16],[20,7,8,22],[24,13,8,26],[28,8,5,16]];
