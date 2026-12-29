@@ -16,7 +16,7 @@ fs.mkdirSync(OUT, { recursive: true });
 
 // the page as it is on a computer, with only the view, the name, the line under it and the logo
 const CSS = `#form,#mapbtn,#nav,#tools,#menu,#list,#note,#crumb,#lead,#panel>:not(#name,#kind){display:none!important}
-#logo{margin:22px 0 0 14px!important}#logo img{height:44px!important}#panel{left:46px!important;bottom:40px!important;width:1000px!important;max-width:none!important}
+#logo{margin:22px 0 0 14px!important}#logo img{height:60px!important}#panel{left:46px!important;bottom:40px!important;width:1000px!important;max-width:none!important}
 #name{font-size:76px!important;font-weight:400!important;text-wrap:balance;text-shadow:0 0 24px #04070d,0 0 6px #04070d}#kind{font-size:32px!important;color:#d5e2f5!important;margin-top:12px!important;text-shadow:0 0 14px #04070d,0 0 4px #04070d}`;
 
 const server = await serve(0), site = `http://localhost:${server.address().port}/`, queue = [...todo];

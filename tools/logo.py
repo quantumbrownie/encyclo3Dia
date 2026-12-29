@@ -1,4 +1,4 @@
-"""Draws the logo and icons. The e is a globe: its bar is the equator, and a moon sits at its open end.
+"""Draws the logo, e to the power of 3D, and the icons. The e is a globe: its bar is the equator, and a moon sits at its open end.
 
     pip install fonttools brotli uharfbuzz
     python3 tools/logo.py
@@ -20,15 +20,14 @@ from fontTools.varLib.instancer import instantiateVariableFont
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FONT = ROOT / 'site/vendor/archivo-latin.woff2'
-WEIGHT, WIDTH, SIZE, BASELINE = 560, 120, 92, 79
+WEIGHT, WIDTH, SIZE, BASELINE = 640, 116, 60, 46
 SKY = '#071022'
 DARK = {'ink': '#f1f6ff', 'globe': '#9cc3ff', 'moon': '#ffd84a'}
 LIGHT = {'ink': '#0a0d14', 'globe': '#2f66cf', 'moon': '#f5b400'}
 
 # line = the outline, bar = the equator, moon = its radius, at and end = where the moon and the outline's end sit, in degrees
-NAME = {'line': .33, 'bar': .25, 'moon': .215, 'at': 39, 'end': 78}  # as heavy as the letters beside it
+LOGO = {'line': .3, 'bar': .23, 'moon': .215, 'at': 38, 'end': 75}  # as heavy as the 3D beside it
 TAB = {'line': .32, 'bar': .25, 'moon': .25, 'at': 40, 'end': 82}    # bold, to stay clear at 16 pixels
-TOUCH = {'line': .25, 'bar': .2, 'moon': .19, 'at': 35, 'end': 67}   # finer, for a home screen
 SAG, GAP = .32, .09
 
 
@@ -70,20 +69,27 @@ def letters(text, left):
     return ''.join(out), right
 
 
+def drawing(colours):
+    """The logo, and its width. It is 80 high, from 2 to 82."""
+    paths, right = letters('3D', 79)
+    return (f'<g transform="translate(38 44) scale(36)">{globe(colours, **LOGO)}</g><path d="{paths}" fill="{colours["ink"]}"/>', right + 2)
+
+
 def logo(colours):
-    paths, right = letters('ncyclo3Dia', 68)
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 10 {right + 3:.1f} 90"><g transform="translate(29.5 52.5) scale(27.5)">{globe(colours, **NAME)}</g>'
-            f'<path d="{paths}" fill="{colours["ink"]}"/></svg>\n')
+    shapes, width = drawing(colours)
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 2 {width:.1f} 80">{shapes}</svg>\n'
 
 
-def icon(shape, size, corner):
+def icon(shapes, place, corner):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="{corner}" fill="{SKY}"/>'
-            f'<g transform="translate(50 50) scale({size})">{globe(DARK, **shape)}</g></svg>\n')
+            f'<g transform="{place}">{shapes}</g></svg>\n')
 
 
 if sys.argv[1:] == ['touch']:
-    print(icon(TOUCH, 33, 0), end='')
+    shapes, width = drawing(DARK)
+    size = 74 / width
+    print(icon(shapes, f'translate({50 - width / 2 * size:.2f} {50 - 42 * size:.2f}) scale({size:.4f})', 0), end='')
 else:
     (ROOT / 'site/img/logo.svg').write_text(logo(DARK))
     (ROOT / 'docs/logo-light.svg').write_text(logo(LIGHT))
-    (ROOT / 'site/img/icon.svg').write_text(icon(TAB, 40, 22))
+    (ROOT / 'site/img/icon.svg').write_text(icon(globe(DARK, **TAB), 'translate(50 50) scale(40)', 22))
