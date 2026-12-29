@@ -26,4 +26,4 @@ scene:
   elev: 0.85
   legend: [["#7e88d8","Nucleus: holds the DNA"],["#ec6848","Mitochondria: supply energy"],["#68be78","ER: makes proteins and fats"],["#fac846","Golgi: sorts and ships"],["#96dceb","Microtubules: tracks and scaffolding"],["#ce60ce","Lysosomes: break things down"]]
 ---
-A real human cell, scanned slice by slice with an electron microscope. It lies flat, like a fried egg, because it was grown on glass. Tap a yellow label to go inside, or pick out one part with the buttons. To see how a leaf differs, open the plant cell.
+A real human cell, scanned slice by slice with an electron microscope. It lies flat, like a fried egg, because it was grown on glass. Tap a yellow label to go inside, or pick out one part with the buttons. To see how a leaf differs, open the plant cell. To see how one cell becomes two, open mitosis.

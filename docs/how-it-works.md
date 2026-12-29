@@ -14,6 +14,7 @@ The site is plain JavaScript with no framework. `index.html` loads the scripts i
 - `electricity.js` and `computer.js`: the 3D scenes for those two subjects.
 - `time.js` and `energy.js`: the 3D scenes for those two subjects. `time.js` has clock wheels that mesh with the right numbers of teeth, and places on the globe with their time now. `energy.js` has `bar`, which shares out a total under a scene, and the world's energy since 1800.
 - `blackhole.js`, `gravity.js` and `relativity.js`: the 3D scenes for those three subjects, with no data files. `blackhole.js` has `hole`, which draws a black hole with the light bent round it anywhere in a scene, and lends `dark` (a plain black ball for diagrams), `world` (a ball with one of the map pictures on it) and `num` to the other two. `gravity.js` has `ground`, a round piece of uneven ground.
+- `mitosis.js` and `meiosis.js`: the 3D scenes for those two subjects, with no data files. `mitosis.js` starts with `SPLIT`, a cell that divides in 3D from any list of chromosomes. It lines them up one by one for mitosis, or in pairs for meiosis, and `SPLIT.SIZE` has the real length of each human chromosome.
 - `number.js` and `history.js`: the 3D scenes for those two subjects, with no data files. `number.js` has `block`, a box ruled into small cubes, and `ink`, words that are never moved or left out. `history.js` has tools for drawing on the globe: `way` (a path that rises between two places), `patch` (a round piece of ground of a true size) and `year` (a large line of words at the foot of the globe).
 - `atom.js` and `light.js`: the scenes for those two pages.
 - `orbitals.js`: the shapes of electron clouds, for the element pages and the Atom page.
@@ -346,7 +347,7 @@ A page about something like electricity works the same way, with a scene for eac
 - `elev` in a scene does the same for something small. `lift` in `stops` looks at a point above the ground, for something tall such as a storm cloud.
 - On a phone the drawing area is wide and low. `fit` in `ideas.js` draws a scene at one size on a wide screen and another on a phone, `turned` turns it, and `under` writes a line or two below it. (`computer.js` has its own simpler `fit`.)
 - “Learning from examples” on the computer page is a real network. `tools/data/digits/make.py` trains it, and `data/digits.json` holds its links and 16-shade digits to read.
-- A diagram with no real size, such as a triangle, takes `bare: 1`. That leaves out the size rings and the width of the view.
+- A diagram with no real size, such as a triangle, takes `bare: 1`. That leaves out the size rings and the width of the view. A scene with a true width that looks better without the rings takes `bare: 2`, which leaves out only the rings.
 - A page that already has a model keeps it as its opening view, with no `open`. `pages/dna.md` opens at its place inside the cell, and `pages/evolution.md` with the tree of life and its slider. A scene with `model: 1` works on that model, as `dying` in `evolution.js` does.
 - `pages/geometry.md`, `pages/music.md`, `pages/water.md` and `pages/fire.md` are finished examples.
 
