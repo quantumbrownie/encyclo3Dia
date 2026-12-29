@@ -74,7 +74,7 @@ Object.assign(IDEAS,(()=>{
       S.M.instanceMatrix.needsUpdate=true;put(S.G,q.p,q.d,o.a,1,q.q);say(o,'Light from behind',at([-6.6,6.5]),0,'#fff');say(o,'Caught',at([-1.2,0]),-24,RED);say(o,'Bent, and on its way',at([5.2,wide()?6.7:7.3]),0,PALE);if(wide())say(o,'This one goes right round',at([-.4,-4]),0,'#fff')}},
 
   /* ---------- the hole in M87, as it is and as eight telescopes saw it ---------- */
-  firstlook:{hole:'m87-black-hole',lens:1,wide:3.0e14,still:9,LOOP:12,note:'Both are worked out for this hole’s mass, distance and tilt. The second is blurred as much as the real picture was. The orange stands for radio waves, which have no colour.',
+  firstlook:{wide:3.0e14,hole:'m87-black-hole',lens:1,still:9,LOOP:12,note:'Both are worked out for this hole’s mass, distance and tilt. The second is blurred as much as the real picture was. The orange stands for radio waves, which have no colour.',
     draw(o){const t=o.t%this.LOOP,f=ss(t,4.5,5.7)*(1-ss(t,10.6,11.8));if(o.e===cur){LENS.shot=f>.99;if(f>.01&&f<.99){LENS.shot=true;drawLens(BY['m87-black-hole'],o.p,f*o.a,1);LENS.shot=false}}
       o=fit(o,1,.95,0);say(o,f>.5?'What the telescopes could make out':'What it might look like up close',o.at(0,wide()?-.43:-.36,0),0,f>.5?PALE:'#fff')},
     end(){LENS.shot=undefined}},

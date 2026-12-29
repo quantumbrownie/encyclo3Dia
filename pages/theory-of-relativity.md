@@ -2,7 +2,7 @@
 name: Theory of relativity
 kind: How space, time and gravity fit together
 parent: earth
-also: relativity, general relativity, special relativity, einstein's theory, spacetime, space-time, curved space, length contraction, time dilation, twin paradox, equivalence principle, gravitational lens, gravitational lensing, einstein ring, gravitational wave, gravitational waves, ligo, speed limit
+also: relativity, general relativity, special relativity, einstein's theory, spacetime, space-time, curved space, length contraction, time dilation, twin paradox, equivalence principle, gravitational lens, gravitational lensing, einstein ring, gravitational wave, gravitational waves, ligo
 facts:
   Worked out by: Albert Einstein, in 1905 and 1915
   First part: The speed of light is the same for everyone
@@ -55,7 +55,7 @@ You don’t need a spaceship to see it. Rays from space hit the air about 15 kil
 As a ship gets close to the speed of light, the stars crowd together in front of it, as rain seems to come from ahead when you run. At 99% of light speed, nearly all of them would be in a small patch, even many that are really behind you. Those ahead get much brighter and mostly bluer, and the ones behind fade and turn red. This is the real sky, as it would look from such a ship.
 
 ## The speed limit | limit
-Nothing that has mass can reach the speed of light. At low speed, a push makes a thing go faster. Close to the limit, almost all of the push goes into energy instead of speed. The Large Hadron Collider in Geneva takes protons to 99.999999% of light speed, about 11,000 laps of a 27-kilometre ring each second. Mass and energy turn out to be the same thing, which is what E = mc² says.
+Nothing that has mass can reach the speed of light. At low speed, a push makes a thing go faster. Close to the limit, almost all of the push goes into energy instead of speed. The Large Hadron Collider in Geneva takes protons to 99.9999991% of light speed, about 11,000 laps of a 27-kilometre ring each second. Mass and energy turn out to be the same thing, which is what E = mc² says.
 
 ## The happiest thought | cabin
 In 1907 Einstein had what he called the happiest thought of his life: someone who is falling doesn’t feel their own weight. It works the other way round too. In a rocket that keeps speeding up, things drop to the floor just as they do on Earth, and with no window you couldn’t tell the difference. In that rocket a ray of light would seem to curve down. So gravity must bend light as well.
