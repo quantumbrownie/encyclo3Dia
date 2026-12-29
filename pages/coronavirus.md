@@ -12,5 +12,6 @@ scene:
   exhibit: [5e-8,6.3e-8,0]
   model: "virus"
   at: [5e-8,6.3e-8,0]
+  see: ["protein"]
 ---
 Smaller than a wavelength of visible light, so ordinary light microscopes cannot resolve it.

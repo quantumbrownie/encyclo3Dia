@@ -24,5 +24,6 @@ scene:
   view: 1.3
   elev: 0.1
   legend: [["#ec6e64","Head, which makes the ATP"],["#78dca0","Axle"],["#6e96f0","Rotor, set in the membrane"]]
+  see: ["protein"]
 ---
 A motor smaller than any engine people have built. Protons flowing through the membrane turn the rotor at the bottom. The axle turns inside the head, which squeezes out ATP. You recycle roughly your own weight in ATP every day.
