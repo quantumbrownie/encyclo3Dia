@@ -3,6 +3,7 @@ name: Pompeii
 kind: Buried Roman town, Italy
 parent: earth
 also: vesuvius eruption 79
+subject: history
 facts:
   Buried: AD 79, probably in autumn
   Still under ash: About a third

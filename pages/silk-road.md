@@ -3,6 +3,7 @@ name: Silk Road
 kind: Trade routes, about 130 BC to AD 1500
 parent: earth
 also: silk route, silk roads, silk rd, maritime silk road, spice route, incense route, trans-saharan trade, marco polo, caravan routes, amber road
+subject: history
 facts:
   Name: Coined by a German geographer in the 1800s
   Chang’an to Antioch: About 7,000 km by caravan

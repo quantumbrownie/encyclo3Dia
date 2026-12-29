@@ -3,6 +3,7 @@ name: How people spread across the world
 kind: From Africa to everywhere, over 300,000 years
 parent: earth
 also: human migration, out of africa, homo sapiens, early humans, human evolution, migration, peopling of the americas, polynesian voyages, first australians
+subject: history
 facts:
   Oldest fossils: About 300,000 years old, in Morocco
   First in Australia: 50,000 years ago or more, perhaps 65,000

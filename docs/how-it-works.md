@@ -20,6 +20,7 @@ The site is plain JavaScript with no framework. `index.html` loads the scripts i
 - `geometry.js` and `music.js`: the scenes for those two pages. `music.js` also makes the sounds.
 - `sun.js` and `heart.js`: the 3D scenes for the pages about the Sun and the heart.
 - `water.js` and `fire.js`: the 3D scenes for the pages about water and fire.
+- `bigbang.js`, `cmb.js` and `galaxy.js`: the 3D scenes for the pages about the Big Bang, the cosmic microwave background and galaxies. `bigbang.js` also has `COSMOS`, tools that all three use.
 - `ocean.js` and `flora.js`: the 3D scenes for the pages about the ocean and plants. (`plant.js` is the plant cell.)
 - `animals.js`: living animals.
 - `country.js`: countries that stand out from the globe.
@@ -355,6 +356,15 @@ Two things on the water and fire pages come from real data:
 - `site/data/water/ice.bin` and `liquid.bin` are simulated molecules, made by `tools/data/water/molecules.py`.
 - `site/img/earth/fires.png` holds the fires a satellite saw on the 15th of each month of 2026, made by `tools/data/fire/spots.py`. To bring it up to date, change the year there and in the `spots` scene in `fire.js`.
 
+The Big Bang, cosmic microwave background and galaxy pages have parts worth using again. They are in `COSMOS`, at the top of `bigbang.js`:
+
+- `dots` draws a simulation of how gravity gathered matter into a web, from `site/data/cosmos/web.bin`: 40,000 lumps of matter at six moments. `go` shows any moment between. `tools/data/cosmos/web.py` makes it in about a minute.
+- `slice` draws 90,000 real galaxies, from `site/data/cosmos/desi.bin`, with us in the middle. They come from the DESI survey, by way of `tools/data/cosmos/desi.py`.
+- `ball` and `oval` draw the real map of the oldest light, round a ball or spread flat. `rip`, `dip` and `gal` turn up the ripples, the lopsidedness from our own movement and the glow of the Milky Way. `tools/data/cosmos/sky.py` makes the maps.
+- `age` gives the age of the universe when it was a given share of its present size, and `sizeAt` the other way round.
+- `cards` draws many small galaxies, `arrow` an arrow between two places, and `ink` words that are never moved or left out.
+- The two galaxies that crash in `collide`, in `galaxy.js`, are worked out as you watch.
+
 The ocean and plant pages have parts worth using again:
 
 - `tools/data/ocean/get.py` and `make.py` make the drained world, the flat map of one ocean, the Mariana Trench and the map of warming. `globe` in `ocean.js` draws Earth with its real sea floor and the water at any level, and `flat` unrolls it.
@@ -476,6 +486,19 @@ An entry with `ctl` uses the shared slider: `CTL[name]` in `trips.js` gives the 
 World War I (`data/ww1.json`) works the same way, counted in days after 28 June 1914.
 
 `globes.js` holds the ice age and human migration pages. `img/earth/ice_thick.png` and `ground_shift.png` are 6 by 6 sheets of frames, newest first, one every 2,500 years: ice thickness in metres is 4500 times the square of the value, and ground movement relative to the sea is (value x 255 - 110) x 3 m. `depth.png` is height + 170 m. `SITES`, `EARLY` and `ROUTES` hold the migration dates in thousands of years ago.
+
+## How pages connect
+
+`tools/subjects.mjs` works all of this out in the build, so there is no list to keep up when a page is added.
+
+- **Subject.** `SUBJECTS` lists them, in the order of the Browse box. `subjectOf` tells a page's subject from its settings. If it can't, `check.mjs` asks for a `subject:` line in the page's file, which also overrides the guess. A page with `stops` that isn't about a person counts as `ideas`.
+- **Related.** Each page ends with up to 8 related pages: first those in its own `see: ["water", "ocean"]`, a setting any page can have, then pages that name it or that it names, and pages with the same subject. Within a subject, the nearest in time, place or size come first. The last button opens Browse at that subject.
+- **Nearest entries** are only shown for places, and only list places.
+- **Links in the text.** The first time a page's text has the name of another page, it becomes a link. Names need their capital letter. For everyday words, give the page they lead to a line such as `words: plants`.
+- **The trail above the name** shows where a place is, and the subject of anything else: The human body, Human, above Heart.
+- **Browse** is `site/browse.js` and `data/subjects.json`. `#browse-body` at the end of an address opens it at that subject. It works without 3D.
+
+`tests/links.mjs` checks this on every page.
 
 ## Small extras an entry can have
 

@@ -3,6 +3,7 @@ name: Green light
 kind: Electromagnetic wave
 parent: earth
 also: green light wave
+subject: ideas
 facts:
   Wavelength: About 530 nm
 scene:

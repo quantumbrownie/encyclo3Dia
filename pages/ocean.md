@@ -3,6 +3,8 @@ name: Ocean
 kind: The one body of salt water that covers most of Earth
 parent: earth
 also: sea, seas, oceans, world ocean, seawater, salt water, sea floor, seabed, deep sea, tide, tides, wave, waves, ocean current, coral reef, atoll, plankton, hydrothermal vent, black smoker, mariana trench, challenger deep, abyss
+subject: seas
+words: oceans
 facts:
   Covers: About 71% of Earth
   Holds: More than 1.3 billion km³ of water

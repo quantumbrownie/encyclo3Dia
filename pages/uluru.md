@@ -3,6 +3,7 @@ name: Uluru
 kind: Sandstone monolith, Australia
 parent: earth
 also: ayers rock
+subject: nature
 facts:
   Height: 348 m above the plain
   Around: 9.4 km

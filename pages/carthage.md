@@ -3,6 +3,7 @@ name: Carthage
 kind: Ancient city, Tunisia
 parent: earth
 also: punic wars, carthaginian empire
+subject: history
 facts:
   Founded: 814 BC, by tradition
   Destroyed: 146 BC

@@ -3,6 +3,7 @@ name: Solar System
 kind: Planetary system
 parent: milky-way
 also: planets, the planets
+subject: planets
 facts:
   Neptune’s orbit: 9 billion km across
   Planets: 8

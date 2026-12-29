@@ -3,6 +3,7 @@ name: Ring of Fire
 kind: Earthquake and volcano belt, Pacific Ocean
 parent: earth
 also: pacific ring of fire, circum-pacific belt, rim of fire
+subject: nature
 facts:
   Length: About 40,000 km
   Share of all quakes: Often put at 90%

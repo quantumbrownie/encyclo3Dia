@@ -3,6 +3,7 @@ name: Apollo 11
 kind: First crewed Moon landing, July 1969
 parent: earth
 also: apollo, apollo 11, first moon landing, columbia, neil armstrong, buzz aldrin, michael collins
+subject: spacecraft
 facts:
   Launched: 16 July 1969, 13:32 UTC
   Landed: 20 July 1969, 20:17 UTC

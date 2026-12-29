@@ -3,6 +3,7 @@ name: Crab Nebula
 kind: Supernova remnant
 parent: milky-way
 also: m1
+subject: stars
 facts:
   Distance: About 6,500 light-years
   Across: 11 light-years

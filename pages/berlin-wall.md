@@ -3,6 +3,7 @@ name: Berlin Wall
 kind: Cold War barrier, Germany
 parent: earth
 also: berliner mauer
+subject: history
 facts:
   Length: About 155 km
   Height: About 3.6 m
