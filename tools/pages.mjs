@@ -89,4 +89,7 @@ export function print(e) {
   return o.join('\n') + '\n---\n' + text + '\n' + (sections || []).map(s => `\n## ${s.name}${s.show ? ' | ' + s.show : ''}\n\n${s.text}\n`).join('');
 }
 
+// has a source for its facts, and not only for who made its 3D model or outline
+export const checked = e => (e.sources || []).some(([t]) => !/^(3D model|Outline), /.test(t));
+
 export const readAll = () => fs.readdirSync(at('pages')).filter(f => f.endsWith('.md')).sort().map(f => parse(fs.readFileSync(at('pages', f), 'utf8'), f));

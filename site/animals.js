@@ -1,5 +1,5 @@
-/* Living animals: model "animal" shows a ready-made model, data/animals/<id>.glb, when its page has "glb",
-   or a placeholder when its page has "soon". How to add another animal is in docs/how-it-works.md, under "Living animals". */
+/* Living animals and dinosaurs: model "animal" shows a ready-made model, data/animals/<id>.glb, when its page has "glb",
+   a flat outline of the animal, data/animals/<id>.json, when it has "cut", or a placeholder when it has "soon". How to add another animal is in docs/how-it-works.md, under "Living animals". */
 const ANIMAL={
   /* a model made or scanned by someone else. It is turned, set to its true length, and put with its feet on the ground */
   code(){return this.lib??=['gltf-loader','meshopt-decoder'].reduce((p,f)=>p.then(()=>new Promise((ok,no)=>{const s=document.createElement('script');s.src='vendor/'+f+'.js';s.onload=ok;s.onerror=()=>no(Error('vendor/'+f+'.js'));document.head.append(s)})),Promise.resolve()).catch(x=>{this.lib=null;throw x})},
@@ -15,8 +15,11 @@ const ANIMAL={
     A.dots=P();A.tall=S.y*k;if(e.on&&!e.deep&&!e.ground)this.shadow(A,A.dots);A.ready=A.done=1},
   /* the lower a part is, the darker and sharper its shadow */
   shadow(A,p){const S=1.6,w=256;A.shade.map=pic(w,w,x=>{const n=p.length/3,d=Math.max(1,Math.floor(n/5000));for(let i=0;i<n;i+=d){const y=Math.max(0,p[i*3+1]),R=(.02+.16*y)*w/S,f=.05/(1+y*14);x.globalAlpha=Math.min(1,f*1.6);x.drawImage(SHADE,(p[i*3]/S+.5)*w-R,(p[i*3+2]/S+.5)*w-R,R*2,R*2)}});A.shade.needsUpdate=true;mesh(A.G,new THREE.PlaneGeometry(S,S).rotateX(-Math.PI/2),A.shade,[0,.0015,0])},
+  /* no good model to be had: the animal's outline, cut out of a board at life size, beside a person */
+  async cut(e){const A=e.beast_;try{const r=await fetch('data/animals/'+e.id+'.json');if(!r.ok)throw Error(r.status);const P=await r.json(),k=e.cut/e.size/4000,line=(q,s)=>{for(let i=0;i<q.length;i+=2)s[i?'lineTo':'moveTo'](q[i]*k-2000*k,q[i+1]*k);return s},S=line(P[0],new THREE.Shape());S.holes=P.slice(1).map(q=>line(q,new THREE.Path()));
+    const g=new THREE.ExtrudeGeometry(S,{depth:.012,bevelEnabled:false}).translate(0,0,-.006),m=c=>new THREE.MeshStandardMaterial({color:c,roughness:.9});A.G.add(A.board=new THREE.Mesh(g,[m(e.board||'#e9dcbb'),m('#8d7f60')]));A.dots=[...g.attributes.position.array];A.tall=Math.max(...P[0].filter((v,i)=>i%2))*k;this.shadow(A,A.dots);A.ready=A.done=1;if(e.person)this.person(e,true)}catch(x){console.error('animal '+e.id+': '+(x?.message||x));this.soon(e,'The outline couldn’t load')}this.fade(e)},
   /* no model yet: a frame of the animal's true size, with a line of words that turns to face you */
-  soon(e,say='3D model still to come'){const A=e.beast_,[x,y,z]=e.soon||[e.glb[0],e.glb[0]*.6,e.glb[0]*.35],k=1/e.size,G=A.now=new THREE.Group(),M=new THREE.LineBasicMaterial({color:'#e8d9b0',transparent:true,opacity:.8}),b=new THREE.EdgesGeometry(new THREE.BoxGeometry(x*k,y*k,z*k));G.position.y=e.deep?0:y*k/2;G.add(new THREE.LineSegments(b,M));
+  soon(e,say='3D model still to come'){const A=e.beast_,L=e.glb?.[0]||e.cut,[x,y,z]=e.soon||[L,L*.6,L*.35],k=1/e.size,G=A.now=new THREE.Group(),M=new THREE.LineBasicMaterial({color:'#e8d9b0',transparent:true,opacity:.8}),b=new THREE.EdgesGeometry(new THREE.BoxGeometry(x*k,y*k,z*k));G.position.y=e.deep?0:y*k/2;G.add(new THREE.LineSegments(b,M));
     const t=pic(1024,160,c=>{c.font='600 66px Archivo,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#f4ead0';c.fillText(say,512,84,1000)}),s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthTest:false}));s.scale.set(.9,.9*160/1024,1);G.add(s);A.G.add(G);A.ready=A.done=1;A.tall=y*k},
   step(dt){const e=cur,A=e.beast_;if(e.model==='animal'&&A?.ready&&A.mix&&!document.hidden)this.move(e,dt)},
   /* the movements that came with a model: fade from one to the next. With reduced motion, each is one still pose */
@@ -25,6 +28,6 @@ const ANIMAL={
   async person(e,on){const A=e.beast_;A.who=!!on;ZT={L:on&&e.wide?e.L+lg(e.wide):e.L};if(A.p)A.p.visible=A.who;if(!on||A.p)return;const G=A.p=new THREE.Group();G.scale.setScalar(1/e.size);G.position.set(e.person[0]/e.size,(e.person[2]||0)/e.size,e.person[1]/e.size);A.G.add(G);
     try{G.add((await this.read('person')).scene);this.fade(e)}catch(x){console.error('animal person: '+(x?.message||x));A.G.remove(G);A.p=null}}};
 CTL.animal={still:1,range:()=>null,get:()=>0,set:()=>['',''],rate:()=>0,views:e=>[...e.moves||[],...e.person?[['Beside a person','who']]:[]],view(v){const A=cur.beast_;if(!A)return;if(v[1]==='who')ANIMAL.person(cur,!A.who);else A.act=v[1];dirty=true}};
-D.animal=(G0,e)=>{const G=new THREE.Group();G0.add(G);G.rotation.y=e.yaw??-.5;e.beast_={G,root:G0,shade:new THREE.MeshBasicMaterial({color:'#000',transparent:true,depthWrite:false,opacity:.75})};mesh(G,SPS,e.beast_.shade).scale.setScalar(1e-6);e.glb?ANIMAL.load(e):ANIMAL.soon(e)};
+D.animal=(G0,e)=>{const G=new THREE.Group();G0.add(G);G.rotation.y=e.yaw??-.5;e.beast_={G,root:G0,shade:new THREE.MeshBasicMaterial({color:'#000',transparent:true,depthWrite:false,opacity:.75})};mesh(G,SPS,e.beast_.shade).scale.setScalar(1e-6);e.glb?ANIMAL.load(e):e.cut?ANIMAL.cut(e):ANIMAL.soon(e)};
 D.animal.base=0;
 const SHADE=pic(64,64,x=>{const q=x.createRadialGradient(32,32,0,32,32,32);q.addColorStop(0,'#000');q.addColorStop(.4,'#000000a0');q.addColorStop(1,'#00000000');x.fillStyle=q;x.fillRect(0,0,64,64)}).image;

@@ -7,13 +7,20 @@ facts:
   Weight: About 5 tonnes
   Lived: About 155 to 145 million years ago
   Shown at: A place its fossils were found
+sources:
+  - 3D model, Stegosaurus, by PAndras | https://sketchfab.com/3d-models/b2545ed6031e49939b823b1c8435989e
+data: The model is an artist’s model by PAndras, shared for free under CC BY 4.0. It isn’t a scan, and nobody knows its real colours.
 scene:
   on: ["earth",41.9,-106]
   size: 7.5
   view: 1.12
-  elev: 0.2
-  model: "dino"
-  dino: {"k":"bulk","h":0.27,"sh":0.175,"hy":-0.03,"hs":0.6,"arch":0.03,"t":0.17,"plates":1,"leg":0.042,"w":0.9,"c":["#5e6a43","#b5ad83","#b5643a"],"stripe":0.2,"yaw":-0.5}
+  elev: 0.12
+  model: "animal"
+  dino: 1
+  ctl: "animal"
+  glb: [7.5, 1.571]
+  person: [4.75, 0.3]
+  wide: 1.12
   lived: [155,145]
   genus: "Stegosaurus"
   t: 151

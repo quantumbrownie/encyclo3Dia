@@ -7,13 +7,20 @@ facts:
   Weight: About 13 tonnes
   Lived: About 154 to 152 million years ago
   Shown at: A place its fossils were found
+sources:
+  - Outline, by Scott Hartman | https://www.phylopic.org/images/3cb1d5bf-7db5-4db2-82a6-4c39f6a4441b
+data: No good 3D model of this animal is free to share yet, so this is its outline, cut out at life size, beside a person of 1.7 m. The outline was drawn by Scott Hartman and shared under CC BY 3.0.
 scene:
   on: ["earth",42,-106.4]
   size: 26
-  view: 1.12
-  elev: 0.2
-  model: "dino"
-  dino: {"k":"long","h":0.16,"sh":0.142,"w":0.8,"leg":0.027,"hs":0.72,"t":0.055,"n":[[0.215,0.17],[0.29,0.2],[0.365,0.222],[0.44,0.232]],"c":["#75694f","#c0b18d","#54493a"],"yaw":-0.5}
+  view: 1.25
+  elev: 0.06
+  model: "animal"
+  dino: 1
+  ctl: "animal"
+  cut: 25
+  yaw: -0.25
+  person: [9.0, 0.6]
   lived: [154,152]
   genus: "Diplodocus"
   t: 152

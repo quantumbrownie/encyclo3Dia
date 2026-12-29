@@ -8,13 +8,21 @@ facts:
   Weight: About 450 kg
   Lived: About 194 to 183 million years ago
   Shown at: A place its fossils were found
+sources:
+  - Outline, by Scott Hartman | https://www.phylopic.org/images/e17a6b62-9138-49f2-a662-062ab974b431
+data: No good 3D model of this animal is free to share yet, so this is its outline, cut out at life size, beside a person of 1.7 m. The outline was drawn by Scott Hartman and shared under CC BY 3.0.
 scene:
   on: ["earth",-84.3,166.4]
   size: 6.5
-  view: 1.12
-  elev: 0.2
-  model: "dino"
-  dino: {"k":"rex","h":0.265,"neck":0.015,"head":0.92,"slim":0.85,"arm":0.9,"fan":1,"c":["#48566a","#b4b6b0","#c8703a"],"stripe":0.45,"yaw":-0.5}
+  view: 1.25
+  elev: 0.06
+  model: "animal"
+  dino: 1
+  ctl: "animal"
+  cut: 6.4
+  yaw: -0.25
+  person: [-1.92, 0.6]
+  board: "#8a6f4a"
   lived: [194,183]
   genus: "Cryolophosaurus"
   t: 190
