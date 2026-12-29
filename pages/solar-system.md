@@ -9,6 +9,7 @@ facts:
   Planets: 8
 sources:
   - Solar System (Wikipedia) | https://en.wikipedia.org/wiki/Solar_System
+  - Solar System facts (NASA) | https://science.nasa.gov/solar-system/solar-system-facts/
 scene:
   size: 9000000000000
   model: "none"

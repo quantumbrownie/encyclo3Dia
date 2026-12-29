@@ -15,4 +15,4 @@ scene:
   color: "#ff8a5c"
   sky: [23.108,-5.04,40.7]
 ---
-A tiny, cool star with seven known rocky planets, several of them at distances where liquid water might be possible.
+A tiny, cool star with seven known planets that may be rocky, several of them at distances where liquid water might be possible.

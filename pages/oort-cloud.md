@@ -7,6 +7,7 @@ facts:
   Across: Perhaps 3 light-years or more
 sources:
   - Oort cloud (Wikipedia) | https://en.wikipedia.org/wiki/Oort_cloud
+  - Solar System facts (NASA) | https://science.nasa.gov/solar-system/solar-system-facts/
 scene:
   size: 3e+16
   model: "oort"
