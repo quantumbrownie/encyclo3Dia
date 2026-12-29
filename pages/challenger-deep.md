@@ -5,6 +5,9 @@ parent: earth
 also: mariana trench, marianas trench
 facts:
   Depth: About 10,900 m
+sources:
+  - How deep is the ocean? (NOAA) | https://oceanservice.noaa.gov/facts/oceandepth.html
+  - Mount Everest (Wikipedia) | https://en.wikipedia.org/wiki/Mount_Everest
 scene:
   size: 500000
   on: ["earth",11.37,142.59]

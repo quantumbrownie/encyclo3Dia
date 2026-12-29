@@ -6,6 +6,8 @@ also: devils triangle
 facts:
   Corners: Miami, Bermuda, San Juan
   Legend named: 1964
+sources:
+  - Bermuda Triangle (Wikipedia) | https://en.wikipedia.org/wiki/Bermuda_Triangle
 scene:
   size: 2300000
   on: ["earth",26,-70.5]

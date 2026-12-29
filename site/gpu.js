@@ -82,6 +82,8 @@ const GPU=(()=>{
   }
   /* a drawing that asks for instanceMatrix gets its four columns as attributes */
   const columns=o=>{const g=o.geometry,m=o.instanceMatrix;if(g.attributes.im0||!m)return;const b=same(new THREE.InstancedInterleavedBuffer(m.array,16,1),m);b.setUsage(THREE.DynamicDrawUsage);for(let i=0;i<4;i++)g.setAttribute('im'+i,new THREE.InterleavedBufferAttribute(b,4,i*4))};
+  /* they are there from the start, because the second of two drawings with the same program gets it ready-made, without setup */
+  class InstancedMesh extends THREE.InstancedMesh{constructor(g,m,n){super(g,m,n);if(m&&m.isGPUShader&&/instanceMatrix/.test(m.code[0]))columns(this)}}
   THREE.Camera.prototype.updateProjectionMatrix=THREE.Camera.prototype.updateProjectionMatrix||function(){};
   /* SECTION.coat changes the program of a standard material by swapping lines of GLSL. This gives it a short program with the same lines, and hands the results to the material */
   const coat=m=>{const s={uniforms:{},fragmentShader:'void main() {\nvec4 diffuseColor=q_base;\n#include <map_fragment>\nvec3 totalEmissiveRadiance=vec3(0.);\n#include <emissivemap_fragment>\ngl_FragColor=diffuseColor;q_glow=totalEmissiveRadiance;}'};m.onBeforeCompile(s);delete m.onBeforeCompile;
@@ -91,7 +93,7 @@ const GPU=(()=>{
     const wet=prop('float','q_wet_'),fog=prop('float','q_fog_'),glow=prop('vec3','q_glow_'),col=prop('vec4','q_color_');
     m.colorNode=T.Fn(()=>{const now={...has,q_wet:wet,q_fog:fog,q_glow:glow,gl_FragColor:col};own(now,'vMapUv','vec2',T.uv());own(now,'q_base','vec4',T.vec4(T.materialColor.rgb,1));run(F,now)();return col})();
     m.roughnessNode=T.mix(T.materialRoughness,.34,wet);m.normalNode=T.normalize(T.mix(T.materialNormal,T.normalView,T.max(wet,fog)));m.emissiveNode=T.materialEmissive.add(glow);m.customProgramCacheKey=()=>'coat'+m.id};
-  THREE.ShaderMaterial=ShaderMaterial;THREE.RawShaderMaterial=ShaderMaterial;THREE.Points=Points;THREE.WebGLRenderTarget=THREE.RenderTarget;
+  THREE.ShaderMaterial=ShaderMaterial;THREE.RawShaderMaterial=ShaderMaterial;THREE.Points=Points;THREE.InstancedMesh=InstancedMesh;THREE.WebGLRenderTarget=THREE.RenderTarget;
   /* The page draws a frame in parts: the sky, then far things, then near things. three.js sends each part to the graphics chip as a job of its own,
      and every job loads and stores the whole picture. This joins the parts of a frame into one job, by standing between three.js and the device.
      Values are sent straight away but a job is drawn later, so when something a waiting job uses is about to change, that job goes first */

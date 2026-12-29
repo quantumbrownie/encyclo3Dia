@@ -21,5 +21,6 @@ scene:
   layers: ["cell/nucleosome"]
   view: 1.3
   elev: 0.1
+  see: ["dna","protein"]
 ---
 DNA wraps nearly twice around a spool of eight proteins called histones. Tens of millions of these spools pack your DNA into each nucleus, and help decide which genes can be read.

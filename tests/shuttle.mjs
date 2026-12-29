@@ -29,6 +29,11 @@ errors.push(...await page.evaluate(async () => {
   if (S.gear.visible || !S.shut.visible) bad.push('the wheels are not up');
   if (S.D.some(d => box(d).max.y < 2.3)) bad.push('the cargo doors are not shut');
   if (!root.userData.m.length) bad.push('the orbiter would not fade in and out with its scene');
+  // cut into pieces, nothing is lost and both wings are there
+  const area = g => { const p = g.attributes.position, I = g.index, n = I ? I.count : p.count, v = i => v3().fromBufferAttribute(p, I ? I.getX(i) : i); let s = 0; for (let i = 0; i < n; i += 3) s += v(i + 1).sub(v(i)).cross(v(i + 2).sub(v(i))).length() / 2; return s; };
+  const R = await SHUTTLE.pieces(P), whole = area(P.body[0]), sum = Object.keys(R).filter(k => !/0$/.test(k)).reduce((n, k) => n + area(R[k]), 0);
+  if (Math.abs(sum / whole - 1) > .001) bad.push(`the pieces cover ${(sum / whole * 100).toFixed(1)}% of the scan`);
+  if (Math.abs(area(R.wingL) / area(R.wingR) - 1) > .1) bad.push('one wing has more in it than the other');
   return bad;
 }));
 // every scene draws at its start, middle and end

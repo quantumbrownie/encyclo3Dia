@@ -11,5 +11,6 @@ scene:
   model: "salt"
   see: ["ocean"]
   at: [-0.00023,-0.00025,0]
+  see: ["chemical-bond","matter"]
 ---
 A cube of sodium chloride holding more than a billion billion atoms.
