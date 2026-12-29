@@ -76,7 +76,7 @@ A loggerhead turtle that hatches in Florida swims into the Atlantic alone. It go
 ## Seeing inside you | scanner
 Your body is mostly water, so it is full of hydrogen, and the middle of each hydrogen atom is a tiny magnet. An MRI scanner has a magnet up to 60,000 times as strong as Earth’s field, which lines some of them up. A radio pulse tips them over, and as they recover they send out faint radio waves. A computer turns those into a picture of soft parts such as the brain. It doesn’t use X-rays. The first scan of a living person was in 1977.
 
-## Floating on nothing | levitate
+## Floating on nothing | hovering
 Cool some materials enough and they become superconductors. A current in one can flow for ever without losing energy. They also push magnetic fields out, which Walther Meissner and Robert Ochsenfeld found in 1933. A magnet placed above one has nowhere to send its field, so it floats. In Japan, a train with superconducting magnets hovers above its track. In 2015 it reached 603 kilometres an hour.
 
 ## The strongest of all | magnetar
