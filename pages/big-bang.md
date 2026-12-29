@@ -1,5 +1,6 @@
 ---
 name: Big Bang
+subject: galaxies
 kind: How the universe began
 parent: universe
 also: the big bang, beginning of the universe, start of the universe, origin of the universe, birth of the universe, expansion of the universe, expanding universe, cosmology, hubble's law, inflation, cosmic inflation, primeval atom, lemaitre, dark energy, dark ages, first stars, nucleosynthesis, big bang nucleosynthesis, quark soup, antimatter

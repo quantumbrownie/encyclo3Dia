@@ -2,19 +2,21 @@
 import fs from 'fs';
 import { at, readAll } from './pages.mjs';
 import { writePages } from './html.mjs';
+import { browse, connect, GROUPS } from './subjects.mjs';
 
 const write = (file, text) => fs.writeFileSync(at(file), text);
-const pages = readAll();
+const pages = connect(readAll());
 write('site/data/entries.json', '[\n' + pages.map(e => JSON.stringify(e)).join(',\n') + '\n]\n');
+write('site/data/subjects.json', JSON.stringify(browse(pages)) + '\n');
 writePages(pages);
 
 const S = JSON.parse(fs.readFileSync(at('sources.json'), 'utf8'));
 write('site/data/credits.json', JSON.stringify({ sources: S.sources.map(({ files, ...s }) => s), notes: S.notes }, null, 1) + '\n');
 
-// The project on GitHub, which the "About" box links to. GitHub fills this in when it builds the site.
+// The names of the subjects, and the project on GitHub, which the "About" box links to. GitHub fills this in when it builds the site.
 // To try it on your own computer: REPO=owner/name node tools/build.mjs
 const repo = process.env.REPO || process.env.GITHUB_REPOSITORY || '';
-write('site/config.js', `/* made by tools/build.mjs */\nself.SITE=${JSON.stringify({ repo: repo ? 'https://github.com/' + repo : '', branch: process.env.BRANCH || 'main' })};\n`);
+write('site/config.js', `/* made by tools/build.mjs */\nself.SITE=${JSON.stringify({ repo: repo ? 'https://github.com/' + repo : '', branch: process.env.BRANCH || 'main', subjects: Object.fromEntries([...GROUPS].map(([id, g]) => [id, [g.name, g.place || 0]])) })};\n`);
 
 export const sourcesPage = () => {
   const o = ['# Sources and licences', '', '<!-- Made from sources.json by tools/build.mjs. Edit that file instead. -->', '',

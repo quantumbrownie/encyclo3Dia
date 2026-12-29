@@ -1,5 +1,6 @@
 ---
 name: Cosmic microwave background
+subject: galaxies
 kind: The oldest light in the universe
 parent: universe
 also: cosmic microwave background, cmb, cmbr, cosmic background radiation, cosmic microwave background radiation, microwave background, background radiation, relic radiation, oldest light, afterglow of the big bang, surface of last scattering, last scattering, recombination, cobe, wmap, planck satellite, holmdel horn, penzias and wilson, baryon acoustic oscillations

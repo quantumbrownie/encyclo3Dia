@@ -3,6 +3,7 @@ name: Electricity
 kind: Electric charge, and what it does
 parent: earth
 also: electric current, electric charge, voltage, power grid, electrical, static electricity
+words: electricity
 facts:
   Carried by: Mostly electrons, in wires
   Named after: Elektron, the Greek word for amber

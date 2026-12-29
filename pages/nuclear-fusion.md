@@ -3,6 +3,7 @@ name: Nuclear fusion
 kind: What powers the Sun
 parent: sun
 also: fusion, hydrogen fusion, proton-proton chain, solar core, core of the sun, inside the sun, helium-3, deuterium
+subject: ideas
 facts:
   Where: The core, the inner 25% of the Sun
   Temperature: About 15 million °C at the centre

@@ -3,6 +3,7 @@ name: Mount Rushmore
 kind: Memorial, South Dakota
 parent: earth
 also: rushmore, mt rushmore
+subject: landmarks
 facts:
   Each face: About 18 m tall
   Carved: 1927 to 1941

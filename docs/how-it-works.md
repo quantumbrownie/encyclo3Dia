@@ -477,6 +477,19 @@ World War I (`data/ww1.json`) works the same way, counted in days after 28 June 
 
 `globes.js` holds the ice age and human migration pages. `img/earth/ice_thick.png` and `ground_shift.png` are 6 by 6 sheets of frames, newest first, one every 2,500 years: ice thickness in metres is 4500 times the square of the value, and ground movement relative to the sea is (value x 255 - 110) x 3 m. `depth.png` is height + 170 m. `SITES`, `EARLY` and `ROUTES` hold the migration dates in thousands of years ago.
 
+## How pages connect
+
+`tools/subjects.mjs` works all of this out in the build, so there is no list to keep up when a page is added.
+
+- **Subject.** `SUBJECTS` lists them, in the order of the Browse box. `subjectOf` tells a page's subject from its settings. If it can't, `check.mjs` asks for a `subject:` line in the page's file, which also overrides the guess. A page with `stops` that isn't about a person counts as `ideas`.
+- **Related.** Each page ends with up to 8 related pages: first those in its own `see: ["water", "ocean"]`, a setting any page can have, then pages that name it or that it names, and pages with the same subject. Within a subject, the nearest in time, place or size come first. The last button opens Browse at that subject.
+- **Nearest entries** are only shown for places, and only list places.
+- **Links in the text.** The first time a page's text has the name of another page, it becomes a link. Names need their capital letter. For everyday words, give the page they lead to a line such as `words: plants`.
+- **The trail above the name** shows where a place is, and the subject of anything else: The human body, Human, above Heart.
+- **Browse** is `site/browse.js` and `data/subjects.json`. `#browse-body` at the end of an address opens it at that subject. It works without 3D.
+
+`tests/links.mjs` checks this on every page.
+
 ## Small extras an entry can have
 
 `lift` aims the view above the ground by that share of the entry's size. `tip` turns the model without turning the camera. `deep: [r, g, b]` gives an underwater background and hides the map. `beast` builds a prehistoric animal from the same generator as the dinosaurs. A `CTL` entry whose `range()` is null has view buttons but no slider. After building, `merge` flattens meshes that share a material, so move whole models with `tip` and `o`, not their parts.

@@ -1,5 +1,7 @@
 ---
 name: Galaxy
+subject: galaxies
+words: galaxy, galaxies
 kind: Stars held together by gravity
 parent: universe
 also: galaxies, spiral galaxy, spiral galaxies, barred spiral, elliptical galaxy, elliptical galaxies, irregular galaxy, dwarf galaxy, dwarf galaxies, quasar, quasars, active galaxy, spiral arms, density wave, dark matter, dark matter halo, galaxy rotation curve, vera rubin, galaxy merger, colliding galaxies, galaxy collision, cepheid, cepheids, hubble ultra deep field, deep field, m74, messier 74

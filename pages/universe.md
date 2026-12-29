@@ -2,6 +2,7 @@
 name: Observable universe
 kind: Everything we can see
 also: universe, cosmos, cosmic web
+subject: galaxies
 facts:
   Across: 93 billion light-years
   Age: 13.8 billion years

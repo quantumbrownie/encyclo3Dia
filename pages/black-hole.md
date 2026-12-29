@@ -2,7 +2,9 @@
 name: Black hole
 kind: Where gravity lets nothing out
 parent: earth
+subject: holes
 also: black holes, event horizon, singularity, schwarzschild radius, stellar black hole, supermassive black hole, hawking radiation, spaghettification, accretion disc, accretion disk, black hole merger, collapsar, wormhole
+words: black hole, black holes
 facts:
   What it is: So much mass in so little space that even light can’t leave
   If Earth were one: About 1.8 cm across

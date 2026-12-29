@@ -3,6 +3,7 @@ name: Titanic
 kind: Passenger liner, April 1912
 parent: earth
 also: rms titanic, carpathia
+subject: history
 facts:
   Length: About 269 m
   On board: About 2,200 people
