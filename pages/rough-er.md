@@ -21,5 +21,6 @@ scene:
   view: 1.2
   elev: 0.35
   legend: [["#60b874","ER"],["#f4b05c","Ribosomes on the ER"],["#e2ceaa","Free ribosomes"]]
+  see: ["ribosome","protein"]
 ---
 A maze of joined-up tubes and sheets, usually called the ER. Ribosomes stuck to its surface feed new proteins inside, where they fold into shape. Many others float free.

@@ -22,5 +22,6 @@ scene:
   layers: ["cell/red-blood-cell"]
   view: 1.4
   elev: 0.55
+  see: ["haemoglobin","protein"]
 ---
 A soft, dimpled disc packed with haemoglobin, the protein that carries oxygen. It has no nucleus, which leaves more room. It lasts about four months and squeezes through vessels narrower than itself.

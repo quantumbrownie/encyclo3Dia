@@ -58,7 +58,7 @@ Between sharing and handing over there is no sharp line. Atoms pull on shared el
 ## Why molecules have shapes | repel
 Pairs of electrons push each other away. Round one atom, they settle as far apart as they can. That simple rule gives the shape of a great many molecules. Two pairs make a straight line and three a flat triangle. Four don’t make a flat cross, as you might draw it, but point to the corners of a pyramid, 109.5 degrees apart. That is the shape of methane, and of every carbon atom in a diamond. Shape decides what a molecule smells of, sticks to and does.
 
-## The ring that puzzled chemists | ring
+## The ring that puzzled chemists | sixring
 Benzene has six carbon atoms and only six hydrogen, which seemed too few. August Kekulé worked out that it must be a ring, and later said that the idea came in a daydream about a snake biting its own tail. He drew single and double bonds in turn. But measurements show that all six are the same length, between a single and a double. Six electrons are shared by the whole ring, above and below it. Linus Pauling explained in 1931 why that makes it so stable.
 
 ## Breaking costs, joining pays | ledger
