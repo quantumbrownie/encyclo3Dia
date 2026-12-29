@@ -148,10 +148,15 @@ function drawPatch(p,at,L){const E=BY.earth,x=p.c.getContext('2d'),N=p.px,h=p.k*
   const each=(k,line)=>{if(PO){for(const r of MAP[k]){if(90-Math.max(r.y1*PO,r.y0*PO)>co+dy*1.42)continue;const P=polar(r,PO),D=r.P;for(let i=0;i<P.length;i+=2){const a=(P[i]-px)*ky,b=(P[i+1]-py)*ky;/* skip the seam where Antarctica is cut to the pole */i&&!(line&&(D[i+1]<-89||D[i-1]<-89))?x.lineTo(a,b):x.moveTo(a,b)}}return}for(const o of[-360,0,360])for(const r of MAP[k])if(r.x1+o>X0&&r.x0+o<X0+2*dx&&r.y1>Y1-2*dy&&r.y0<Y1){const P=r.P;for(let i=0;i<P.length;i+=2){const a=(P[i]+o-X0)*kx,b=(Y1-P[i+1])*ky;i?x.lineTo(a,b):x.moveTo(a,b)}}};
   const go=(k,fill,st,w)=>{x.beginPath();each(k);if(fill){x.fillStyle=fill;x.fill('evenodd')}if(st){if(PO){x.beginPath();each(k,1)}x.strokeStyle=st;x.lineWidth=w;x.stroke()}},w=N/700;x.lineJoin='round';
   if(PO>0){/* sea ice */const a=-px*ky,b=-py*ky,g=x.createRadialGradient(a,b,0,a,b,11*ky);g.addColorStop(0,'#d9e3ea');g.addColorStop(.72,'#d5e0e8');g.addColorStop(1,'#d5e0e800');x.fillStyle=g;x.fillRect(0,0,N,N)}
-  go('land',lat<-62?'#dfe8ec':'#6b6058','#8fd0cb',w*1.4);
+  const S=L<5.75?CITY.near(lat,lon,L):[],show=CITY.see(L,S),see=PO||lat<-58||!PHOTOS.can()?0:show,P=see?PHOTOS.plan(p,L,X0,Y1,dx,dy,kx,ky):null,under=!P||!P.full||see<1;p.see=show;
+  if(under)go('land',lat<-62?'#dfe8ec':'#6b6058',P?null:'#8fd0cb',w*1.4);
   /* tint the land with its own colours; the picture is coarse, so this fades out close to the ground, except around real 3D ground, which it has to match */
-  const pic=!PO&&lat>-58&&HOME.U.tint.value&&HOME.U.ground.value,t=pic?cur.model==='land'?1:ss(L,5.1,5.9):0;if(t>0){const I=pic.image,ih=I.height/180;x.save();x.beginPath();each('land');x.clip('evenodd');x.globalAlpha=t;x.imageSmoothingQuality='high';for(const o of[-360,0,360])x.drawImage(I,0,0,I.width,ih*150,(o-180-X0)*kx,(Y1-90)*ky,360*kx,150*ky);x.restore()}
-  go('urban','#a58c76');go('lake','#5aa9ae');go('river',null,'#62aeb6',w*(dy<4?1.5:.7));x.setLineDash([w*6,w*4]);go('border',null,'#fff6d8',w*1.3);x.setLineDash([]);if(L<5.75){const S=CITY.near(lat,lon,L);p.city=S.length;if(S.length&&!PO)CITY.draw(x,S,X0,Y1,kx,ky,N,L,dy);if(!PO)CITY.drawPhotos(x,S,X0,Y1,kx,ky,N,lat,lon,L)}
+  const pic=!PO&&lat>-58&&HOME.U.tint.value&&HOME.U.ground.value,t=pic&&under?cur.model==='land'||see===1?1:ss(L,5.1,5.9):0;if(t>0){const I=pic.image,ih=I.height/180;x.save();x.beginPath();each('land');x.clip('evenodd');x.globalAlpha=t;x.imageSmoothingQuality='high';for(const o of[-360,0,360])x.drawImage(I,0,0,I.width,ih*150,(o-180-X0)*kx,(Y1-90)*ky,360*kx,150*ky);x.restore()}
+  const line=()=>{x.setLineDash([w*6,w*4]);go('border',null,'#fff6d8',w*1.3);x.setLineDash([])};
+  if(see<1){go('urban','#a58c76');go('lake','#5aa9ae');go('river',null,'#62aeb6',w*(dy<4?1.5:.7));line()}
+  if(L<5.75){p.city=S.length;if(S.length&&!PO&&see<1)CITY.draw(x,S,X0,Y1,kx,ky,N,L,dy)}
+  if(P){PHOTOS.paint(x,P,Y1,ky,see);line()}
+  if(L<5.75&&!PO)CITY.drawPhotos(x,S,X0,Y1,kx,ky,N,lat,lon,L);
   x.globalCompositeOperation='destination-in';const q=x.createRadialGradient(N/2,N/2,N*.36,N/2,N/2,N*.5);q.addColorStop(0,'#000');q.addColorStop(1,'#0000');x.fillStyle=q;x.fillRect(0,0,N,N);
   const pos=p.b.attributes.position,uv=p.b.attributes.uv,r=E.size/2;p.c0=u.clone().applyQuaternion(E.q);let i=0;for(let a=0;a<=p.n;a++)for(let b=0;b<=p.n;b++,i++){const fx=b/p.n,fy=a/p.n,X=px+fx*2*dy,Y=py+fy*2*dy,P=(PO?onBall(PO*(90-Math.hypot(X,Y)),Math.atan2(X,Y*PO)/rad):onBall(cl(Y1-fy*2*dy,-90,90),X0+fx*2*dx)).applyQuaternion(E.q).sub(p.c0).multiplyScalar(r/h);pos.setXYZ(i,P.x,P.y,P.z);uv.setXY(i,fx,1-fy)}pos.needsUpdate=uv.needsUpdate=true;p.t.needsUpdate=true;p.L=L;p.h=h;p.lat=lat;p.lon=lon}
 

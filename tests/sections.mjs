@@ -5,7 +5,7 @@ import { serve } from '../tools/serve.mjs';
 
 const BASE = '/encyclo3dia/', PORT = 8126;
 const server = await serve(PORT, BASE);
-const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', ...(process.env.CI || process.getuid?.() === 0 ? ['--no-sandbox'] : [])] });
+const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--host-resolver-rules=MAP tiles.maps.eox.at ~NOTFOUND', ...(process.env.CI || process.getuid?.() === 0 ? ['--no-sandbox'] : [])] });
 // PART=2/3 runs the second third of the checks, so that several computers can share them. Without it, everything runs
 const [part, parts] = (process.env.PART || '1/1').split('/').map(Number), mine = i => i % parts === part - 1;
 const errors = [];
