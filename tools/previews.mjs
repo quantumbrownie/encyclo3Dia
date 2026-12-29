@@ -23,7 +23,7 @@ const CSS = `#form,#mapbtn,#nav,#tools,#menu,#list,#note,#crumb,#lead,#panel>:no
 const server = await serve(0), site = `http://localhost:${server.address().port}/`, queue = [...todo];
 let done = 0;
 await Promise.all([...Array(Math.min(3, todo.length))].map(async () => {
-  const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', ...(process.getuid?.() === 0 ? ['--no-sandbox'] : [])] });
+  const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--host-resolver-rules=MAP tiles.maps.eox.at ~NOTFOUND', ...(process.getuid?.() === 0 ? ['--no-sandbox'] : [])] });
   for (let id; (id = queue.shift());) {
     // a new page each time, so that nothing is left over from the one before
     const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, reducedMotion: 'reduce' });
