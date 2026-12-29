@@ -2,7 +2,7 @@
 name: Albert Einstein
 kind: Physicist, 1879 to 1955
 parent: earth
-also: einstein, relativity, general relativity, special relativity
+also: einstein
 facts:
   Born: 14 March 1879, Ulm, Germany
   Died: 18 April 1955, Princeton, United States
@@ -54,7 +54,7 @@ scene:
   pins: {"The eclipse that made him famous":[["Sobral",-3.69,-40.35],["Príncipe",1.6,7.4]],"Famous everywhere":[["New York, 1921",40.7,-74],["Tokyo, 1922",35.68,139.7],["Jerusalem, 1923",31.78,35.22],["Buenos Aires, 1925",-34.6,-58.4],["Pasadena, 1931",34.15,-118.14]],"The letter about the bomb":[["Nassau Point",41,-72.44]]}
   photo: ["einstein-1921.jpg","Einstein in Vienna in 1921","Ferdinand Schmutzer, restored by Adam Cuerden","Public domain","https://commons.wikimedia.org/wiki/File:Einstein_1921_by_F_Schmutzer_-_restoration.jpg"]
   photos: {"Switzerland":["einstein-patent-office.jpg","Einstein at the patent office in Bern, about 1904","Lucien Chavan","Public domain","https://commons.wikimedia.org/wiki/File:Einstein_patentoffice_full.jpg"]}
-  see: ["sun","nuclear-fusion","m87-black-hole","mercury","atomic-bombing-of-hiroshima","atomic-bombing-of-nagasaki"]
+  see: ["theory-of-relativity","gravity","black-hole","sun","nuclear-fusion","m87-black-hole","mercury","atomic-bombing-of-hiroshima","atomic-bombing-of-nagasaki"]
 ---
 The physicist who changed how we think about space, time, light and gravity. He did his most famous work at 26, while checking other people’s inventions at the patent office in Bern. Scroll to follow his life around the world, and into his ideas.
 

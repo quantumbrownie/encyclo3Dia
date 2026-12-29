@@ -6,7 +6,8 @@
      life    [[place, latitude, longitude, year], ...] where they lived, in order. Drawn as a path over the globe
      born, died  years, with decimals for months
      stops   {section title: {at, wide, years, when, place, aged}, ...}, one for every section. Only people need years
-               at      [latitude, longitude], "sun", "night" (wherever on Earth it is about midnight now), or {"sky": [right ascension in hours, declination, light-years]}
+               at      [latitude, longitude], "sun", "night" (wherever on Earth it is about midnight now), {"sky": [right ascension in hours, declination, light-years]},
+                       or {"page": "cygnus-x-1"} for the place of a page out in space
                wide    how much to show, in metres
                years   [from, to], for the line of years. when is the same in words, if "1902 to 1909" won't do
                place   shown with the years. If it is one of the places in life, that one is picked out
@@ -32,7 +33,7 @@ const LIVES={e:null,k:'',now:'',due:0,t:0,dt:0,
   put(e,S,idea=S?null:e.open){const F=this.first(e),old=e.idea&&IDEAS[e.idea];if(old&&old.end&&e.idea!==idea)old.end(e);for(const k of['on','sunpos','sky','body','n','elev','solo','idea'])delete e[k];e.parent=F.parent;e.size=S?S.wide:F.size;const I=idea&&IDEAS[idea];if(I)e.idea=idea;
     /* a page with a model of its own, such as DNA in its place inside the cell: the model makes way for the scenes, and comes back at the top or where a scene is built on it */
     const own=F.model&&(!S&&!I||I&&I.model);for(const k of this.OWN)e[k]=own?F[k]:undefined;e.model=own?F.model:'none';e.view=own?F.view:1;if(own)e.size=F.size;if(F.exhibit&&!(S&&S.at))e.exhibit=F.exhibit;
-    if(!S||own)e.on=F.on;else if(!S.at)e.on=undefined;else if(S.at==='night'){const[lo,la]=HOME.subsolar(Date.now());e.on=['earth',-la,((lo%360+720)%360)-180]}else if(S.at==='sun'){e.sunpos=1;e.parent='sun'}else if(S.at.sky){e.sky=S.at.sky;e.parent='universe'}else e.on=['earth',...S.at];
+    if(!S||own)e.on=F.on;else if(!S.at)e.on=undefined;else if(S.at==='night'){const[lo,la]=HOME.subsolar(Date.now());e.on=['earth',-la,((lo%360+720)%360)-180]}else if(S.at==='sun'){e.sunpos=1;e.parent='sun'}else if(S.at.sky){e.sky=S.at.sky;e.parent='universe'}else if(S.at.page){e.sky=Object.assign([0,0,1],{spot:BY[S.at.page].b.clone()});e.parent=BY[S.at.page].parent}else e.on=['earth',...S.at];
     if(I&&I.solo&&!e.exhibit){e.solo=I.solo;e.elev=I.elev||.2}else if(own)e.elev=F.elev;else if(S&&e.on)e.elev=S.wide>4e6?1.45:1.2;const up=S?S.elev:F.elev;if(up)e.elev=up;if(S&&S.lift)e.lift=S.lift;
     locate(e);if(e.exhibit){anchor();if(I)e.min=e.L-.6}if(e.solo)e.b.addScaledVector(e.n,I.solo>1?e.size*100:.85);if(e.solo||!e.on)e.min=e.L-.6},
   /* the reader has reached another section (s), or gone back above the first */

@@ -8,6 +8,10 @@ facts:
   ATP per turn: 3
   Speed: Up to 100 or more turns a second
 note: Measured shape of the human version: Protein Data Bank 8H9S.
+sources:
+  - Research on the c8 ring of animal ATP synthase | https://pmc.ncbi.nlm.nih.gov/articles/PMC2947903
+  - Research on how fast ATP synthase turns | https://pmc.ncbi.nlm.nih.gov/articles/PMC7594442
+  - Wikipedia: Adenosine triphosphate | https://en.wikipedia.org/wiki/Adenosine_triphosphate
 scene:
   size: 2.3708e-8
   exhibit: [-0.000007583838934890321,0.000001261579834900455,0.00001011676352774452]

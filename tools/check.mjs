@@ -68,7 +68,7 @@ for (const e of pages) {
     for (const t of titles) if (person && !e.stops[t]) say(f, `"stops" has nothing for the section "${t}"`);
     for (const [t, v] of Object.entries(e.stops)) {
       if (!titles.has(t)) say(f, `"stops" names a section that isn't there: "${t}"`);
-      if (!(where(v.at) || v.at === 'sun' || v.at === 'night' || !person && !v.at || Array.isArray(v.at?.sky))) say(f, `"stops" for "${t}": "at" must be [latitude, longitude], "sun", "night" or {"sky": [hours, degrees, light-years]}`);
+      if (!(where(v.at) || v.at === 'sun' || v.at === 'night' || !person && !v.at || Array.isArray(v.at?.sky) || by.has(v.at?.page))) say(f, `"stops" for "${t}": "at" must be [latitude, longitude], "sun", "night", {"sky": [hours, degrees, light-years]} or {"page": a page out in space}`);
       if (!num(v.wide, 1e-15, 1e27) && (person || 'wide' in v)) say(f, `"stops" for "${t}": "wide" must be a number of metres`);
       if (person && !(Array.isArray(v.years) && num(v.years[0], e.born - 1, 2200) && num(v.years[1], v.years[0], 2200))) say(f, `"stops" for "${t}": "years" must be [from, to]`);
     }
