@@ -5,6 +5,8 @@ parent: earth
 subject: animals
 facts:
   Across: About 8 cm
+sources:
+  - Apple (Wikipedia) | https://en.wikipedia.org/wiki/Apple
 scene:
   size: 0.08
   exhibit: [0.04,-0.06,0]

@@ -5,6 +5,8 @@ parent: moon
 also: sea of showers
 facts:
   Across: About 1,150 km
+sources:
+  - Mare Imbrium (Wikipedia) | https://en.wikipedia.org/wiki/Mare_Imbrium
 scene:
   size: 1150000
   on: ["moon",32.8,-15.6]

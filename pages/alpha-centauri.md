@@ -6,6 +6,8 @@ also: rigil kentaurus
 facts:
   Distance: 4.34 light-years
   Size: 1.2 times the Sun
+sources:
+  - Alpha Centauri (Wikipedia) | https://en.wikipedia.org/wiki/Alpha_Centauri
 scene:
   size: 1700000000
   model: "star"

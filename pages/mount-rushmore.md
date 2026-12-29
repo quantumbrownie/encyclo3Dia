@@ -8,6 +8,8 @@ facts:
   Each face: About 18 m tall
   Carved: 1927 to 1941
 data: Heights from the U.S. Geological Survey, about 10 m apart, and colours from a Sentinel-2 satellite picture of July 2026. The smallest things it can show are about 10 m across. That is too coarse for the carved faces.
+sources:
+  - Mount Rushmore (Wikipedia) | https://en.wikipedia.org/wiki/Mount_Rushmore
 scene:
   size: 9000
   on: ["earth",43.8791,-103.4591]

@@ -5,6 +5,8 @@ parent: milky-way
 facts:
   Distance: 5.96 light-years
   Size: About 19% of the Sun
+sources:
+  - Barnard’s Star (Wikipedia) | https://en.wikipedia.org/wiki/Barnard%27s_Star
 scene:
   size: 260000000
   model: "star"

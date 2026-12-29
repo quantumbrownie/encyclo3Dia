@@ -3,6 +3,8 @@ name: Chemical elements
 kind: Periodic table
 parent: earth
 also: periodic table, element, elements, atoms
+sources:
+  - Chemical element (Wikipedia) | https://en.wikipedia.org/wiki/Chemical_element
 scene:
   size: 2.4e-10
   exhibit: [0,0,0]

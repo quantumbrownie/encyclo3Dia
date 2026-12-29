@@ -7,8 +7,10 @@ subject: history
 facts:
   Buried: AD 79, probably in autumn
   Still under ash: About a third
-  Volcano: Vesuvius, 10 km away
+  Volcano: Vesuvius, about 8 km away
 data: Heights from the Copernicus DEM, about 30 m apart, and colours from a Sentinel-2 satellite picture of July 2026. The smallest things it can show are about 10 m across.
+sources:
+  - Pompeii (Wikipedia) | https://en.wikipedia.org/wiki/Pompeii
 scene:
   size: 14000
   on: ["earth",40.7508,14.4869]

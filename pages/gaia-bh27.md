@@ -9,6 +9,8 @@ facts:
   Distance: About 420 light-years
   Companion: Every 16.3 years
 data: El-Badry, arXiv 2612.05617
+sources:
+  - A white dwarf orbiting the nearest known black hole (El-Badry and others, arXiv) | https://arxiv.org/abs/2612.05617
 scene:
   size: 52449.72
   model: "hole"
@@ -16,4 +18,4 @@ scene:
   view: 6.5
   quiet: 1
 ---
-The nearest known black hole. It is paired with a magnetic white dwarf that may itself be two white dwarfs merged into one. Nothing is falling in, so the only sign of it is the starlight it bends.
+The nearest known black hole. It is paired with a magnetic white dwarf that may itself be two white dwarfs merged into one. Nothing is falling in, so it gives off almost no light.

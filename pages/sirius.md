@@ -6,6 +6,8 @@ also: dog star
 facts:
   Distance: 8.6 light-years
   Size: 1.7 times the Sun
+sources:
+  - Sirius (Wikipedia) | https://en.wikipedia.org/wiki/Sirius
 scene:
   size: 2380000000
   model: "star"

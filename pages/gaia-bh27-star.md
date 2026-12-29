@@ -6,6 +6,8 @@ facts:
   Mass: 1.10 Suns
   Orbit: 16.3 years
   Mean separation: 13.83 times Earth to Sun
+sources:
+  - A white dwarf orbiting the nearest known black hole (El-Badry and others, arXiv) | https://arxiv.org/abs/2612.05617
 scene:
   size: 12518999.999999998
   model: "star"

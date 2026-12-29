@@ -5,6 +5,9 @@ parent: local-group
 also: magellanic cloud
 facts:
   Distance: About 160,000 light-years
+sources:
+  - Large Magellanic Cloud (Wikipedia) | https://en.wikipedia.org/wiki/Large_Magellanic_Cloud
+  - SN 1987A (Wikipedia) | https://en.wikipedia.org/wiki/SN_1987A
 scene:
   size: 3e+20
   model: "lmc"

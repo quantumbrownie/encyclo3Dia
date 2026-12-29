@@ -4,6 +4,8 @@ kind: Satellite galaxy
 parent: local-group
 facts:
   Distance: About 200,000 light-years
+sources:
+  - Small Magellanic Cloud (Wikipedia) | https://en.wikipedia.org/wiki/Small_Magellanic_Cloud
 scene:
   size: 1.8e+20
   model: "lmc"

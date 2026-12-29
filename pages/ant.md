@@ -4,7 +4,9 @@ kind: Living thing
 parent: earth
 subject: animals
 facts:
-  Length: About 5 mm
+  Length: Under 1 mm to about 5 cm, by species
+sources:
+  - Ant (Wikipedia) | https://en.wikipedia.org/wiki/Ant
 scene:
   size: 0.005
   exhibit: [0.0007,0.0037,0]

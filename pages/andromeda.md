@@ -6,6 +6,8 @@ also: m31, messier 31
 facts:
   Distance: 2.5 million light-years
   Across: About 152,000 light-years
+sources:
+  - Andromeda Galaxy (Wikipedia) | https://en.wikipedia.org/wiki/Andromeda_Galaxy
 scene:
   size: 1.44e+21
   model: "andromeda"

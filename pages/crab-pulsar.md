@@ -6,6 +6,8 @@ also: neutron star, pulsar
 facts:
   Across: About 20 km
   Spin: 30 times a second
+sources:
+  - Crab Pulsar (Wikipedia) | https://en.wikipedia.org/wiki/Crab_Pulsar
 scene:
   size: 22000
   model: "neutron"
