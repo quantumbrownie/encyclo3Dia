@@ -7,7 +7,7 @@ const here = import.meta.dirname;
 // GitHub gives each group a computer of its own, so they should take about as long as each other.
 // A file name with a part, such as 1/3, runs that share of the file's checks.
 const GROUPS = [
-  ['messages', 'links', 'loading', 'scroll', 'flights', 'phone', 'sound', 'skyline', 'animals', 'shuttle', 'parts', 'countries'],
+  ['messages', 'links', 'loading', 'scroll', 'flights', 'phone', 'sound', 'skyline', 'animals', 'pair', 'shuttle', 'parts', 'countries'],
   ['pages', 'memory', 'gpu'],
   ['sections 1/3'],
   ['sections 2/3'],

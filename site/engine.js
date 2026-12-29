@@ -77,7 +77,7 @@ function orient(e,L){const G=gen(L);let q,ax,a,b;
 
 /* the view drifts from an entry to its parent, and on outwards, once the gap between them is small on screen */
 const line=e=>{const c=[];if(e.exhibit||e.guest)return[e.host,...line(e.host)];let p=e.body||BY[e.parent];while(p){c.push(p);p=p.id==='local-group'?BY.laniakea:BY[p.parent]}return c};
-function aim(e,L){const o=e.o.clone(),at=v3();let from=(e.Ls||e.L)+.25;if(e.lift&&e.n)at.copy(e.n).multiplyScalar(e.lift*e.size*(1-ss(L,e.L+.5,e.L+1.6)));if(e.pan)at.add(e.pan);if(e.trip){const l=e.trip.frame==='l2',S=l?v3():BY.sun.b;at.copy(S).sub(e.b).multiplyScalar(l?.45*ss(L,8.6,9.4):ss(L,10.5,12)*(1-.5*(e.trip.mid?ss(L,13,13.6):0)));from=l?10.2:14.4}if(e.mission){at.copy(MISSION.C).sub(e.b).multiplyScalar(ss(L,7.7,8.6));from=9.2}for(const p of e.up||(e.up=line(e))){const d=p.b.clone().sub(e.b).add(p.o).sub(e.o),gap=d.distanceTo(at);if(gap<1e-18)continue;const s=Math.max(from,lg(gap*3)),t=ss(L,s,s+.8);if(!t)break;at.lerp(d,t);from=s+.8;if(t<1)break}MOONS.centre(e,at);return{b:e.b,o:o.add(at)}}
+function aim(e,L){const o=e.o.clone(),at=v3();let from=(e.Ls||e.L)+.25;if(e.lift&&e.n)at.copy(e.n).multiplyScalar(e.lift*e.size*(1-ss(L,e.L+.5,e.L+1.6)));if(e.pair)at.add(v3(BODY.pair()*BODY.lean(e,L),0,0).applyQuaternion(e.q).multiplyScalar(1-ss(L,e.L+.5,e.L+1.6)));if(e.pan)at.add(e.pan);if(e.trip){const l=e.trip.frame==='l2',S=l?v3():BY.sun.b;at.copy(S).sub(e.b).multiplyScalar(l?.45*ss(L,8.6,9.4):ss(L,10.5,12)*(1-.5*(e.trip.mid?ss(L,13,13.6):0)));from=l?10.2:14.4}if(e.mission){at.copy(MISSION.C).sub(e.b).multiplyScalar(ss(L,7.7,8.6));from=9.2}for(const p of e.up||(e.up=line(e))){const d=p.b.clone().sub(e.b).add(p.o).sub(e.o),gap=d.distanceTo(at);if(gap<1e-18)continue;const s=Math.max(from,lg(gap*3)),t=ss(L,s,s+.8);if(!t)break;at.lerp(d,t);from=s+.8;if(t<1)break}MOONS.centre(e,at);return{b:e.b,o:o.add(at)}}
 
 /* ---------- stage ---------- */
 /* without WebGL the rest of this file can't run, so app.js says why */
@@ -406,7 +406,7 @@ function wander(){const B=world();if(!B)return false;if(roam&&!yaw&&!tilt&&!sway
 /* turn the world until the grabbed point sits under the pointer again */
 function hold(G,x,y){if(!roam)return;for(let i=0;i<5;i++){const h=ground0(roam.body,x,y);if(!h.n)return;if(h.n.distanceTo(G)<1e-12)return;place(roam,roam.n.clone().applyQuaternion(new THREE.Quaternion().setFromUnitVectors(h.n,G)))}dirty=true}
 const under=(x,y)=>{const B=world();return B?ground0(B,x,y).n:null};
-function zoomTo(d,x,y){grab();spin=null;const map=!orbiting()&&wander();const L0=ZT?ZT.L:L;ZT={L:cl(L0+d,foc().min,MAXL),x,y,G:map&&x!=null?under(x,y):null}}
+function zoomTo(d,x,y){grab();if(d<0&&x!=null)BODY.toward(x);spin=null;const map=!orbiting()&&wander();const L0=ZT?ZT.L:L;ZT={L:cl(L0+d,foc().min,MAXL),x,y,G:map&&x!=null?under(x,y):null}}
 const turn=(dx,dy)=>{FIG.go=null;if(!orbiting()&&wander()){roam.head-=dx;roam.el=cl(roam.now+dy,.1,1.555)}else{const c=foc();[dx,dy]=pushed(dx,dy);yaw-=dx*1.4;tilt=cl(tilt-dy*1.4,c.n&&L<lg(c.body.size)&&!c.roam?rise(c,L)-1.56:-1.5,c.n&&L<lg(c.body.size)&&!c.roam?rise(c,L)-.07:1.5)}dirty=true};
 function motion(dt){if(ZT){const k=1-Math.exp(-dt/95);L+=(ZT.L-L)*k;if(ZT.G)hold(ZT.G,ZT.x,ZT.y);if(ZT.el!=null&&roam){roam.el+=(ZT.el-roam.el)*k;let h=ZT.head-roam.head;h=Math.atan2(Math.sin(h),Math.cos(h));roam.head+=h*k}if(Math.abs(ZT.L-L)<.002&&(ZT.el==null||Math.abs(ZT.el-roam.el)+Math.abs(Math.sin((ZT.head-roam.head)/2))<.004)){L=ZT.L;ZT=null}dirty=true}
   if(spin&&roam){const a=spin.w*dt;place(roam,roam.n.clone().applyAxisAngle(spin.ax,a));spin.w*=Math.exp(-dt/330);if(Math.abs(spin.w)*V*roam.body.size/2/10**L<.004)spin=null;dirty=true}}
@@ -416,7 +416,7 @@ const pts=new Map();let moved=0,G0=null,two=null,trail=[],tapAt=0,tapXY=[0,0];
 const pair=()=>{const[a,b]=[...pts.values()];return{x:(a[0]+b[0])/2,y:(a[1]+b[1])/2,d:Math.hypot(a[0]-b[0],a[1]-b[1])||1,a:Math.atan2(b[1]-a[1],b[0]-a[0])}};
 cv.onpointerdown=e=>{try{cv.setPointerCapture(e.pointerId)}catch{}const r=cv.getBoundingClientRect(),q=[e.clientX-r.left,e.clientY-r.top];pts.set(e.pointerId,q);drag=true;spin=null;trail=[];if(pts.size===1){moved=0;G0=null;cv.turning=e.button===2||e.button===1||e.shiftKey||e.ctrlKey||e.metaKey}else{moved=99;two={...pair(),kind:null};two.s={...two};G0=null}};
 cv.onpointermove=e=>{const p=pts.get(e.pointerId);if(!p)return;const r=cv.getBoundingClientRect(),q=[e.clientX-r.left,e.clientY-r.top],dx=q[0]-p[0],dy=q[1]-p[1];moved+=Math.abs(dx)+Math.abs(dy);pts.set(e.pointerId,q);
-  if(pts.size===2){grab();ZT=null;const n=pair(),map=!orbiting()&&wander(),s=two.s;if(!two.kind){const dd=Math.abs(n.d-s.d),da=Math.abs(Math.atan2(Math.sin(n.a-s.a),Math.cos(n.a-s.a)))*s.d/2,my=Math.abs(n.y-s.y);if(Math.max(dd,da,my)<9)return;two.kind=my>1.6*Math.max(dd,da)?'tilt':'pinch';Object.assign(two,n);two.G=map?under(n.x,n.y):null;return}
+  if(pts.size===2){grab();ZT=null;const n=pair(),map=!orbiting()&&wander(),s=two.s;if(!two.kind){const dd=Math.abs(n.d-s.d),da=Math.abs(Math.atan2(Math.sin(n.a-s.a),Math.cos(n.a-s.a)))*s.d/2,my=Math.abs(n.y-s.y);if(Math.max(dd,da,my)<9)return;two.kind=my>1.6*Math.max(dd,da)?'tilt':'pinch';Object.assign(two,n);two.G=map?under(n.x,n.y):null;BODY.toward(n.x);return}
     if(two.kind==='tilt')turn(0,(n.y-two.y)*.006);else{const da=Math.atan2(Math.sin(n.a-two.a),Math.cos(n.a-two.a));if(map)roam.head+=da;else yaw+=da;L=cl(L-lg(n.d/two.d)*(map?1:1.5),foc().min,MAXL);if(two.G)hold(two.G,n.x,n.y)}Object.assign(two,n);dirty=true;return}
   if(pts.size!==1||moved<=6)return;grab();ZT=null;
   if(cv.turning)turn(dx*.006,dy*.006);
@@ -425,7 +425,7 @@ cv.onpointermove=e=>{const p=pts.get(e.pointerId);if(!p)return;const r=cv.getBou
   else{const c=foc(),low=c.n&&!c.roam&&L<lg(c.body.size),[ux,uy]=pushed(dx,dy);yaw-=ux*.007;tilt=cl(tilt-uy*.007,low?rise(c,L)-1.56:-1.5,low?rise(c,L)-.07:1.5);dirty=true}};
 cv.onpointerup=cv.onpointercancel=e=>{const was=pts.size,q=pts.get(e.pointerId)||[0,0],tap=e.type==='pointerup'&&moved<7&&was===1&&!cv.turning;pts.delete(e.pointerId);drag=pts.size>0;two=null;G0=null;if(was===2){moved=99;return}
   if(trail.length>1&&roam&&!calm){const now=performance.now(),a=trail[0],b=trail.at(-1);if(now-b[0]<60&&b[0]-a[0]>8){const ax=a[1].clone().cross(b[2]),an=ax.length();if(an>1e-13)spin={ax:ax.normalize(),w:Math.asin(cl(an))/(b[0]-a[0]+16)}}}trail=[];
-  if(tap){const now=performance.now(),dbl=now-tapAt<330&&Math.hypot(q[0]-tapXY[0],q[1]-tapXY[1])<24;tapAt=dbl?0:now;tapXY=q;const h=hits.find(b=>q[0]>b[0]-8&&q[0]<b[2]+8&&q[1]>b[1]-14&&q[1]<b[3]+14);if(dbl)zoomTo(-.6,...q);else if(h)visit(h[4])}};
+  if(tap){const now=performance.now(),dbl=now-tapAt<330&&Math.hypot(q[0]-tapXY[0],q[1]-tapXY[1])<24;tapAt=dbl?0:now;tapXY=q;const h=hits.find(b=>q[0]>b[0]-8&&q[0]<b[2]+8&&q[1]>b[1]-14&&q[1]<b[3]+14);if(dbl)zoomTo(-.6,...q);else if(h)visit(h[4]);else BODY.toward(q[0])}};
 /* compass and tilt buttons */
 const face=(head,el)=>{grab();spin=null;if(orbiting()||!wander())return;ZT={L,G:null,head:head??roam.head,el:el??roam.now}};
 $('compass').onclick=()=>face(0);$('lean').onclick=()=>{if(!orbiting()&&wander())face(null,roam.now>1.2?.55:1.555)};
