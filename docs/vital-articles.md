@@ -4,7 +4,7 @@ Made by `node tools/vital.mjs`. Change `tools/data/vital/level3.json`, not this 
 
 The subjects are Wikipedia's [level 3 vital articles](https://en.wikipedia.org/wiki/Wikipedia:Vital_articles/Level_3), as listed on 28 December 2026 (999 of them), by its editors, CC BY-SA 4.0. A star marks the 100 at [level 2](https://en.wikipedia.org/wiki/Wikipedia:Vital_articles/Level_2). The sorting is this project's own judgement.
 
-**24 of the top 100 and 70 of all 999 have a page of their own.** Another 66 are covered in part by a page about something else, and 63 countries, cities and elements open with facts from data but no article.
+**24 of the top 100 and 72 of all 999 have a page of their own.** Another 64 are covered in part by a page about something else, and 63 countries, cities and elements open with facts from data but no article.
 
 | | Subjects | Own page | Part of another | Only basic facts | Missing |
 |---|---|---|---|---|---|
@@ -15,11 +15,11 @@ The subjects are Wikipedia's [level 3 vital articles](https://en.wikipedia.org/w
 | History | 80 | 5 | 2 | 0 | 73 |
 | Places and the Earth | 95 | 12 | 9 | 21 | 53 |
 | Life, body and health | 105 | 9 | 18 | 0 | 78 |
-| Space, matter and numbers | 159 | 25 | 25 | 9 | 100 |
+| Space, matter and numbers | 159 | 27 | 23 | 9 | 100 |
 | Inventions | 95 | 1 | 8 | 0 | 86 |
 | Arts and everyday life | 95 | 2 | 3 | 0 | 90 |
 | Society and belief | 212 | 1 | 0 | 0 | 211 |
-| **All** | 999 | 70 | 66 | 63 | 800 |
+| **All** | 999 | 72 | 64 | 63 | 800 |
 
 The groups below are in the order to work through them. **Full pages** have sections and several views. **Shorter pages** have one good model: see "Shorter pages" in [how-it-works.md](how-it-works.md). **Last** are ideas such as justice or belief, which have no obvious thing to model and need a plan first. A page in brackets already covers part of the subject.
 
@@ -77,9 +77,9 @@ Elephant, camel, blue whale and honey bee have pages too, but are on Wikipedia's
 
 ## 7. Space, matter and numbers
 
-**Done (25):** [Universe](../pages/universe.md)*, [Solar System](../pages/solar-system.md)*, [Sun](../pages/sun.md)*, [Mercury (planet)](../pages/mercury.md), [Venus](../pages/venus.md), [Earth](../pages/earth.md)*, [Moon](../pages/moon.md)*, [Mars](../pages/mars.md), [Jupiter](../pages/jupiter.md), [Saturn](../pages/saturn.md), [Uranus](../pages/uranus.md), [Neptune](../pages/neptune.md), [Milky Way](../pages/milky-way.md), [Energy](../pages/energy.md)*, [Time](../pages/time.md)*, [Electricity](../pages/electricity.md)*, [Atom](../pages/atom.md), [Proton](../pages/proton.md), [Light](../pages/light.md), [DNA](../pages/dna.md), [Periodic table](../pages/elements.md), [Water](../pages/water.md)*, [Fire](../pages/fire.md)*, [Number](../pages/number.md)*, [Geometry](../pages/geometry.md)*.
+**Done (27):** [Universe](../pages/universe.md)*, [Solar System](../pages/solar-system.md)*, [Sun](../pages/sun.md)*, [Mercury (planet)](../pages/mercury.md), [Venus](../pages/venus.md), [Earth](../pages/earth.md)*, [Moon](../pages/moon.md)*, [Mars](../pages/mars.md), [Jupiter](../pages/jupiter.md), [Saturn](../pages/saturn.md), [Uranus](../pages/uranus.md), [Neptune](../pages/neptune.md), [Big Bang](../pages/big-bang.md), [Galaxy](../pages/galaxy.md), [Milky Way](../pages/milky-way.md), [Energy](../pages/energy.md)*, [Time](../pages/time.md)*, [Electricity](../pages/electricity.md)*, [Atom](../pages/atom.md), [Proton](../pages/proton.md), [Light](../pages/light.md), [DNA](../pages/dna.md), [Periodic table](../pages/elements.md), [Water](../pages/water.md)*, [Fire](../pages/fire.md)*, [Number](../pages/number.md)*, [Geometry](../pages/geometry.md)*.
 
-**Full pages (16):** Big Bang ([universe](../pages/universe.md)), Black hole ([sagittarius-a](../pages/sagittarius-a.md)), Galaxy ([milky-way](../pages/milky-way.md)), Star ([sun](../pages/sun.md)), Gravity, Magnetism, Matter*, Particle physics ([proton](../pages/proton.md)), Quantum mechanics, Radioactive decay, Theory of relativity, Sound ([music](../pages/music.md)), Protein, Chemical bond, Calculus, Statistics*.
+**Full pages (14):** Black hole ([sagittarius-a](../pages/sagittarius-a.md)), Star ([sun](../pages/sun.md)), Gravity, Magnetism, Matter*, Particle physics ([proton](../pages/proton.md)), Quantum mechanics, Radioactive decay, Theory of relativity, Sound ([music](../pages/music.md)), Protein, Chemical bond, Calculus, Statistics*.
 
 **Shorter pages (111):** Science*, Scientific method, Measurement, International System of Units, Astronomy*, Asteroid ([asteroid-belt](../pages/asteroid-belt.md)), Comet ([halleys-comet](../pages/halleys-comet.md)), Natural satellite ([moon](../pages/moon.md)), Outer space, Physical cosmology, Planet, Supernova ([crab-nebula](../pages/crab-nebula.md)), Physics*, Day, Year, Classical mechanics, Force, Mass, Motion, Newton's laws of motion, Velocity, Electromagnetism, Strong interaction, Weak interaction, State of matter, Solid, Liquid, Gas, Plasma (physics), Standard Model, Subatomic particle ([proton](../pages/proton.md)), Electron ([atom](../pages/atom.md)), Neutron ([atomic-nucleus](../pages/atomic-nucleus.md)), Photon ([light](../pages/light.md)), Space, Vacuum, Thermodynamics, Heat, Temperature, Speed of light ([light](../pages/light.md)), Wave, Electromagnetic radiation ([light](../pages/light.md)), Color ([light](../pages/light.md)), Optics ([light](../pages/light.md)), Chemistry*, Analytical chemistry, Biochemistry, Carbohydrate, Hormone, Lipid, RNA, Inorganic chemistry, Organic chemistry, Physical chemistry, Substance (chemistry), Chemical element* ([elements](../pages/elements.md)), Hydrogen, Carbon, Nitrogen, Oxygen, Silicon, Iron, Copper, Silver, Gold, Chemical compound, Acid, Base (chemistry), Carbon dioxide, Molecule, Salt (chemistry), Chemical reaction, Catalysis, Metal*, Alloy, Bronze, Steel, Mathematics* ([geometry](../pages/geometry.md)), Algorithm, Function (mathematics), Natural number, Prime number, Integer, 0, Real number, Fraction, Complex number, Number theory, Algebra*, Equation, Linear algebra, Mathematical analysis, Infinity, Limit (mathematics), Series (mathematics), Arithmetic*, Exponentiation, Logarithm, Angle ([geometry](../pages/geometry.md)), Trigonometry ([geometry](../pages/geometry.md)), Area, Circle ([geometry](../pages/geometry.md)), Line (geometry), Polygon ([geometry](../pages/geometry.md)), Triangle ([geometry](../pages/geometry.md)), Three-dimensional space, Volume, Topology, Probability, e (the number), Pi.
 
