@@ -24,5 +24,6 @@ scene:
   view: 1.25
   elev: 0.1
   legend: [["#7896d6","Large half: RNA"],["#4660b0","Large half: proteins"],["#fac878","Small half: RNA"],["#de8c3c","Small half: proteins"],["#6edc96","tRNA"]]
+  see: ["protein","dna"]
 ---
 It builds every protein in your body. It reads a copied gene three letters at a time and adds the matching piece to a growing chain, about five or six every second. Most of it is RNA, not protein.

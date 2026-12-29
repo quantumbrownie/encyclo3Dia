@@ -2,7 +2,7 @@
 name: Milky Way
 kind: Spiral galaxy
 parent: local-group
-also: galaxy, our galaxy
+also: our galaxy
 facts:
   Across: About 100,000 light-years
   Stars: At least 100 billion

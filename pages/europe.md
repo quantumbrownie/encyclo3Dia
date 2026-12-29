@@ -5,6 +5,10 @@ parent: earth
 facts:
   Area: About 10 million km²
   People: About 740 million
+sources:
+  - Continent (Wikipedia) | https://en.wikipedia.org/wiki/Continent
+  - Population by continent (StatisticsTimes, from UN figures) | https://www.statisticstimes.com/m/demographics/continents-by-population.php
+  - Europe (Wikipedia) | https://en.wikipedia.org/wiki/Europe
 scene:
   size: 5200000
   on: ["earth",54,20]

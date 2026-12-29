@@ -21,5 +21,6 @@ scene:
   layers: ["cell/haemoglobin"]
   view: 1.35
   elev: 0.2
+  see: ["protein"]
 ---
 Four linked chains, each holding a ring-shaped haem with an iron atom at its centre. One oxygen molecule clips onto each iron. Catching the first makes the others easier to catch.

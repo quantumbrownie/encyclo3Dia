@@ -35,15 +35,15 @@ const LIVES={e:null,k:'',now:'',due:0,t:0,dt:0,
     const own=F.model&&(!S&&!I||I&&I.model);for(const k of this.OWN)e[k]=own?F[k]:undefined;e.model=own?F.model:'none';e.view=own?F.view:1;if(own)e.size=F.size;if(F.exhibit&&!(S&&S.at))e.exhibit=F.exhibit;
     if(!S||own)e.on=F.on;else if(!S.at)e.on=undefined;else if(S.at==='night'){const[lo,la]=HOME.subsolar(Date.now());e.on=['earth',-la,((lo%360+720)%360)-180]}else if(S.at==='sun'){e.sunpos=1;e.parent='sun'}else if(S.at.sky){e.sky=S.at.sky;e.parent='universe'}else if(S.at.page){e.sky=Object.assign([0,0,1],{spot:BY[S.at.page].b.clone()});e.parent=BY[S.at.page].parent}else e.on=['earth',...S.at];
     if(I&&I.solo&&!e.exhibit){e.solo=I.solo;e.elev=I.elev||.2}else if(own)e.elev=F.elev;else if(S&&e.on)e.elev=S.wide>4e6?1.45:1.2;const up=S?S.elev:F.elev;if(up)e.elev=up;if(S&&S.lift)e.lift=S.lift;
-    locate(e);if(e.exhibit){anchor();if(I)e.min=e.L-.6}if(e.solo)e.b.addScaledVector(e.n,I.solo>1?e.size*100:.85);if(e.solo||!e.on)e.min=e.L-.6},
+    locate(e);if(e.exhibit){anchor();if(I)e.min=e.L-.6}if(e.solo)e.b.addScaledVector(e.n,I.solo>1?I.high||e.size*100:.85);if(e.solo||!e.on)e.min=e.L-.6},
   /* the reader has reached another section (s), or gone back above the first */
   go(s){if(cur!==this.e||!cur)return;const k=s?s.name:'';if(this.k===k)return;this.k=k;this.years();/* wait a moment, so that scrolling past several sections makes one flight */this.due=calm?1:240},
   /* the ordinary layers of Earth that this part asks for: these pages leave them off, so that places can be seen */
   layer(k){const S=this.stop(cur,this.now);return S&&(S.layers?S.layers.includes(k):S.at==='night'&&k!=='aurora')?1:0},
   step(dt){this.tidy();if(cur!==this.e||!cur){this.due=0;if(!fl||!fl.from.stops)return}
     if(this.due>0&&(this.due-=dt)<=0)this.move();
-    const e=cur,S=e.stops&&this.stop(e,this.now);if(calm||document.hidden)return;
-    if(e.idea||fl&&fl.from.idea){if(!fl||fl.e>.6)this.t+=dt/1000;this.dt=dt/1000;dirty=true}
+    const e=cur,S=e.stops&&this.stop(e,this.now);if(calm)PARTS.step(dt,0);if(calm||document.hidden)return;
+    if(e.idea||fl&&fl.from.idea){if(!fl||fl.e>.6)this.t=PARTS.step(dt,this.t);this.dt=dt/1000;dirty=true}
     if(S&&S.spin&&!fl&&!drag&&!roam&&!ZT){e.on=['earth',e.on[1],((e.on[2]-dt*.0075+540)%360)-180];const f=surface(BY.earth,e.on[1],e.on[2]);e.n=f.n;e.b=f.b;e.q=f.q;e.up=null;dirty=true}},
   move(){const e=cur,k=this.k;if(k===this.now)return;const s=e.sections.find(q=>q.name===k),was={...e};if(fl){if(fl.to===e)fl.to=was;if(fl.from===e)fl.from=was}cur=was;was.ran=this.t;was.key=this.now;const q=cam.quaternion.clone(),bg=state().bg;this.now=k;this.t=0;this.put(e,this.stop(e,k),s&&s.show);fly(e);
     /* carry on from the way the view is turned at this moment, even halfway through a flight */
@@ -56,7 +56,7 @@ const LIVES={e:null,k:'',now:'',due:0,t:0,dt:0,
   /* ---------- drawing ---------- */
   draw(rel,relB,s,scr,pin,lab,faces){const P=cur.stops?cur:fl&&fl.from.stops?fl.from:null;if(!P)return;const dt=this.dt;this.dt=0;
     for(const[e,a]of fl?[[fl.from,1-ss(fl.e,0,.3)],[cur,ss(fl.e,.6,.96)]]:[[cur,1]]){if(!e.stops||a<.01)continue;const I=e.idea&&IDEAS[e.idea],p=rel(e),d=e.size*s;
-      if(I&&I.draw&&d<30&&d>.004&&p.length()<30){let q=e.q;if(e.sky){const u=e.b.clone().normalize().negate();q=look(u,Math.abs(u.y)>.95?v3(1,0,0):UP).multiply(new THREE.Quaternion().setFromAxisAngle(v3(1,0,0),.5))}I.draw({e,p,d,q,a,scr,lab,relB,dt:e===cur?dt:0,t:calm?I.still:e===cur?this.t:e.ran||0,at:(x,y,z)=>v3(x,y,z).multiplyScalar(d).applyQuaternion(q).add(p)})}}
+      if(I&&I.draw&&d<30&&d>.004&&p.length()<30){let q=e.q;if(e.sky){const u=e.b.clone().normalize().negate();q=look(u,Math.abs(u.y)>.95?v3(1,0,0):UP).multiply(new THREE.Quaternion().setFromAxisAngle(v3(1,0,0),.5))}I.draw({e,p,d,q,a,scr,lab,relB,dt:e===cur?dt:0,t:calm?PARTS.still(I):e===cur?this.t:e.ran||0,at:(x,y,z)=>v3(x,y,z).multiplyScalar(d).applyQuaternion(q).add(p)})}}
     this.path(P,relB,s,scr,pin,lab,faces)},
   /* the places they lived, joined in order. What is still to come is faint */
   path(P,relB,s,scr,pin,lab,faces){const fade=ss(L,4.4,5)*(1-ss(L,7.7,8.1));if(fade<.02||!P.life&&!P.pins)return;const E=BY.earth,R=E.size/2,C=relB(E.b),S=this.stop(P,this.now),until=S&&S.years?S.years[1]:1e9,title=this.now,pins=P.pins&&P.pins[title],X=cam.position.clone().sub(C),n=q=>onBall(q[1],q[2]).applyQuaternion(E.q),on=v=>C.clone().addScaledVector(v,R*s);

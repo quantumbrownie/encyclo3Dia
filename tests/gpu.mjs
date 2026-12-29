@@ -8,8 +8,8 @@ const server = await serve(PORT, BASE);
 // WebGPU is only in the full browser, not in the small one that Playwright uses when nothing is shown
 const browser = await chromium.launch({ ...(process.env.CHROME ? { executablePath: process.env.CHROME } : { channel: 'chromium' }), args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--enable-unsafe-webgpu', '--use-webgpu-adapter=swiftshader', ...(process.env.CI || process.getuid?.() === 0 ? ['--no-sandbox'] : [])] });
 const errors = [];
-// each program that is drawn in its own way: page, or page@section
-const VIEWS = process.env.ONLY ? process.env.ONLY.split(',') : ['earth', 'mars', 'mars@3', 'saturn', 'sun', 'milky-way', 'gaia-bh1', 'atom', 'cell', 'heart', 'dna', 'water', 'horse', 'human-migration'];
+// each program that is drawn in its own way: page, page@section, or page@section@a part that a word lights up
+const VIEWS = process.env.ONLY ? process.env.ONLY.split(',') : ['earth', 'mars', 'mars@3', 'saturn', 'sun', 'milky-way', 'gaia-bh1', 'atom', 'cell', 'heart', 'dna', 'space-shuttle@0', 'space-shuttle@0@engines', 'water', 'horse', 'human-migration'];
 
 const start = async how => {
   const page = await (await browser.newContext({ viewport: { width: 390, height: 500 }, reducedMotion: 'reduce' })).newPage();
@@ -28,7 +28,7 @@ const start = async how => {
       x.drawImage(from, 0, 0, 78, 100); return [...x.getImageData(0, 0, 78, 100).data].filter((_, i) => i % 4 < 3);
     };
     self.picture = async view => {
-      const [id, part] = view.split('@'); visit(BY[id], true); if (part) SECTION.go(+part);
+      const [id, part, word] = view.split('@'); visit(BY[id], true); if (part) SECTION.go(+part); if (word) document.querySelector(`#parts section[data-s="${part}"] [data-part="${word}"]`).click();
       let was = await take(), same = 0;
       for (let i = 0; i < 40 && same < 4; i++) { await new Promise(r => setTimeout(r, 300)); const now = await take(); same = !PIC.busy && now.every((v, k) => Math.abs(v - was[k]) < 3) ? same + 1 : 0; was = now; }
       return was;

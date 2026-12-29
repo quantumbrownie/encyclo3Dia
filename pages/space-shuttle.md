@@ -43,11 +43,15 @@ scene:
   lift: 0.42
   view: 1.95
   elev: 0.1
+  points: {"Taken apart":{"the cabin":"cabin","cargo bay":"bay","two long doors":"doors","Three main engines":"engines","pods":"pods","tail fin":"tail","wings":"wings","orange tank":"tank","four sections":"segments","parachutes":"chutes"},"Three parts":{"white, winged part":"orbiter","big orange tank":"tank","Two boosters":"boosters"},"A tank of cold":{"three main engines":"engines","liquid oxygen":"oxygen","liquid hydrogen":"hydrogen","coat of foam":"foam"},"Eight and a half minutes":{"The boosters":"boosters","The main engines":"engines","the tank":"tank"},"Room for a telescope":{"cargo bay":"bay","the doors":"doors","radiators":"radiators","robotic arm":"arm","Hubble Space Telescope":"hubble"},"Building the station":{"International Space Station":"station","Discovery":"shuttle"},"Coming down":{"The nose":"nose","the front of the wings":"edges"},"One try at landing":{"the wheels":"wheels","a parachute":"chute"},"Challenger":{"Rubber rings":"rings","the cold rings":"cold"},"Columbia":{"a piece of foam":"foam","tank":"tank","left wing":"wing"}}
   see: ["saturn-v","hubble","iss","apollo-11","biggest-rockets","starship"]
   stops: {"Where they are now":{"at":[36,-97],"wide":5200000,"elev":1.3,"place":"United States"}}
   pins: {"Where they are now":[["Discovery",38.911,-77.444],["Atlantis",28.5236,-80.6819],["Endeavour",34.0158,-118.2862],["Enterprise",40.7645,-74.0008]]}
 ---
 The first spaceship built to be used again. It went up like a rocket, worked in orbit like a truck, and came home like a glider. Five of them flew in space, 135 times in 30 years. They launched the Hubble telescope and carried much of the space station up in pieces. Two were lost, with 14 people. Scroll to follow one flight from the pad to the runway.
+
+## Taken apart | apart
+Point at a yellow word, or press it, to see that part on its own. The crew, usually seven people, lived in the cabin at the front. Behind it was the cargo bay, closed by two long doors. Three main engines pushed on the way up. Two smaller ones, in pods beside the tail fin, moved the ship about in orbit. The wings were only needed on the way home. The orange tank held oxygen at the top and hydrogen below. Each booster was made of four sections packed with solid fuel, with parachutes folded in its nose.
 
 ## Three parts | threeparts
 Only the white, winged part went into orbit. It is called the orbiter, and it is about as long as a small airliner, 37 metres. It couldn’t carry enough fuel to get there alone, so it rode on the side of a big orange tank. Two boosters did most of the lifting at the start. The boosters dropped into the sea on parachutes and were cleaned and filled again. The orbiter flew again too. Only the tank was new each time.
