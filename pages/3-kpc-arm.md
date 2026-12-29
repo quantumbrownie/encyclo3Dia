@@ -5,6 +5,7 @@ parent: milky-way
 also: 3 kiloparsec arm
 sources:
   - Milky Way (Wikipedia) | https://en.wikipedia.org/wiki/Milky_Way
+  - Near 3 kpc Arm (Wikipedia) | https://en.wikipedia.org/wiki/Near_3_kpc_Arm
 scene:
   size: 6e+19
   model: "none"
@@ -12,4 +13,4 @@ scene:
   spot: 1
   view: 6
 ---
-A ring-like arm of gas hugging the bar, named for its distance from the galactic centre.
+A spiral arm near the middle of the galaxy, named for its distance from the galactic centre.

@@ -13,4 +13,4 @@ scene:
   spot: 1
   view: 6
 ---
-A long bar of older stars through the centre of the galaxy. The Gaia spacecraft gave the first direct 3D view of it.
+A long bar of stars through the centre of the galaxy. The Gaia spacecraft gave the first direct 3D view of it.

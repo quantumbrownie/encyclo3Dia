@@ -5,6 +5,7 @@ parent: milky-way
 also: local arm, orion spur
 sources:
   - Milky Way (Wikipedia) | https://en.wikipedia.org/wiki/Milky_Way
+  - Orion Arm (Wikipedia) | https://en.wikipedia.org/wiki/Orion_Arm
 scene:
   size: 6e+19
   model: "none"

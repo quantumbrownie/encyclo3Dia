@@ -11,4 +11,4 @@ scene:
   spot: 1
   view: 6
 ---
-The arm beyond Perseus, on the far edge of the bright disc.
+An arm in the outer part of the galaxy’s disc, often grouped with the Norma Arm.

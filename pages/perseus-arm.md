@@ -4,6 +4,7 @@ kind: Spiral arm
 parent: milky-way
 sources:
   - Milky Way (Wikipedia) | https://en.wikipedia.org/wiki/Milky_Way
+  - Perseus Arm (Wikipedia) | https://en.wikipedia.org/wiki/Perseus_Arm
 scene:
   size: 6e+19
   model: "none"
@@ -11,4 +12,4 @@ scene:
   spot: 1
   view: 6
 ---
-The next major arm outward from the Sun, several thousand light-years away.
+A major spiral arm on the far side of the Sun from the centre, about 6,400 light-years away.
