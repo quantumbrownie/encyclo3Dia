@@ -3,6 +3,7 @@ name: Galactic bar
 kind: Part of the Milky Way
 parent: milky-way
 also: milky way bar, the bar
+subject: galaxies
 scene:
   size: 6e+19
   model: "none"

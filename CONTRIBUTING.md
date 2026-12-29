@@ -33,7 +33,9 @@ A wedge-shaped tower on a triangular block, named after the clothes irons of its
 |---|---|
 | `name`, `kind` | The title, and the short line under it |
 | `parent` | The page this one sits inside, by file name without `.md` |
+| `subject` | Only needed if `node tools/check.mjs` asks for it: where the page goes under "Browse", such as `ideas` or `history` |
 | `also` | Other names people might search for, with commas between |
+| `words` | Everyday words that should link here from other pages, such as `plants`. Names link by themselves. Leave out words with other meanings |
 | `facts` | Two to four short facts |
 | `sources` | Where the facts come from: a title, a bar, then the address |
 | `data` | Where the 3D scene's data comes from, if it's worth saying on the page |

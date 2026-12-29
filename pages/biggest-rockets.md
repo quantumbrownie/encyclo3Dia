@@ -3,6 +3,7 @@ name: Biggest rockets side by side
 kind: Size comparison
 parent: earth
 also: rockets, sls, space launch system, rocket comparison, biggest rocket
+subject: spacecraft
 facts:
   Statue of Liberty: 93 m with its base
   Saturn V: 110.6 m

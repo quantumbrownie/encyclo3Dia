@@ -3,6 +3,7 @@ name: Tectonic plates
 kind: Earth’s moving crust
 parent: earth
 also: plate tectonics, plates, continental drift, tectonics, fault lines, plate boundaries
+subject: nature
 facts:
   Large plates: 7
   Fastest here: Pacific, about 7 cm a year

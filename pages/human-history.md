@@ -3,6 +3,7 @@ name: Human history
 kind: How people came to live as they do
 parent: earth
 also: history, world history, history of the world, history of humanity, civilisation, civilization, ancient history, agricultural revolution, neolithic revolution, origins of farming, invention of writing, cuneiform, printing press, black death, plague, columbian exchange, slave trade, atlantic slave trade, industrial revolution, world population, largest cities, çatalhöyük, catalhoyuk, uruk, steam engine
+subject: history
 facts:
   Written history: About the last 5,000 years
   Farming: About the last 11,000 years
