@@ -6,7 +6,7 @@
      note   the small print under the section
      wide   how much to show, in metres, where the page doesn't say
      elev   for something small: how high to look from, in radians above the horizon, instead of 0.2
-     bare   its size means nothing, as in a diagram, so the rings and the width of the view are left out
+     bare   1: its size means nothing, as in a diagram, so the rings and the width of the view are left out. 2: only the rings are
      model  1: the page's own model stays in view, and the scene works on it
      lens   1: it draws a black hole or the bent sky (drawLens in engine.js). hole is the page of a real one to draw behind it
      end    end(e) tidies up when the reader leaves the scene
