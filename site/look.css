@@ -121,3 +121,6 @@ body:not(.reading) #panel:has(#fronts:not([hidden])):has(#alive:not([hidden])) :
 .part{cursor:pointer;color:#ffe48a;text-decoration:underline dotted #ffd84a;text-decoration-thickness:2px;text-underline-offset:4px;-webkit-tap-highlight-color:transparent}
 .part.lit{background:#ffd84a;color:#071022;text-decoration-color:transparent;box-shadow:0 0 0 1px #ffd84a;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 @media(hover:hover){.part:not(.lit):hover{background:#ffd84a33;box-shadow:0 0 0 1px #ffd84a33}}
+/* in a narrower window the photo credit goes above the buttons, and the coordinates go, or they would lie on the map credit */
+@media(min-width:820px) and (max-width:1300px){#nav #shotby{position:absolute;left:0;bottom:100%;max-width:none;width:max-content;text-align:left}}
+@media(min-width:820px) and (max-width:1020px){#view:has(b){font-size:0}#view b{font-size:14px;vertical-align:middle}}
