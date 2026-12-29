@@ -22,7 +22,7 @@ const change = (f, text) => {
 };
 let asked = [];
 const server = await serve(PORT, BASE, { root, age: 600, seen: f => asked.push(f) }); // GitHub also lets browsers keep a file for 10 minutes
-const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', ...(process.env.CI || process.getuid?.() === 0 ? ['--no-sandbox'] : [])] });
+const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--host-resolver-rules=MAP tiles.maps.eox.at ~NOTFOUND', ...(process.env.CI || process.getuid?.() === 0 ? ['--no-sandbox'] : [])] });
 const context = await browser.newContext({ viewport: { width: 390, height: 780 } });
 const visit = async (address, what) => {
   asked = [];

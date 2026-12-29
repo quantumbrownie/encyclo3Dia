@@ -7,7 +7,7 @@ import { serve } from '../tools/serve.mjs';
 const BASE = '/encyclo3dia/', PORT = 8151;
 const PAGES = JSON.parse(fs.readFileSync(new URL('../site/data/entries.json', import.meta.url), 'utf8')).filter(e => e.points).map(e => e.id);
 const server = await serve(PORT, BASE);
-const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', ...(process.env.CI || process.getuid?.() === 0 ? ['--no-sandbox'] : [])] });
+const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--host-resolver-rules=MAP tiles.maps.eox.at ~NOTFOUND', ...(process.env.CI || process.getuid?.() === 0 ? ['--no-sandbox'] : [])] });
 const errors = [], bad = m => errors.push(m);
 // if the test itself stops, what it had already found is often why
 process.on('uncaughtException', e => { console.error([...new Set(errors), e.stack].join('\n')); process.exit(1); });

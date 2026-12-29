@@ -6,7 +6,7 @@ import { serve } from '../tools/serve.mjs';
 const BASE = '/encyclo3dia/', PORT = 8136;
 const server = await serve(PORT, BASE);
 // WebGPU is only in the full browser, not in the small one that Playwright uses when nothing is shown
-const browser = await chromium.launch({ ...(process.env.CHROME ? { executablePath: process.env.CHROME } : { channel: 'chromium' }), args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--enable-unsafe-webgpu', '--use-webgpu-adapter=swiftshader', ...(process.env.CI || process.getuid?.() === 0 ? ['--no-sandbox'] : [])] });
+const browser = await chromium.launch({ ...(process.env.CHROME ? { executablePath: process.env.CHROME } : { channel: 'chromium' }), args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--host-resolver-rules=MAP tiles.maps.eox.at ~NOTFOUND', '--enable-unsafe-webgpu', '--use-webgpu-adapter=swiftshader', ...(process.env.CI || process.getuid?.() === 0 ? ['--no-sandbox'] : [])] });
 const errors = [];
 // each program that is drawn in its own way: page, page@section, or page@section@a part that a word lights up
 const VIEWS = process.env.ONLY ? process.env.ONLY.split(',') : ['earth', 'mars', 'mars@3', 'saturn', 'sun', 'milky-way', 'gaia-bh1', 'atom', 'cell', 'heart', 'dna', 'space-shuttle@0', 'space-shuttle@0@engines', 'water', 'horse', 'human-migration'];

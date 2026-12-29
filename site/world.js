@@ -13,10 +13,10 @@ const WORLD={S:10,FINE:1500,/* below this many metres in a dot of the drawing, t
     if(pole){const r=dy*1.42,co=90-Math.abs(lat),lo=90-co-r;a=pole>0?lo:-90;b=pole>0?90:-lo;w=co>r?Math.asin(r/co)/rad:180}
     const j1=Math.min(180/S-1,Math.floor((b+90)/S)),i0=Math.floor((lon-w+180)/S),i1=w>=180?i0+360/S-1:Math.min(i0+360/S-1,Math.floor((lon+w+180)/S)),n=360/S;
     for(let j=Math.max(0,Math.floor((a+90)/S));j<=j1;j++)for(let i=i0;i<=i1;i++)out.push(((i%n+n)%n)+','+j);return out},
-  /* the outlines to draw a piece of the map with, where a dot is m metres wide. Nothing while a square of it is still missing */
-  at(lat,lon,dx,dy,m,pole){this.has=this.has||new Set((self.SITE.map||'').split(' ').map(k=>k.replace('-',',')));
+  /* the outlines to draw a piece of the map with, where a dot is m metres wide. Nothing while a square of it is still missing. With sure, a square that should be a full one doesn't count until it is */
+  at(lat,lon,dx,dy,m,pole,sure){this.has=this.has||new Set((self.SITE.map||'').split(' ').map(k=>k.replace('-',',')));
     const fine=m<this.FINE,L=[];let gap=0;for(const k of this.under(lat,lon,dx,dy,pole)){if(this.has.size>1&&!this.has.has(k))continue;
-      const f=this.full.get(k);if(f&&fine){L.push(f);continue}if(fine)this.load(k.replace(',','-'),this.full,true);const l=this.light.get(k)||f;l?L.push(l):this.all||(gap=1)}
+      const f=this.full.get(k);if(f&&fine){L.push(f);continue}if(fine)this.load(k.replace(',','-'),this.full,true);if(fine&&sure){gap=1;continue}const l=this.light.get(k)||f;l?L.push(l):this.all||(gap=1)}
     if(gap){if(!fine)this.world();return null}
     const o={};for(const k of this.KEYS)o[k]=L.flatMap(c=>c[k]);return o},
   /* a page is about to open. Close to the ground it needs only the squares around it, and the light map can follow */

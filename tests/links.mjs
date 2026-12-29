@@ -10,7 +10,7 @@ const start = args => chromium.launch({ executablePath: process.env.CHROME || un
 const listed = JSON.parse(fs.readFileSync(at('site/data/subjects.json'), 'utf8')).flatMap(p => p[1]).flatMap(g => g[2]).map(p => p[0]);
 for (const e of readAll()) if (!e.noindex && !/^gaia-bh/.test(e.id) && listed.filter(i => i === e.id).length !== 1) errors.push(`${e.id} should be in the Browse box once`);
 
-let browser = await start(['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']);
+let browser = await start(['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--host-resolver-rules=MAP tiles.maps.eox.at ~NOTFOUND']);
 for (const [width, height] of [[360, 740], [820, 700], [1280, 800]]) {
   const page = await browser.newPage({ viewport: { width, height }, reducedMotion: 'reduce' }), say = why => errors.push(`${width} wide: ${why}`);
   page.on('pageerror', e => say(e.message));

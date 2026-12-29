@@ -7,7 +7,7 @@ import { at } from '../tools/pages.mjs';
 
 const BASE = '/encyclo3dia/', PORT = 8139, errors = [];
 const server = await serve(PORT, BASE);
-const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', ...(process.env.CI || process.getuid?.() === 0 ? ['--no-sandbox'] : [])] });
+const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--host-resolver-rules=MAP tiles.maps.eox.at ~NOTFOUND', ...(process.env.CI || process.getuid?.() === 0 ? ['--no-sandbox'] : [])] });
 const left = JSON.parse(fs.readFileSync(at('site/data/entries.json'), 'utf8')).filter(e => e.js).map(e => e.id), count = left.length;
 const one = async id => {
   const page = await (await browser.newContext({ viewport: { width: 200, height: 320 } })).newPage(), said = new Set();

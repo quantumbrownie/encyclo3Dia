@@ -4,7 +4,7 @@ import { chromium } from 'playwright';
 import { serve } from '../tools/serve.mjs';
 
 const server = await serve(0), URL = `http://localhost:${server.address().port}/`;
-const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', ...(process.env.CI || process.getuid?.() === 0 ? ['--no-sandbox'] : [])] });
+const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--host-resolver-rules=MAP tiles.maps.eox.at ~NOTFOUND', ...(process.env.CI || process.getuid?.() === 0 ? ['--no-sandbox'] : [])] });
 const page = await (await browser.newContext({ viewport: { width: 700, height: 500 } })).newPage(), errors = [];
 page.on('pageerror', e => errors.push(e.message));
 await page.goto(URL, { waitUntil: 'domcontentloaded' });

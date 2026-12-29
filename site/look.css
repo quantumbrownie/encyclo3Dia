@@ -48,7 +48,7 @@ body:not(.reading):has(#hello) #text,.reading:not(.flat) #hello{display:none!imp
 #tools,#nav{background:#071022b8}
 #nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
 #tools button,#nav button,#view{background:none;font-weight:500;padding:0 8px}#tools button:hover,#nav button:hover{color:var(--hot)}
-#shots{background:none;border-radius:0}#nav #shots [aria-pressed=true]{background:none;color:var(--hot);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}#shotby{background:none;border-radius:0;align-self:center;padding:5px 8px}
+#shots{background:none;border-radius:0}#nav #shots [aria-pressed=true]{background:none;color:var(--hot);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}#shotby a{color:inherit}#shotby{background:#071022b8;border-radius:0;align-self:center;padding:5px 8px}
 #needle path{fill:var(--ink)}#needle path:first-child{fill:var(--hot)}
 #big{left:0;z-index:6}
 

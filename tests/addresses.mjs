@@ -30,7 +30,7 @@ is('addresses in sitemap.xml', read('sitemap.xml').match(/<loc>/g).length, pages
 /* ---------- in a browser ---------- */
 const BASE = '/encyclo3dia/', site = 'http://localhost:8134' + BASE, server = await serve(8134, BASE);
 const start = args => chromium.launch({ executablePath: process.env.CHROME || undefined, args: [...args, ...(process.env.CI || process.getuid?.() === 0 ? ['--no-sandbox'] : [])] });
-let browser = await start(['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']);
+let browser = await start(['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--host-resolver-rules=MAP tiles.maps.eox.at ~NOTFOUND']);
 let page = await browser.newPage({ viewport: { width: 1000, height: 640 }, reducedMotion: 'reduce' });
 page.on('pageerror', e => errors.push(e.message));
 page.on('response', r => r.status() >= 400 && errors.push(`${r.status()} ${r.url()}`));
