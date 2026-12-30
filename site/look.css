@@ -124,4 +124,6 @@ body:not(.reading) #panel:has(#fronts:not([hidden])):has(#alive:not([hidden])) :
 @media(hover:hover){.part:not(.lit):hover{background:#ffd84a33;box-shadow:0 0 0 1px #ffd84a33}}
 /* in a narrower window the photo credit goes above the buttons, and the coordinates go, or they would lie on the map credit */
 @media(min-width:820px) and (max-width:1300px){#nav #shotby{position:absolute;left:0;bottom:100%;max-width:none;width:max-content;text-align:left}}
-@media(min-width:820px) and (max-width:1020px){#front:not([hidden])~#view{display:none}/* or the row would reach the article */#view:has(b){font-size:0}#view b{font-size:14px;vertical-align:middle}}
+@media(min-width:820px) and (max-width:1120px){#front:not([hidden])~#view{display:none}/* or the row would reach the article */#view:has(b){font-size:0}#view b{font-size:14px;vertical-align:middle}}
+@media(min-width:820px) and (max-width:1120px){#nav #shotby{left:auto;right:0}}/* tests/photos.mjs checks that none of these lie on each other */
+@media(min-width:820px) and (max-width:900px){#mapbtn span{display:none}#mapbtn{padding:0 4px}#nav button{padding:0 6px}}
